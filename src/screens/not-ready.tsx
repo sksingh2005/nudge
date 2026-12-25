@@ -8,7 +8,7 @@ import { colors, layout, radius, spacing } from '@/theme';
 /** Stands in for a practice app until its recipe exists. */
 export function NotReady() {
   return (
-    <Screen title="Practice" back>
+    <Screen title="Practice">
       <AppText variant="caption">यह practice अभी बन रही है।</AppText>
       <PressLink href="/" dismissTo label="दूसरी practice चुनिए" style={styles.button}>
         <AppText variant="control" style={styles.label}>

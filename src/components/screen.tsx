@@ -1,68 +1,71 @@
 import { Stack, useRouter } from 'expo-router';
 import Head from 'expo-router/head';
 import { SymbolView } from 'expo-symbols';
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren, ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/app-text';
 import { colors, layout, spacing } from '@/theme';
 
+const isWeb = process.env.EXPO_OS === 'web';
+
 /**
- * A page with its title and content in one centred column, at phone width on
- * every device. The stack header is off, because on a laptop it would sit at
- * the window edge, away from the column.
+ * A page below Home. Android and iOS use their own navigation bar, with its
+ * back button and gestures. The web draws the title inside the column, because
+ * a bar would sit at the window edge on a laptop, far from the content.
+ * The footer stays at the bottom and adds its own safe area.
  */
 export function Screen({
   title,
-  back = false,
+  footer,
   children,
-}: PropsWithChildren<{ title: string; back?: boolean }>) {
+}: PropsWithChildren<{ title: string; footer?: ReactNode }>) {
   const insets = useSafeAreaInsets();
-  const router = useRouter();
-
+  // iOS adds the bottom inset itself.
+  const bottom = footer || process.env.EXPO_OS === 'ios' ? 0 : insets.bottom;
   return (
     <>
-      <Stack.Screen options={{ title }} />
+      <Stack.Screen options={{ title, headerShown: !isWeb }} />
       <Head>
-        <title>{title === 'Nudge' ? title : `${title} - Nudge`}</title>
+        <title>{`${title} - Nudge`}</title>
       </Head>
       <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
         style={styles.page}
-        contentContainerStyle={[
-          styles.content,
-          { paddingTop: insets.top + spacing.sm, paddingBottom: insets.bottom + spacing.xl },
-        ]}>
+        contentContainerStyle={[styles.content, { paddingBottom: spacing.xl + bottom }]}>
         <View style={styles.column}>
-          <View style={styles.header}>
-            {back && (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="वापस जाइए"
-                onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
-                style={({ pressed }) => [styles.back, pressed && styles.pressed]}>
-                <SymbolView
-                  name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
-                  size={28}
-                  tintColor={colors.ink}
-                />
-              </Pressable>
-            )}
-            <AppText variant="control" accessibilityRole="header" style={styles.title}>
-              {title}
-            </AppText>
-          </View>
+          {isWeb && <WebHeader title={title} />}
           {children}
         </View>
       </ScrollView>
+      {footer}
     </>
+  );
+}
+
+function WebHeader({ title }: { title: string }) {
+  const router = useRouter();
+  return (
+    <View style={styles.header}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="वापस जाइए"
+        onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+        style={({ pressed }) => [styles.back, pressed && styles.pressed]}>
+        <SymbolView name={{ web: 'arrow_back' }} size={28} tintColor={colors.ink} />
+      </Pressable>
+      <AppText variant="lead" accessibilityRole="header" style={styles.title}>
+        {title}
+      </AppText>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.page },
-  content: { alignItems: 'center', paddingHorizontal: spacing.lg },
-  column: { width: '100%', maxWidth: layout.maxWidth - 2 * spacing.lg, gap: spacing.xl },
+  content: { alignItems: 'center', paddingTop: spacing.sm, paddingHorizontal: spacing.lg },
+  column: { width: '100%', maxWidth: layout.maxWidth, gap: spacing.xl },
   header: { flexDirection: 'row', alignItems: 'center', minHeight: layout.touch },
   // Pulls the arrow to the column edge while keeping a full-size touch target.
   back: {

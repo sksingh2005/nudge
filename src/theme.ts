@@ -8,6 +8,7 @@ export const colors = {
   muted: '#4A615B',
   line: '#75877F',
   action: '#0B6655',
+  actionSoft: '#D5E6E0',
   onAction: '#FFFFFF',
   companion: '#FFC53D',
   companionSoft: '#FFF0C7',
@@ -20,7 +21,7 @@ export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as cons
 
 export const radius = { control: 10, card: 12, full: 9999 } as const;
 
-export const layout = { maxWidth: 430, touch: 52, mic: 64 } as const;
+export const layout = { maxWidth: 430, wideMaxWidth: 1040, touch: 52, mic: 64 } as const;
 
 // Each weight is its own font file, so set fontFamily and never fontWeight.
 export const fonts = {
@@ -31,9 +32,11 @@ export const fonts = {
 } as const;
 
 export const type = {
+  display: { fontFamily: fonts.bold, fontSize: 32, lineHeight: 44, color: colors.ink },
   title: { fontFamily: fonts.bold, fontSize: 26, lineHeight: 34, color: colors.ink },
   caption: { fontFamily: fonts.medium, fontSize: 21, lineHeight: 31, color: colors.ink },
   control: { fontFamily: fonts.semiBold, fontSize: 18, lineHeight: 27, color: colors.ink },
+  lead: { fontFamily: fonts.semiBold, fontSize: 21, lineHeight: 30, color: colors.ink },
   body: { fontFamily: fonts.regular, fontSize: 18, lineHeight: 27, color: colors.ink },
   small: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24, color: colors.muted },
 } as const satisfies Record<string, TextStyle>;

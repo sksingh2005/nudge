@@ -8,7 +8,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
-import { colors } from '@/theme';
+import { colors, fonts } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -32,8 +32,17 @@ export default function RootLayout() {
     <>
       <StatusBar style="dark" />
       <Stack
-        screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.page } }}
-      />
+        screenOptions={{
+          contentStyle: { backgroundColor: colors.page },
+          headerStyle: { backgroundColor: colors.page },
+          headerShadowVisible: false,
+          headerTintColor: colors.ink,
+          headerTitleStyle: { fontFamily: fonts.semiBold, fontSize: 20 },
+          headerBackButtonDisplayMode: 'minimal',
+        }}>
+        {/* Home shows the logo and the companion instead of a navigation bar. */}
+        <Stack.Screen name="index" options={{ title: 'Nudge', headerShown: false }} />
+      </Stack>
     </>
   );
 }
