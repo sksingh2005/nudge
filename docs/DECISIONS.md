@@ -49,6 +49,9 @@ These are written into the docs as the working plan. The user has not confirmed 
 | The bus app is finished with one mistake, the wrong date, before anything else is added | The user asked on December 25 for one thing done well and easy to change later. Both cities are filled in, every bus meets the goal, and payment has no PIN yet |
 | The goal holds the right values, and rules compare against it | A rule can never disagree with the goal the learner reads. UPI amounts and food counts fit the same shape |
 | Navigation decides which screen is open, and tells the session | The back gesture, the browser and our own buttons then all behave the same |
+| Recordings name the weekday, and the caption adds the full date | A recording cannot know the date. `spoken` in the recipe holds the words to record |
+| Marathi has its own speaker, and English has captions only | Bulbul v4 Flash has no Marathi Roopa. The user asked for Hindi and Marathi voices on December 25 |
+| The web plays every recording through one sound element | An iPhone blocks sound that starts after a tap, unless a tap already started that same element. `expo-audio` makes a new one for each recording |
 | No database or sign-in | A parent should start with one tap |
 | Host the website on Vercel | The user chose it on December 25. Each push to `main` deploys by itself |
 | Use SDK 58, not 59 | On December 25, npm marked 58.1.5 as `latest` and 59 as `next` |

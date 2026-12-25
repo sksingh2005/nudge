@@ -116,7 +116,7 @@ The practice bar repeats the goal in one line on every later screen, so the lear
 
 ### Practice
 
-Follow the layout above. When the companion is silent, its strip shrinks to one row. Until the companion can listen, that row says "Aaram se, koi jaldi nahi" and has no microphone, because a button that does nothing would confuse. After a right choice it shows a tick and "Yeh theek hai". With very large text the strip stops at about a third of the screen and its words scroll.
+Follow the layout above. When the companion is silent, its strip shrinks to one row. Until the companion can listen, that row says "Aaram se, koi jaldi nahi" and has no microphone, because a button that does nothing would confuse. After a right choice it shows a tick and "Yeh theek hai". With very large text the words stop at about a quarter of the screen and scroll.
 
 ### What would have happened
 

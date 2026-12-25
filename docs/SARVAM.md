@@ -134,6 +134,8 @@ For answers and explanations, use `sarvam-105b-conversations`. It has no reasoni
 - The docs say to write each language in its own script.
 - `enable_preprocessing` reads numbers, dates, and rupees correctly.
 - An unknown `speaker` returns 400 with the valid list.
+- The companion speaks Hindi as `roopa_hi_companion` and Marathi as `ishita_mr_conversational`. Bulbul v4 Flash lists no Marathi Roopa. The user approved both voices by ear on December 25.
+- `pnpm make-audio` records every line in `src/recipe/`, and skips lines that have not changed. The first ten lines were 636 characters, about ₹1.27. The goal line, spoken on **Start**, came after. Saaras heard the right words in all ten on December 25, apart from small differences in spelling and two Marathi word endings.
 - **Test by ear:** `roopa_hi_companion`, `ritu_hi_customer_warm`, `simran_enhi_customer`, and `shubh_hi_customer`. Choose one that a parent finds warm and clear.
 
 ## Limits and cost

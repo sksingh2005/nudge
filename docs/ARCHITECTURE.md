@@ -7,7 +7,7 @@ One Expo SDK 58 project, installed with pnpm, runs on Android, iOS, and the web.
 | Need | Package | Installed |
 |---|---|---|
 | Screens and API routes | `expo-router` | Yes |
-| Playing and recording audio | `expo-audio` | Task 3.2 and 3.7 |
+| Playing and recording audio | `expo-audio` | Playing works. Recording is task 3.7 |
 | Learner memory | `@react-native-async-storage/async-storage` | Task 3.9 |
 | Fonts | `expo-font` with Mukta files | Task 1.3 |
 | Data validation | `zod` | Task 1.4 |
@@ -94,6 +94,8 @@ The bus app runs on a smaller version of the types below. The code is the contra
 | A new practice app | Add a recipe and list it in `src/recipe/index.ts` |
 | A new kind of screen | Add a step type, a screen in `src/screens/practice/steps/`, and one case in its `index.tsx` |
 | When the companion speaks | `src/companion/decide.ts` |
+| What the companion says aloud | The words in the recipe, then `pnpm make-audio`. A test fails if you forget |
+| The voices | `voices` in `src/audio/spoken.ts`, then `pnpm make-audio` |
 | What counts as a mistake | `src/session/session.ts` |
 | Speed of movements and waits | `src/motion.ts`, and `slide.css` for the web |
 

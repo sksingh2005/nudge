@@ -31,6 +31,16 @@ Built for the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackath
 
 Code decides whether a tap is a mistake, because it knows the goal and the screen. The language model explains and answers questions. It never judges the learner.
 
+## Languages
+
+| Language | On screen | Companion voice |
+|---|---|---|
+| Hindi (हिन्दी) | Yes | Yes, `roopa_hi_companion` |
+| Marathi (मराठी) | Yes | Yes, `ishita_mr_conversational` |
+| English | Yes | Captions only |
+
+The learner picks one language at the start, and each screen uses only that language. A native speaker has not checked the Marathi yet.
+
 ## Status
 
 | Part | State |
@@ -39,8 +49,9 @@ Code decides whether a tap is a mistake, because it knows the goal and the scree
 | Sarvam API checks | Passing with live calls |
 | Home screen, bus or train choice, and a choice of Hindi, Marathi or English | Built |
 | Website landing page, with design previews of the practices | Built |
-| Bus booking practice, with help for a wrong date | Built. Checked in Chrome, not yet on a phone |
-| Voice companion | Next |
+| Bus booking practice, with help for a wrong date | Built. Checked in Chrome and opened on a phone in Expo Go |
+| Companion voice in Hindi and Marathi, with Bulbul | Built for the bus practice. Checked in Chrome and heard on a phone in Expo Go |
+| Asking the companion a question by voice | Next |
 | Train, UPI, and food practice | Planned |
 | Practice apps requested by voice | Planned |
 
@@ -48,7 +59,9 @@ The full task list is in the [checklist](docs/CHECKLIST.md).
 
 ## How Nudge uses Sarvam
 
-A [test script](scripts/test-sarvam.mjs) calls all of these today. They are not connected to the app screens yet.
+**Bulbul works in the app today.** It speaks the companion's lines in the bus practice. [`scripts/make-audio.mjs`](scripts/make-audio.mjs) records them in advance, so the companion answers at once and keeps working if the network is slow.
+
+The other products pass live calls in our [test script](scripts/test-sarvam.mjs) and are not connected to the app screens yet.
 
 | Product | Job in Nudge |
 |---|---|

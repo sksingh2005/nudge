@@ -36,10 +36,10 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 ## Phase 3: the companion (December 26 to 27)
 
 - [ ] 3.1 Write the companion policy. Needs 1.5. Done when every row of the event and level tables in [Companion](COMPANION.md) has a passing test. Level 1 is built for the wrong date. Levels 2 and 3 and stuck hints are open.
-- [ ] 3.2 Build the companion strip and all six states. Needs 2.2. Done when each state can be opened and matches [Design](DESIGN.md).
-- [ ] 3.3 Write the Hindi bus lines. Done when a Hindi speaker has read them aloud and approved them.
-- [ ] 3.4 Choose a voice and prepare bus audio with Bulbul. Needs 1.2 and 3.3. Done when every bus line has a file that plays on the web and Android.
-- [ ] 3.5 Explain a wrong date aloud. Needs 3.1, 3.2, and 3.4. Done when speech starts within 1.5 seconds of the wrong tap on a phone, including the 1 second delay.
+- [ ] 3.2 Build the companion strip and all six states. Needs 2.2. Done when each state can be opened and matches [Design](DESIGN.md). Speaking and quiet are built. The other states need the microphone.
+- [ ] 3.3 Write the Hindi bus lines. Done when a Hindi speaker has read them aloud and approved them. Lines for the wrong date are written in Hindi and Marathi. Nobody has approved them yet.
+- [ ] 3.4 Choose a voice and prepare bus audio with Bulbul. Needs 1.2 and 3.3. Done when every bus line has a file that plays on the web and Android. The wrong date is recorded in both languages and plays in Chrome. The user heard it in Expo Go on their phone on December 25. The user approved both voices that day.
+- [ ] 3.5 Explain a wrong date aloud. Needs 3.1, 3.2, and 3.4. Done when speech starts within 1.5 seconds of the wrong tap on a phone, including the 1 second delay. In Chrome, speech starts 1.1 seconds after the wrong tap. Not yet measured on a phone.
 - [ ] 3.6 Add stuck hints. Done when they never play over other audio.
 - [ ] 3.7 Add spoken questions through `/api/listen`, `/api/answer`, and `/api/speak`. Done when five Hindi questions get answers that are right for the current screen and at most two sentences, on Android and desktop Chrome.
 - [ ] 3.7a Add Prism intents to `/api/listen`. Needs 3.7. Done when 20 recorded Hindi sentences are tested, the result is written down, and every fraud sentence is caught.
