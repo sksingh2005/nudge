@@ -4,6 +4,8 @@ Judges review online, so the live link must explain itself to someone who is alo
 
 ## The live link
 
+https://nudge-helper.vercel.app
+
 - It opens on a phone or laptop with no sign-in.
 - A judge reaches the first companion correction within 60 seconds.
 - **Try the 1-minute demo** on the home screen opens bus booking with `bus-date` at level 1.

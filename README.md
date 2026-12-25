@@ -2,6 +2,8 @@
 
 **A safe place to practise everyday apps, with a companion who explains each mistake.**
 
+**Try it:** https://nudge-helper.vercel.app
+
 > "Beta, tu hi karde. Galat ho gaya toh?"
 > (You do it for me. What if I get it wrong?)
 
