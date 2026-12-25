@@ -14,6 +14,8 @@ These are single calls from one laptop, not benchmarks.
 | `sarvam-105b`, reasoning `"none"`, short answer | Works, 0.3 seconds |
 | `sarvam-105b`, default reasoning, short answer | Works, 2.0 seconds, 986 tokens |
 | `sarvam-105b`, strict JSON with a union of three step kinds | Works, 0.7 seconds |
+| Prism, eight things a learner might say | All eight correct, 0.3 seconds, top probability 0.82 to 0.97 |
+| Sarvam Translate and Mayura, Marathi and Tamil | Both work, 1.5 to 1.7 seconds |
 
 - Send `reasoning_effort: "none"` to turn reasoning off. The docs say `null`, but `null` still produced reasoning tokens.
 - Model replies mixed English into dates and sometimes used the informal "करो". The prompt must ask for "aap" verb forms and Hindi dates, and we must check the replies.
@@ -27,9 +29,10 @@ These are single calls from one laptop, not benchmarks.
 | Sarvam-105B | `sarvam-105b` | Writes generated recipes |
 | Sarvam-105B Conversations | `sarvam-105b-conversations` | Answers questions and rewords explanations |
 | Bulbul | `bulbul:v4-flash` | Speaks every companion line |
-| Sarvam Translate or Mayura | `sarvam-translate:v1` or `mayura:v1` | Optional second language |
+| Sarvam Prism | `sarvam-prism` | Decides what the learner means when they speak |
+| Sarvam Translate | `sarvam-translate:v1` | Turns companion lines from Hindi into the second language |
 
-Sarvam Translate supports formal style only, which may sound cold. Compare it with Mayura before choosing.
+The three chat and decision models run on Sarvam Token Factory.
 
 All calls send the header `api-subscription-key`. The key is in `SARVAM_API_KEY` in `.env.local`. Never name it `EXPO_PUBLIC_SARVAM_API_KEY`, because Expo puts every `EXPO_PUBLIC_` value inside the app.
 
@@ -77,6 +80,39 @@ For recipes:
 
 For answers and explanations, use `sarvam-105b-conversations`. It has no reasoning step and a 32K context. Its speed was close to `sarvam-105b` with reasoning off, so choose by the quality of the Hindi.
 
+## Prism: what the learner means
+
+`POST https://api.sarvam.ai/v2/systemone`, JSON.
+
+```json
+{
+	"model": "sarvam-prism",
+	"state": "An older learner is using a pretend payment app for practice. They said: ...",
+	"questions": {
+		"intent": {
+			"type": "choice",
+			"instructions": "What does the learner mean?",
+			"criteria": { "question": "...", "repeat": "...", "newTask": "...", "stop": "...", "realFraud": "...", "unclear": "..." }
+		}
+	}
+}
+```
+
+- The full descriptions are in `scripts/test-sarvam.mjs`.
+- Read `answers.intent.choice` and `answers.intent.probabilities[choice]`. The `confidence` field is a different number.
+- Do not send `temperature`, `max_tokens`, or `stream`.
+- If the top probability is under 0.6, treat the intent as `unclear`. The number 0.6 is a starting guess. Adjust it with real recordings.
+- Eight typed sentences are a small test. **Test** with real transcripts.
+- Prism never decides whether a tap is a mistake.
+
+## Sarvam Translate: the second language
+
+`POST https://api.sarvam.ai/translate`, JSON, with `input`, `source_language_code`, `target_language_code`, `model`, and `mode: "formal"`. The limit is 2,000 characters.
+
+- Use it for prewritten lines and generated recipes. It is too slow for live answers, so ask Sarvam-105B to answer in the learner's language.
+- On our test line it kept the meaning better than `mayura:v1`. Mayura changed "we have to go" to "we are going", and its Tamil "we" left out the listener.
+- A native speaker must approve every translated line before it ships.
+
 ## Bulbul: text to speech
 
 `POST https://api.sarvam.ai/text-to-speech`, JSON.
@@ -106,6 +142,8 @@ For answers and explanations, use `sarvam-105b-conversations`. It has no reasoni
 |---|---|---|
 | Saaras | 150 | ₹0.49 per minute of audio |
 | Bulbul v4 Flash | 150 | ₹2 per 1,000 characters |
+| Prism | Not checked | ₹4 per million input tokens |
+| Translate | 60 | ₹2 per 1,000 characters |
 | Sarvam-105B models | 60 | ₹10 per million input tokens, ₹25 per million output tokens |
 
 The 105B price is introductory until the end of 2026. The Saaras price is the general speech-to-text price and does not name `saaras:v4`.
@@ -126,5 +164,7 @@ The 105B price is introductory until the end of 2026. The Saaras price is the ge
 - [Models](https://docs.sarvam.ai/api/getting-started/models)
 - [Saaras](https://docs.sarvam.ai/api/api-guides-tutorials/models/saaras)
 - [Chat completions](https://docs.sarvam.ai/api/token-factory/chat-completions)
+- [Prism decisions](https://docs.sarvam.ai/api-reference/decisions/systemone)
+- [Translate](https://docs.sarvam.ai/api-reference/text/translate-text)
 - [Text to speech](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api) and [voice guidance](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/best-practices)
 - [Rate limits](https://docs.sarvam.ai/api/getting-started/ratelimits) and [pricing](https://docs.sarvam.ai/api/getting-started/pricing)

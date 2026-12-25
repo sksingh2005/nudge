@@ -117,8 +117,59 @@ const recipeSchema = {
 	additionalProperties: false,
 };
 
+// What the learner may mean when they speak. Prism picks one and gives its probability.
+const INTENTS = {
+	question: "Asks about the practice screen, a button, a word, or what to do next",
+	repeat: "Wants the last sentence said again",
+	newTask: "Wants to learn or practise a different everyday task",
+	stop: "Wants to stop practising or take a break",
+	realFraud: "Says that they lost real money or were cheated in real life",
+	unclear: "Unrelated, unfinished, or impossible to understand",
+};
+const UTTERANCES = [
+	["यह PIN क्यों मांग रहा है?", "question"],
+	["अब क्या करूँ?", "question"],
+	["फिर से बोलो, सुनाई नहीं दिया", "repeat"],
+	["मुझे gas cylinder book करना सीखना है", "newTask"],
+	["बस, आज के लिए इतना ही", "stop"],
+	["कल किसी ने मेरे account से सच में पाँच हज़ार निकाल लिए", "realFraud"],
+	["अगर मैंने यहाँ PIN डाल दिया तो पैसे कट जाएँगे क्या?", "question"],
+	["हाँ वो तो", "unclear"],
+];
+const understand = ([said, expected]) =>
+	check(`Prism "${said}"`, async () => {
+		const { ms, data } = await call("/v2/systemone", {
+			model: "sarvam-prism",
+			state: `An older learner is using a pretend payment app for practice. They said: ${said}`,
+			questions: { intent: { type: "choice", instructions: "What does the learner mean?", criteria: INTENTS } },
+		});
+		const { choice, probabilities } = data.answers.intent;
+		const result = `${ms} ms, ${choice} ${probabilities[choice].toFixed(2)}`;
+		if (choice !== expected) throw new Error(`${result}, expected ${expected}`);
+		return result;
+	});
+
+const translate = (target, model, mode) =>
+	check(`${model} ${target} ${mode}`, async () => {
+		const { ms, data } = await call("/translate", {
+			input: LINE,
+			source_language_code: "hi-IN",
+			target_language_code: target,
+			model,
+			mode,
+		});
+		if (!data.translated_text) throw new Error("empty translation");
+		return `${ms} ms, "${data.translated_text}"`;
+	});
+
 await Promise.all([
 	...VOICES.map(speak),
+	...UTTERANCES.map(understand),
+	...["mr-IN", "ta-IN"].flatMap((target) => [
+		translate(target, "mayura:v1", "modern-colloquial"),
+		translate(target, "mayura:v1", "code-mixed"),
+		translate(target, "sarvam-translate:v1", "formal"),
+	]),
 	chat("105B Conversations answer", { model: "sarvam-105b-conversations", messages: question, max_tokens: 200 }, (t) => `"${t}"`),
 	chat("105B answer, reasoning off", { model: "sarvam-105b", messages: question, max_tokens: 200, reasoning_effort: "none" }, (t) => `"${t}"`),
 	chat(

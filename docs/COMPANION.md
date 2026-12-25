@@ -91,12 +91,25 @@ If the same mistake happens again, do not repeat the sentence. Ask Sarvam-105B f
 | "Phir se wahi galti." | "Ise doosre tareeke se dekhte hain." |
 | "Bilkul sahi!" after every tap | Nothing. Show the tick. |
 
-## Questions
+## What the learner says
+
+| They mean | Example | What the companion does |
+|---|---|---|
+| A question | "Yeh PIN kyun maang raha hai?" | Answers about this screen |
+| Say it again | "Phir se bolo" | Repeats its last line |
+| A different task | "Gas book karna seekhna hai" | Offers to open or build that practice app |
+| Stop | "Bas, aaj ke liye itna" | Ends warmly, with no pressure to continue |
+| Real fraud | "Kisi ne sach mein paise nikaal liye" | Gives the help described below |
+| Not clear | "Haan woh toh" | Asks "Aap kya poochna chahte hain?" |
+
+Ask before leaving the current practice. Do not switch apps on a guess.
+
+### Questions
 
 - The companion answers about the current screen and goal in at most two sentences.
 - It gives a hint first. It gives the direct answer when the learner asks again.
 - It returns to practice after an unrelated question.
-- If the learner says that they lost real money to fraud, it stops practice and tells them to call 1930, India's cybercrime helpline, and their bank. This line is prewritten. Both a keyword check in code and `/api/answer` can trigger it.
+- If the learner says that they lost real money to fraud, it stops practice and tells them to call 1930, India's cybercrime helpline, and their bank. This line is prewritten. Both a keyword check in code and Prism can trigger it.
 - If it did not hear clearly, it says so and offers the microphone again. It does not guess.
 
 ## Memory

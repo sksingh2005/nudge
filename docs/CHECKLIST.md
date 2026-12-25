@@ -2,7 +2,7 @@
 
 Work from top to bottom. A task is done only when its "Done when" is true. Dates are targets.
 
-**Cut line:** if time runs short, drop work in this order: phase 6, phase 5, task 3.8, food, then the variations that are not "first". Never drop the rest of phases 1 to 3, UPI, or phases 7 to 8.
+**Cut line:** if time runs short, drop work in this order: phase 5, phase 6, task 3.8, food, then the variations that are not "first". Never drop the rest of phases 1 to 3, UPI, or phases 7 to 8.
 
 **First variations:** `bus-date`, `bus-name`, `bus-extra`, `upi-collect`, `upi-zero`, and `upi-pending`.
 
@@ -42,6 +42,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 - [ ] 3.5 Explain a wrong date aloud. Needs 3.1, 3.2, and 3.4. Done when speech starts within 1.5 seconds of the wrong tap on a phone, including the 1 second delay.
 - [ ] 3.6 Add stuck hints. Done when they never play over other audio.
 - [ ] 3.7 Add spoken questions through `/api/listen`, `/api/answer`, and `/api/speak`. Done when five Hindi questions get answers that are right for the current screen and at most two sentences, on Android and desktop Chrome.
+- [ ] 3.7a Add Prism intents to `/api/listen`. Needs 3.7. Done when 20 recorded Hindi sentences are tested, the result is written down, and every fraud sentence is caught.
 - [ ] 3.8 Add new wording for repeated mistakes. Done when a failed call still plays the prewritten line.
 - [ ] 3.9 Add learner memory, level changes, and next-variation choice. Done when a missed date brings `bus-date` next.
 - [ ] 3.10 Add rate limits, input limits, and fallbacks. Needs 3.7 and 3.8. Done when a ready session works with the Sarvam key removed.
@@ -62,9 +63,10 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 - [ ] 5.3 Try gas booking, recharge, electricity bill, cab, and doctor appointment. Done when at least four of five can be finished, and the result is written down.
 - [ ] 5.4 Try an unsupported and a harmful request. Done when both are declined politely.
 
-## Phase 6: extras
+## Phase 6: second language (December 28 to 29)
 
-- [ ] 6.1 Add a second language. Done when a native speaker approves the bus lines.
+- [ ] 6.1 Translate the bus and UPI lines into Marathi with Sarvam Translate. Needs 3.3 and 4.4. Done when a Marathi speaker approves them.
+- [ ] 6.2 Prepare Marathi audio, and make live answers use the chosen language. Needs 6.1. Done when a full bus session works in Marathi.
 
 ## Phase 7: real people (December 28 to 29)
 

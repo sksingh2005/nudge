@@ -28,7 +28,9 @@ flowchart LR
   policy -->|prewritten line| player[Audio player]
   policy -->|repeated mistake| explain[/api/explain/]
   mic[Learner speaks] --> listen[/api/listen/]
-  listen --> answer[/api/answer/]
+  listen -->|question| answer[/api/answer/]
+  listen -->|repeat, stop, fraud, unclear| player
+  listen -->|new task| newapp[/api/recipe/]
   explain --> speak[/api/speak/]
   answer --> speak
   speak --> player
@@ -57,7 +59,7 @@ src/
 		_layout.tsx
 		index.tsx             home
 		practice/[recipeId].tsx
-		api/listen+api.ts     speech to text
+		api/listen+api.ts     speech to text, then intent
 		api/answer+api.ts     learner's question
 		api/explain+api.ts    new explanation for a repeated mistake
 		api/recipe+api.ts     generated practice app
@@ -87,7 +89,7 @@ These are the starting contract. Change them here first if the bus app proves th
 ```ts
 type Value = string | number | boolean;
 type LineId = string;
-type Line = { hi: string; en?: string };   // en is the caption for judges
+type Line = { hi: string; mr?: string; en?: string }; // mr is the second language, en is the caption for judges
 
 type Recipe = {
 	version: 1;
@@ -246,11 +248,13 @@ function nextVariation(memory: Memory, recipe: Recipe): string;
 
 | Route | Input | Output |
 |---|---|---|
-| `POST /api/listen` | Audio file, up to 25 seconds | `{ transcript, language }` |
-| `POST /api/answer` | Question, goal, current step, choices, last two questions | `{ kind: "answer", text }` or `{ kind: "realFraud" }` |
+| `POST /api/listen` | Audio file, up to 25 seconds | `{ transcript, language, intent }` |
+| `POST /api/answer` | Question, goal, current step, choices, last two questions | `{ text }` |
 | `POST /api/explain` | Rule, current value, earlier explanations | `{ text }` |
 | `POST /api/recipe` | Confirmed task text | `{ recipe }` or `{ unsupported: true, reason }` |
 | `POST /api/speak` | Text up to 300 characters, language | MP3 audio |
+
+`intent` is `question`, `repeat`, `newTask`, `stop`, `realFraud`, or `unclear`. Saaras runs first, then Prism. The fraud keyword check in code runs too, and either one can set `realFraud`.
 
 The routes validate input, call Sarvam, validate output, and return. They never decide whether the learner is right.
 
@@ -260,6 +264,7 @@ The routes validate input, call Sarvam, validate output, and return. They never 
 |---|---|
 | No speech audio | The caption, with no error |
 | `/api/explain` takes over 2.5 seconds or fails | The prewritten line |
+| Prism fails inside `/api/listen` | The intent is `question`, unless the fraud keyword check matches |
 | `/api/answer` fails | The current step's hint line |
 | `/api/listen` fails or hears nothing | "Theek se sunai nahi diya" and the microphone |
 | `/api/recipe` fails validation twice | An honest message and the ready practice apps |

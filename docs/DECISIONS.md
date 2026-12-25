@@ -10,6 +10,7 @@
 | One app holds several practice demos | One link, with bus, UPI, food, and more |
 | Learners can use any practice demo | No locks or fixed order |
 | Sarvam products must power the app | Hackathon requirement and central to the idea |
+| Prism and translation are part of the plan | The user agreed on December 25. Prism understands what the learner means, and translation adds a second language |
 | Plan in docs before writing code | Every agent needs clear context |
 | The app and repo are called Nudge, under the MIT license | The user created the repo on December 25 |
 | The user is registered for the hackathon | Confirmed on December 25 |
@@ -23,7 +24,7 @@ These are written into the docs as the working plan. The user has not confirmed 
 |---|---|---|
 | P1 | The companion explains at once at first, then steps back over three levels | Always explain at once |
 | P2 | Learners can ask for a new practice app by voice | Only the three ready apps |
-| P3 | Hindi with common English words first, one more language if time allows | Several languages on day one |
+| P3 | Hindi with common English words first, then Marathi as the second language | Tamil second |
 | P4 | A family member's own recorded warnings are left out of this version | Add recording after the core works |
 | P5 | Judges use the web link, and we also test on an Android phone | Give judges an Android APK as well |
 | P6 | The companion has a voice but no face | An illustrated character |
