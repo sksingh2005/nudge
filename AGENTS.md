@@ -49,6 +49,7 @@ If two docs disagree, stop and tell the user. Do not choose one silently.
 - Use pnpm. Never create `package-lock.json` or `yarn.lock`.
 - Run the app with `pnpm start`, `pnpm web`, or `pnpm android`.
 - Add packages with `npx @expo/agent-cli install <package>`, which picks versions that match SDK 58.
+- Stop the dev server before you add a package. On Windows, pnpm fails while Metro holds the files.
 - Expo changes with every SDK. Search the docs with `npx @expo/agent-cli docs:search <query>` before you use an Expo API.
 - Routes live in `src/app/`. Keep every other kind of code outside that folder.
 - Do not edit `ios/` or `android/` by hand. Configure them in `app.json`.

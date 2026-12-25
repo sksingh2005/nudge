@@ -7,7 +7,7 @@ This doc defines how the app looks and behaves on screen. Use only the tokens li
 The learner must always know which part is the practice app and which part is the companion.
 
 - **The practice app** looks like an ordinary Indian service app: white cards, English labels, and normal controls. Making it look like a toy would weaken the practice.
-- **The companion** sits in a marigold strip at the bottom of the screen. Marigold is used for nothing else.
+- **The companion** sits in a marigold strip at the bottom of the screen. Marigold is used for nothing else, except the dot in the logo, which stands for the companion.
 - **"What would have happened"** turns the whole screen indigo. The change tells the learner that this did not happen.
 
 ```text
@@ -36,6 +36,7 @@ The learner must always know which part is the practice app and which part is th
 | `muted` | `#4A615B` | Secondary text |
 | `line` | `#75877F` | Control borders |
 | `action` | `#0B6655` | Main buttons and selected items, with white text |
+| `action-soft` | `#D5E6E0` | Light parts of the drawn pictures |
 | `companion` | `#FFC53D` | Microphone and highlight ring, with `ink` text |
 | `companion-soft` | `#FFF0C7` | Companion strip, with `ink` text |
 | `whatif` | `#45489B` | "What would have happened" background, with white text |
@@ -53,7 +54,9 @@ Use **Mukta** for Latin and Devanagari. Use **Mukta Malar** if Tamil is added. B
 
 | Use | Size and line height | Weight |
 |---|---|---|
+| Home heading | 32/44 px | 700 |
 | Screen title | 26/34 px | 700 |
+| Row titles and bar titles | 21/30 px | 600 |
 | Companion caption | 21/31 px | 500 |
 | Body and controls | 18/27 px | 400 or 600 |
 | Smallest text | 16/24 px | 400 |
@@ -62,22 +65,24 @@ Use sentence case. Do not use all capitals. Use tabular figures for prices.
 
 ## Layout and touch
 
-- Design at 360 x 740 first. All sizes in this doc are density-independent pixels, which match CSS pixels on the web. On a wide screen, show the same column at up to 430 px, centred, with no fake phone frame.
+- Design at 360 x 740 first. All sizes in this doc are density-independent pixels, which match CSS pixels on the web. On a wide screen, Home puts its heading and its tasks side by side, up to 1040 px. Every other screen keeps one column of up to 430 px, centred, with no fake phone frame.
 - Use a 4 px spacing scale: 4, 8, 12, 16, 24, 32.
 - Screen edges have 16 px of padding.
 - Corners are 12 px for cards, 10 px for controls, and full for the microphone only.
 - Touch targets are at least 52 px high with 8 px between them. The microphone is 64 px.
 - Never cover the highlighted control with the companion strip. Scroll the control into view first.
 - Do not require a swipe, long press, or double tap.
+- Android and iOS use their own navigation bar and back gesture. The web draws the back arrow and title at the top of the column.
+- A pressed control ripples on Android and dims on iOS. On the web it also gets a green outline when the mouse is over it.
 
 ## Screens
 
 ### Home
 
 - Title: "Aaj kya practice karein?"
-- One large row for each ready practice app. Each row has an icon, a name, and a plain line, such as "Ghar ka khana mangwana".
+- One large row for each ready practice app. Each row has a drawn picture from `src/components/art.tsx`, a name, and a plain line, such as "Ghar ka khana mangwana".
 - The first row is "Ticket book karna". It opens a choice of two large buttons, **Bus** and **Train**.
-- The last row is **Kuch aur seekhna hai?** with a microphone.
+- The companion strip stays at the bottom with **Kuch aur seekhna hai?** and a microphone. The Bus and Train screen shows it too.
 - Every row can be opened. Show "Pichli baar yahan the" on the latest one. Do not show percentages, stars, or locks.
 - A small settings row at the bottom holds the name, the language, and **Start fresh**. **Start fresh** asks once before it deletes anything.
 
