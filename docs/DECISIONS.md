@@ -1,0 +1,51 @@
+# Decisions
+
+## Decided by the user
+
+| Decision | Reason |
+|---|---|
+| Removing fear and building confidence is the goal | Fear of a mistake stops people, more than missing knowledge |
+| The companion is the centre of the product | It acts like a son or daughter sitting beside the learner |
+| It explains a mistake when it happens, in the learner's language | That is when the explanation is useful |
+| One app holds several practice demos | One link, with bus, UPI, food, and more |
+| Learners can use any practice demo | No locks or fixed order |
+| Sarvam products must power the app | Hackathon requirement and central to the idea |
+| Plan in docs before writing code | Every agent needs clear context |
+| The user is registered for the hackathon | Confirmed on December 25 |
+| Expo with pnpm, on the latest stable SDK | The user asked for it on December 25. One project covers Android, iOS, and the web link |
+
+## Proposed, waiting for the user
+
+These are written into the docs as the working plan. The user has not confirmed them.
+
+| ID | Proposal | Alternative |
+|---|---|---|
+| P1 | The companion explains at once at first, then steps back over three levels | Always explain at once |
+| P2 | Learners can ask for a new practice app by voice | Only the three ready apps |
+| P3 | Hindi with common English words first, one more language if time allows | Several languages on day one |
+| P4 | A family member's own recorded warnings are left out of this version | Add recording after the core works |
+| P5 | Judges use the web link, and we also test on an Android phone | Give judges an Android APK as well |
+| P6 | The companion has a voice but no face | An illustrated character |
+
+## Open questions
+
+| ID | Question | Needed by |
+|---|---|---|
+| Q1 | What is the app called? "Rehearsal" is close to another entry, [Rehearsal AI](https://github.com/erhiteshkumar/rehearsal-ai), and "Saathi" is common | December 28 |
+| Q3 | Is this a solo entry or a team, and who does what? | Before building |
+| Q4 | Which two or three parents can test on December 28? | December 27 |
+| Q5 | Is EAS Hosting acceptable? It runs Expo API routes and needs a free Expo account | December 26 |
+
+## Technical decisions
+
+| Decision | Reason |
+|---|---|
+| Code finds mistakes, not the model | We know the goal and every tap, so a guess would only add errors |
+| Practice apps are data | One companion works in all of them, and new ones can be generated |
+| Audio for ready recipes is prepared in advance | The companion answers at once and the demo survives an outage |
+| No database or sign-in | A parent should start with one tap |
+| Use SDK 58, not 59 | On December 25, npm marked 58.1.5 as `latest` and 59 as `next` |
+
+## Left out of this version
+
+Real bookings or payments, copies of real apps, screen recording, accounts, a family dashboard, leaderboards, dark mode, and app store releases.
