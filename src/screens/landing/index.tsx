@@ -65,7 +65,7 @@ export function Landing() {
           </header>
           <section className={styles.hero}>
             <div>
-              <h1>Let Mum take <span>the lead.</span></h1>
+              <h1>Let Maa take <span>the lead.</span></h1>
               <p>We’re building a safe place for parents to practise everyday apps, with a voice companion to explain mistakes in their own language.</p>
               <OpenApp />
               <p className={styles.status}>Try the language picker, Home and ticket choices today. Guided practice and voice are coming.</p>
@@ -75,7 +75,7 @@ export function Landing() {
               srcSet={`${require('./mum-700.webp').uri} 700w, ${require('./mum-1402.webp').uri} 1402w`}
               sizes="(max-width: 784px) 90vw, (max-width: 1440px) 50vw, 700px"
               width="1402" height="1122" fetchPriority="high"
-              alt="Mum tries an app herself while her daughter sits beside her."
+              alt="Maa tries an app herself while her daughter sits beside her."
             />
           </section>
         </div>
