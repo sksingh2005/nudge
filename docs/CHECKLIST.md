@@ -12,7 +12,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 - [x] 0.1a Create the Expo SDK 58 project with pnpm.
 - [ ] 0.2 User confirms or changes P1 to P6 in [Decisions](DECISIONS.md). Done when each has an answer.
 - [x] 0.3 User is registered with their Luma email (confirmed by the user on December 25).
-- [ ] 0.4 User gets a Sarvam API key. Done when it is in `.env.local`.
+- [x] 0.4 User gets a Sarvam API key. It is in `.env.local`.
 - [ ] 0.5 User joins Discord and looks for judging criteria. Done when [Demo](DEMO.md) is updated.
 - [ ] 0.6 **User says to start building.** Nothing below begins before this.
 
@@ -20,7 +20,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 - [ ] 1.1 Create a public GitHub repo. Done when `.env.local` is ignored and the first commit is pushed.
 - [ ] 1.1a Remove Expo's example screens. Done when the app opens to one empty screen.
-- [ ] 1.2 Test Sarvam with one call each to Saaras, both 105B models, and Bulbul. Needs 0.4. Done when each **Test** item in [Sarvam](SARVAM.md) has a recorded result.
+- [ ] 1.2 Test Sarvam with one call each to Saaras, both 105B models, and Bulbul. Needs 0.4. Done when each **Test** item in [Sarvam](SARVAM.md) has a recorded result. Started on December 25: all four models answer. Still open are browser recordings, the full recipe schema, and the choice of voice.
 - [ ] 1.3 Add design tokens and the Mukta font. Done when Hindi and English render at 360 px on the web and on an Android phone.
 - [ ] 1.4 Write recipe types, schema, and validator. Done when each bad case in [Practice apps](PRACTICE_APPS.md) fails a test.
 - [ ] 1.5 Write the session reducer and mistake checker. Needs 1.4. Done when choose, continue, back, and rewind pass tests.

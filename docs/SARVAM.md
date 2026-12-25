@@ -1,6 +1,23 @@
 # Sarvam products
 
-Facts below come from the Sarvam docs on 2026-12-25. Nothing here has been run with our API key yet. Items marked **Test** need a live call.
+Facts below come from the Sarvam docs on 2026-12-25. Items marked **Test** still need a live check. Run every live check with `node --env-file=.env.local scripts/test-sarvam.mjs`.
+
+## Live results, December 25
+
+These are single calls from one laptop, not benchmarks.
+
+| Call | Result |
+|---|---|
+| Bulbul, four voices, one 90-character line | Works, 1.0 to 1.2 seconds |
+| Saaras on a Bulbul MP3 | Works, 0.4 seconds. The words matched, with English in Latin script |
+| `sarvam-105b-conversations`, short answer | Works, 0.4 seconds |
+| `sarvam-105b`, reasoning `"none"`, short answer | Works, 0.3 seconds |
+| `sarvam-105b`, default reasoning, short answer | Works, 2.0 seconds, 986 tokens |
+| `sarvam-105b`, strict JSON with a union of three step kinds | Works, 0.7 seconds |
+
+- Send `reasoning_effort: "none"` to turn reasoning off. The docs say `null`, but `null` still produced reasoning tokens.
+- Model replies mixed English into dates and sometimes used the informal "करो". The prompt must ask for "aap" verb forms and Hindi dates, and we must check the replies.
+- Clean synthetic speech is easy to recognise. Real voices in a noisy room are not tested.
 
 ## Where each product is used
 
@@ -55,10 +72,10 @@ For recipes:
 - Reasoning is on at `low` by default, and its tokens count towards `max_tokens`. If `finish_reason` is `length`, the JSON is incomplete.
 - The lowest plan caps `max_tokens` at 4096.
 - The reply is a JSON string in `choices[0].message.content`. Parse it, then validate it.
-- **Test:** whether a full recipe fits in 4096 tokens. If not, set `reasoning_effort` to `null` or generate the steps and variations in two calls.
-- **Test:** whether strict mode accepts our union of step kinds.
+- **Test:** whether a full recipe fits in 4096 tokens. If not, set `reasoning_effort` to `"none"` or generate the steps and variations in two calls.
+- Strict mode accepted a union of three step kinds. **Test** the full recipe schema.
 
-For answers and explanations, use `sarvam-105b-conversations`. It has no reasoning step and a 32K context. **Test** its speed against `sarvam-105b` with reasoning off.
+For answers and explanations, use `sarvam-105b-conversations`. It has no reasoning step and a 32K context. Its speed was close to `sarvam-105b` with reasoning off, so choose by the quality of the Hindi.
 
 ## Bulbul: text to speech
 
