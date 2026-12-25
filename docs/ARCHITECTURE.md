@@ -13,7 +13,7 @@ One Expo SDK 58 project, installed with pnpm, runs on Android, iOS, and the web.
 | Data validation | `zod` | Task 1.4 |
 | Tests | `jest-expo` | Task 1.4 |
 
-API routes need a server, so keep `web.output` set to `server` in `app.json`. The proposed host is EAS Hosting. Native builds must call the deployed address, so set the `origin` option of the `expo-router` plugin.
+API routes need a server, so keep `web.output` set to `server` in `app.json`. The host is Vercel. `vercel.json` builds the site, and `api/index.js` passes page and API requests to Expo's server. Do not add other files to the root `api/` folder. Our own API routes go in `src/app/api/`. Native builds must call the deployed address, so set the `origin` option of the `expo-router` plugin.
 
 Judges use the web link. Every feature must work there first, then on an Android phone.
 

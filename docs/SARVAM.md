@@ -36,7 +36,7 @@ The three chat and decision models run on Sarvam Token Factory.
 
 All calls send the header `api-subscription-key`. The key is in `SARVAM_API_KEY` in `.env.local`. Never name it `EXPO_PUBLIC_SARVAM_API_KEY`, because Expo puts every `EXPO_PUBLIC_` value inside the app.
 
-For the live link, create the key in EAS with **sensitive** visibility, because EAS Hosting cannot deploy variables marked **secret**. Then run `eas deploy --environment production`. After a key change, export and deploy again. API routes run on Cloudflare Workers, so `src/server/` cannot use the Node file system.
+For the live link, add `SARVAM_API_KEY` in Vercel under Settings, Environment Variables, and mark it **Sensitive**. After a key change, deploy again. The key is not needed until the first Sarvam route is built.
 
 ## Saaras: speech to text
 

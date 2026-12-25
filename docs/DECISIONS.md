@@ -36,7 +36,6 @@ These are written into the docs as the working plan. The user has not confirmed 
 |---|---|---|
 | Q3 | Is this a solo entry or a team, and who does what? | Before building |
 | Q4 | Which two or three parents can test on December 28? | December 27 |
-| Q5 | Is EAS Hosting acceptable? It runs Expo API routes and needs a free Expo account | December 26 |
 
 ## Technical decisions
 
@@ -47,6 +46,7 @@ These are written into the docs as the working plan. The user has not confirmed 
 | Practice apps are data | One companion works in all of them, and new ones can be generated |
 | Audio for ready recipes is prepared in advance | The companion answers at once and the demo survives an outage |
 | No database or sign-in | A parent should start with one tap |
+| Host the website on Vercel | The user chose it on December 25. Each push to `main` deploys by itself |
 | Use SDK 58, not 59 | On December 25, npm marked 58.1.5 as `latest` and 59 as `next` |
 | Android and iOS use native screen changes, and a native sheet for Bus or Train | The user asked on December 25 for movement like Telegram and Twitter, using the platform's own parts |
 | Practice apps use the learner's language on every control, and the companion mentions the English word once | The user agreed on December 25. The screen stays in one language, and the learner still recognises the button in a real app |
