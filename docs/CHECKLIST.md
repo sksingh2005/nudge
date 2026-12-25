@@ -80,7 +80,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 - [x] 8.1 Choose the name: Nudge.
 - [ ] 8.2 Add the 1-minute demo path and English captions. Done when a new person reaches the first correction within 60 seconds.
-- [ ] 8.3 Write the README with setup, Sarvam use, limits, and honest test results. Done when a new person can run the project from it.
+- [ ] 8.3 Finish the README. A first version exists. It needs setup, Sarvam use, limits, and honest test results. Done when a new person can run the project from it.
 - [ ] 8.4 Record the video from [Demo](DEMO.md). Done when it is uploaded and opens without sign-in.
 - [ ] 8.5 Test the live link on Android, iPhone, and laptop, and check remaining Sarvam credits. Done when the demo path works on all three.
 - [ ] 8.6 Submit early on December 30, using the instructions on Discord. Done when a confirmation is received.
