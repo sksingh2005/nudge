@@ -1,0 +1,116 @@
+import { isChoice, stepFor, type Attempt } from '@/recipe/attempt';
+import type { Rule, Value } from '@/recipe/types';
+
+export type Session = {
+  /** The screen the learner is on. Navigation owns it, and `arrive` reports it here. */
+  screen: string;
+  choices: Record<string, Value>;
+  /** Mistakes already explained for the value chosen now. */
+  explained: string[];
+  events: SessionEvent[];
+};
+
+export type SessionEvent =
+  | { type: 'chose'; field: string; value: Value }
+  | { type: 'mistake'; mistakeId: string }
+  | { type: 'selfCorrected'; mistakeId: string };
+
+export type SessionAction =
+  | { type: 'arrive'; screen: string }
+  | { type: 'choose'; field: string; value: Value }
+  /** The companion points out the mistake on this screen. */
+  | { type: 'explain' }
+  /** Back from "what would have happened", to try the wrong step again. */
+  | { type: 'rewind'; mistakeId: string };
+
+export function startSession(attempt: Attempt): Session {
+  return { screen: 'goal', choices: attempt.initial, explained: [], events: [] };
+}
+
+export function reduce(session: Session, action: SessionAction, attempt: Attempt): Session {
+  switch (action.type) {
+    case 'arrive':
+      return session.screen === action.screen ? session : { ...session, screen: action.screen };
+
+    case 'choose': {
+      const { field, value } = action;
+      if (session.choices[field] === value) return session;
+      const events: SessionEvent[] = [...session.events, { type: 'chose', field, value }];
+      const next = { ...session, choices: { ...session.choices, [field]: value } };
+      const rules = attempt.recipe.rules.filter((rule) => rule.field === field);
+      for (const rule of rules) {
+        const unnoticed = isBroken(rule, session, attempt) && !session.explained.includes(rule.mistakeId);
+        if (unnoticed && !isBroken(rule, next, attempt)) {
+          events.push({ type: 'selfCorrected', mistakeId: rule.mistakeId });
+        }
+      }
+      const stale = rules.map(({ mistakeId }) => mistakeId);
+      return { ...next, events, explained: session.explained.filter((id) => !stale.includes(id)) };
+    }
+
+    case 'explain': {
+      const rule = unexplainedMistake(session, attempt);
+      if (!rule) return session;
+      const { mistakeId } = rule;
+      return {
+        ...session,
+        explained: [...session.explained, mistakeId],
+        events: [...session.events, { type: 'mistake', mistakeId }],
+      };
+    }
+
+    case 'rewind':
+      return { ...session, explained: session.explained.filter((id) => id !== action.mistakeId) };
+  }
+}
+
+/** Every choice that breaks the goal. A field without a choice is not a mistake. */
+export function findMistakes(session: Session, attempt: Attempt): Rule[] {
+  return attempt.recipe.rules.filter((rule) => isBroken(rule, session, attempt));
+}
+
+/** A mistake on this screen that the learner has not been told about. Continue waits for it. */
+export function unexplainedMistake(session: Session, attempt: Attempt): Rule | undefined {
+  return findMistakes(session, attempt).find(
+    ({ field, mistakeId }) =>
+      stepFor(field, attempt).id === session.screen && !session.explained.includes(mistakeId),
+  );
+}
+
+/**
+ * Whether to explain without waiting for Continue. A wrong value that the app
+ * filled in is left alone at first, so that the learner can notice it.
+ */
+export function shouldSpeakUp(session: Session, attempt: Attempt): boolean {
+  const rule = unexplainedMistake(session, attempt);
+  if (!rule) return false;
+  const chosenByLearner = session.events.some(
+    (event) => event.type === 'chose' && event.field === rule.field,
+  );
+  return chosenByLearner || timesMade(rule.mistakeId, session) > 0;
+}
+
+export function timesMade(mistakeId: string, { events }: Session) {
+  return events.filter((event) => event.type === 'mistake' && event.mistakeId === mistakeId).length;
+}
+
+/** False when a link opens a step before the choices it needs. */
+export function canOpen(stepId: string, session: Session, { recipe }: Attempt) {
+  const index = recipe.steps.findIndex(({ id }) => id === stepId);
+  return (
+    index >= 0 &&
+    recipe.steps.slice(0, index).every((step) => !isChoice(step) || step.field in session.choices)
+  );
+}
+
+export function totalInr(session: Session, { recipe }: Attempt) {
+  return recipe.steps.reduce((total, step) => {
+    if (step.kind !== 'trip') return total;
+    const trip = step.trips.find(({ id }) => id === session.choices[step.field]);
+    return total + (trip?.priceInr ?? 0);
+  }, 0);
+}
+
+function isBroken({ field }: Rule, { choices }: Session, { wants }: Attempt) {
+  return field in choices && choices[field] !== wants[field];
+}

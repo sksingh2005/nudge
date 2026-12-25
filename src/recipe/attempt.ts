@@ -1,0 +1,53 @@
+import type { ChoiceStep, DateRef, Recipe, Step, Value } from '@/recipe/types';
+
+/** A recipe with one variation applied and every date worked out for today. */
+export type Attempt = {
+  recipe: Recipe;
+  variationId: string;
+  today: Date;
+  wants: Record<string, Value>;
+  initial: Record<string, Value>;
+};
+
+export function buildAttempt(recipe: Recipe, variationId: string, today: Date): Attempt {
+  const variation = recipe.variations.find(({ id }) => id === variationId);
+  if (!variation) throw new Error(`${recipe.id} has no variation "${variationId}"`);
+  return {
+    recipe,
+    variationId,
+    today,
+    wants: resolveAll(recipe.goal.wants, today),
+    initial: resolveAll(variation.initial, today),
+  };
+}
+
+/** Takes the variations in order, then starts again. */
+export function nextVariation({ recipe, variationId }: Attempt) {
+  const index = recipe.variations.findIndex(({ id }) => id === variationId);
+  return recipe.variations[(index + 1) % recipe.variations.length].id;
+}
+
+export const isChoice = (step: Step): step is ChoiceStep => 'field' in step;
+
+export function stepFor(field: string, { recipe }: Attempt) {
+  const step = recipe.steps.find((each) => isChoice(each) && each.field === field);
+  if (!step) throw new Error(`${recipe.id} has no step for "${field}"`);
+  return step as ChoiceStep;
+}
+
+export function addDays(date: Date, days: number) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
+}
+
+function resolveAll(values: Record<string, Value | DateRef>, today: Date) {
+  return Object.fromEntries(
+    Object.entries(values).map(([field, value]) => [
+      field,
+      typeof value === 'object' ? daysUntil(value, today) : value,
+    ]),
+  );
+}
+
+function daysUntil({ weekday, plusDays = 0 }: DateRef, today: Date) {
+  return ((weekday - today.getDay() + 6) % 7) + 1 + plusDays;
+}
