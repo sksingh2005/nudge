@@ -75,7 +75,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 ## Phase 8: submit (December 29 to 30)
 
-- [ ] 8.1 Choose the name. Done when Q1 is answered and `app.json` uses it.
+- [x] 8.1 Choose the name: Nudge.
 - [ ] 8.2 Add the 1-minute demo path and English captions. Done when a new person reaches the first correction within 60 seconds.
 - [ ] 8.3 Write the README with setup, Sarvam use, limits, and honest test results. Done when a new person can run the project from it.
 - [ ] 8.4 Record the video from [Demo](DEMO.md). Done when it is uploaded and opens without sign-in.

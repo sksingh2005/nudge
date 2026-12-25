@@ -11,6 +11,7 @@
 | Learners can use any practice demo | No locks or fixed order |
 | Sarvam products must power the app | Hackathon requirement and central to the idea |
 | Plan in docs before writing code | Every agent needs clear context |
+| The app and repo are called Nudge, under the MIT license | The user created the repo on December 25 |
 | The user is registered for the hackathon | Confirmed on December 25 |
 | Expo with pnpm, on the latest stable SDK | The user asked for it on December 25. One project covers Android, iOS, and the web link |
 
@@ -31,7 +32,6 @@ These are written into the docs as the working plan. The user has not confirmed 
 
 | ID | Question | Needed by |
 |---|---|---|
-| Q1 | What is the app called? "Rehearsal" is close to another entry, [Rehearsal AI](https://github.com/erhiteshkumar/rehearsal-ai), and "Saathi" is common | December 28 |
 | Q3 | Is this a solo entry or a team, and who does what? | Before building |
 | Q4 | Which two or three parents can test on December 28? | December 27 |
 | Q5 | Is EAS Hosting acceptable? It runs Expo API routes and needs a free Expo account | December 26 |

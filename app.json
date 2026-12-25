@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "sarvam-ai-hackathon",
-    "slug": "sarvam-ai-hackathon",
+    "name": "Nudge",
+    "slug": "nudge",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "sarvamaihackathon",
+    "scheme": "nudge",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"

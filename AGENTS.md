@@ -1,6 +1,6 @@
 # Agent guide
 
-This project is an entry for the Sarvam Year-End Hackathon, December 25 to 30, 2026, in the "Learn a New Skill" track. The app has no final name. Use "the app" in docs and `APP_NAME` in code.
+This project is an entry for the Sarvam Year-End Hackathon, December 25 to 30, 2026, in the "Learn a New Skill" track. The app is called Nudge.
 
 **Status: planning. The Expo SDK 58 template is installed with pnpm. The screens in `src/` are still Expo's examples. Do not write application code until the user says to start.**
 
