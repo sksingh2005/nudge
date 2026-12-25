@@ -22,20 +22,20 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 - [x] 1.1a Replace Expo's example screens with the Nudge home and ticket screens. Unbuilt practice apps open a short "being built" screen.
 - [ ] 1.2 Test Sarvam with one call each to Saaras, both 105B models, and Bulbul. Needs 0.4. Done when each **Test** item in [Sarvam](SARVAM.md) has a recorded result. Started on December 25: all four models answer. Still open are browser recordings, the full recipe schema, and the choice of voice.
 - [ ] 1.3 Add design tokens and the Mukta font. Done when Hindi and English render at 360 px on the web and on an Android phone. Checked on the web at 360 px on December 25. The Android bundle builds, but nobody has opened it on a phone yet.
-- [ ] 1.4 Write recipe types, schema, and validator. Done when each bad case in [Practice apps](PRACTICE_APPS.md) fails a test.
-- [ ] 1.5 Write the session reducer and mistake checker. Needs 1.4. Done when choose, continue, back, and rewind pass tests.
+- [ ] 1.4 Write recipe types, schema, and validator. Done when each bad case in [Practice apps](PRACTICE_APPS.md) fails a test. Types exist for the bus app. The schema and validator are still open, and only generated recipes need them.
+- [ ] 1.5 Write the session reducer and mistake checker. Needs 1.4. Done when choose, continue, back, and rewind pass tests. Built on December 25 for the wrong date, with passing tests.
 - [ ] 1.6 Deploy the empty app with one test API route. Needs 1.1 and Q5. Done when the public link opens on a phone and the route answers.
 
 ## Phase 2: ticket booking, bus first (December 26)
 
-- [ ] 2.1 Write the bus recipe with `plain` and the first three variations. Add `bus-seat` and `bus-moved` after phase 3. Needs 1.5. Done when tests finish every variation.
+- [ ] 2.1 Write the bus recipe with `plain` and the first three variations. Add `bus-seat` and `bus-moved` after phase 3. Needs 1.5. Done when tests finish every variation. `plain` and `bus-date` are built. `bus-name` and `bus-extra` are next.
 - [ ] 2.2 Build home, goal, and practice screens with the practice bar. Needs 1.3. Done when they match [Design](DESIGN.md) at 360 px and at text size 200%.
-- [ ] 2.3 Build the choose, date, seat, review, pin, and result steps. Needs 1.5. Done when the plain booking works on a phone.
-- [ ] 2.4 Build the "what would have happened" and finish screens. Needs 2.3. Done when **Wapas chalein** keeps earlier correct choices.
+- [ ] 2.3 Build the choose, date, seat, review, pin, and result steps. Needs 1.5. Done when the plain booking works on a phone and its movement matches [Design](DESIGN.md) beside a recording of a real bus app. Built for the web on December 25, without the PIN step. Not yet tried on a phone or beside a recording.
+- [ ] 2.4 Build the "what would have happened" and finish screens. Needs 2.3. Done when **Wapas chalein** keeps earlier correct choices. Built and checked on the web on December 25. Not yet tried on a phone.
 
 ## Phase 3: the companion (December 26 to 27)
 
-- [ ] 3.1 Write the companion policy. Needs 1.5. Done when every row of the event and level tables in [Companion](COMPANION.md) has a passing test.
+- [ ] 3.1 Write the companion policy. Needs 1.5. Done when every row of the event and level tables in [Companion](COMPANION.md) has a passing test. Level 1 is built for the wrong date. Levels 2 and 3 and stuck hints are open.
 - [ ] 3.2 Build the companion strip and all six states. Needs 2.2. Done when each state can be opened and matches [Design](DESIGN.md).
 - [ ] 3.3 Write the Hindi bus lines. Done when a Hindi speaker has read them aloud and approved them.
 - [ ] 3.4 Choose a voice and prepare bus audio with Bulbul. Needs 1.2 and 3.3. Done when every bus line has a file that plays on the web and Android.
@@ -51,10 +51,10 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 ## Phase 4: train, UPI, and food (December 27)
 
-- [ ] 4.0 Write the train recipe with its first two variations, reusing the bus screens. Add the bus or train choice. Needs 3.9. Done when tests finish every variation and a train ticket can be booked on a phone.
-- [ ] 4.1 Write the UPI recipe with its first three variations and add the number and request steps. Done when tests finish every variation.
+- [ ] 4.0 Write the train recipe with its first two variations, reusing the bus screens. Add the bus or train choice. Needs 3.9. Done when tests finish every variation and a train ticket can be booked on a phone with the movement in [Design](DESIGN.md).
+- [ ] 4.1 Write the UPI recipe with its first three variations and add the number and request steps. Done when tests finish every variation and the movement matches [Design](DESIGN.md) on a phone.
 - [ ] 4.2 Check PIN safety. Done when the PIN is absent from storage, logs, session state, and network requests.
-- [ ] 4.3 Write the food recipe. Needs 4.1. Done when tests finish every variation.
+- [ ] 4.3 Write the food recipe. Needs 4.1. Done when tests finish every variation and the movement matches [Design](DESIGN.md) on a phone.
 - [ ] 4.4 Write lines and prepare audio for train, UPI, and food. Needs 3.4. Done when a Hindi speaker approves them.
 
 ## Phase 5: "Kuch aur seekhna hai?" (December 28)

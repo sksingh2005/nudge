@@ -61,7 +61,7 @@ src/
 		home.tsx              Home at /home
 		ticket.tsx            bus or train choice
 		language.tsx          change language
-		practice/[recipeId].tsx
+		practice/[recipeId]/    goal, then one route for every step
 		api/listen+api.ts     speech to text, then intent
 		api/answer+api.ts     learner's question
 		api/explain+api.ts    new explanation for a repeated mistake
@@ -83,6 +83,26 @@ assets/audio/                 prepared audio files
 ```
 
 Tests sit beside the file they test.
+
+## What is built
+
+The bus app runs on a smaller version of the types below. The code is the contract for these parts: `src/recipe/types.ts`, `src/session/session.ts`, and `src/companion/decide.ts`. The rest of this section is the plan for what comes next, so change it when the code shows a better shape.
+
+| To change | Edit |
+|---|---|
+| Words, prices, buses, seats, or the goal | `src/recipe/bus.ts` |
+| A new practice app | Add a recipe and list it in `src/recipe/index.ts` |
+| A new kind of screen | Add a step type, a screen in `src/screens/practice/steps/`, and one case in its `index.tsx` |
+| When the companion speaks | `src/companion/decide.ts` |
+| What counts as a mistake | `src/session/session.ts` |
+| Speed of movements and waits | `src/motion.ts`, and `slide.css` for the web |
+
+Differences from the plan below:
+
+- `goal.wants` holds the right values. A rule names a field and its lines, and has no `accepted` list.
+- The session stores the open screen's name in place of `phase` and `stepIndex`. Screens report it with `arrive`, so there is no `continue` or `back` action.
+- `explain` marks a mistake as explained. A one second timer sends it, or **Continue** does.
+- Only support level 1 exists. Totals add up the chosen trip.
 
 ## Core types
 

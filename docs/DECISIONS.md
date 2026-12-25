@@ -15,6 +15,7 @@
 | Plan in docs before writing code | Every agent needs clear context |
 | The app and repo are called Nudge, under the MIT license | The user created the repo on December 25 |
 | The user is registered for the hackathon | Confirmed on December 25 |
+| Movement in the practice apps should feel like real Indian train, bus, UPI, and food apps | The user asked on December 25. The learner should recognise the real app. See Motion and sound in [Design](DESIGN.md) |
 | Expo with pnpm, on the latest stable SDK | The user asked for it on December 25. One project covers Android, iOS, and the web link |
 
 ## Proposed, waiting for the user
@@ -45,6 +46,9 @@ These are written into the docs as the working plan. The user has not confirmed 
 | Web opens the introduction at `/` and Home at `/home`. Native keeps Home at `/`. | Families can share the story or link straight to practice. In-app Home links skip the introduction. |
 | Practice apps are data | One companion works in all of them, and new ones can be generated |
 | Audio for ready recipes is prepared in advance | The companion answers at once and the demo survives an outage |
+| The bus app is finished with one mistake, the wrong date, before anything else is added | The user asked on December 25 for one thing done well and easy to change later. Both cities are filled in, every bus meets the goal, and payment has no PIN yet |
+| The goal holds the right values, and rules compare against it | A rule can never disagree with the goal the learner reads. UPI amounts and food counts fit the same shape |
+| Navigation decides which screen is open, and tells the session | The back gesture, the browser and our own buttons then all behave the same |
 | No database or sign-in | A parent should start with one tap |
 | Host the website on Vercel | The user chose it on December 25. Each push to `main` deploys by itself |
 | Use SDK 58, not 59 | On December 25, npm marked 58.1.5 as `latest` and 59 as `next` |

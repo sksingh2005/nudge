@@ -73,6 +73,7 @@ Use sentence case. Do not use all capitals. Use tabular figures for prices.
 - Never cover the highlighted control with the companion strip. Scroll the control into view first.
 - Do not require a swipe, long press, or double tap.
 - Android and iOS use their own navigation bar and back gesture. The web draws the back arrow and title at the top of the column.
+- A practice app draws its own title bar and back arrow inside its screens, as real service apps do. The practice bar above and the companion strip below stay still while those screens move.
 - On Android and iOS, use the platform's own screens, sheets, and back gesture. Never draw an imitation in JavaScript.
 - A sheet rises over the screen it belongs to and is as tall as its contents. It always has a heading and a labelled button to close it, because dragging it down or tapping outside is not obvious. With very large text its choices scroll, and the close button stays in view.
 - A pressed control ripples on Android and dims on iOS. On the web it also gets a green outline when the mouse is over it.
@@ -111,11 +112,11 @@ First ask for the language: Hindi, Marathi or English, each written in its own s
 
 Show the goal as a short note in large type, such as "Lucknow se Rampur (UP). Shanivaar. ₹500 tak." The button is **Start**. On the web, this tap also lets the browser play audio.
 
-The learner can reopen the goal from the practice bar at any time. The same panel holds **Help me more** and **Help me less**.
+The practice bar repeats the goal in one line on every later screen, so the learner never has to remember it. **Help me more** and **Help me less** arrive with the support levels.
 
 ### Practice
 
-Follow the layout above. When the companion is silent, its strip shrinks to one row with the microphone and "Kuch poochna hai?"
+Follow the layout above. When the companion is silent, its strip shrinks to one row. Until the companion can listen, that row says "Aaram se, koi jaldi nahi" and has no microphone, because a button that does nothing would confuse. After a right choice it shows a tick and "Yeh theek hai". With very large text the strip stops at about a third of the screen and its words scroll.
 
 ### What would have happened
 
@@ -123,7 +124,7 @@ Show the wrong ticket, payment, or order as a realistic result. State the cost i
 
 ### Finish
 
-Name one thing the learner did well, using a real event from the attempt. Offer **Ek baar aur, thoda alag** and **Aaj ke liye bas itna**.
+The ticket itself is the finish screen. The companion names one thing the learner did well, using a real event from the attempt. Offer **Ek baar aur, thoda alag** and **Aaj ke liye bas itna**.
 
 ## Companion strip states
 
@@ -143,10 +144,27 @@ The companion has no face. A cartoon child would feel childish, and a realistic 
 - Android slides a new screen in from the right and slides it back out, in about 200 ms. iOS uses its own push and swipe back. Sheets use each platform's own movement.
 - The strip opens in 180 ms.
 - The highlight ring pulses twice, then stays still.
-- **Wapas chalein** plays one 500 ms backward slide. Apart from changing screens, it is the only large movement in the app. Nothing bounces.
+- The web slides practice screens too, in 260 ms, through `slide.web.ts`. Older browsers swap them at once.
+- **Wapas chalein** plays one 500 ms backward slide on the web, and the platform's own on a phone. Apart from changing screens and the practice app movements below, it is the only large movement in the app. Nothing bounces.
 - With reduced motion turned on, replace every movement with a fade. Screen changes follow the phone's setting, even if it changes while the app is open. On Android, that setting makes a sheet appear at once.
 - On a phone, a light vibration confirms choosing a task, choosing Bus or Train, and pressing the microphone. Nothing else vibrates, and it is never the only response to a tap. The web has none.
 - Speech is the only sound. There are no error buzzers or celebration sounds.
+
+### Movement inside the practice apps
+
+Practice apps move the way Indian bus, train, UPI, and food apps move, so that the real app feels familiar later. Copy the behaviour, never a brand's look. Compare each app with screen recordings of real apps before calling it done.
+
+| App | Movements to match |
+|---|---|
+| Bus | The chosen day fills in and the bar with **Continue** rises. The bus list loads as grey placeholder cards, then fills. A chosen seat fills at once and the fare bar rises from the bottom |
+| Train | The train list loads the same way. Tapping a class updates its seat status and fare in place |
+| UPI | The PIN screen opens over the payment. Digits become dots. A short "processing" wait leads to a result with a drawn tick |
+| Food | **Add** turns into a minus, count, plus control. The cart bar rises from the bottom and its total changes in place |
+
+- Loading is acted, because nothing is fetched. Keep a list under about 700 ms and a payment under about 1.5 seconds.
+- The companion comes first. Never start a loading or screen change over its explanation, and never move the control it is pointing at.
+- The learner can take as long as they like. No countdowns, moving banners, or offers that slide in.
+- With reduced motion turned on, use fades and still placeholders.
 
 ## Accessibility
 

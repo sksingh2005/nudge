@@ -39,8 +39,8 @@ Code decides whether a tap is a mistake, because it knows the goal and the scree
 | Sarvam API checks | Passing with live calls |
 | Home screen, bus or train choice, and a choice of Hindi, Marathi or English | Built |
 | Website landing page, with design previews of the practices | Built |
-| Practice logic and bus booking | Next |
-| Voice companion | Planned |
+| Bus booking practice, with help for a wrong date | Built. Checked in Chrome, not yet on a phone |
+| Voice companion | Next |
 | Train, UPI, and food practice | Planned |
 | Practice apps requested by voice | Planned |
 
