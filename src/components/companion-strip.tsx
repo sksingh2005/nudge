@@ -14,6 +14,7 @@ export function CompanionStrip() {
   const insets = useSafeAreaInsets();
   return (
     <PressLink
+      haptic
       href="/practice/new"
       label="कुछ और सीखना है? Mic दबाकर बताइए"
       style={[styles.strip, { paddingBottom: insets.bottom + spacing.lg }]}>

@@ -47,6 +47,8 @@ These are written into the docs as the working plan. The user has not confirmed 
 | Audio for ready recipes is prepared in advance | The companion answers at once and the demo survives an outage |
 | No database or sign-in | A parent should start with one tap |
 | Use SDK 58, not 59 | On December 25, npm marked 58.1.5 as `latest` and 59 as `next` |
+| Android and iOS use native screen changes, and a native sheet for Bus or Train | The user asked on December 25 for movement like Telegram and Twitter, using the platform's own parts |
+| Android's predictive back stays off | In SDK 58 only Expo Router's experimental stack documents support for it. The standard stack we use does not animate it |
 
 ## Left out of this version
 

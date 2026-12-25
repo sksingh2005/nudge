@@ -19,7 +19,7 @@ export const colors = {
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 
-export const radius = { control: 10, card: 12, full: 9999 } as const;
+export const radius = { control: 10, card: 12, sheet: 28, full: 9999 } as const;
 
 export const layout = { maxWidth: 430, wideMaxWidth: 1040, touch: 52, mic: 64 } as const;
 

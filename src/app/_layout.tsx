@@ -8,7 +8,13 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
-import { colors, fonts } from '@/theme';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { colors, fonts, radius, type } from '@/theme';
+
+const isWeb = process.env.EXPO_OS === 'web';
+
+// Keeps Home behind a screen that was opened by a link. The web has its own history.
+export const unstable_settings = isWeb ? {} : { anchor: 'index' };
 
 SplashScreen.preventAutoHideAsync();
 
@@ -19,6 +25,7 @@ export default function RootLayout() {
     Mukta_600SemiBold,
     Mukta_700Bold,
   });
+  const reducedMotion = useReducedMotion();
   const ready = loaded || error !== null;
 
   useEffect(() => {
@@ -37,11 +44,27 @@ export default function RootLayout() {
           headerStyle: { backgroundColor: colors.page },
           headerShadowVisible: false,
           headerTintColor: colors.ink,
-          headerTitleStyle: { fontFamily: fonts.semiBold, fontSize: 20 },
+          headerTitleStyle: { fontFamily: fonts.semiBold, fontSize: type.lead.fontSize },
           headerBackButtonDisplayMode: 'minimal',
+          // Android slides sideways and back again. iOS reads this as its own push.
+          animation: reducedMotion ? 'fade' : 'ios_from_right',
         }}>
         {/* Home shows the logo and the companion instead of a navigation bar. */}
         <Stack.Screen name="index" options={{ title: 'Nudge', headerShown: false }} />
+        {/* The web shows the Bus or Train choice as a full page. */}
+        {!isWeb && (
+          <Stack.Screen
+            name="ticket"
+            options={{
+              presentation: 'formSheet',
+              sheetAllowedDetents: 'fitToContents',
+              sheetGrabberVisible: true,
+              // iOS picks its own corners. Android would leave them square.
+              sheetCornerRadius: process.env.EXPO_OS === 'android' ? radius.sheet : undefined,
+              headerShown: false,
+            }}
+          />
+        )}
       </Stack>
     </>
   );

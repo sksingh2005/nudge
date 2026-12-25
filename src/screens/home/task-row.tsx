@@ -18,7 +18,7 @@ export function TaskRow({
   detail: string;
 }) {
   return (
-    <PressLink href={href} label={`${title}. ${detail}`} style={styles.row}>
+    <PressLink haptic href={href} label={`${title}. ${detail}`} style={styles.row}>
       <Art picture={picture} size={72} />
       <View style={styles.words}>
         <AppText variant="lead">{title}</AppText>

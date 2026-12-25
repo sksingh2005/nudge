@@ -68,11 +68,13 @@ Use sentence case. Do not use all capitals. Use tabular figures for prices.
 - Design at 360 x 740 first. All sizes in this doc are density-independent pixels, which match CSS pixels on the web. On a wide screen, Home puts its heading and its tasks side by side, up to 1040 px. Every other screen keeps one column of up to 430 px, centred, with no fake phone frame.
 - Use a 4 px spacing scale: 4, 8, 12, 16, 24, 32.
 - Screen edges have 16 px of padding.
-- Corners are 12 px for cards, 10 px for controls, and full for the microphone only.
+- Corners are 12 px for cards, 10 px for controls, and full for the microphone only. A sheet on Android has 28 px top corners. iOS picks its own.
 - Touch targets are at least 52 px high with 8 px between them. The microphone is 64 px.
 - Never cover the highlighted control with the companion strip. Scroll the control into view first.
 - Do not require a swipe, long press, or double tap.
 - Android and iOS use their own navigation bar and back gesture. The web draws the back arrow and title at the top of the column.
+- On Android and iOS, use the platform's own screens, sheets, and back gesture. Never draw an imitation in JavaScript.
+- A sheet rises over the screen it belongs to and is as tall as its contents. It always has a heading and a labelled button to close it, because dragging it down or tapping outside is not obvious. With very large text its choices scroll, and the close button stays in view.
 - A pressed control ripples on Android and dims on iOS. On the web it also gets a green outline when the mouse is over it.
 
 ## Screens
@@ -81,8 +83,8 @@ Use sentence case. Do not use all capitals. Use tabular figures for prices.
 
 - Title: "Aaj kya practice karein?"
 - One large row for each ready practice app. Each row has a drawn picture from `src/components/art.tsx`, a name, and a plain line, such as "Ghar ka khana mangwana".
-- The first row is "Ticket book karna". It opens a choice of two large buttons, **Bus** and **Train**.
-- The companion strip stays at the bottom with **Kuch aur seekhna hai?** and a microphone. The Bus and Train screen shows it too.
+- The first row is "Ticket book karna". It opens a choice of two large buttons, **Bus** and **Train**. On Android and iOS the choice is a sheet over Home, with **Band kijiye** to close it. On the web it is a full page. Going back from the bus or train practice leads to Home on Android and iOS.
+- The companion strip stays at the bottom with **Kuch aur seekhna hai?** and a microphone. The Bus and Train page on the web shows it too. The sheet does not, because Home and its strip are right behind it.
 - Every row can be opened. Show "Pichli baar yahan the" on the latest one. Do not show percentages, stars, or locks.
 - A small settings row at the bottom holds the name, the language, and **Start fresh**. **Start fresh** asks once before it deletes anything.
 
@@ -123,10 +125,12 @@ The companion has no face. A cartoon child would feel childish, and a realistic 
 
 ## Motion and sound
 
-- Screen changes take 200 ms. The strip opens in 180 ms.
+- Android slides a new screen in from the right and slides it back out, in about 200 ms. iOS uses its own push and swipe back. Sheets use each platform's own movement.
+- The strip opens in 180 ms.
 - The highlight ring pulses twice, then stays still.
-- **Wapas chalein** plays one 500 ms backward slide. It is the only large movement in the app.
-- With reduced motion turned on, replace every movement with a fade.
+- **Wapas chalein** plays one 500 ms backward slide. Apart from changing screens, it is the only large movement in the app. Nothing bounces.
+- With reduced motion turned on, replace every movement with a fade. Screen changes follow the phone's setting, even if it changes while the app is open. On Android, that setting makes a sheet appear at once.
+- On a phone, a light vibration confirms choosing a task, choosing Bus or Train, and pressing the microphone. Nothing else vibrates, and it is never the only response to a tap. The web has none.
 - Speech is the only sound. There are no error buzzers or celebration sounds.
 
 ## Accessibility
