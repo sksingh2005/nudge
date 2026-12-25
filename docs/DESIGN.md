@@ -20,8 +20,8 @@ The learner must always know which part is the practice app and which part is th
 +------------------------------+
 | [ Continue                 ] |  app's own button
 +------------------------------+
-| Aapne 27 chuni hai. Humein   |  companion strip, marigold
-| 26 ko jaana hai.             |
+| Aapne 27 tareekh chuni hai.  |  companion strip, marigold
+| Humein 26 ko jaana hai.      |
 | [Phir se suniye]     (Mic)   |
 +------------------------------+
 ```
@@ -78,6 +78,7 @@ Use sentence case. Do not use all capitals. Use tabular figures for prices.
 - One large row for each ready practice app. Each row has an icon, a name, and a plain line, such as "Bus ka ticket book karna".
 - The last row is **Kuch aur seekhna hai?** with a microphone.
 - Every row can be opened. Show "Pichli baar yahan the" on the latest one. Do not show percentages, stars, or locks.
+- A small settings row at the bottom holds the name, the language, and **Start fresh**. **Start fresh** asks once before it deletes anything.
 
 ### First launch
 
@@ -87,7 +88,7 @@ Ask two things on one screen: what the companion should call the learner, and wh
 
 Show the goal as a short note in large type, such as "Lucknow se Rampur (UP). Shanivaar. ₹500 tak." The button is **Start**. On the web, this tap also lets the browser play audio.
 
-The learner can reopen the goal from the practice bar at any time.
+The learner can reopen the goal from the practice bar at any time. The same panel holds **Help me more** and **Help me less**.
 
 ### Practice
 
@@ -99,7 +100,7 @@ Show the wrong ticket, payment, or order as a realistic result. State the cost i
 
 ### Finish
 
-Name one thing the learner did well, using a real event from the attempt. Offer **Ek baar aur, thoda alag** and **Bas, aaj ke liye itna**.
+Name one thing the learner did well, using a real event from the attempt. Offer **Ek baar aur, thoda alag** and **Aaj ke liye bas itna**.
 
 ## Companion strip states
 
@@ -107,7 +108,7 @@ Name one thing the learner did well, using a real event from the attempt. Offer 
 |---|---|
 | Quiet | One row, microphone, "Kuch poochna hai?" |
 | Speaking | Caption, sound bars beside it, **Phir se suniye** |
-| Listening | "Sun rahe hain", bars that follow the voice, **Ho gaya** |
+| Listening | "Boliye, sun rahe hain", bars that follow the voice, **Ho gaya** |
 | Thinking | "Ek second", shown only after 400 ms |
 | Not heard | "Theek se sunai nahi diya", microphone |
 | Offline | Caption only, with no error code |

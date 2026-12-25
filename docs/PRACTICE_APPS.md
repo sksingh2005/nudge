@@ -8,6 +8,7 @@ A practice app is data, called a recipe. The same screens and companion run ever
 - Attempt 1 is the plain version, except in the 1-minute demo. Each later attempt adds one variation.
 - Choose the next variation from the learner's last mistake. If there was none, choose one not seen yet.
 - Every variation has at least one correct way to finish.
+- Build the variations marked "first" in the [checklist](CHECKLIST.md) before the others.
 - Dates are resolved when a session starts, so that the app never shows a past date. "Saturday" means the next Saturday, 1 to 7 days ahead. `bus-date` preselects the day after it.
 - App names and shops are fictional. City names may be real.
 - Buttons use the English words found in real apps. The companion explains them.
@@ -16,7 +17,7 @@ A practice app is data, called a recipe. The same screens and companion run ever
 
 **Goal:** Go from Lucknow to Rampur, Uttar Pradesh, this Saturday. One seat, up to ₹500 in total, with no extras. A window seat is preferred, but any seat is fine.
 
-**Screens:** from and to, date, bus list, seat, review, pay, ticket.
+**Screens:** destination (Lucknow is already filled in as the start), date, bus list, seat, review, pay, ticket.
 
 | Variation | What changes | Correct action | If missed |
 |---|---|---|---|

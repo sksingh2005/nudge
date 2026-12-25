@@ -120,11 +120,11 @@ type StepBase = {
 
 type Step =
 	| (StepBase & { kind: "choose"; field: string; options: Option[]; searchable: boolean })
-	| (StepBase & { kind: "date"; field: string; days: number })      // value is days from today
+	| (StepBase & { kind: "date"; field: string; days: number })      // shows 0 to days - 1, where 0 is today
 	| (StepBase & { kind: "seat"; field: string; seats: Option[] })
-	| (StepBase & { kind: "number"; field: string; unit: "inr" | "count" })
+	| (StepBase & { kind: "number"; field: string; unit: "inr" | "count"; min: number; max: number })
 	| (StepBase & { kind: "text"; field: string; example: string })
-	| (StepBase & { kind: "request"; field: string; message: string; finishOn?: Value })
+	| (StepBase & { kind: "request"; field: string; message: string; acceptLabel: string; declineLabel: string; finishOn?: "accept" | "decline" })
 	| (StepBase & { kind: "review"; extras: Extra[] })
 	| (StepBase & { kind: "pin" })
 	| (StepBase & { kind: "result"; status: "done" | "pending" });
@@ -142,7 +142,7 @@ type Rule = {
 	factId: string;                        // the goal fact that makes it wrong
 	line: LineId;                          // spoken on the step itself
 	reviewLine: LineId;                    // spoken on review, points to Edit
-	whatIf: { headline: string; lossInr: number | { over: number } };
+	whatIf: { headline: string; lossInr: number | { over: number; perUnitInr?: number } };
 };
 
 type Note = { stepId: string; when: "enter" | "leave"; line: LineId };
@@ -159,8 +159,10 @@ type Variation = {
 };
 ```
 
-- `buildAttempt(recipe, variationId, today)` applies the variation and turns each `DateRef` into days from today. The rest of the code sees only the result. "Next weekday" is 1 to 7 days ahead, and `days` in a date step is at least 8.
-- `lossInr: { over: 250 }` means the entered amount minus 250.
+- `buildAttempt(recipe, variationId, today)` applies the variation and turns each `DateRef` into days from today. The rest of the code sees only the result. "Next weekday" is 1 to 7 days ahead, and `days` in a date step is at least 9, because on a Saturday `bus-date` preselects day 8.
+- `lossInr: { over: 250 }` means the entered amount minus 250, and never less than 0. For a count, `perUnitInr` turns the extra units into rupees.
+- `totalInr` adds the price of every extra that is switched on.
+- On a `request` step, tapping either label records `accept` or `decline` and moves on. There is no **Continue**.
 - Only `upi-collect`, `upi-pending`, and variations with different options need `steps`.
 - `finishOn` ends the attempt when the learner gives that answer. `upi-collect` uses `"decline"`.
 - `upi-pending` uses a `result` with status `pending`, then a `choose` step with **Check history** and **Pay again**, then a `result` with status `done`.
@@ -193,6 +195,7 @@ type Action =
 	| { type: "choose"; field: string; value: Value }
 	| { type: "continue" }
 	| { type: "back" }
+	| { type: "edit"; stepId: string }      // from the review screen
 	| { type: "explained"; mistakeId: string }
 	| { type: "hintGiven"; strength: "look" | "show" }
 	| { type: "questionAsked" }
@@ -202,21 +205,24 @@ type Action =
 
 type PolicyInput = {
 	attempt: Attempt;                      // returned by buildAttempt
-	session: Session;
+	previous: Session;                     // before the last action
+	session: Session;                      // after it
 	lastAction: Action["type"];
-	msSinceTouch: number;
+	msSinceTouch: number;                  // a scroll or key press also resets it
 	audioPlaying: boolean;
 };
 
 type CompanionMove =
 	| { type: "silent" }
-	| { type: "say"; line: LineId; highlight?: string }
+	| { type: "say"; lines: LineId[]; highlight?: string } // played in order
 	| { type: "explain"; rule: Rule; highlight: string; reword: boolean };
 
 type Memory = Record<string, {             // key is recipeId
 	level: Level;
 	recent: { variationId: string; mistakeIds: string[] }[]; // last five attempts
 }>;
+
+type Settings = { learnerName: string; language: string };  // from first launch
 
 function buildAttempt(recipe: Recipe, variationId: string, today: Date): Attempt;
 function reduce(session: Session, action: Action, attempt: Attempt): Session;
@@ -228,10 +234,13 @@ function nextVariation(memory: Memory, recipe: Recipe): string;
 
 - `findMistakes` checks only fields that have a value, on steps the learner has reached. A field with no value is not a mistake, but **Continue** stays disabled until it has one. Extras start as `false` unless `initial` sets them.
 - `continue` follows "Exact timing" in [Companion](COMPANION.md#exact-timing). When it holds the learner on a step, the reducer records the mistake and leaves `stepIndex` alone.
+- `decide` compares `previous` with `session`. If `continue` left `stepIndex` unchanged, the learner was held. If it changed, the learner left the previous step. A value is preselected if the attempt has no `chose` event for its field.
+- When a leave note and the finish line fall together, `say` carries both, with the note first. `upi-collect` needs this.
+- `edit` opens the given step and keeps every choice. **Continue** then moves forward one step at a time.
 - Choosing a new value removes that field's mistake from `explained`.
 - A tap on an unavailable option selects nothing. The option shows "Not available".
 - The practice PIN never enters `choices`. The PIN screen dispatches `continue` when the digits match.
-- A finished attempt goes to `whatIf` if a mistake remains, and to `finish` if none does.
+- The attempt ends when the learner reaches a `result` with status `done`, or gives a `finishOn` answer. If a mistake remains, show `whatIf` in place of the result. The learner must never see a success message for a wrong booking.
 
 ## API routes
 
@@ -261,7 +270,8 @@ Ready recipes ship with prepared audio, so a whole ready session works without S
 
 - Limit requests by IP address in memory. This is a partial guard, because server instances do not share memory.
 - The prepaid Sarvam balance is the hard limit on spending. Do not turn on automatic top-up. Check the balance daily.
-- Reject audio over 25 seconds and text over 300 characters.
+- The recorder stops at 25 seconds. `/api/listen` also rejects files over 1 MB, because Chrome recordings may carry no duration.
+- Reject text over 300 characters in `/api/speak`.
 - Do not save recordings or transcripts. Do not log request bodies.
 - Remove the PIN step from any context sent to a model.
 - Render model output as text, never as HTML.

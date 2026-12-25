@@ -2,7 +2,9 @@
 
 Work from top to bottom. A task is done only when its "Done when" is true. Dates are targets.
 
-**Cut line:** if time runs short, drop tasks from phase 6 first, then phase 5, then food in phase 4. Never drop phases 1 to 3 or 7 to 8.
+**Cut line:** if time runs short, drop work in this order: phase 6, phase 5, task 3.8, food, then the variations that are not "first". Never drop the rest of phases 1 to 3, UPI, or phases 7 to 8.
+
+**First variations:** `bus-date`, `bus-name`, `bus-extra`, `upi-collect`, `upi-zero`, and `upi-pending`.
 
 ## Phase 0: agree (December 25)
 
@@ -26,7 +28,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 ## Phase 2: bus booking (December 26)
 
-- [ ] 2.1 Write the bus recipe with `plain` and five variations. Needs 1.5. Done when tests finish every variation.
+- [ ] 2.1 Write the bus recipe with `plain` and the first three variations. Add `bus-seat` and `bus-moved` after phase 3. Needs 1.5. Done when tests finish every variation.
 - [ ] 2.2 Build home, goal, and practice screens with the practice bar. Needs 1.3. Done when they match [Design](DESIGN.md) at 360 px and at text size 200%.
 - [ ] 2.3 Build the choose, date, seat, review, pin, and result steps. Needs 1.5. Done when the plain booking works on a phone.
 - [ ] 2.4 Build the "what would have happened" and finish screens. Needs 2.3. Done when **Wapas chalein** keeps earlier correct choices.
@@ -39,7 +41,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 - [ ] 3.4 Choose a voice and prepare bus audio with Bulbul. Needs 1.2 and 3.3. Done when every bus line has a file that plays on the web and Android.
 - [ ] 3.5 Explain a wrong date aloud. Needs 3.1, 3.2, and 3.4. Done when speech starts within 1.5 seconds of the wrong tap on a phone, including the 1 second delay.
 - [ ] 3.6 Add stuck hints. Done when they never play over other audio.
-- [ ] 3.7 Add spoken questions through `/api/listen`, `/api/answer`, and `/api/speak`. Done when five Hindi questions get answers that are right for the current screen and at most two sentences, on Android and one iPhone.
+- [ ] 3.7 Add spoken questions through `/api/listen`, `/api/answer`, and `/api/speak`. Done when five Hindi questions get answers that are right for the current screen and at most two sentences, on Android and desktop Chrome.
 - [ ] 3.8 Add new wording for repeated mistakes. Done when a failed call still plays the prewritten line.
 - [ ] 3.9 Add learner memory, level changes, and next-variation choice. Done when a missed date brings `bus-date` next.
 - [ ] 3.10 Add rate limits, input limits, and fallbacks. Needs 3.7 and 3.8. Done when a ready session works with the Sarvam key removed.
@@ -48,7 +50,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 ## Phase 4: UPI and food (December 27)
 
-- [ ] 4.1 Write the UPI recipe and add the number and request steps. Done when tests finish every variation.
+- [ ] 4.1 Write the UPI recipe with its first three variations and add the number and request steps. Done when tests finish every variation.
 - [ ] 4.2 Check PIN safety. Done when the PIN is absent from storage, logs, session state, and network requests.
 - [ ] 4.3 Write the food recipe. Needs 4.1. Done when tests finish every variation.
 - [ ] 4.4 Write lines and prepare audio for both. Needs 3.4. Done when a Hindi speaker approves them.
@@ -68,6 +70,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 - [ ] 7.1 Watch two or three parents use the app without helping them. Done when notes say where each person stopped and what they said.
 - [ ] 7.2 Fix the three biggest problems. Done when each has been retried.
+- [ ] 7.2a Test the microphone and audio on an iPhone in Safari. Done when one spoken question is answered, or the limit is written in the README.
 - [ ] 7.3 Check text at 200%, reduced motion, captions, and contrast. Done when every rule under Accessibility in [Design](DESIGN.md) passes.
 
 ## Phase 8: submit (December 29 to 30)

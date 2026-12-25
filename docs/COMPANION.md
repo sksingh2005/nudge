@@ -10,7 +10,7 @@ The companion is a patient grown-up child sitting beside the learner. It has tim
 - It says "aap", never "tum" or "tu".
 - It does not claim to be the learner's real child, and it says it is an AI if asked.
 - Its Hindi avoids first-person verbs that show gender. Write "Chaliye, saath mein dekhte hain", not "Main samjhaati hoon".
-- It avoids guessing the learner's gender. "Aapne 27 chuni hai" works for everyone.
+- It avoids guessing the learner's gender. "Aapne 27 tareekh chuni hai" works for everyone.
 
 ## When it speaks
 
@@ -20,8 +20,8 @@ The companion is a patient grown-up child sitting beside the learner. It has tim
 | Variation note | The learner enters or leaves a step that has a note | Says the note at every level |
 | Mistake | A choice breaks the goal | Follows the support level below |
 | Self-correction | The learner replaces a wrong choice before the companion speaks | Says "Aapne khud pakad liya" once |
-| Stuck | 12 seconds with no touch and no audio playing | Gives a hint about where to look |
-| Still stuck | 15 more seconds with no touch | Highlights the correct control and says why |
+| Stuck | 20 seconds with no tap, scroll, or typing, and no audio playing | Gives a hint about where to look |
+| Still stuck | 20 more seconds of the same | Highlights the correct control and says why |
 | Question | The learner taps the microphone and speaks | Answers about the current screen |
 | Finish | The goal is met | Names one specific thing the learner did well |
 
@@ -40,12 +40,13 @@ Each practice app has its own level. A new learner starts at level 1.
 - **Move up** one level after an attempt with no mistakes and no "still stuck" hint. A self-correction does not count as a mistake.
 - **Move down** one level after an attempt in which the same mistake happened twice.
 - The learner can change the level at any time with **Help me more** and **Help me less**.
-- Never announce a level as a score. Say "Is baar thoda kam bolenge. Zaroorat ho toh mic dabaiye."
+- Never announce a level as a score. Say "Is baar aap khud koshish kijiye. Zaroorat ho toh mic dabaiye."
 
 ### Exact timing
 
 - **A preselected wrong value, level 1.** Explain it when the learner taps **Continue**, so that they can notice it first. Stay on the same step.
 - **A tap on Continue during the 1 second delay, level 1.** Treat it the same way. Explain, and stay on the step.
+- **Typed numbers and text, level 1.** Explain on **Continue**, never while the learner is typing.
 - **After the explanation, level 1.** A second tap on **Continue** moves on, even if the value is still wrong. The companion never traps the learner.
 - **Levels 2 and 3.** **Continue** always moves on, except in the two level 2 cases below.
 - **An extra on the review screen, level 2.** Explain it when the learner taps the button, not on arrival, and stay on the step.
@@ -60,7 +61,7 @@ Use this order, in at most three short sentences:
 2. **Why it matters.** Compare it with the goal.
 3. **What to do.** Point to one control. On the review screen, point to **Edit** beside the wrong value. It returns to that step.
 
-> "Aapne 27 tareekh chuni hai. Humein Shanivaar, 26 ko jaana hai. Koi baat nahi, date par dobara dabaiye."
+> "Aapne 27 tareekh chuni hai. Humein Shanivaar, 26 ko jaana hai. Koi baat nahi, tareekh badalne ke liye yahan dabaiye."
 
 The screen highlights the control while the sentence plays. The companion never changes the value itself.
 

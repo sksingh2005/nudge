@@ -16,6 +16,8 @@ Sarvam Translate supports formal style only, which may sound cold. Compare it wi
 
 All calls send the header `api-subscription-key`. The key is in `SARVAM_API_KEY` in `.env.local`. Never name it `EXPO_PUBLIC_SARVAM_API_KEY`, because Expo puts every `EXPO_PUBLIC_` value inside the app.
 
+For the live link, create the key in EAS with **sensitive** visibility, because EAS Hosting cannot deploy variables marked **secret**. Then run `eas deploy --environment production`. After a key change, export and deploy again. API routes run on Cloudflare Workers, so `src/server/` cannot use the Node file system.
+
 ## Saaras: speech to text
 
 `POST https://api.sarvam.ai/speech-to-text`, multipart form.
