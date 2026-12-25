@@ -4,6 +4,11 @@ import type { Language } from '@/i18n/strings';
 /** One line in every language the learner can choose. It may hold {placeholders}. */
 export type Text = Record<Language, string>;
 
+export type SpokenLanguage = 'hi' | 'mr';
+
+/** What the companion says. A recording cannot know today's date, so a line with one needs `spoken`. */
+export type Line = Text & { spoken?: Record<SpokenLanguage, string> };
+
 /** A date is a number: days from today. */
 export type Value = string | number;
 
@@ -32,19 +37,16 @@ export type Trip = {
   available: boolean;
 };
 
-/** Lines may use {chosen} and {wanted}. `whatIf` may also use {total}. */
+/** These may use {chosen} and {wanted}. `whatIf` may also use {total}. */
 export type Rule = {
   mistakeId: string;
   field: string;
-  lines: {
-    first: Text;
-    again: Text;
-    selfCorrected: Text;
-    finishRight: Text;
-    finishFixed: Text;
-    whatIf: Text;
-  };
+  lines: Record<LineId, Line>;
+  /** Written on the "what would have happened" screen. */
+  whatIf: Text;
 };
+
+export type LineId = 'first' | 'again' | 'selfCorrected' | 'finishRight' | 'finishFixed';
 
 export type Goal = {
   /** The values that meet the goal. A rule compares the learner's choice with these. */
@@ -52,6 +54,8 @@ export type Goal = {
   /** Always on screen. It may use {field} for any field in `wants`. */
   short: Text;
   facts: { label: Text; value: Text }[];
+  /** What the companion says when the learner taps Start. It may use {field} too. */
+  line: Line;
 };
 
 export type Variation = { id: string; initial: Record<string, Value | DateRef> };

@@ -1,0 +1,50 @@
+{
+  "bus/goal.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हमें शनिवार को लखनऊ से रामपुर जाना है। पहले तारीख चुनिए।"
+  },
+  "bus/goal.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आपल्याला शनिवारी लखनऊहून रामपूरला जायचं आहे. आधी तारीख निवडा."
+  },
+  "bus/wrong-date/again.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इसे दूसरे तरीके से देखते हैं। ऊपर शनिवार लिखा है। वही तारीख यहाँ है, जिस पर पीला घेरा है।"
+  },
+  "bus/wrong-date/again.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हे वेगळ्या पद्धतीने पाहूया. वर शनिवार लिहिलं आहे. तीच तारीख इथे आहे, पिवळ्या चौकटीत."
+  },
+  "bus/wrong-date/finishFixed.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आपने तारीख बदलकर ठीक कर ली। टिकट सही दिन का है।"
+  },
+  "bus/wrong-date/finishFixed.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही तारीख बदलून बरोबर केलीत. तिकीट योग्य दिवसाचं आहे."
+  },
+  "bus/wrong-date/finishRight.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आपने तारीख ध्यान से चुनी। टिकट सही दिन का है।"
+  },
+  "bus/wrong-date/finishRight.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही तारीख लक्ष देऊन निवडलीत. तिकीट योग्य दिवसाचं आहे."
+  },
+  "bus/wrong-date/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आपने दूसरी तारीख चुनी है। हमें शनिवार को जाना है। कोई बात नहीं, सही तारीख यहाँ दबाइए।"
+  },
+  "bus/wrong-date/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही दुसरी तारीख निवडली आहे. आपल्याला शनिवारी जायचं आहे. काही हरकत नाही, योग्य तारीख इथे दाबा."
+  },
+  "bus/wrong-date/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आपने खुद पकड़ लिया। अब तारीख सही है।"
+  },
+  "bus/wrong-date/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही स्वतःच ओळखलंत. आता तारीख बरोबर आहे."
+  }
+}

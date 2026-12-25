@@ -18,6 +18,15 @@ export const bus: Recipe = {
       mr: 'लखनऊ ते रामपूर, {date}',
       en: 'Lucknow to Rampur, {date}',
     },
+    line: {
+      hi: 'हमें {date} को लखनऊ से रामपुर जाना है। पहले तारीख चुनिए।',
+      mr: 'आपल्याला {date} या दिवशी लखनऊहून रामपूरला जायचं आहे. आधी तारीख निवडा.',
+      en: 'We need to go from Lucknow to Rampur on {date}. First, choose the date.',
+      spoken: {
+        hi: 'हमें शनिवार को लखनऊ से रामपुर जाना है। पहले तारीख चुनिए।',
+        mr: 'आपल्याला शनिवारी लखनऊहून रामपूरला जायचं आहे. आधी तारीख निवडा.',
+      },
+    },
     facts: [
       {
         label: { hi: 'कहाँ जाना है', mr: 'कुठे जायचं आहे', en: 'Where' },
@@ -112,11 +121,19 @@ export const bus: Recipe = {
           hi: 'आपने {chosen} चुना है। हमें {wanted} को जाना है। कोई बात नहीं, सही तारीख यहाँ दबाइए।',
           mr: 'तुम्ही {chosen} निवडला आहे. आपल्याला {wanted} या दिवशी जायचं आहे. काही हरकत नाही, योग्य तारीख इथे दाबा.',
           en: 'You chose {chosen}. We need to go on {wanted}. No problem, tap the right date here.',
+          spoken: {
+            hi: 'आपने दूसरी तारीख चुनी है। हमें शनिवार को जाना है। कोई बात नहीं, सही तारीख यहाँ दबाइए।',
+            mr: 'तुम्ही दुसरी तारीख निवडली आहे. आपल्याला शनिवारी जायचं आहे. काही हरकत नाही, योग्य तारीख इथे दाबा.',
+          },
         },
         again: {
           hi: 'इसे दूसरे तरीके से देखते हैं। ऊपर लिखा है, {wanted}। वही तारीख यहाँ है, जिस पर पीला घेरा है।',
           mr: 'हे वेगळ्या पद्धतीने पाहूया. वर लिहिलं आहे, {wanted}. तीच तारीख इथे आहे, पिवळ्या चौकटीत.',
           en: "Let's look at it another way. The top of the screen says {wanted}. That date is here, with the yellow ring.",
+          spoken: {
+            hi: 'इसे दूसरे तरीके से देखते हैं। ऊपर शनिवार लिखा है। वही तारीख यहाँ है, जिस पर पीला घेरा है।',
+            mr: 'हे वेगळ्या पद्धतीने पाहूया. वर शनिवार लिहिलं आहे. तीच तारीख इथे आहे, पिवळ्या चौकटीत.',
+          },
         },
         selfCorrected: {
           hi: 'आपने खुद पकड़ लिया। अब तारीख सही है।',
@@ -133,11 +150,11 @@ export const bus: Recipe = {
           mr: 'तुम्ही तारीख बदलून बरोबर केलीत. तिकीट योग्य दिवसाचं आहे.',
           en: 'You changed the date and put it right. The ticket is for the right day.',
         },
-        whatIf: {
-          hi: 'टिकट {chosen} का बन जाता। जाना {wanted} को है, तो {total} बेकार जा सकते थे।',
-          mr: 'तिकीट {chosen} या दिवसाचं झालं असतं. जायचं {wanted} या दिवशी आहे, म्हणून {total} वाया जाऊ शकले असते.',
-          en: 'The ticket would be for {chosen}. You need to go on {wanted}, so {total} could have been lost.',
-        },
+      },
+      whatIf: {
+        hi: 'टिकट {chosen} का बन जाता। जाना {wanted} को है, तो {total} बेकार जा सकते थे।',
+        mr: 'तिकीट {chosen} या दिवसाचं झालं असतं. जायचं {wanted} या दिवशी आहे, म्हणून {total} वाया जाऊ शकले असते.',
+        en: 'The ticket would be for {chosen}. You need to go on {wanted}, so {total} could have been lost.',
       },
     },
   ],
