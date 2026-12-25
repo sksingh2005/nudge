@@ -79,6 +79,20 @@ Use sentence case. Do not use all capitals. Use tabular figures for prices.
 
 ## Screens
 
+### Landing
+
+The website introduces Nudge in English with Hindi dialogue and short English meanings.
+The opening shows a mother using her phone with her daughter beside her. Green links
+open the app preview. Say which screens work today and label the planned examples.
+
+The text scrolls normally. On wide screens a phone stays alongside the text and switches
+between a bus date, a train station, a UPI amount and a food order. Use Hindi inside the
+phone and English outside it. An indigo ticket shows what the wrong day could cost.
+Three attempts show the companion stepping back. The logo dot tips the card at the end.
+
+Scrolling back reverses the story. With reduced motion, without JavaScript or when
+the text and screen cannot fit together, show the complete story in reading order.
+
 ### Home
 
 - Title: "Aaj kya seekhein?"

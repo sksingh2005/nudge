@@ -1,5 +1,1 @@
-import { Home } from '@/screens/home';
-
-export default function HomeRoute() {
-  return <Home />;
-}
+export { Start as default } from '@/screens/start';

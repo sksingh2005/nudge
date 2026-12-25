@@ -43,6 +43,7 @@ These are written into the docs as the working plan. The user has not confirmed 
 | Decision | Reason |
 |---|---|
 | Code finds mistakes, not the model | We know the goal and every tap, so a guess would only add errors |
+| Web opens the introduction at `/` and Home at `/home`. Native keeps Home at `/`. | Families can share the story or link straight to practice. In-app Home links skip the introduction. |
 | Practice apps are data | One companion works in all of them, and new ones can be generated |
 | Audio for ready recipes is prepared in advance | The companion answers at once and the demo survives an outage |
 | No database or sign-in | A parent should start with one tap |

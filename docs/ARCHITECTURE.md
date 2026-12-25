@@ -57,7 +57,7 @@ Do not store a calculated value, such as `hasMistake`, in the session.
 src/
 	app/                      routes only
 		_layout.tsx
-		index.tsx             Home
+		index.tsx             Home on phones, landing page on the web (screens/start)
 		home.tsx              Home at /home
 		ticket.tsx            bus or train choice
 		language.tsx          change language
@@ -67,7 +67,7 @@ src/
 		api/explain+api.ts    new explanation for a repeated mistake
 		api/recipe+api.ts     generated practice app
 		api/speak+api.ts      text to speech
-	screens/                  home, ticket, goal, practice, what-if, finish
+	screens/                  landing, home, ticket, goal, practice, what-if, finish
 	components/               companion strip, practice bar, one per step kind
 	i18n/                     text in each language, and the saved choice
 	recipe/                   types, schema, validator, bus, train, upi, food
