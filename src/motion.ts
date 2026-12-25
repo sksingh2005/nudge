@@ -8,6 +8,7 @@ export const motion = {
   bar: 240,
   ring: 450,
   skeleton: 900,
+  soundBar: 320,
 } as const;
 
 /** Waits that a real app would have. Nothing is really being fetched. */

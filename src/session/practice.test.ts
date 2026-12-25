@@ -1,3 +1,4 @@
+import { captionText } from '@/companion/caption-text';
 import type { Language } from '@/i18n/strings';
 import { buildAttempt } from '@/recipe/attempt';
 import { bus } from '@/recipe/bus';
@@ -8,7 +9,7 @@ import { canOpen, findMistakes, shouldSpeakUp, totalInr, unexplainedMistake } fr
 const friday = new Date(2026, 11, 25);
 const SATURDAY = 1;
 const SUNDAY = 2;
-const [{ lines }] = bus.rules;
+const [{ lines, whatIf }] = bus.rules;
 
 const run = (start: Practice, ...actions: PracticeAction[]) => actions.reduce(practiceReducer, start);
 const onDate = (variation = 'plain') =>
@@ -37,6 +38,21 @@ describe('dates', () => {
   });
 });
 
+describe('Start', () => {
+  it('says the goal, with the date in the caption', () => {
+    const { caption, attempt } = onDate();
+    expect(caption?.clip).toBe('bus/goal');
+    expect(captionText(caption!, attempt, 'en')).toContain('on Saturday, 26 December');
+  });
+
+  it('is quiet again after the first choice, and on a later return', () => {
+    const chosen = run(onDate(), choose('date', SATURDAY));
+    expect(chosen.caption).toBeNull();
+    const back = run(chosen, { type: 'arrive', screen: 'bus' }, { type: 'arrive', screen: 'date' });
+    expect(back.caption).toBeNull();
+  });
+});
+
 describe('a wrong date', () => {
   it('stays silent about the right one', () => {
     const state = run(onDate(), choose('date', SATURDAY));
@@ -51,8 +67,8 @@ describe('a wrong date', () => {
     const told = run(wrong, explain);
     expect(told.caption).toEqual({
       line: lines.first,
-      field: 'date',
-      chosen: SUNDAY,
+      clip: 'bus/wrong-date/first',
+      about: { field: 'date', chosen: SUNDAY },
       highlight: { field: 'date', value: SATURDAY },
     });
     // Continue is free again, even though the date is still wrong.
@@ -136,10 +152,10 @@ it.each<Language>(['hi', 'mr', 'en'])('leaves no placeholder unfilled in %s', (l
     wanted: read('date', SATURDAY, attempt, language),
     total: '₹390',
   };
-  const goal = [bus.goal.short, ...bus.goal.facts.map(({ value }) => value)];
+  const goal = [bus.goal.short, bus.goal.line, ...bus.goal.facts.map(({ value }) => value)];
   const all = [
     ...goal.map((text) => fillGoal(text, attempt, language)),
-    ...Object.values(lines).map((text) => fill(text, language, values)),
+    ...[...Object.values(lines), whatIf].map((text) => fill(text, language, values)),
   ];
   all.forEach((text) => expect(text).not.toMatch(/[{}]/));
 });

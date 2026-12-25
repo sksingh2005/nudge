@@ -25,7 +25,7 @@ export function WhatIf() {
     return <Redirect href={`/practice/${attempt.recipe.id}`} />;
   }
 
-  const { field, mistakeId, lines } = rule;
+  const { field, mistakeId, whatIf } = rule;
   return (
     <StepScreen
       id="what-if"
@@ -36,7 +36,7 @@ export function WhatIf() {
         <Button label={t.goBack} onPress={() => rewindTo(stepFor(field, attempt).id, mistakeId)} />
       }>
         <AppText variant="lead" style={styles.words}>
-          {fill(lines.whatIf, language, {
+          {fill(whatIf, language, {
             chosen: describe(field, ended.choices[field], attempt, language),
             wanted: describe(field, attempt.wants[field], attempt, language),
             total: formatInr(totalInr(ended, attempt)),
