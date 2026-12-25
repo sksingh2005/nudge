@@ -12,6 +12,7 @@ export const colors = {
   onAction: '#FFFFFF',
   companion: '#FFC53D',
   companionSoft: '#FFF0C7',
+  ripple: 'rgba(23, 48, 43, 0.12)',
   whatIf: '#45489B',
   onWhatIf: '#FFFFFF',
   whatIfSoft: '#E9E9FA',

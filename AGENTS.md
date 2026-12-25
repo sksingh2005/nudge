@@ -51,7 +51,7 @@ If two docs disagree, stop and tell the user. Do not choose one silently.
 - Add packages with `npx @expo/agent-cli install <package>`, which picks versions that match SDK 58.
 - Stop the dev server before you add a package. On Windows, pnpm fails while Metro holds the files.
 - Expo changes with every SDK. Search the docs with `npx @expo/agent-cli docs:search <query>` before you use an Expo API.
-- Routes live in `src/app/`. Keep every other kind of code outside that folder.
+- Routes live in `src/app/`. Keep every other kind of code outside that folder. Files there that end in `.web.tsx` also ship in the phone app, so put platform versions in `src/screens/`.
 - Do not edit `ios/` or `android/` by hand. Configure them in `app.json`.
 - `Link` with `asChild` drops a `Pressable` style that is written as a function. Use `src/components/press-link.tsx`.
 - `src/app/+html.tsx` must render `headNodes` and `bodyNodes`, or the web page loses its styles and scripts.

@@ -9,6 +9,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { loadLanguage, useLanguage } from '@/i18n/language';
 import { colors, fonts, radius, type } from '@/theme';
 
 const isWeb = process.env.EXPO_OS === 'web';
@@ -26,7 +27,13 @@ export default function RootLayout() {
     Mukta_700Bold,
   });
   const reducedMotion = useReducedMotion();
-  const ready = loaded || error !== null;
+  const language = useLanguage();
+  // The web sends its pages from the server, so it cannot wait for the saved language.
+  const ready = (loaded || error !== null) && (isWeb || language !== undefined);
+
+  useEffect(() => {
+    loadLanguage();
+  }, []);
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();
@@ -51,6 +58,7 @@ export default function RootLayout() {
         }}>
         {/* Home shows the logo and the companion instead of a navigation bar. */}
         <Stack.Screen name="index" options={{ title: 'Nudge', headerShown: false }} />
+        <Stack.Screen name="home" options={{ title: 'Nudge', headerShown: false }} />
         {/* The web shows the Bus or Train choice as a full page. */}
         {!isWeb && (
           <Stack.Screen

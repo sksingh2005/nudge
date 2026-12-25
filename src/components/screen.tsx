@@ -6,6 +6,8 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/app-text';
+import { homeRoute } from '@/home-route';
+import { useStrings } from '@/i18n/language';
 import { colors, layout, spacing } from '@/theme';
 
 const isWeb = process.env.EXPO_OS === 'web';
@@ -46,12 +48,13 @@ export function Screen({
 
 function WebHeader({ title }: { title: string }) {
   const router = useRouter();
+  const t = useStrings();
   return (
     <View style={styles.header}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel="वापस जाइए"
-        onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+        accessibilityLabel={t.back}
+        onPress={() => (router.canGoBack() ? router.back() : router.replace(homeRoute))}
         style={({ pressed }) => [styles.back, pressed && styles.pressed]}>
         <SymbolView name={{ web: 'arrow_back' }} size={28} tintColor={colors.ink} />
       </Pressable>

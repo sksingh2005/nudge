@@ -5,9 +5,6 @@ import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'rea
 import { tapHaptic } from '@/haptics';
 import { colors } from '@/theme';
 
-/** What a pressed or hovered area turns to, over a light background. */
-const RIPPLE = 'rgba(23, 48, 43, 0.12)';
-
 /**
  * A link with each platform's own touch feedback: a ripple on Android, a dim
  * on iOS, and a hover outline on the web.
@@ -44,7 +41,7 @@ export function PressLink({
       <Pressable
         accessibilityRole="link"
         accessibilityLabel={label}
-        android_ripple={{ color: RIPPLE, foreground: true }}
+        android_ripple={{ color: colors.ripple, foreground: true }}
         style={{ borderRadius, borderCurve, flexGrow, flexBasis, overflow: 'hidden' }}>
         {(state) => {
           // The web adds hovered to the state. The shared type does not list it.

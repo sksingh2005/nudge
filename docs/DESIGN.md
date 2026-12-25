@@ -6,7 +6,7 @@ This doc defines how the app looks and behaves on screen. Use only the tokens li
 
 The learner must always know which part is the practice app and which part is the companion.
 
-- **The practice app** looks like an ordinary Indian service app: white cards, English labels, and normal controls. Making it look like a toy would weaken the practice.
+- **The practice app** looks like an ordinary Indian service app: white cards, labels in the learner's language, and normal controls. Making it look like a toy would weaken the practice.
 - **The companion** sits in a marigold strip at the bottom of the screen. Marigold is used for nothing else, except the dot in the logo, which stands for the companion.
 - **"What would have happened"** turns the whole screen indigo. The change tells the learner that this did not happen.
 
@@ -81,16 +81,17 @@ Use sentence case. Do not use all capitals. Use tabular figures for prices.
 
 ### Home
 
-- Title: "Aaj kya practice karein?"
+- Title: "Aaj kya seekhein?"
+- The chosen language is shown at the top beside a globe. Tapping it opens the list of languages.
 - One large row for each ready practice app. Each row has a drawn picture from `src/components/art.tsx`, a name, and a plain line, such as "Ghar ka khana mangwana".
 - The first row is "Ticket book karna". It opens a choice of two large buttons, **Bus** and **Train**. On Android and iOS the choice is a sheet over Home, with **Band kijiye** to close it. On the web it is a full page. Going back from the bus or train practice leads to Home on Android and iOS.
 - The companion strip stays at the bottom with **Kuch aur seekhna hai?** and a microphone. The Bus and Train page on the web shows it too. The sheet does not, because Home and its strip are right behind it.
 - Every row can be opened. Show "Pichli baar yahan the" on the latest one. Do not show percentages, stars, or locks.
-- A small settings row at the bottom holds the name, the language, and **Start fresh**. **Start fresh** asks once before it deletes anything.
+- A small settings row at the bottom holds the name and **Start fresh**. **Start fresh** asks once before it deletes anything.
 
 ### First launch
 
-Ask two things on one screen: what the companion should call the learner, and which language to use. Both have defaults. No sign-in.
+First ask for the language: Hindi, Marathi or English, each written in its own script. This is the only screen that shows more than one language. The choice is saved on the device. Later, ask what the companion should call the learner, with a default. No sign-in.
 
 ### Goal
 
@@ -143,7 +144,7 @@ The companion has no face. A cartoon child would feel childish, and a realistic 
 
 ## On-screen words
 
-- Practice app controls use real app words: **Continue**, **Proceed to pay**, **Confirm**.
-- Companion text and our own buttons use the learner's language.
+- Practice app controls also use the learner's language, such as आगे बढ़िए. The companion mentions the English word that real apps may show. See [Companion](COMPANION.md).
+- Companion text and our own buttons use the learner's language, and only that language. Write common words such as ticket and train in the script of that language. All text lives in `src/i18n/strings.ts`.
 - A button names what it does. Do not use **OK** or **Submit**.
 - On-screen Hindi uses Devanagari. This doc shows it romanised.

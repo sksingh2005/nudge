@@ -35,7 +35,7 @@ Code decides whether a tap is a mistake, because it knows the goal and the scree
 |---|---|
 | Idea, design, and architecture | Done, in [`docs/`](docs) |
 | Sarvam API checks | Passing with live calls |
-| Theme, Hindi font, home screen, bus or train choice | Built |
+| Home screen, bus or train choice, and a choice of Hindi, Marathi or English | Built |
 | Practice logic and bus booking | Next |
 | Voice companion | Planned |
 | Train, UPI, and food practice | Planned |
@@ -53,7 +53,7 @@ A [test script](scripts/test-sarvam.mjs) calls all of these today. They are not 
 | Sarvam Prism | Works out what they mean, such as a question, a new task, or a report of real fraud |
 | Sarvam 105B, on Token Factory | Answers questions about the screen and writes new practice apps |
 | Bulbul v4 Flash | Speaks as the companion |
-| Sarvam Translate | Brings the companion to a second language, starting with Marathi |
+| Sarvam Translate | Brings the companion to more languages, starting with Marathi |
 
 Models, limits, costs, and test results are in [Sarvam products](docs/SARVAM.md).
 

@@ -7,10 +7,10 @@ import { Art, type Picture } from '@/components/art';
 import { CompanionStrip } from '@/components/companion-strip';
 import { PressLink } from '@/components/press-link';
 import { Screen } from '@/components/screen';
+import { useStrings } from '@/i18n/language';
 import { colors, layout, radius, spacing } from '@/theme';
 
 const isWeb = process.env.EXPO_OS === 'web';
-const QUESTION = 'किसका ticket book करें?';
 
 /** A full page on the web. On Android and iOS, the content of a sheet over Home. */
 export function Ticket() {
@@ -18,9 +18,10 @@ export function Ticket() {
 }
 
 function TicketPage() {
+  const t = useStrings();
   return (
-    <Screen title="Ticket book करना" footer={<CompanionStrip />}>
-      <AppText variant="title">{QUESTION}</AppText>
+    <Screen title={t.ticket} footer={<CompanionStrip />}>
+      <AppText variant="title">{t.whichTicket}</AppText>
       <Tiles />
     </Screen>
   );
@@ -31,6 +32,7 @@ function TicketPage() {
  * With very large text the choices scroll, and the close button stays in view.
  */
 function TicketSheet() {
+  const t = useStrings();
   const frame = useSafeAreaFrame();
   const insets = useSafeAreaInsets();
   // iOS adds the bottom inset below the sheet's content itself.
@@ -44,30 +46,41 @@ function TicketSheet() {
         alwaysBounceVertical={false}
         nestedScrollEnabled>
         <AppText variant="title" accessibilityRole="header">
-          {QUESTION}
+          {t.whichTicket}
         </AppText>
         <Tiles />
       </ScrollView>
-      <PressLink href="/" dismissTo label="बंद कीजिए" style={styles.close}>
-        <AppText variant="control">बंद कीजिए</AppText>
+      <PressLink href="/" dismissTo label={t.close} style={styles.close}>
+        <AppText variant="control">{t.close}</AppText>
       </PressLink>
     </View>
   );
 }
 
 function Tiles() {
+  const t = useStrings();
   return (
     <View style={styles.tiles}>
-      <Tile href="/practice/bus" picture="bus" title="Bus" />
-      <Tile href="/practice/train" picture="train" title="Train" />
+      <Tile href="/practice/bus" picture="bus" title={t.bus} label={t.busTicket} />
+      <Tile href="/practice/train" picture="train" title={t.train} label={t.trainTicket} />
     </View>
   );
 }
 
-function Tile({ href, picture, title }: { href: Href; picture: Picture; title: string }) {
+function Tile({
+  href,
+  picture,
+  title,
+  label,
+}: {
+  href: Href;
+  picture: Picture;
+  title: string;
+  label: string;
+}) {
   return (
     // The practice takes the sheet's place, so going back from it leads to Home.
-    <PressLink haptic replace={!isWeb} href={href} label={`${title} का ticket`} style={styles.tile}>
+    <PressLink haptic replace={!isWeb} href={href} label={label} style={styles.tile}>
       <Art picture={picture} size={112} />
       <AppText variant="lead">{title}</AppText>
     </PressLink>

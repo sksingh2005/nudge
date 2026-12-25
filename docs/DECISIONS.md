@@ -25,7 +25,7 @@ These are written into the docs as the working plan. The user has not confirmed 
 |---|---|---|
 | P1 | The companion explains at once at first, then steps back over three levels | Always explain at once |
 | P2 | Learners can ask for a new practice app by voice | Only the ready apps |
-| P3 | Hindi with common English words first, then Marathi as the second language | Tamil second |
+| P3 | The learner picks Hindi, Marathi or English at first launch, and each screen uses only that language. The user asked for this on December 25, because mixed text looked untidy | Tamil next |
 | P4 | A family member's own recorded warnings are left out of this version | Add recording after the core works |
 | P5 | Judges use the web link, and we also test on an Android phone | Give judges an Android APK as well |
 | P6 | The companion has a voice but no face | An illustrated character |
@@ -48,6 +48,7 @@ These are written into the docs as the working plan. The user has not confirmed 
 | No database or sign-in | A parent should start with one tap |
 | Use SDK 58, not 59 | On December 25, npm marked 58.1.5 as `latest` and 59 as `next` |
 | Android and iOS use native screen changes, and a native sheet for Bus or Train | The user asked on December 25 for movement like Telegram and Twitter, using the platform's own parts |
+| Practice apps use the learner's language on every control, and the companion mentions the English word once | The user agreed on December 25. The screen stays in one language, and the learner still recognises the button in a real app |
 | Android's predictive back stays off | In SDK 58 only Expo Router's experimental stack documents support for it. The standard stack we use does not animate it |
 
 ## Left out of this version

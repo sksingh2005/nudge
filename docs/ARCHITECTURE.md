@@ -57,15 +57,19 @@ Do not store a calculated value, such as `hasMistake`, in the session.
 src/
 	app/                      routes only
 		_layout.tsx
-		index.tsx             home
+		index.tsx             Home
+		home.tsx              Home at /home
+		ticket.tsx            bus or train choice
+		language.tsx          change language
 		practice/[recipeId].tsx
 		api/listen+api.ts     speech to text, then intent
 		api/answer+api.ts     learner's question
 		api/explain+api.ts    new explanation for a repeated mistake
 		api/recipe+api.ts     generated practice app
 		api/speak+api.ts      text to speech
-	screens/                  home, goal, practice, what-if, finish
+	screens/                  home, ticket, goal, practice, what-if, finish
 	components/               companion strip, practice bar, one per step kind
+	i18n/                     text in each language, and the saved choice
 	recipe/                   types, schema, validator, bus, train, upi, food
 	session/                  reducer, mistake checker, totals, next variation
 	companion/                policy, prewritten lines
@@ -89,7 +93,7 @@ These are the starting contract. Change them here first if the bus app proves th
 ```ts
 type Value = string | number | boolean;
 type LineId = string;
-type Line = { hi: string; mr?: string; en?: string }; // mr is the second language, en is the caption for judges
+type Line = { hi: string; mr?: string; en?: string }; // one text for each language the learner can choose
 
 type Recipe = {
 	version: 1;
@@ -104,7 +108,7 @@ type Recipe = {
 };
 
 type Goal = { line: LineId; facts: Fact[] };
-type Fact = { id: string; label: string; value: string };
+type Fact = { id: string; label: Line; value: string };
 
 type Total = {
 	items: { priceField: string; countField?: string }[]; // price of the chosen option
@@ -114,8 +118,9 @@ type Total = {
 
 type StepBase = {
 	id: string;
-	title: string;                         // English, as in a real app
-	button: string;                        // "Continue", "Proceed to pay"
+	title: Line;
+	button: Line;
+	realAppWord?: string;                  // "Continue": the English a real app may show, mentioned once
 	hintLine: LineId;                      // where to look
 	helpLine: LineId;                      // which control, and why
 };
@@ -126,13 +131,13 @@ type Step =
 	| (StepBase & { kind: "seat"; field: string; seats: Option[] })
 	| (StepBase & { kind: "number"; field: string; unit: "inr" | "count"; min: number; max: number })
 	| (StepBase & { kind: "text"; field: string; example: string })
-	| (StepBase & { kind: "request"; field: string; message: string; acceptLabel: string; declineLabel: string; finishOn?: "accept" | "decline" })
+	| (StepBase & { kind: "request"; field: string; message: Line; acceptLabel: Line; declineLabel: Line; finishOn?: "accept" | "decline" })
 	| (StepBase & { kind: "review"; extras: Extra[] })
 	| (StepBase & { kind: "pin" })
 	| (StepBase & { kind: "result"; status: "done" | "pending" });
 
-type Option = { id: string; label: string; detail?: string; priceInr?: number; available: boolean };
-type Extra = { field: string; label: string; priceInr: number };      // value is true or false
+type Option = { id: string; label: Line; detail?: Line; priceInr?: number; available: boolean };
+type Extra = { field: string; label: Line; priceInr: number };      // value is true or false
 
 type DateRef = { weekday: 0 | 1 | 2 | 3 | 4 | 5 | 6; plusDays?: number }; // 6 is Saturday
 

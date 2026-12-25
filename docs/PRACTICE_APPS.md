@@ -11,7 +11,7 @@ A practice app is data, called a recipe. The same screens and companion run ever
 - Build the variations marked "first" in the [checklist](CHECKLIST.md) before the others.
 - Dates are resolved when a session starts, so that the app never shows a past date. "Saturday" means the next Saturday, 1 to 7 days ahead. `bus-date` preselects the day after it.
 - App names and shops are fictional. City names may be real.
-- Buttons use the English words found in real apps. The companion explains them.
+- Every control uses the language the learner chose. The companion mentions the English word that real apps may show, once.
 
 ## Ticket booking: bus and train
 

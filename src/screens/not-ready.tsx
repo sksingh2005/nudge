@@ -3,16 +3,19 @@ import { StyleSheet } from 'react-native';
 import { AppText } from '@/components/app-text';
 import { PressLink } from '@/components/press-link';
 import { Screen } from '@/components/screen';
+import { homeRoute } from '@/home-route';
+import { useStrings } from '@/i18n/language';
 import { colors, layout, radius, spacing } from '@/theme';
 
 /** Stands in for a practice app until its recipe exists. */
 export function NotReady() {
+  const t = useStrings();
   return (
-    <Screen title="Practice">
-      <AppText variant="caption">यह practice अभी बन रही है।</AppText>
-      <PressLink href="/" dismissTo label="दूसरी practice चुनिए" style={styles.button}>
+    <Screen title={t.practice}>
+      <AppText variant="caption">{t.notReady}</AppText>
+      <PressLink href={homeRoute} dismissTo label={t.chooseAnother} style={styles.button}>
         <AppText variant="control" style={styles.label}>
-          दूसरी practice चुनिए
+          {t.chooseAnother}
         </AppText>
       </PressLink>
     </Screen>

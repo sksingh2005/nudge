@@ -1,15 +1,27 @@
 import Head from 'expo-router/head';
+import { SymbolView } from 'expo-symbols';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/app-text';
 import { CompanionStrip } from '@/components/companion-strip';
 import { Mark } from '@/components/mark';
+import { PressLink } from '@/components/press-link';
+import { useLanguage, useStrings } from '@/i18n/language';
+import { languages } from '@/i18n/strings';
 import { TaskRow } from '@/screens/home/task-row';
-import { colors, layout, spacing } from '@/theme';
+import { Welcome } from '@/screens/welcome';
+import { colors, layout, radius, spacing } from '@/theme';
 
 export function Home() {
   const insets = useSafeAreaInsets();
+  const language = useLanguage();
+  const t = useStrings();
+
+  // The web draws this before it can read the saved choice.
+  if (language === undefined) return <View style={styles.page} />;
+  if (language === null) return <Welcome />;
+
   return (
     <View style={styles.page}>
       <Head>
@@ -21,15 +33,27 @@ export function Home() {
         {/* The two halves wrap, so a phone stacks them and a laptop puts them side by side. */}
         <View style={styles.halves}>
           <View style={styles.intro}>
-            <View style={styles.brand}>
-              <Mark />
-              <AppText variant="lead">Nudge</AppText>
+            <View style={styles.top}>
+              <View style={styles.brand}>
+                <Mark />
+                <AppText variant="lead">Nudge</AppText>
+              </View>
+              <PressLink href="/language" label={t.changeLanguage} style={styles.language}>
+                <SymbolView
+                  name={{ ios: 'globe', android: 'language', web: 'language' }}
+                  size={24}
+                  tintColor={colors.action}
+                />
+                <AppText variant="control" style={styles.languageName}>
+                  {languages.find(({ code }) => code === language)?.name}
+                </AppText>
+              </PressLink>
             </View>
             <View>
               <AppText variant="display" accessibilityRole="header">
-                आज क्या practice करें?
+                {t.homeTitle}
               </AppText>
-              <AppText style={styles.promise}>यहाँ असली पैसे नहीं लगते। आराम से सीखिए।</AppText>
+              <AppText style={styles.promise}>{t.promise}</AppText>
             </View>
           </View>
 
@@ -37,20 +61,20 @@ export function Home() {
             <TaskRow
               href="/ticket"
               picture="ticket"
-              title="Ticket book करना"
-              detail="Bus या train"
+              title={t.ticket}
+              detail={t.ticketDetail}
             />
             <TaskRow
               href="/practice/upi"
               picture="upi"
-              title="UPI से पैसे भेजना"
-              detail="दुकान पर payment करना"
+              title={t.upi}
+              detail={t.upiDetail}
             />
             <TaskRow
               href="/practice/food"
               picture="food"
-              title="खाना order करना"
-              detail="घर पर खाना मँगवाना"
+              title={t.food}
+              detail={t.foodDetail}
             />
           </View>
         </View>
@@ -77,6 +101,23 @@ const styles = StyleSheet.create({
   },
   intro: { flexGrow: 1, flexShrink: 1, flexBasis: 300, maxWidth: '100%', gap: spacing.lg },
   tasks: { flexGrow: 1, flexShrink: 1, flexBasis: 380, maxWidth: '100%', gap: spacing.md },
+  top: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+  },
+  language: {
+    minHeight: layout.touch,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.control,
+    borderCurve: 'continuous',
+  },
+  languageName: { color: colors.action },
   brand: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   promise: { color: colors.muted },
 });

@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/app-text';
 import { PressLink } from '@/components/press-link';
+import { useStrings } from '@/i18n/language';
 import { colors, layout, radius, spacing } from '@/theme';
 
 /**
@@ -12,16 +13,17 @@ import { colors, layout, radius, spacing } from '@/theme';
  */
 export function CompanionStrip() {
   const insets = useSafeAreaInsets();
+  const t = useStrings();
   return (
     <PressLink
       haptic
       href="/practice/new"
-      label="कुछ और सीखना है? Mic दबाकर बताइए"
+      label={`${t.askTitle} ${t.askDetail}`}
       style={[styles.strip, { paddingBottom: insets.bottom + spacing.lg }]}>
       <View style={styles.row}>
         <View style={styles.words}>
-          <AppText variant="lead">कुछ और सीखना है?</AppText>
-          <AppText>Mic दबाकर बताइए</AppText>
+          <AppText variant="lead">{t.askTitle}</AppText>
+          <AppText>{t.askDetail}</AppText>
         </View>
         <View style={styles.mic}>
           <SymbolView

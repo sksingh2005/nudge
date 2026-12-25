@@ -77,9 +77,9 @@ If the same mistake happens again, do not repeat the sentence. Ask Sarvam-105B f
 
 ## Language rules
 
-- The first language is Hindi with common English words, because that is how many families speak about apps.
-- Write Hindi words in Devanagari and English words in Latin script in data and captions. The examples in this doc are romanised for the reader.
-- Say the exact English label when pointing at a control, because real apps use it: "नीचे **Continue** दबाइए".
+- The learner chooses Hindi, Marathi or English. Captions use only that language, in its own script. Everyday loanwords such as टिकट and ट्रेन are fine, written in Devanagari. The examples in this doc are romanised for the reader.
+- Name a control exactly as it appears on the screen: "नीचे **आगे बढ़िए** दबाइए".
+- Many real apps show English buttons. The first time a learner meets an important button, add the English word once: "असली ऐप में यहाँ **Continue** लिखा हो सकता है।" In captions, this is the only place English appears. Do not repeat it on later attempts, and skip it when the app is in English.
 - Keep each sentence under 12 words, and a full line under 30.
 - Prepared audio cannot contain the learner's chosen name or a calendar date. It says "Maa" only in live speech, and "Shanivaar" instead of "26". The caption may add both.
 - Always show the caption of what is spoken.
