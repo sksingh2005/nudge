@@ -2,7 +2,7 @@
 
 This project is an entry for the Sarvam Year-End Hackathon, December 25 to 30, 2026, in the "Learn a New Skill" track. The app is called Nudge.
 
-**Status: planning. The Expo SDK 58 template is installed with pnpm. The screens in `src/` are still Expo's examples. Do not write application code until the user says to start.**
+**Status: building, one step at a time. The user approved step 1, the theme and home screen, on December 25. Ask the user before you start the next step.**
 
 ## The product in one paragraph
 
@@ -52,6 +52,9 @@ If two docs disagree, stop and tell the user. Do not choose one silently.
 - Expo changes with every SDK. Search the docs with `npx @expo/agent-cli docs:search <query>` before you use an Expo API.
 - Routes live in `src/app/`. Keep every other kind of code outside that folder.
 - Do not edit `ios/` or `android/` by hand. Configure them in `app.json`.
+- `Link` with `asChild` drops a `Pressable` style that is written as a function. Use `src/components/press-link.tsx`.
+- `src/app/+html.tsx` must render `headNodes` and `bodyNodes`, or the web page loses its styles and scripts.
+- Do not start the dev server with `CI=1` while you edit. It turns off reloading and serves old code.
 - Before you finish a task, run `npx @expo/agent-cli typecheck`. If it reports a missing `expo-env.d.ts`, run `pnpm start` once.
 - Use the installed Expo skills: `expo-overview` first, then `expo-router`, `expo-native-ui`, `expo-design-system`, or `eas-hosting` as needed.
 

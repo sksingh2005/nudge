@@ -1,0 +1,39 @@
+// Design tokens from docs/DESIGN.md. Do not use a colour, size, or font outside this file.
+import type { TextStyle } from 'react-native';
+
+export const colors = {
+  page: '#F1F5F3',
+  card: '#FFFFFF',
+  ink: '#17302B',
+  muted: '#4A615B',
+  line: '#75877F',
+  action: '#0B6655',
+  onAction: '#FFFFFF',
+  companion: '#FFC53D',
+  companionSoft: '#FFF0C7',
+  whatIf: '#45489B',
+  onWhatIf: '#FFFFFF',
+  whatIfSoft: '#E9E9FA',
+} as const;
+
+export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
+
+export const radius = { control: 10, card: 12, full: 9999 } as const;
+
+export const layout = { maxWidth: 430, touch: 52, mic: 64 } as const;
+
+// Each weight is its own font file, so set fontFamily and never fontWeight.
+export const fonts = {
+  regular: 'Mukta_400Regular',
+  medium: 'Mukta_500Medium',
+  semiBold: 'Mukta_600SemiBold',
+  bold: 'Mukta_700Bold',
+} as const;
+
+export const type = {
+  title: { fontFamily: fonts.bold, fontSize: 26, lineHeight: 34, color: colors.ink },
+  caption: { fontFamily: fonts.medium, fontSize: 21, lineHeight: 31, color: colors.ink },
+  control: { fontFamily: fonts.semiBold, fontSize: 18, lineHeight: 27, color: colors.ink },
+  body: { fontFamily: fonts.regular, fontSize: 18, lineHeight: 27, color: colors.ink },
+  small: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24, color: colors.muted },
+} as const satisfies Record<string, TextStyle>;

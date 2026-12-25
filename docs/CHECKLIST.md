@@ -10,18 +10,18 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 - [x] 0.1 Write the planning docs.
 - [x] 0.1a Create the Expo SDK 58 project with pnpm.
-- [ ] 0.2 User confirms or changes P1 to P6 in [Decisions](DECISIONS.md). Done when each has an answer.
+- [ ] 0.2 User confirms or changes P1 to P6 in [Decisions](DECISIONS.md). They are used as defaults until then.
 - [x] 0.3 User is registered with their Luma email (confirmed by the user on December 25).
 - [x] 0.4 User gets a Sarvam API key. It is in `.env.local`.
 - [ ] 0.5 User joins Discord and looks for judging criteria. Done when [Demo](DEMO.md) is updated.
-- [ ] 0.6 **User says to start building.** Nothing below begins before this.
+- [x] 0.6 User says to start building. Step 1 was approved on December 25. Later steps need a new go-ahead.
 
 ## Phase 1: foundation (December 25 to 26)
 
-- [ ] 1.1 Create a public GitHub repo. Done when `.env.local` is ignored and the first commit is pushed.
-- [ ] 1.1a Remove Expo's example screens. Done when the app opens to one empty screen.
+- [x] 1.1 Create a public GitHub repo: https://github.com/sksingh2005/nudge.
+- [x] 1.1a Replace Expo's example screens with the Nudge home and ticket screens. Unbuilt practice apps open a short "being built" screen.
 - [ ] 1.2 Test Sarvam with one call each to Saaras, both 105B models, and Bulbul. Needs 0.4. Done when each **Test** item in [Sarvam](SARVAM.md) has a recorded result. Started on December 25: all four models answer. Still open are browser recordings, the full recipe schema, and the choice of voice.
-- [ ] 1.3 Add design tokens and the Mukta font. Done when Hindi and English render at 360 px on the web and on an Android phone.
+- [ ] 1.3 Add design tokens and the Mukta font. Done when Hindi and English render at 360 px on the web and on an Android phone. Checked on the web at 360 px on December 25. The Android bundle builds, but nobody has opened it on a phone yet.
 - [ ] 1.4 Write recipe types, schema, and validator. Done when each bad case in [Practice apps](PRACTICE_APPS.md) fails a test.
 - [ ] 1.5 Write the session reducer and mistake checker. Needs 1.4. Done when choose, continue, back, and rewind pass tests.
 - [ ] 1.6 Deploy the empty app with one test API route. Needs 1.1 and Q5. Done when the public link opens on a phone and the route answers.
