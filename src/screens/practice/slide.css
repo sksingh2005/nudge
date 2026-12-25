@@ -1,0 +1,28 @@
+/* Only the practice app moves. The practice bar and the companion stay still. */
+html[data-slide] #practice-screens { view-transition-name: practice; }
+html[data-slide]::view-transition-old(root) { animation: none; opacity: 0; }
+html[data-slide]::view-transition-new(root) { animation: none; }
+
+::view-transition-group(practice) { animation: none; overflow: clip; }
+::view-transition-image-pair(practice) { isolation: auto; }
+::view-transition-old(practice),
+::view-transition-new(practice) { height: auto; mix-blend-mode: normal; }
+
+/* Name every animation in full. The CSS minifier turns a nameless one into "none". */
+html[data-slide=forward]::view-transition-old(practice) { animation: practice-to-left 260ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+html[data-slide=forward]::view-transition-new(practice) { animation: practice-from-right 260ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+html[data-slide=back]::view-transition-old(practice) { z-index: 1; animation: practice-to-right 260ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+html[data-slide=back]::view-transition-new(practice) { animation: practice-from-left 260ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+html[data-slide=rewind]::view-transition-old(practice) { z-index: 1; animation: practice-to-right 500ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+html[data-slide=rewind]::view-transition-new(practice) { animation: practice-from-left 500ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+
+@keyframes practice-to-left { to { transform: translateX(-30%); } }
+@keyframes practice-from-right { from { transform: translateX(100%); } }
+@keyframes practice-to-right { to { transform: translateX(100%); } }
+@keyframes practice-from-left { from { transform: translateX(-30%); } }
+@keyframes practice-fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-slide]::view-transition-old(practice) { animation: none; opacity: 0; }
+  html[data-slide]::view-transition-new(practice) { animation: practice-fade 160ms ease-out both; }
+}

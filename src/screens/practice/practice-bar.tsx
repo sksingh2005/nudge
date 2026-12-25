@@ -1,0 +1,67 @@
+import { useRouter } from 'expo-router';
+import { SymbolView } from 'expo-symbols';
+import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/app-text';
+import { Press } from '@/components/press';
+import { homeRoute } from '@/home-route';
+import { useStrings } from '@/i18n/language';
+import { fillGoal } from '@/recipe/describe';
+import { usePractice } from '@/screens/practice/provider';
+import { colors, layout, radius, spacing } from '@/theme';
+
+/** Always on screen. It says that nothing is real, and keeps the goal in view. */
+export function PracticeBar() {
+  const insets = useSafeAreaInsets();
+  const router = useRouter();
+  const t = useStrings();
+  const { attempt, session, language } = usePractice();
+  return (
+    <View style={[styles.bar, { paddingTop: insets.top }]}>
+      <View style={styles.row}>
+        <View style={styles.words}>
+          <AppText variant="small" style={styles.note}>
+            {t.noRealMoney}
+          </AppText>
+          {/* The goal screen already says all of this in large type. */}
+          {session.screen !== 'goal' && (
+            <AppText variant="control" style={styles.goal}>
+              {fillGoal(attempt.recipe.goal.short, attempt, language)}
+            </AppText>
+          )}
+        </View>
+        <Press label={t.leave} onPress={() => router.dismissTo(homeRoute)} style={styles.close}>
+          <SymbolView
+            name={{ ios: 'xmark', android: 'close', web: 'close' }}
+            size={26}
+            tintColor={colors.ink}
+          />
+        </Press>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  bar: { alignItems: 'center', backgroundColor: colors.actionSoft },
+  row: {
+    width: '100%',
+    maxWidth: layout.maxWidth,
+    minHeight: layout.touch,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingLeft: spacing.lg,
+    paddingRight: spacing.xs,
+  },
+  words: { flex: 1, paddingVertical: spacing.xs },
+  note: { color: colors.ink },
+  goal: { lineHeight: 24 },
+  close: {
+    width: layout.touch,
+    height: layout.touch,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radius.full,
+  },
+});

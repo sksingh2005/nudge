@@ -1,0 +1,55 @@
+import { Redirect } from 'expo-router';
+import { useState } from 'react';
+import { StyleSheet } from 'react-native';
+
+import { AppText } from '@/components/app-text';
+import { Button } from '@/components/button';
+import { useStrings } from '@/i18n/language';
+import { stepFor } from '@/recipe/attempt';
+import { describe, fill, formatInr } from '@/recipe/describe';
+import { usePractice, usePracticeNav } from '@/screens/practice/provider';
+import { StepScreen } from '@/screens/practice/step-screen';
+import { TicketCard } from '@/screens/practice/ticket-card';
+import { canOpen, findMistakes, totalInr } from '@/session/session';
+import { colors } from '@/theme';
+
+/** Shows what the mistake would have led to. The indigo says that it did not happen. */
+export function WhatIf() {
+  const t = useStrings();
+  const { attempt, session, language } = usePractice();
+  const { rewindTo } = usePracticeNav();
+  // The result is settled when the screen opens, so it does not change while it slides away.
+  const [ended] = useState(session);
+  const [rule] = findMistakes(ended, attempt);
+  if (!rule || !canOpen('review', ended, attempt)) {
+    return <Redirect href={`/practice/${attempt.recipe.id}`} />;
+  }
+
+  const { field, mistakeId, lines } = rule;
+  return (
+    <StepScreen
+      id="what-if"
+      title={t.whatIfTitle}
+      canGoBack={false}
+      whatIf
+      footer={
+        <Button label={t.goBack} onPress={() => rewindTo(stepFor(field, attempt).id, mistakeId)} />
+      }>
+        <AppText variant="lead" style={styles.words}>
+          {fill(lines.whatIf, language, {
+            chosen: describe(field, ended.choices[field], attempt, language),
+            wanted: describe(field, attempt.wants[field], attempt, language),
+            total: formatInr(totalInr(ended, attempt)),
+          })}
+        </AppText>
+        <TicketCard session={ended} attempt={attempt} behind={colors.whatIf} />
+        <AppText variant="lead" style={styles.words}>
+          {t.notReal}
+        </AppText>
+    </StepScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  words: { color: colors.onWhatIf },
+});

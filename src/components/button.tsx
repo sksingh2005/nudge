@@ -1,0 +1,45 @@
+import { StyleSheet } from 'react-native';
+
+import { AppText } from '@/components/app-text';
+import { Press } from '@/components/press';
+import { colors, layout, radius, spacing } from '@/theme';
+
+export function Button({
+  label,
+  onPress,
+  secondary = false,
+  disabled,
+}: {
+  label: string;
+  onPress: () => void;
+  secondary?: boolean;
+  disabled?: boolean;
+}) {
+  return (
+    <Press
+      label={label}
+      onPress={onPress}
+      disabled={disabled}
+      style={[styles.button, secondary && styles.secondary]}>
+      <AppText variant="control" style={[styles.label, secondary && styles.secondaryLabel]}>
+        {label}
+      </AppText>
+    </Press>
+  );
+}
+
+const styles = StyleSheet.create({
+  button: {
+    minHeight: layout.touch,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.xl,
+    borderRadius: radius.control,
+    borderCurve: 'continuous',
+    backgroundColor: colors.action,
+  },
+  secondary: { borderWidth: 1, borderColor: colors.line, backgroundColor: colors.card },
+  label: { color: colors.onAction, textAlign: 'center' },
+  secondaryLabel: { color: colors.ink },
+});

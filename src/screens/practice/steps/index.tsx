@@ -1,0 +1,43 @@
+import { Redirect, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+
+import type { Step } from '@/recipe/types';
+import { usePractice } from '@/screens/practice/provider';
+import { DateScreen } from '@/screens/practice/steps/date';
+import { ReviewScreen } from '@/screens/practice/steps/review';
+import { SeatScreen } from '@/screens/practice/steps/seat';
+import { TicketScreen } from '@/screens/practice/steps/ticket';
+import { TripScreen } from '@/screens/practice/steps/trip';
+import { WhatIf } from '@/screens/practice/what-if';
+import { canOpen } from '@/session/session';
+
+/** Every screen after the goal shares this route, so on the web only the first one has to load. */
+export function StepRoute() {
+  const { step } = useLocalSearchParams<{ step: string }>();
+  return step === 'what-if' ? <WhatIf /> : <RecipeStep stepId={step} />;
+}
+
+function RecipeStep({ stepId }: { stepId: string }) {
+  const { attempt, session } = usePractice();
+  // Checked once. Starting over clears the choices while this screen is still sliding away.
+  const [allowed] = useState(() => canOpen(stepId, session, attempt));
+  const step = attempt.recipe.steps.find(({ id }) => id === stepId);
+  if (!step || !allowed) return <Redirect href={`/practice/${attempt.recipe.id}`} />;
+  return <StepView step={step} />;
+}
+
+/** A new kind of step needs one case here. */
+function StepView({ step }: { step: Step }) {
+  switch (step.kind) {
+    case 'date':
+      return <DateScreen step={step} />;
+    case 'trip':
+      return <TripScreen step={step} />;
+    case 'seat':
+      return <SeatScreen step={step} />;
+    case 'review':
+      return <ReviewScreen step={step} />;
+    case 'ticket':
+      return <TicketScreen step={step} />;
+  }
+}
