@@ -1,0 +1,138 @@
+# Design
+
+This doc defines how the app looks and behaves on screen. Use only the tokens listed here.
+
+## Main idea: two layers
+
+The learner must always know which part is the practice app and which part is the companion.
+
+- **The practice app** looks like an ordinary Indian service app: white cards, English labels, and normal controls. Making it look like a toy would weaken the practice.
+- **The companion** sits in a marigold strip at the bottom of the screen. Marigold is used for nothing else.
+- **"What would have happened"** turns the whole screen indigo. The change tells the learner that this did not happen.
+
+```text
++------------------------------+
+| Practice. Asli paisa nahi.  X|  practice bar, always visible
++------------------------------+
+|                              |
+|     Practice app screen      |  scrolls
+|                              |
++------------------------------+
+| [ Continue                 ] |  app's own button
++------------------------------+
+| Aapne 27 chuni hai. Humein   |  companion strip, marigold
+| 26 ko jaana hai.             |
+| [Phir se suniye]     (Mic)   |
++------------------------------+
+```
+
+## Colours
+
+| Token | Value | Use |
+|---|---|---|
+| `page` | `#F1F5F3` | Background |
+| `card` | `#FFFFFF` | Practice app cards |
+| `ink` | `#17302B` | Main text |
+| `muted` | `#4A615B` | Secondary text |
+| `line` | `#75877F` | Control borders |
+| `action` | `#0B6655` | Main buttons and selected items, with white text |
+| `companion` | `#FFC53D` | Microphone and highlight ring, with `ink` text |
+| `companion-soft` | `#FFF0C7` | Companion strip, with `ink` text |
+| `whatif` | `#45489B` | "What would have happened" background, with white text |
+| `whatif-soft` | `#E9E9FA` | Cards on that screen, with `ink` text |
+
+Measured contrast: every text pair above is at least 6:1, and `line` is at least 3.4:1 on `page` and `card`.
+
+There is no red. A mistake gets a marigold ring and a sentence. The marigold ring has a 2 px `ink` outline, because marigold alone is hard to see on white.
+
+There is one light theme. Dark mode is out of scope, so set `userInterfaceStyle` to `light` in `app.json`.
+
+## Type
+
+Use **Mukta** for Latin and Devanagari. Use **Mukta Malar** if Tamil is added. Bundle the font files with `expo-font`.
+
+| Use | Size and line height | Weight |
+|---|---|---|
+| Screen title | 26/34 px | 700 |
+| Companion caption | 21/31 px | 500 |
+| Body and controls | 18/27 px | 400 or 600 |
+| Smallest text | 16/24 px | 400 |
+
+Use sentence case. Do not use all capitals. Use tabular figures for prices.
+
+## Layout and touch
+
+- Design at 360 x 740 first. All sizes in this doc are density-independent pixels, which match CSS pixels on the web. On a wide screen, show the same column at up to 430 px, centred, with no fake phone frame.
+- Use a 4 px spacing scale: 4, 8, 12, 16, 24, 32.
+- Screen edges have 16 px of padding.
+- Corners are 12 px for cards, 10 px for controls, and full for the microphone only.
+- Touch targets are at least 52 px high with 8 px between them. The microphone is 64 px.
+- Never cover the highlighted control with the companion strip. Scroll the control into view first.
+- Do not require a swipe, long press, or double tap.
+
+## Screens
+
+### Home
+
+- Title: "Aaj kya practice karein?"
+- One large row for each ready practice app. Each row has an icon, a name, and a plain line, such as "Bus ka ticket book karna".
+- The last row is **Kuch aur seekhna hai?** with a microphone.
+- Every row can be opened. Show "Pichli baar yahan the" on the latest one. Do not show percentages, stars, or locks.
+
+### First launch
+
+Ask two things on one screen: what the companion should call the learner, and which language to use. Both have defaults. No sign-in.
+
+### Goal
+
+Show the goal as a short note in large type, such as "Lucknow se Rampur (UP). Shanivaar. ₹500 tak." The button is **Start**. On the web, this tap also lets the browser play audio.
+
+The learner can reopen the goal from the practice bar at any time.
+
+### Practice
+
+Follow the layout above. When the companion is silent, its strip shrinks to one row with the microphone and "Kuch poochna hai?"
+
+### What would have happened
+
+Show the wrong ticket, payment, or order as a realistic result. State the cost in one line. If there is no cost, say what goes wrong instead. Then show "Yeh sach mein nahi hua" and **Wapas chalein**.
+
+### Finish
+
+Name one thing the learner did well, using a real event from the attempt. Offer **Ek baar aur, thoda alag** and **Bas, aaj ke liye itna**.
+
+## Companion strip states
+
+| State | What the learner sees |
+|---|---|
+| Quiet | One row, microphone, "Kuch poochna hai?" |
+| Speaking | Caption, sound bars beside it, **Phir se suniye** |
+| Listening | "Sun rahe hain", bars that follow the voice, **Ho gaya** |
+| Thinking | "Ek second", shown only after 400 ms |
+| Not heard | "Theek se sunai nahi diya", microphone |
+| Offline | Caption only, with no error code |
+
+The companion has no face. A cartoon child would feel childish, and a realistic face would suggest a real person.
+
+## Motion and sound
+
+- Screen changes take 200 ms. The strip opens in 180 ms.
+- The highlight ring pulses twice, then stays still.
+- **Wapas chalein** plays one 500 ms backward slide. It is the only large movement in the app.
+- With reduced motion turned on, replace every movement with a fade.
+- Speech is the only sound. There are no error buzzers or celebration sounds.
+
+## Accessibility
+
+- Everything spoken has a caption, and everything shown as an icon has a label.
+- Text can grow to 200% without hiding a control.
+- Never use colour alone to show meaning.
+- Announce companion captions to screen readers with a polite live region.
+- Stop companion audio when the learner taps the microphone.
+
+## On-screen words
+
+- Practice app controls use real app words: **Continue**, **Proceed to pay**, **Confirm**.
+- Companion text and our own buttons use the learner's language.
+- A button names what it does. Do not use **OK** or **Submit**.
+- On-screen Hindi uses Devanagari. This doc shows it romanised.
