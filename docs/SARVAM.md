@@ -1,0 +1,111 @@
+# Sarvam products
+
+Facts below come from the Sarvam docs on 2026-12-25. Nothing here has been run with our API key yet. Items marked **Test** need a live call.
+
+## Where each product is used
+
+| Product | Model | Job |
+|---|---|---|
+| Saaras | `saaras:v4` | Hears the learner's questions and task requests |
+| Sarvam-105B | `sarvam-105b` | Writes generated recipes |
+| Sarvam-105B Conversations | `sarvam-105b-conversations` | Answers questions and rewords explanations |
+| Bulbul | `bulbul:v4-flash` | Speaks every companion line |
+| Sarvam Translate or Mayura | `sarvam-translate:v1` or `mayura:v1` | Optional second language |
+
+Sarvam Translate supports formal style only, which may sound cold. Compare it with Mayura before choosing.
+
+All calls send the header `api-subscription-key`. The key is in `SARVAM_API_KEY` in `.env.local`. Never name it `EXPO_PUBLIC_SARVAM_API_KEY`, because Expo puts every `EXPO_PUBLIC_` value inside the app.
+
+## Saaras: speech to text
+
+`POST https://api.sarvam.ai/speech-to-text`, multipart form.
+
+| Field | Our value |
+|---|---|
+| `file` | The recording |
+| `model` | `saaras:v4` |
+| `mode` | `codemix`, which writes Hindi in Devanagari and English in Latin script |
+| `language_code` | The learner's language, such as `hi-IN` |
+| `keyterms` | JSON array of up to 50 words, such as button names on this screen |
+
+The response has `transcript` and `language_code`. The limit is 30 seconds for each request. We stop recording at 25.
+
+- **Test:** recordings from `expo-audio` on Android, iPhone, Chrome, and Safari. Phones normally record M4A, Chrome WebM with Opus, and Safari MP4. The docs list these containers but do not confirm Opus inside WebM.
+
+## Sarvam-105B: reasoning
+
+`POST https://api.sarvam.ai/v2/chat/completions`, JSON.
+
+For recipes:
+
+```json
+{
+	"model": "sarvam-105b",
+	"messages": [],
+	"max_tokens": 4096,
+	"response_format": {
+		"type": "json_schema",
+		"json_schema": { "name": "recipe", "strict": true, "schema": {} }
+	}
+}
+```
+
+- Reasoning is on at `low` by default, and its tokens count towards `max_tokens`. If `finish_reason` is `length`, the JSON is incomplete.
+- The lowest plan caps `max_tokens` at 4096.
+- The reply is a JSON string in `choices[0].message.content`. Parse it, then validate it.
+- **Test:** whether a full recipe fits in 4096 tokens. If not, set `reasoning_effort` to `null` or generate the steps and variations in two calls.
+- **Test:** whether strict mode accepts our union of step kinds.
+
+For answers and explanations, use `sarvam-105b-conversations`. It has no reasoning step and a 32K context. **Test** its speed against `sarvam-105b` with reasoning off.
+
+## Bulbul: text to speech
+
+`POST https://api.sarvam.ai/text-to-speech`, JSON.
+
+```json
+{
+	"model": "bulbul:v4-flash",
+	"text": "आपने 27 तारीख चुनी है।",
+	"language_code": "hi-IN",
+	"speaker": "roopa_hi_companion",
+	"pace": 0.9,
+	"enable_preprocessing": true,
+	"output_audio_codec": "mp3"
+}
+```
+
+- The response has an `audios` array of base64 strings.
+- Always send `model`. The default is still `bulbul:v3`.
+- The docs say to write each language in its own script.
+- `enable_preprocessing` reads numbers, dates, and rupees correctly.
+- An unknown `speaker` returns 400 with the valid list.
+- **Test by ear:** `roopa_hi_companion`, `ritu_hi_customer_warm`, `simran_enhi_customer`, and `shubh_hi_customer`. Choose one that a parent finds warm and clear.
+
+## Limits and cost
+
+| Product | Requests per minute, pay as you go | Price before GST |
+|---|---|---|
+| Saaras | 150 | ₹0.49 per minute of audio |
+| Bulbul v4 Flash | 150 | ₹2 per 1,000 characters |
+| Sarvam-105B models | 60 | ₹10 per million input tokens, ₹25 per million output tokens |
+
+The 105B price is introductory until the end of 2026. The Saaras price is the general speech-to-text price and does not name `saaras:v4`.
+
+**Estimate for one session with three spoken questions:** 30 seconds of audio costs ₹0.25, 450 spoken characters cost ₹0.90, and the model costs under ₹0.10. The total is about ₹1.25. A new account gets ₹100 in credits, which covers about 80 such sessions. Prepared audio adds no cost for each session. The estimate leaves out reworded explanations and generated recipes.
+
+## Errors
+
+| Status | Meaning | What to do |
+|---|---|---|
+| 402 | No credits | Use fallbacks. Tell the team |
+| 403 | Bad key | Tell the team. Do not retry |
+| 429 | Rate limit | Retry once after a short wait, then use the fallback |
+| 502, 503 | Service busy | Same as 429 |
+
+## Sources
+
+- [Models](https://docs.sarvam.ai/api/getting-started/models)
+- [Saaras](https://docs.sarvam.ai/api/api-guides-tutorials/models/saaras)
+- [Chat completions](https://docs.sarvam.ai/api/token-factory/chat-completions)
+- [Text to speech](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api) and [voice guidance](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/best-practices)
+- [Rate limits](https://docs.sarvam.ai/api/getting-started/ratelimits) and [pricing](https://docs.sarvam.ai/api/getting-started/pricing)

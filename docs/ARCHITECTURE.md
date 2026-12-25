@@ -1,0 +1,275 @@
+# Architecture
+
+## Stack
+
+One Expo SDK 58 project, installed with pnpm, runs on Android, iOS, and the web. Expo Router provides screens and API routes. TypeScript is strict. There is no database and no sign-in.
+
+| Need | Package | Installed |
+|---|---|---|
+| Screens and API routes | `expo-router` | Yes |
+| Playing and recording audio | `expo-audio` | Task 3.2 and 3.7 |
+| Learner memory | `@react-native-async-storage/async-storage` | Task 3.9 |
+| Fonts | `expo-font` with Mukta files | Task 1.3 |
+| Data validation | `zod` | Task 1.4 |
+| Tests | `jest-expo` | Task 1.4 |
+
+API routes need a server, so keep `web.output` set to `server` in `app.json`. The proposed host is EAS Hosting. Native builds must call the deployed address, so set the `origin` option of the `expo-router` plugin.
+
+Judges use the web link. Every feature must work there first, then on an Android phone.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  tap[Learner taps] --> session[Session reducer]
+  recipe[Recipe data] --> session
+  session --> check[Mistake checker]
+  check --> policy[Companion policy]
+  policy -->|prewritten line| player[Audio player]
+  policy -->|repeated mistake| explain[/api/explain/]
+  mic[Learner speaks] --> listen[/api/listen/]
+  listen --> answer[/api/answer/]
+  explain --> speak[/api/speak/]
+  answer --> speak
+  speak --> player
+```
+
+The reducer, checker, and policy are pure functions. They do not call the network, read the clock, or touch the device. A small React hook runs timers and requests for them.
+
+## Who owns what
+
+| State | Owner |
+|---|---|
+| Practice content | Recipe, resolved once for today's date |
+| Current step, choices, and events of an attempt | Session reducer |
+| Whether a choice is wrong | Mistake checker, calculated from the recipe and choices |
+| Whether the companion speaks now | Companion policy |
+| What is playing or recording | Audio controller |
+| Levels and past mistakes | Learner memory in device storage |
+
+Do not store a calculated value, such as `hasMistake`, in the session.
+
+## Planned files
+
+```text
+src/
+	app/                      routes only
+		_layout.tsx
+		index.tsx             home
+		practice/[recipeId].tsx
+		api/listen+api.ts     speech to text
+		api/answer+api.ts     learner's question
+		api/explain+api.ts    new explanation for a repeated mistake
+		api/recipe+api.ts     generated practice app
+		api/speak+api.ts      text to speech
+	screens/                  home, goal, practice, what-if, finish
+	components/               companion strip, practice bar, one per step kind
+	recipe/                   types, schema, validator, bus, upi, food
+	session/                  reducer, mistake checker, totals, next variation
+	companion/                policy, prewritten lines
+	audio/                    player, recorder
+	memory/                   device storage reader and writer
+	server/                   Sarvam client and prompts, used only by api/
+	theme.ts                  design tokens
+scripts/
+	make-audio.ts             prepares audio for ready recipes
+assets/audio/                 prepared audio files
+```
+
+Tests sit beside the file they test.
+
+## Core types
+
+These are the starting contract. Change them here first if the bus app proves them wrong.
+
+### Recipe
+
+```ts
+type Value = string | number | boolean;
+type LineId = string;
+type Line = { hi: string; en?: string };   // en is the caption for judges
+
+type Recipe = {
+	version: 1;
+	id: string;
+	appName: string;
+	source: "ready" | "generated";
+	goal: Goal;
+	steps: Step[];
+	total?: Total;
+	variations: Variation[];               // "plain" is always first
+	lines: Record<LineId, Line>;           // everything prewritten that may be spoken
+};
+
+type Goal = { line: LineId; facts: Fact[] };
+type Fact = { id: string; label: string; value: string };
+
+type Total = {
+	items: { priceField: string; countField?: string }[]; // price of the chosen option
+	feesInr: number;
+	limitInr?: number;
+};
+
+type StepBase = {
+	id: string;
+	title: string;                         // English, as in a real app
+	button: string;                        // "Continue", "Proceed to pay"
+	hintLine: LineId;                      // where to look
+	helpLine: LineId;                      // which control, and why
+};
+
+type Step =
+	| (StepBase & { kind: "choose"; field: string; options: Option[]; searchable: boolean })
+	| (StepBase & { kind: "date"; field: string; days: number })      // value is days from today
+	| (StepBase & { kind: "seat"; field: string; seats: Option[] })
+	| (StepBase & { kind: "number"; field: string; unit: "inr" | "count" })
+	| (StepBase & { kind: "text"; field: string; example: string })
+	| (StepBase & { kind: "request"; field: string; message: string; finishOn?: Value })
+	| (StepBase & { kind: "review"; extras: Extra[] })
+	| (StepBase & { kind: "pin" })
+	| (StepBase & { kind: "result"; status: "done" | "pending" });
+
+type Option = { id: string; label: string; detail?: string; priceInr?: number; available: boolean };
+type Extra = { field: string; label: string; priceInr: number };      // value is true or false
+
+type DateRef = { weekday: 0 | 1 | 2 | 3 | 4 | 5 | 6; plusDays?: number }; // 6 is Saturday
+
+type Rule = {
+	mistakeId: string;
+	stepId: string;                        // where Wapas chalein and Edit return to
+	field: string;
+	accepted: (Value | DateRef)[];         // any other value is this mistake
+	factId: string;                        // the goal fact that makes it wrong
+	line: LineId;                          // spoken on the step itself
+	reviewLine: LineId;                    // spoken on review, points to Edit
+	whatIf: { headline: string; lossInr: number | { over: number } };
+};
+
+type Note = { stepId: string; when: "enter" | "leave"; line: LineId };
+
+type Variation = {
+	id: string;
+	teaches: string[];                     // mistakeIds
+	goal?: Goal;                           // replaces the recipe goal
+	steps?: Step[];                        // replaces the whole step list
+	initial: Record<string, Value | DateRef>;
+	layout: "usual" | "moved";
+	notes: Note[];
+	rules: Rule[];                         // the complete rules for this variation
+};
+```
+
+- `buildAttempt(recipe, variationId, today)` applies the variation and turns each `DateRef` into days from today. The rest of the code sees only the result. "Next weekday" is 1 to 7 days ahead, and `days` in a date step is at least 8.
+- `lossInr: { over: 250 }` means the entered amount minus 250.
+- Only `upi-collect`, `upi-pending`, and variations with different options need `steps`.
+- `finishOn` ends the attempt when the learner gives that answer. `upi-collect` uses `"decline"`.
+- `upi-pending` uses a `result` with status `pending`, then a `choose` step with **Check history** and **Pay again**, then a `result` with status `done`.
+
+### Session
+
+```ts
+type Level = 1 | 2 | 3;
+
+type Session = {
+	recipeId: string;
+	variationId: string;
+	level: Level;
+	phase: "goal" | "practice" | "whatIf" | "finish";
+	stepIndex: number;
+	choices: Record<string, Value>;
+	explained: string[];                   // mistakeIds explained for the current value
+	events: SessionEvent[];
+};
+
+type SessionEvent =
+	| { type: "chose"; field: string; value: Value }
+	| { type: "mistake"; mistakeId: string }
+	| { type: "selfCorrected"; mistakeId: string }
+	| { type: "hint"; stepId: string; strength: "look" | "show" }
+	| { type: "asked"; stepId: string };
+
+type Action =
+	| { type: "start" }
+	| { type: "choose"; field: string; value: Value }
+	| { type: "continue" }
+	| { type: "back" }
+	| { type: "explained"; mistakeId: string }
+	| { type: "hintGiven"; strength: "look" | "show" }
+	| { type: "questionAsked" }
+	| { type: "setLevel"; level: Level }
+	| { type: "openWhatIf"; mistakeId: string }
+	| { type: "rewind"; mistakeId: string };
+
+type PolicyInput = {
+	attempt: Attempt;                      // returned by buildAttempt
+	session: Session;
+	lastAction: Action["type"];
+	msSinceTouch: number;
+	audioPlaying: boolean;
+};
+
+type CompanionMove =
+	| { type: "silent" }
+	| { type: "say"; line: LineId; highlight?: string }
+	| { type: "explain"; rule: Rule; highlight: string; reword: boolean };
+
+type Memory = Record<string, {             // key is recipeId
+	level: Level;
+	recent: { variationId: string; mistakeIds: string[] }[]; // last five attempts
+}>;
+
+function buildAttempt(recipe: Recipe, variationId: string, today: Date): Attempt;
+function reduce(session: Session, action: Action, attempt: Attempt): Session;
+function findMistakes(session: Session, attempt: Attempt): Rule[];
+function totalInr(session: Session, attempt: Attempt): number | null;
+function decide(input: PolicyInput): CompanionMove;
+function nextVariation(memory: Memory, recipe: Recipe): string;
+```
+
+- `findMistakes` checks only fields that have a value, on steps the learner has reached. A field with no value is not a mistake, but **Continue** stays disabled until it has one. Extras start as `false` unless `initial` sets them.
+- `continue` follows "Exact timing" in [Companion](COMPANION.md#exact-timing). When it holds the learner on a step, the reducer records the mistake and leaves `stepIndex` alone.
+- Choosing a new value removes that field's mistake from `explained`.
+- A tap on an unavailable option selects nothing. The option shows "Not available".
+- The practice PIN never enters `choices`. The PIN screen dispatches `continue` when the digits match.
+- A finished attempt goes to `whatIf` if a mistake remains, and to `finish` if none does.
+
+## API routes
+
+| Route | Input | Output |
+|---|---|---|
+| `POST /api/listen` | Audio file, up to 25 seconds | `{ transcript, language }` |
+| `POST /api/answer` | Question, goal, current step, choices, last two questions | `{ kind: "answer", text }` or `{ kind: "realFraud" }` |
+| `POST /api/explain` | Rule, current value, earlier explanations | `{ text }` |
+| `POST /api/recipe` | Confirmed task text | `{ recipe }` or `{ unsupported: true, reason }` |
+| `POST /api/speak` | Text up to 300 characters, language | MP3 audio |
+
+The routes validate input, call Sarvam, validate output, and return. They never decide whether the learner is right.
+
+## When Sarvam fails
+
+| Failure | What the learner gets |
+|---|---|
+| No speech audio | The caption, with no error |
+| `/api/explain` takes over 2.5 seconds or fails | The prewritten line |
+| `/api/answer` fails | The current step's hint line |
+| `/api/listen` fails or hears nothing | "Theek se sunai nahi diya" and the microphone |
+| `/api/recipe` fails validation twice | An honest message and the ready practice apps |
+
+Ready recipes ship with prepared audio, so a whole ready session works without Sarvam. Prepared audio must come from Bulbul.
+
+## Public link safety
+
+- Limit requests by IP address in memory. This is a partial guard, because server instances do not share memory.
+- The prepaid Sarvam balance is the hard limit on spending. Do not turn on automatic top-up. Check the balance daily.
+- Reject audio over 25 seconds and text over 300 characters.
+- Do not save recordings or transcripts. Do not log request bodies.
+- Remove the PIN step from any context sent to a model.
+- Render model output as text, never as HTML.
+
+## What to test
+
+- Every variation of every ready recipe can be finished correctly.
+- Every rule fires for a wrong value and stays silent for an accepted one.
+- The policy speaks at the right time at each level.
+- `rewind` keeps earlier correct choices.
+- The validator rejects each bad case listed in [Practice apps](PRACTICE_APPS.md).
