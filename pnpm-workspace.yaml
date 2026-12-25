@@ -1,0 +1,3 @@
+# These packages may not run install scripts. They ship prebuilt files.
+allowBuilds:
+  '@parcel/watcher': false
