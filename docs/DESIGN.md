@@ -75,7 +75,8 @@ Use sentence case. Do not use all capitals. Use tabular figures for prices.
 ### Home
 
 - Title: "Aaj kya practice karein?"
-- One large row for each ready practice app. Each row has an icon, a name, and a plain line, such as "Bus ka ticket book karna".
+- One large row for each ready practice app. Each row has an icon, a name, and a plain line, such as "Ghar ka khana mangwana".
+- The first row is "Ticket book karna". It opens a choice of two large buttons, **Bus** and **Train**.
 - The last row is **Kuch aur seekhna hai?** with a microphone.
 - Every row can be opened. Show "Pichli baar yahan the" on the latest one. Do not show percentages, stars, or locks.
 - A small settings row at the bottom holds the name, the language, and **Start fresh**. **Start fresh** asks once before it deletes anything.

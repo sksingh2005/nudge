@@ -16,7 +16,7 @@ Pilots have simulators. Someone learning a payment app has to learn on the real 
 
 The app gives her a safe place to practise, and company while she does it.
 
-1. She picks a practice app, such as bus booking, UPI, or food ordering.
+1. She picks a practice app, such as bus or train tickets, UPI, or food ordering.
 2. She gets a small goal, such as "Book a bus to Rampur for Saturday."
 3. She does it herself. The companion watches quietly.
 4. If she makes a mistake, the companion explains that mistake at that moment, in her language.

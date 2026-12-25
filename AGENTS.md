@@ -14,7 +14,7 @@ Many parents understand how to book a ticket or send money by phone, but fear of
 |---|---|
 | Anything, the first time | [Idea](docs/IDEA.md) |
 | What the companion says and when | [Companion](docs/COMPANION.md) |
-| Bus, UPI, food, or generated practice apps | [Practice apps](docs/PRACTICE_APPS.md) |
+| Bus, train, UPI, food, or generated practice apps | [Practice apps](docs/PRACTICE_APPS.md) |
 | Any screen, colour, or text on screen | [Design](docs/DESIGN.md) |
 | Types, modules, routes, or state | [Architecture](docs/ARCHITECTURE.md) |
 | Any Sarvam call | [Sarvam](docs/SARVAM.md) |
@@ -33,7 +33,7 @@ If two docs disagree, stop and tell the user. Do not choose one silently.
 5. No real payments, accounts, brand names, or logos.
 6. Never ask for, store, or send a real PIN, OTP, card number, or password.
 7. The learner can open every practice app at any time. Nothing is locked.
-8. The three ready practice apps must work when Sarvam is slow or down.
+8. The ready practice apps must work when Sarvam is slow or down.
 9. The companion never blames, rushes, or tests the learner.
 
 ## How to work

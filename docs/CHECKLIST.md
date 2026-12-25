@@ -2,9 +2,9 @@
 
 Work from top to bottom. A task is done only when its "Done when" is true. Dates are targets.
 
-**Cut line:** if time runs short, drop work in this order: phase 5, phase 6, task 3.8, food, then the variations that are not "first". Never drop the rest of phases 1 to 3, UPI, or phases 7 to 8.
+**Cut line:** if time runs short, drop work in this order: phase 5, phase 6, task 3.8, food, then the variations that are not "first". Never drop the rest of phases 1 to 3, train, UPI, or phases 7 to 8.
 
-**First variations:** `bus-date`, `bus-name`, `bus-extra`, `upi-collect`, `upi-zero`, and `upi-pending`.
+**First variations:** `bus-date`, `bus-name`, `bus-extra`, `train-date`, `train-waitlist`, `upi-collect`, `upi-zero`, and `upi-pending`.
 
 ## Phase 0: agree (December 25)
 
@@ -26,7 +26,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 - [ ] 1.5 Write the session reducer and mistake checker. Needs 1.4. Done when choose, continue, back, and rewind pass tests.
 - [ ] 1.6 Deploy the empty app with one test API route. Needs 1.1 and Q5. Done when the public link opens on a phone and the route answers.
 
-## Phase 2: bus booking (December 26)
+## Phase 2: ticket booking, bus first (December 26)
 
 - [ ] 2.1 Write the bus recipe with `plain` and the first three variations. Add `bus-seat` and `bus-moved` after phase 3. Needs 1.5. Done when tests finish every variation.
 - [ ] 2.2 Build home, goal, and practice screens with the practice bar. Needs 1.3. Done when they match [Design](DESIGN.md) at 360 px and at text size 200%.
@@ -49,12 +49,13 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 **Check here:** give the bus app to one person who has not seen it. Fix what confuses them before continuing.
 
-## Phase 4: UPI and food (December 27)
+## Phase 4: train, UPI, and food (December 27)
 
+- [ ] 4.0 Write the train recipe with its first two variations, reusing the bus screens. Add the bus or train choice. Needs 3.9. Done when tests finish every variation and a train ticket can be booked on a phone.
 - [ ] 4.1 Write the UPI recipe with its first three variations and add the number and request steps. Done when tests finish every variation.
 - [ ] 4.2 Check PIN safety. Done when the PIN is absent from storage, logs, session state, and network requests.
 - [ ] 4.3 Write the food recipe. Needs 4.1. Done when tests finish every variation.
-- [ ] 4.4 Write lines and prepare audio for both. Needs 3.4. Done when a Hindi speaker approves them.
+- [ ] 4.4 Write lines and prepare audio for train, UPI, and food. Needs 3.4. Done when a Hindi speaker approves them.
 
 ## Phase 5: "Kuch aur seekhna hai?" (December 28)
 

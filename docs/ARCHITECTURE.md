@@ -66,7 +66,7 @@ src/
 		api/speak+api.ts      text to speech
 	screens/                  home, goal, practice, what-if, finish
 	components/               companion strip, practice bar, one per step kind
-	recipe/                   types, schema, validator, bus, upi, food
+	recipe/                   types, schema, validator, bus, train, upi, food
 	session/                  reducer, mistake checker, totals, next variation
 	companion/                policy, prewritten lines
 	audio/                    player, recorder

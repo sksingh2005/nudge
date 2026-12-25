@@ -13,7 +13,11 @@ A practice app is data, called a recipe. The same screens and companion run ever
 - App names and shops are fictional. City names may be real.
 - Buttons use the English words found in real apps. The companion explains them.
 
-## Bus booking: "Chalo Bus"
+## Ticket booking: bus and train
+
+The learner taps "Ticket book karna", then chooses bus or train. These are two recipes that share the destination, date, review, and pay screens.
+
+### Bus: "Chalo Bus"
 
 **Goal:** Go from Lucknow to Rampur, Uttar Pradesh, this Saturday. One seat, up to ₹500 in total, with no extras. A window seat is preferred, but any seat is fine.
 
@@ -26,6 +30,26 @@ A practice app is data, called a recipe. The same screens and companion run ever
 | `bus-seat` | No window seats are left | Choose any free seat | No loss. A note on the seat screen says another seat is fine |
 | `bus-extra` | Travel insurance of ₹49 is preselected | Remove it | ₹49 extra |
 | `bus-moved` | The bus list order and the button position change | Find the bus and continue | No loss |
+
+### Train: "Meri Rail"
+
+**Goal:** Go from Lucknow to Rampur, Uttar Pradesh, this Saturday. One Sleeper ticket for Sunita Devi with a confirmed seat, up to ₹400 in total.
+
+**Screens:** destination station (Lucknow is already filled in as the start), date, train list, class, passenger, review, pay, ticket.
+
+The passenger screen is a `choose` step with a saved list of invented names. The learner never types a real name, age, or identity number.
+
+| Variation | What changes | Correct action | If missed |
+|---|---|---|---|
+| `train-date` | Another day is preselected | Choose Saturday | Ticket for the wrong day |
+| `train-waitlist` | The first train shows "WL 24", and a later one shows "Available" | Choose the available train | A ticket without a confirmed seat |
+| `train-name` | Rampur Hat, a station in West Bengal, is listed first | Choose Rampur, Uttar Pradesh | Ticket to the wrong state |
+| `train-class` | 3A is preselected and costs more | Choose Sleeper | The ticket goes over the ₹400 limit |
+| `train-moved` | The train list order and the button position change | Find the train and continue | No loss |
+
+"WL" is the hardest idea here, so its hint explains it: "WL matlab waiting list. Seat abhi pakki nahi hai."
+
+Trains and fares are invented. The app says so on the ticket.
 
 ## UPI payment: "Seekho Pay"
 
