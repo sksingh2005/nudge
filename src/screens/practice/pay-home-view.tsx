@@ -46,14 +46,15 @@ function Spot({
   );
 }
 
-export function PaySearch({ tap }: { tap: PayTap }) {
+export function PaySearch({ tap, label }: { tap: PayTap; label?: string }) {
   const t = useStrings();
+  const searchLabel = label ?? t.paySearch;
   return (
     <Pointed at="search" corner={radius.full}>
-      <Spot tap={tap('search')} label={t.paySearch} style={styles.search}>
-        <SymbolView name={icons.search} size={26} tintColor={colors.ink} />
-        <AppText numberOfLines={1} style={styles.searchWords}>
-          {t.paySearch}
+      <Spot tap={tap('search')} label={searchLabel} style={styles.search}>
+        <SymbolView name={icons.search} size={layout.icon} tintColor={colors.pay} />
+        <AppText style={styles.searchWords}>
+          {searchLabel}
         </AppText>
       </Spot>
     </Pointed>
@@ -65,12 +66,14 @@ export function PayHomeView({
   tap,
   labels,
   people,
+  peopleTitle,
   banner,
   history = true,
 }: {
   tap: PayTap;
   labels: Record<'scan' | 'mobile' | 'bank' | 'address' | 'balance' | 'history', string>;
   people: PayPerson[];
+  peopleTitle?: string;
   banner?: { title: string; detail: string };
   history?: boolean;
 }) {
@@ -86,7 +89,7 @@ export function PayHomeView({
               {banner.detail}
             </AppText>
           </View>
-          <Scene />
+          {!large && <Scene />}
         </View>
       )}
       <Pointed at="tiles" corner={radius.tile} style={styles.tiles}>
@@ -113,13 +116,18 @@ export function PayHomeView({
               <AppText variant="small" style={styles.pillLabel}>
                 {labels[id]}
               </AppText>
+              {!history && <SymbolView
+                name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }}
+                size={layout.icon}
+                tintColor={colors.pay}
+              />}
             </Spot>
           </Pointed>
         ))}
       </Pointed>
-      <Pointed at="people" style={styles.people}>
+      <Pointed at="people" style={[styles.people, peopleTitle && styles.peopleCard]}>
         <AppText variant="lead" accessibilityRole="header">
-          {t.sendMoney}
+          {peopleTitle ?? t.sendMoney}
         </AppText>
         <View style={styles.tiles}>
           {people.map(({ name, tap: open }, index) => (
@@ -210,6 +218,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md,
     paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.xs,
     borderRadius: radius.full,
     backgroundColor: colors.card,
   },
@@ -223,7 +232,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     backgroundColor: colors.paySoft,
   },
-  bannerWords: { flex: 1, alignSelf: 'center', paddingVertical: spacing.sm },
+  bannerWords: { flex: 1, alignSelf: 'center', paddingVertical: spacing.sm, paddingRight: spacing.xs },
   bannerDetail: { color: colors.ink },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   box: { flexGrow: 1, flexBasis: '20%' },
@@ -262,6 +271,7 @@ const styles = StyleSheet.create({
   },
   pillLabel: { flex: 1, color: colors.ink },
   people: { gap: spacing.sm },
+  peopleCard: { padding: spacing.md, borderRadius: radius.card, backgroundColor: colors.card },
   face: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center', borderRadius: radius.full },
   letter: { color: colors.onAction },
   tabs: {

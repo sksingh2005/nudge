@@ -63,7 +63,6 @@ export function useWelcome(id: WelcomeId, language: Language, name?: Name) {
 
   return {
     beat: beats[at] ?? beats[0],
-    longest: beats.reduce((most, { text }) => (text.length > most.length ? text : most), ''),
     canHear: beats.some((beat) => sourceOf(beat, language) !== undefined),
     sayAgain: () => setRound((now) => now + 1),
   };
