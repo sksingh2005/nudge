@@ -136,6 +136,8 @@ Hindi, Marathi and English have prepared Bulbul recordings. Live replies use the
 
 This is streaming speech output, not simultaneous listening and speaking. Spoken interruption and realtime transcription still require a separate, proven microphone/echo prototype. Silence detection stays at 1.3 seconds until tested with real hesitant speech.
 
+Keep Say again visible whenever a replayable line exists, including while speaking, preparing, thinking or listening. Replay has its own row above the interruption/listening and microphone controls. Goal and pretend-payment screens retain their existing quiet controls.
+
 ## Memory
 
 The app remembers each practice app's level and the mistakes from recent attempts, on the device only. It uses them to choose the next situation. **Start fresh** deletes them.

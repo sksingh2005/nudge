@@ -90,25 +90,28 @@ export function PracticeStrip() {
         </ScrollView>
       </View>
       {!paying && session.screen !== 'goal' && (
-        <View style={[styles.column, styles.row, styles.controls]}>
-          {canInterrupt ? (
-            <Press testID="companion-interrupt" label={t.speakNow} onPress={interrupt} style={[styles.control, styles.interrupt]}>
-              <AppText variant="control">{t.speakNow}</AppText>
+        <View style={styles.column}>
+          {sayAgain && <SayAgain onPress={sayAgain} />}
+          <View style={[styles.row, styles.controls]}>
+            {canInterrupt ? (
+              <Press testID="companion-interrupt" label={t.speakNow} onPress={interrupt} style={[styles.control, styles.interrupt]}>
+                <AppText variant="control">{t.speakNow}</AppText>
+              </Press>
+            ) : listening ? (
+              <View style={styles.status} accessibilityLiveRegion="polite">
+                {fontScale < 1.5 && <VoiceLevel />}
+                {line && <AppText variant="small" style={styles.words}>{t.listening}</AppText>}
+              </View>
+            ) : <View />}
+            {phase === 'listening' && fontScale < 1.5 && (
+              <Press label={t.done} onPress={finish} style={styles.control}>
+                <AppText variant="small">{t.done}</AppText>
+              </Press>
+            )}
+            <Press label={mode === 'on' ? t.stopMic : t.unmute} onPress={toggle} style={[styles.control, styles.mic]}>
+              <AppText variant="control">{mode === 'on' ? t.stopMic : t.unmute}</AppText>
             </Press>
-          ) : listening ? (
-            <View style={styles.status} accessibilityLiveRegion="polite">
-              {fontScale < 1.5 && <VoiceLevel />}
-              {line && <AppText variant="small" style={styles.words}>{t.listening}</AppText>}
-            </View>
-          ) : sayAgain ? <SayAgain onPress={sayAgain} /> : <View />}
-          {phase === 'listening' && fontScale < 1.5 && (
-            <Press label={t.done} onPress={finish} style={styles.control}>
-              <AppText variant="small">{t.done}</AppText>
-            </Press>
-          )}
-          <Press label={mode === 'on' ? t.stopMic : t.unmute} onPress={toggle} style={[styles.control, styles.mic]}>
-            <AppText variant="control">{mode === 'on' ? t.stopMic : t.unmute}</AppText>
-          </Press>
+          </View>
         </View>
       )}
     </View>
