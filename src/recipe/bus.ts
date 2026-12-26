@@ -1,3 +1,4 @@
+import { ticketPayment } from '@/recipe/ticket-payment';
 import type { DateRef, Recipe } from '@/recipe/types';
 
 const saturday: DateRef = { weekday: 6 };
@@ -263,6 +264,7 @@ export const bus: Recipe = {
         en: 'Read it all once. If it is right, tap the button to pay at the bottom.',
       },
     },
+    ...ticketPayment,
     {
       id: 'ticket',
       kind: 'ticket',

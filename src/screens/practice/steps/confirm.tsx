@@ -22,6 +22,9 @@ export function ConfirmScreen({ step }: { step: ConfirmStep }) {
   const { goOn, returnTo } = usePracticeNav();
   const { steps } = attempt.recipe;
   const recipient = steps.find((each) => each.kind === 'recipient');
+  const detail = attempt.recipe.picture === 'train' ? t.trainTicket
+    : attempt.recipe.picture === 'bus' ? t.busTicket
+    : session.choices.recipient ? t.bankName : t.verified;
   const amount = steps.find((each) => each.kind === 'amount');
   const total = formatInr(totalInr(session, attempt));
   return (
@@ -39,7 +42,7 @@ export function ConfirmScreen({ step }: { step: ConfirmStep }) {
           <View style={styles.words}>
             <ShopRow
               name={payee(attempt, session.choices, language)}
-              detail={session.choices.recipient ? t.bankName : t.verified}
+              detail={detail}
             />
           </View>
           {recipient && (

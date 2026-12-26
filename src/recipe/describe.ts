@@ -75,5 +75,6 @@ export function fillGoal(text: Text, attempt: Attempt, language: Language) {
 
 /** The name shown by the practice bank, even if it differs from the goal. */
 export function payee(attempt: Attempt, choices: Record<string, Value>, language: Language) {
+  if (attempt.recipe.steps.some(step => step.kind === 'pay')) return attempt.recipe.appName[language];
   return choices.recipient ? describe('recipient', choices.recipient, attempt, language) : attempt.recipe.route.to[language];
 }

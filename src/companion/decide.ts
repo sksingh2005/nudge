@@ -113,7 +113,7 @@ export function decide(
       if (shouldSpeakUp(session, attempt)) return null;
       const [wrong] = findMistakes(session, attempt);
       if (wrong && action.screen === 'what-if') return say(wrong, 'consequence');
-      const isLastLook = step?.kind === 'review' || step?.kind === 'confirm' || (step?.kind === 'pin' && (!step.guidance || step.balance));
+      const isLastLook = step?.kind === 'review' || (step?.kind === 'confirm' && attempt.recipe.picture === 'upi') || (step?.kind === 'pin' && (!step.guidance || step.balance));
       if (wrong && isLastLook) {
         return { ...say(wrong, 'review'), highlight: { field: wrong.field, value: attempt.wants[wrong.field] } };
       }

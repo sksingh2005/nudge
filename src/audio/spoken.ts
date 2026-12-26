@@ -29,8 +29,20 @@ export function speechSettings(_text: string, language: SpokenLanguage) {
   };
 }
 
-export const guidanceClip = (recipe: string, step: string, cue: string, index: number) =>
-  [recipe, step, cue, index].join('/');
+// Both ticket recipes use the same checkout and the existing Seekho Pay keypad.
+export function voiceOwner(recipe: string, step: string) {
+  if (recipe === 'bus' || recipe === 'train') {
+    if (step === 'pin') return 'upi';
+    if (step === 'pay' || step === 'confirm') return 'checkout';
+  }
+  return recipe;
+}
+
+export function guidanceClip(recipe: string, step: string, cue: string, index: number) {
+  const owner = voiceOwner(recipe, step);
+  // Checkout repeats the same two beats for the welcome and reminder.
+  return [owner, step, owner === 'checkout' ? 'welcome' : cue, index].join('/');
+}
 
 export type Recording = { clip: string; language: SpokenLanguage; speaker: string; text: string };
 
@@ -39,14 +51,17 @@ export const goalClip = (recipeId: string) => `${recipeId}/goal`;
 export const ruleClip = (recipeId: string, mistakeId: string, line: LineId) =>
   `${recipeId}/${mistakeId}/${line}`;
 
-export const hintClip = (recipeId: string, stepId: string) => `${recipeId}/hint/${stepId}`;
+export function hintClip(recipeId: string, stepId: string) {
+  const owner = voiceOwner(recipeId, stepId);
+  return owner === 'checkout' ? guidanceClip(recipeId, stepId, 'welcome', 0) : `${owner}/hint/${stepId}`;
+}
 
 export const replyClip = (reply: ReplyId) => `companion/${reply}`;
 
 export const welcomeClip = (id: WelcomeId) => `companion/welcome/${id}`;
 
 export const saysClip = (recipeId: string, stepId: string, choice: string) =>
-  `${recipeId}/${stepId}/says/${choice}`;
+  `${voiceOwner(recipeId, stepId)}/${stepId}/says/${choice}`;
 
 export type Beat = { text: string; clip: string; point?: Point };
 

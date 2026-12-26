@@ -53,6 +53,12 @@ The passenger screen is a `choose` step with a saved list of invented names. The
 
 Trains and fares are invented. The app says so on the ticket.
 
+## Ticket checkout
+
+Both reviews lead to a UPI app chooser. Seekho Pay opens directly on the confirmation screen with Chalo Bus or Meri Rail and the final fare. The train total includes the booking fee. Go back to edit the journey. The practice keypad, privacy reminder, retry and voice recordings are shared with the standalone lessons. A correct practice PIN starts the simulated payment. Booking mistakes still lead to the consequence screen.
+
+This models [mobile UPI intent checkout](https://www.cashfree.com/blog/payment-processing/) and the [return to the merchant](https://developers.google.com/pay/india/api/android/in-app-payments). No external app opens and no money moves.
+
 ## UPI payment: "Seekho Pay"
 
 Home opens `/upi`. All five lessons are available immediately. Each starts with its own goal and the same Seekho Pay home page, which also has a search bar, people paid before and a profile button. The button for the goal opens the next page. The others explain what they do. Closing or finishing takes the learner back to the five lessons.
