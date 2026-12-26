@@ -47,6 +47,16 @@ const before = read();
 const after = {};
 const failures = [];
 let characters = 0;
+// Several lessons use the same beats. Ask Bulbul only once per voice and text.
+const shared = new Map();
+function audioFor(recording) {
+	const key = JSON.stringify([recording.text, speechSettings(recording.text, recording.language)]);
+	if (!shared.has(key)) shared.set(key, waitForTurn().then(() => record(recording)).then(audio => {
+		characters += recording.text.length;
+		return audio;
+	}));
+	return shared.get(key);
+}
 
 await Promise.all(
 	allRecordings(Object.values(recipes))
@@ -57,11 +67,9 @@ await Promise.all(
 			const same = JSON.stringify(before[name]?.settings) === JSON.stringify(settings) && before[name]?.text === text && before[name]?.speaker === speaker;
 			try {
 				if (!same) {
-					await waitForTurn();
-					const audio = await record(recording);
+					const audio = await audioFor(recording);
 					mkdirSync(dirname(`${FOLDER}/${name}`), { recursive: true });
 					writeFileSync(`${FOLDER}/${name}.mp3`, audio);
-					characters += text.length;
 				}
 				after[name] = { speaker, text, settings };
 			} catch (error) {

@@ -3,6 +3,7 @@ import { SymbolView } from 'expo-symbols';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { usePrepareWelcome } from '@/audio/use-welcome';
 import { AppText } from '@/components/app-text';
 import { CompanionStrip } from '@/components/companion-strip';
 import { Mark } from '@/components/mark';
@@ -11,7 +12,7 @@ import { serviceList } from '@/components/service-list';
 import { TaskRow } from '@/components/task-row';
 import { useLanguage, useStrings } from '@/i18n/language';
 import { languages } from '@/i18n/strings';
-import { useSavedName } from '@/learner';
+import { useName, useSavedName } from '@/learner';
 import { Welcome } from '@/screens/welcome';
 import { colors, layout, radius, spacing } from '@/theme';
 
@@ -20,6 +21,7 @@ export function Home() {
   const language = useLanguage();
   const t = useStrings();
   const name = useSavedName();
+  usePrepareWelcome('upi', language ?? 'hi', useName());
 
   // The web draws this before it can read the saved choice.
   if (language === undefined || name === undefined) return <View style={styles.page} />;
@@ -68,7 +70,7 @@ export function Home() {
               detail={t.ticketDetail}
             />
             <TaskRow
-              href="/practice/upi"
+              href="/upi"
               picture="upi"
               title={t.upi}
               detail={t.upiDetail}

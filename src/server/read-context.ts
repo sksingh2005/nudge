@@ -4,15 +4,14 @@ import type { AskContext, Turn } from '@/companion/ask';
 import { isName, type Name } from '@/companion/address';
 import { strings } from '@/i18n/strings';
 import { findRecipe } from '@/recipe';
-import { buildAttempt, isChoice, monthIndex, type Attempt } from '@/recipe/attempt';
-import { railChoice } from '@/recipe/rail';
-import type { ChoiceStep, Value } from '@/recipe/types';
+import { buildAttempt, isChoice, isPossible, monthIndex, type Attempt } from '@/recipe/attempt';
+import type { Value } from '@/recipe/types';
 import { startSession, type Session } from '@/session/session';
 
 /** Rebuilds the learner's screen from what the app sent. null when any part does not fit the recipe. */
 export function readContext(
   raw: unknown,
-): { attempt: Attempt; session: Session; history: Turn[]; lastSaid?: string; language: AskContext['language']; name?: Name } | null {
+): { attempt: Attempt; session: Session; history: Turn[]; lastSaid?: string; language: AskContext['language']; name?: Name; spoken: string } | null {
   if (typeof raw !== 'string' || raw.length > 6_000) return null;
   let sent: Partial<Record<keyof AskContext, unknown>>;
   try {
@@ -35,7 +34,8 @@ export function readContext(
       typeof value.signature === 'string' && isSigned(value.text, language, value.signature)) lastSaid = value.text;
     else return null;
   }
-  const { history = [], name } = sent;
+  const { history = [], name, spoken = '' } = sent;
+  if (typeof spoken !== 'string' || spoken.length > 1_500) return null;
   if (name !== undefined && !isName(name)) return null;
   if (!Array.isArray(history) || history.length > 6) return null;
   for (const turn of history) {
@@ -48,27 +48,29 @@ export function readContext(
   const date = typeof today === 'string' ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(today) : null;
   if (!date || !choices || typeof choices !== 'object') return null;
 
-  const known = ['goal', 'what-if', ...recipe.steps.map(({ id }) => id)];
+  const attempt = buildAttempt(
+    recipe,
+    variationId as string,
+    new Date(Number(date[1]), Number(date[2]) - 1, Number(date[3])),
+  );
+  const { steps } = attempt.recipe;
+  const known = ['goal', 'what-if', ...steps.map(({ id }) => id)];
   if (typeof screen !== 'string' || !known.includes(screen)) return null;
 
   const fits: Record<string, Value> = {};
-  for (const step of recipe.steps.filter(isChoice)) {
+  for (const step of steps.filter(isChoice)) {
     const value = (choices as Record<string, unknown>)[step.field];
     if (value === undefined) continue;
     if (!isPossible(step, value)) return null;
     fits[step.field] = value;
   }
 
-  const attempt = buildAttempt(
-    recipe,
-    variationId as string,
-    new Date(Number(date[1]), Number(date[2]) - 1, Number(date[3])),
-  );
+  if (Array.isArray(choices) || Object.keys(fits).length !== Object.keys(choices).length) return null;
   const learnerChoices = sent.learnerChoices ?? [];
-  if (!Array.isArray(learnerChoices) || learnerChoices.length > recipe.steps.length ||
+  if (!Array.isArray(learnerChoices) || learnerChoices.length > steps.length ||
     learnerChoices.some(field => typeof field !== 'string' || !Object.hasOwn(fits, field))) return null;
   const { calendar } = sent;
-  const step = recipe.steps.find(item => item.id === screen);
+  const step = steps.find(item => item.id === screen);
   if (calendar !== undefined && (step?.kind !== 'date' || typeof calendar !== 'number' ||
       !Number.isInteger(calendar) || calendar < 0 || calendar > monthIndex(attempt.today, step.days - 1))) return null;
   return {
@@ -76,24 +78,9 @@ export function readContext(
     history,
     lastSaid,
     name,
+    spoken,
     session: { ...startSession(attempt), screen, calendar, choices: fits,
       events: learnerChoices.map(field => ({ type: 'chose' as const, field, value: fits[field] })) },
     language: language as AskContext['language'],
   };
-}
-
-function isPossible(step: ChoiceStep, value: unknown): value is Value {
-  const isWhole = typeof value === 'number' && Number.isInteger(value);
-  switch (step.kind) {
-    case 'date':
-      return isWhole && value >= 0 && value < step.days;
-    case 'trip':
-      return step.trips.some(({ id }) => id === value);
-    case 'choose':
-      return step.options.some(({ id }) => id === value);
-    case 'rail':
-      return typeof value === 'string' && railChoice(step, value) !== undefined;
-    case 'seat':
-      return isWhole && value >= 1 && value <= step.rows * 4;
-  }
 }

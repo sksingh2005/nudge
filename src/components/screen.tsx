@@ -6,6 +6,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/app-text';
+import { RevealContext, useReveal } from '@/components/highlight';
 import { homeRoute } from '@/home-route';
 import { useStrings } from '@/i18n/language';
 import { colors, layout, spacing } from '@/theme';
@@ -21,9 +22,16 @@ const isWeb = process.env.EXPO_OS === 'web';
 export function Screen({
   title,
   footer,
+  payment = false,
   children,
-}: PropsWithChildren<{ title: string; footer?: ReactNode }>) {
+}: PropsWithChildren<{
+  title: string;
+  footer?: ReactNode;
+  /** Seekho Pay has white cards on grey, as payment apps do. */
+  payment?: boolean;
+}>) {
   const insets = useSafeAreaInsets();
+  const { scroll, content, onLayout, onScroll, reveal } = useReveal();
   // iOS adds the bottom inset itself.
   const bottom = footer || process.env.EXPO_OS === 'ios' ? 0 : insets.bottom;
   return (
@@ -33,12 +41,16 @@ export function Screen({
         <title>{`${title} - Nudge`}</title>
       </Head>
       <ScrollView
+        ref={scroll}
+        onLayout={onLayout}
+        onScroll={onScroll}
+        scrollEventThrottle={100}
         contentInsetAdjustmentBehavior="automatic"
-        style={styles.page}
+        style={[styles.page, payment && styles.payment]}
         contentContainerStyle={[styles.content, { paddingBottom: spacing.xl + bottom }]}>
-        <View style={styles.column}>
-          {isWeb && <WebHeader title={title} />}
-          {children}
+        <View ref={content} collapsable={false} style={styles.column}>
+          {isWeb && <WebHeader title={title} payment={payment} />}
+          <RevealContext value={reveal}>{children}</RevealContext>
         </View>
       </ScrollView>
       {footer}
@@ -46,11 +58,11 @@ export function Screen({
   );
 }
 
-function WebHeader({ title }: { title: string }) {
+function WebHeader({ title, payment }: { title: string; payment: boolean }) {
   const router = useRouter();
   const t = useStrings();
   return (
-    <View style={styles.header}>
+    <View style={[styles.header, payment && styles.paymentHeader]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t.back}
@@ -67,6 +79,8 @@ function WebHeader({ title }: { title: string }) {
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.card },
+  payment: { backgroundColor: colors.page },
+  paymentHeader: { borderBottomWidth: 0 },
   content: { alignItems: 'center', paddingTop: spacing.sm, paddingHorizontal: spacing.lg },
   column: { width: '100%', maxWidth: layout.maxWidth, gap: spacing.xl },
   header: {

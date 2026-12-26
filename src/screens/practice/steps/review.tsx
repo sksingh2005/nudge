@@ -26,7 +26,7 @@ export function ReviewScreen({ step }: { step: ReviewStep }) {
   const rail = railStrings[language];
   const booking = selectedRail(attempt, session.choices);
   const waitlist = waitlistPosition(attempt, booking?.travelClass.id);
-  const labels = { date: t.date, trip: t.bus, seat: t.seat, rail: t.train };
+  const labels = { date: t.date, trip: t.bus, seat: t.seat, rail: t.train, amount: t.total, request: t.total, recipient: t.to, caller: t.from };
   usePretendPayment(step.id);
 
   return (

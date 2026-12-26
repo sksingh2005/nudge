@@ -18,6 +18,7 @@
 | Movement in the practice apps should feel like real Indian train, bus, UPI, and food apps | The user asked on December 25. The learner should recognise the real app. See Motion and sound in [Design](DESIGN.md) |
 | Expo with pnpm, on the latest stable SDK | The user asked for it on December 25. One project covers Android, iOS, and the web link |
 | Refresh the whole interface in the Service Desk direction | The user selected the Service Desk preview. Use its white canvas, ruled lists, and clear form hierarchy for the existing journeys and companion controls. |
+| Seekho Pay keeps its own look | The user asked for UPI to resemble a real payment app, so it is the one exception to Service Desk: blue buttons, a grey page, white cards and a still banner. |
 
 ## Proposed, waiting for the user
 
@@ -61,10 +62,22 @@ These are written into the docs as the working plan. The user has not confirmed 
 | On December 26 the user asked for a companion that teaches like the learner's own son or daughter, before any other practice app | Every screen gets a tour, every tap gets an answer, and a wrong tap gets its reason. The learner can choose to be called Maa or Papa |
 | Prepared and live speech share a 24 kHz profile, fixed pace 1.0, pitch 0 and loudness 1 | After another physical iPhone test, the collaborator reported voice/tone changes. Remove delivery differences instead of changing speed for questions. The docs conflict about v4 temperature, so omit it rather than claiming it controls consistency. |
 | Keep Hindi Roopa after the second listening comparison | The collaborator listened to identical continuous samples from Roopa and Aparna and chose A, Roopa. This approves the speaker preference, not the whole app’s naturalness. |
-| Synthesize each complete short explanation once | Separate recordings reset prosody between thoughts. Keep recipe separators for editing, show the complete caption in its bounded scroll area and keep tap-to-interrupt. Provide Hindi speaker comparisons before replacing the selected voice. |
+| Synthesize each complete short explanation once, except where a ring follows the words | Separate recordings reset prosody between thoughts. Keep recipe separators for editing, show the complete caption in its bounded scroll area and keep tap-to-interrupt. Provide Hindi speaker comparisons before replacing the selected voice. On December 26 the user asked for a ring that moves with the description, so a UPI line that points at parts of the page is recorded one thought at a time. |
 | Keep six exchanges within an attempt and provide them as user/assistant context | Topic labels lost the meaning of follow-ups and taps reset history. Current server-rebuilt facts and system instructions take precedence; prior exchanges never supply authoritative screen facts. Clear memory on a new attempt, language/name change or spoken stop. |
 | Stream signed live speech through the server, with text in request headers | Native players need not wait for a complete downloaded file. No API key or spoken text is placed in an audio URL. Browsers that cannot progressively play MP3 retain complete-file playback. Older clients retain POST support. |
-| Retain conservative silence detection and half-duplex listening until physically tested | The collaborator approved a more natural companion; cutting off hesitant speech or answering the speaker's own echo would undermine that goal. Realtime input and spoken interruption need a separate verified prototype. |
+| Retain conservative silence detection. Let the learner talk over the companion where the platform removes echo | The collaborator wanted this tested on phones first. The user then found that the companion neither stopped nor answered when talked over. Android and browsers cancel echo, and the server removes the companion's own words. An iPhone stays half-duplex with a button. A test on real phones remains open. |
+| UPI screens use white and grey, with blue for buttons and tiles and green for ticks | On December 26 the user did not like large green boxes, and later asked for the look of a real payment app |
+| Seekho Pay copies the layout of a real payment app's home page, and no brand's name, logo or pictures | On December 26 the user shared a screenshot, so that the learner recognises the real app. It stays light, because the app has one theme |
+| UPI is its own practice, separate from paying for a bus ticket | On December 26 the user said that a friend is building the bus payment. The keypad in `src/screens/practice/keypad.tsx` can serve both |
+| On December 26 the user asked to choose a UPI task before opening Seekho Pay | Offer QR, mobile number, UPI ID, bank account and balance together. Keep the original QR link working and teach the same payment grid in each lesson |
+| Keep every recipient entry local to its screen | A learner might type real details. Code compares them with a fictional slip and passes only a name match to the session and companion |
+| Distinguish checking the balance from sending money | Both use a practice PIN. Checking the balance moves no money, and receiving money never requires a PIN |
+| A ring follows the companion's words around the page | On December 26 the user asked for an overview of the first page, with a circle or rectangle on whatever is being described. The code names the part for each beat, so the ring never depends on a model |
+| Keep UPI information off solid green panels | The learner should see the amount first. Use plain labels and a separate privacy reminder. |
+| Recordings say "पिन" where the screen shows PIN | Bulbul sometimes spelled out the Latin letters |
+| In the refund lesson, "is this fraud?" is answered as a question | It is the right thing to ask there. A report of something that happened still gets the 1930 helpline |
+| The learner can talk over the companion, and an unclear question gets a spoken reply | On December 26 the user talked while it was speaking. It did not stop, and then gave no answer. The microphone was off during playback, so it caught only the end of the question |
+| Payment lessons always use checked, recorded words | Live wording is for bus and train taps. Advice about PINs and fraud must not vary |
 | The companion waits to explain a mistake while the learner is asking something | It must never talk over them. **Continue** still explains it |
 | Vercel runs our routes in Mumbai | Sarvam and the learners are in India |
 | No database or sign-in | A parent should start with one tap |

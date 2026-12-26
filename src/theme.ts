@@ -10,6 +10,11 @@ export const colors = {
   action: '#0B6655',
   actionSoft: '#D5E6E0',
   onAction: '#FFFFFF',
+  pay: '#0F56B3',
+  paySoft: '#DCE9FA',
+  payHill: '#A9C9EE',
+  /** Behind the first letter of a person's name. */
+  faces: ['#8A5A4A', '#6A5195', '#2C6E73', '#99485F'],
   companion: '#FFC53D',
   companionSoft: '#FFF0C7',
   scrim: 'rgba(23, 48, 43, 0.35)',
@@ -21,7 +26,7 @@ export const colors = {
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 
-export const radius = { control: 10, card: 12, sheet: 28, full: 9999 } as const;
+export const radius = { control: 10, card: 12, tile: 18, sheet: 28, full: 9999 } as const;
 
 export const layout = {
   maxWidth: 430,

@@ -1,8 +1,10 @@
 import { address, names, type Name } from '@/companion/address';
 import { replies, type ReplyId } from '@/companion/replies';
+import { welcomes, type WelcomeId } from '@/companion/welcomes';
 import type { Language } from '@/i18n/strings';
+import { formsOf } from '@/recipe/attempt';
 import { datePart } from '@/recipe/describe';
-import type { Line, LineId, Recipe, SpokenLanguage } from '@/recipe/types';
+import type { Line, LineId, Point, Recipe, SpokenLanguage } from '@/recipe/types';
 
 /** The voice for each language. Roopa has no Marathi in this model, so Marathi has its own speaker. */
 export const voices: Record<SpokenLanguage, { code: string; speaker: string }> = {
@@ -41,14 +43,17 @@ export const hintClip = (recipeId: string, stepId: string) => `${recipeId}/hint/
 
 export const replyClip = (reply: ReplyId) => `companion/${reply}`;
 
+export const welcomeClip = (id: WelcomeId) => `companion/welcome/${id}`;
+
 export const saysClip = (recipeId: string, stepId: string, choice: string) =>
   `${recipeId}/${stepId}/says/${choice}`;
 
-export type Beat = { text: string; clip: string };
+export type Beat = { text: string; clip: string; point?: Point };
 
 /**
  * One continuous utterance, so the model hears the whole explanation and keeps
  * its intonation across thoughts. Recipe separators are editing boundaries only.
+ * See beatsFor for a line that points at parts of the page.
  */
 export function beatsOf(
   clip: string,
@@ -63,6 +68,24 @@ export function beatsOf(
   return [{ clip: parts.join('.'), text: address(words.replaceAll(' | ', ' '), name && names[name][language]) }];
 }
 
+/**
+ * How a line is spoken. One continuous utterance, unless the line points at parts
+ * of the page. Then each thought is its own recording, so that the ring moves with the words.
+ */
+export function beatsFor(
+  clip: string,
+  { points }: Line,
+  text: string,
+  language: Language,
+  about?: { name?: Name; weekday?: number },
+): Beat[] {
+  if (!points) return beatsOf(clip, text, language, about);
+  return text.split(' | ').flatMap((beat, index) => {
+    const [said] = beatsOf(index > 0 ? `${clip}-${index}` : clip, beat, language, about);
+    return points[index] ? { ...said, point: points[index] } : said;
+  });
+}
+
 // 1 January 2023 was a Sunday.
 const weekdayName = (weekday: number, language: Language) =>
   datePart(new Date(2023, 0, 1 + weekday), language, { weekday: 'long' });
@@ -71,8 +94,10 @@ const weekdayName = (weekday: number, language: Language) =>
 export function allRecordings(recipes: Recipe[]): Recording[] {
   const lines: [clip: string, line: Line][] = [
     ...(Object.keys(replies) as ReplyId[]).map((id): [string, Line] => [replyClip(id), replies[id]]),
-    ...recipes.flatMap(({ id, goal, steps, rules }): [string, Line][] => [
-      [goalClip(id), goal.line],
+    ...(Object.keys(welcomes) as WelcomeId[]).map((id): [string, Line] => [welcomeClip(id), welcomes[id]]),
+    ...recipes.flatMap(formsOf).flatMap(({ id, goal, steps, rules }): [string, Line][] => [
+      // A variation's own goal is only shown, because its first screen speaks for itself.
+      ...(goal === recipes.find((recipe) => recipe.id === id)?.goal ? [[goalClip(id), goal.line] as [string, Line]] : []),
       ...steps.map((step): [string, Line] => [hintClip(id, step.id), step.hint]),
       ...steps.flatMap((step) =>
         Object.entries(step.guidance ?? {}).flatMap(([cue, lines]) =>
@@ -81,8 +106,8 @@ export function allRecordings(recipes: Recipe[]): Recording[] {
       ),
       ...steps.flatMap((step) => {
         const says =
-          step.kind === 'seat'
-            ? Object.entries(step.says)
+          'says' in step
+            ? Object.entries<Line>(step.says)
             : step.kind === 'trip'
               ? step.trips.flatMap((trip) => (trip.says ? [[trip.id, trip.says] as const] : []))
               : [];
@@ -98,11 +123,12 @@ export function allRecordings(recipes: Recipe[]): Recording[] {
   const made = new Map<string, Recording>();
   for (const [clip, line] of lines) {
     for (const language of Object.keys(voices) as SpokenLanguage[]) {
-      const text = line.spoken?.[language] ?? line[language];
+      // Bulbul sometimes spells out the Latin letters, as "P, I, N".
+      const text = (line.spoken?.[language] ?? line[language]).replace(/\bPIN\b/g, 'पिन');
       const days = text.includes('{weekday}') ? [0, 1, 2, 3, 4, 5, 6] : [undefined];
       for (const name of [undefined, ...(Object.keys(names) as Name[])]) {
         for (const weekday of days) {
-          for (const beat of beatsOf(clip, text, language, { name, weekday })) {
+          for (const beat of beatsFor(clip, line, text, language, { name, weekday })) {
             made.set(`${beat.clip}.${language}`, { ...beat, language, speaker: voices[language].speaker });
           }
         }

@@ -1,4 +1,4 @@
-import { isChoice, stepFor, type Attempt } from '@/recipe/attempt';
+import { isChoice, isPossible, stepFor, type Attempt } from '@/recipe/attempt';
 import { selectedRail, waitlistPosition } from '@/recipe/rail';
 import type { Rule, Value } from '@/recipe/types';
 
@@ -23,14 +23,20 @@ export type SessionAction =
   | { type: 'arrive'; screen: string }
   | { type: 'choose'; field: string; value: Value }
   /** A tap on something taken. It chooses nothing, and the companion says why. */
+  | { type: 'editRecipient' }
   | { type: 'unavailable' }
+  /** A tap that chooses nothing but has something to explain, such as a tile or a wrong PIN. */
+  | { type: 'say'; about: string }
   /** The companion points out the mistake on this screen. */
   | { type: 'explain' }
   /** Back from "what would have happened", to try the wrong step again. */
   | { type: 'rewind'; mistakeId: string };
 
 export function startSession(attempt: Attempt): Session {
-  return { screen: 'goal', choices: attempt.initial, explained: [], events: [] };
+  // A look-alike is prefilled locally. It only becomes a choice after verification.
+  const choices = { ...attempt.initial };
+  delete choices.recipient;
+  return { screen: 'goal', choices, explained: [], events: [] };
 }
 
 export function reduce(session: Session, action: SessionAction, attempt: Attempt): Session {
@@ -41,8 +47,19 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
     case 'arrive':
       return session.screen === action.screen ? session : { ...session, calendar: undefined, screen: action.screen };
 
+    case 'editRecipient': {
+      const choices = { ...session.choices };
+      delete choices.recipient;
+      return { ...session, choices, explained: session.explained.filter(id => id !== 'wrong-person') };
+    }
+
     case 'choose': {
       const { field, value } = action;
+      // Only the lookup outcome may leave the recipient screen. PINs have no choice field.
+      if (attempt.recipe.picture === 'upi') {
+        const step = attempt.recipe.steps.filter(isChoice).find(item => item.field === field);
+        if (!step || !isPossible(step, value)) return session;
+      }
       // A second tap is a fresh turn, even on the same day.
       const events: SessionEvent[] = [...session.events, { type: 'chose', field, value }];
       const next = { ...session, calendar: undefined, choices: { ...session.choices, [field]: value } };
@@ -72,6 +89,7 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
     }
 
     case 'unavailable':
+    case 'say':
       return session;
 
     case 'rewind':
@@ -144,6 +162,8 @@ export function totalInr(session: Session, { recipe }: Attempt) {
       const picked = step.trains.flatMap(train => train.classes).find(option => option.id === session.choices[step.field]);
       return total + (picked ? picked.priceInr + (recipe.bookingFeeInr ?? 0) : 0);
     }
+    if (step.kind === 'amount') return total + Number(session.choices[step.field] ?? 0);
+    if (step.kind === 'request') return total + step.amountInr;
     if (step.kind !== 'trip') return total;
     const trip = step.trips.find(({ id }) => id === session.choices[step.field]);
     return total + (trip?.priceInr ?? 0);

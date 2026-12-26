@@ -3,11 +3,11 @@ import { useAudioRecorder } from 'expo-audio';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
-import { closeMicrophone, dropRecording, openMicrophone, permission, questionRecording } from '@/audio/microphone';
+import { canTalkOver, closeMicrophone, dropRecording, openMicrophone, permission, questionRecording } from '@/audio/microphone';
 import { forgetRecording } from '@/audio/sound-file';
 import { setVoiceLevel } from '@/audio/speaking';
 import { replyClip, voices } from '@/audio/spoken';
-import { afterReply, listenForSpeech } from '@/audio/turn';
+import { afterReply, enoughToStop, listenForSpeech, listenOver } from '@/audio/turn';
 import { sourceOf, useVoice, type Said as VoiceSource } from '@/audio/use-voice';
 import { speak, stopSpeaking } from '@/audio/voice';
 import type { AskContext, LastSaid, Turn } from '@/companion/ask';
@@ -17,19 +17,16 @@ import { replies, type ReplyId } from '@/companion/replies';
 import { tapHaptic } from '@/haptics';
 import { useName } from '@/learner';
 import { strings, type Language } from '@/i18n/strings';
+import { breath, readingTime, settle } from '@/motion';
 import type { Attempt } from '@/recipe/attempt';
+import type { Point } from '@/recipe/types';
 import type { Practice } from '@/session/practice';
 import { shouldSpeakUp, type Session } from '@/session/session';
 
-type Answer = VoiceSource & { text: string; heard?: string; signature?: string; fallback?: Answer };
+type Answer = VoiceSource & { text: string; heard?: string; signature?: string; fallback?: Answer; point?: Point };
 /** What the companion is saying, and which beat of it. */
 type Said = { beats: Answer[]; at: number };
 
-/** A breath between two beats, and a moment for a tap to land or a screen to settle before the first. */
-const breath = 90;
-const settle = 180;
-/** How long a beat stays up when there is no sound to follow. */
-const readingTime = (text: string) => Math.max(2_200, text.length * 60);
 type Phase = 'idle' | 'opening' | 'listening' | 'thinking' | 'preparing' | 'speaking' | 'rest';
 type Mode = 'off' | 'on' | 'blocked' | 'muted';
 
@@ -39,7 +36,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
   const { id: recipeId, steps, rules } = attempt.recipe;
   const place = steps.findIndex(({ id }) => id === session.screen);
   const near = steps.slice(Math.max(0, place), place + 2);
-  const corrects = near.some((step) => step.kind === 'review' || rules.some((rule) => 'field' in step && step.field === rule.field));
+  const corrects = near.some((step) => step.kind === 'review' || !('field' in step) || rules.some((rule) => 'field' in step && step.field === rule.field));
   useVoice(language, recipeId, [...near.map(({ id }) => id), ...(corrects ? rules.map(({ mistakeId }) => mistakeId) : [])], name);
   const [said, setSaid] = useState<Said | null>(null);
   const [phase, setPhase] = useState<Phase>('idle');
@@ -61,6 +58,10 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
   const pending = useRef(Promise.resolve());
   const failures = useRef(0);
   const lastActivity = useRef(0);
+  /** Unclear questions in a row. A television should not be asked twice. */
+  const unclear = useRef(0);
+  /** How much louder than the companion the learner must be. A false alarm raises it. */
+  const margin = useRef(8);
   const finishNow = useRef<() => void>(() => {});
 
   const activity = useCallback(() => {
@@ -119,6 +120,15 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     let timer: ReturnType<typeof setInterval>;
     let pause: ReturnType<typeof setTimeout>;
     let recording = false;
+    let opened = 0;
+    /** Counts openings, so that one no longer wanted closes again. */
+    let turn = 0;
+    /** Set when the learner talks over the companion, to go on from there if it was only noise. */
+    let cut: Said | null = null;
+    /** What this recording may have caught of the companion's voice. */
+    let spoken: string[] = [];
+    let voiced = 0;
+    let saying: Said | null = null;
     const changed = previous.current?.caption !== caption;
     const replay = previous.current?.request !== request && request.replay;
     const listenRequested = previous.current?.request !== request && request.listen;
@@ -145,7 +155,8 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     async function reactToScreen() {
       if (!prepared || signal.aborted) return;
       // Keep corrections and unavailable choices on their code-selected recordings.
-      const adaptable = caption?.rotation && !caption.clip.includes('/unavailable/') || caption?.clip.includes('/says/');
+      // Payment lessons always say their checked words, which the ring also follows.
+      const adaptable = attempt.recipe.picture !== 'upi' && (caption?.rotation && !caption.clip.includes('/unavailable/') || caption?.clip.includes('/says/'));
       if (!adaptable) return play(prepared);
       setPhase('preparing');
       const result = await fetchGuidance(contextForTurn(), prepared[0].clip, signal).catch(() => null);
@@ -158,43 +169,101 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     }
 
     // The queue holds only recorder operations, never a network request.
+    function record(ready: () => void, failed: () => void) {
+      const mine = ++turn;
+      const unwanted = () => signal.aborted || mine !== turn;
+      pending.current = pending.current.then(async () => {
+        if (unwanted()) return;
+        try {
+          await openMicrophone(recorder);
+          if (unwanted()) return await dropRecording(recorder);
+          recorder.record();
+          recording = true;
+          opened = Date.now();
+          ready();
+        } catch {
+          if (!unwanted()) failed();
+        }
+      });
+    }
+
+    /** Throws away what was recorded, or an opening that has not finished. */
+    function drop() {
+      turn++;
+      clearInterval(timer);
+      spoken = [];
+      voiced = 0;
+      if (!recording) return;
+      recording = false;
+      pending.current = pending.current.then(() => dropRecording(recorder));
+    }
+
+    /** Opens the microphone while the companion speaks, so that the learner can cut in. */
+    function listenWhileSpeaking() {
+      if (!enabled.current || session.screen === 'goal' || !canTalkOver()) return;
+      record(() => {
+        const sample = listenOver(margin.current);
+        timer = setInterval(() => {
+          voiced = sample(recorder.getStatus().metering, Date.now() - opened);
+          if (voiced >= enoughToStop) return cutIn();
+          // Start afresh now and then, or a question would come after many seconds of the companion's own voice.
+          if (voiced === 0 && Date.now() - opened > 8_000) {
+            const heard = spoken;
+            drop();
+            spoken = heard;
+            listenWhileSpeaking();
+          }
+        }, 100);
+      }, () => {});
+    }
+
+    /** The learner is talking, so the companion stops. The same recording goes on, with her first words in it. */
+    function cutIn() {
+      stopSpeaking();
+      clearTimeout(pause);
+      clearInterval(timer);
+      cut = saying;
+      learnerHasFloor = true;
+      activity();
+      follow(true);
+    }
+
+    function follow(alreadySpeaking: boolean) {
+      setPhase('listening');
+      const sample = listenForSpeech(alreadySpeaking);
+      // An explicit Done tap must not discard a short reply the meter missed.
+      finishNow.current = () => void finish(true);
+      timer = setInterval(() => {
+        const db = recorder.getStatus().metering;
+        setVoiceLevel(db);
+        const result = sample(db, Date.now() - opened);
+        if (result === 'speech') activity();
+        if (result === 'send') void finish(true);
+        else if (result === 'discard' || Date.now() - lastActivity.current >= 60_000) void finish(false);
+      }, 100);
+    }
+
+    /** The microphone may be open already, and closing it here would lose the learner's first words. */
     function listen(force = learnerHasFloor) {
       if (signal.aborted) return;
+      cut = null;
       if (!enabled.current || session.screen === 'goal' || (!force && shouldSpeakUp(session, attempt))) {
+        drop();
         return setPhase('idle');
       }
       if (Date.now() - lastActivity.current >= 60_000) {
+        drop();
         setSaid(null);
         return setPhase('rest');
       }
-      setPhase('opening');
       setVoiceLevel(undefined);
-      pending.current = pending.current.then(async () => {
-        if (signal.aborted) return;
-        try {
-          await openMicrophone(recorder);
-          if (signal.aborted) return await dropRecording(recorder);
-          recorder.record();
-          recording = true;
-          setPhase('listening');
-          const sample = listenForSpeech();
-          const start = Date.now();
-          // An explicit Done tap must not discard a short reply the meter missed.
-          finishNow.current = () => void finish(true);
-          timer = setInterval(() => {
-            const db = recorder.getStatus().metering;
-            setVoiceLevel(db);
-            const result = sample(db, Date.now() - start);
-            if (result === 'speech') {
-              activity();
-            }
-            if (result === 'send') void finish(true);
-            else if (result === 'discard' || Date.now() - lastActivity.current >= 60_000) void finish(false);
-          }, 100);
-        } catch {
-          if (!signal.aborted) block();
-        }
-      });
+      if (recording) {
+        clearInterval(timer);
+        return follow(false);
+      }
+      drop();
+      setPhase('opening');
+      record(() => follow(false), block);
     }
 
     /** Says one beat after another, with its caption, and then listens. */
@@ -203,17 +272,27 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       if (!beats) return listen();
       learnerHasFloor = false;
       lastSpoken.current = beats;
+      cut = null;
+      saying = { beats, at };
       const beat = beats[at];
-      setSaid({ beats, at });
+      setSaid(saying);
       const isLast = at === beats.length - 1;
       const next = (wait: number) => {
         if (signal.aborted) return;
         activity();
+        // She had just begun, so keep her first words.
+        if (isLast && recording && voiced >= 2) return cutIn();
         pause = setTimeout(() => isLast ? listen() : play(beats, at + 1), wait);
       };
       const source = sourceOf(beat, language);
       if (source === undefined) return next(readingTime(beat.text));
       setPhase('speaking');
+      // A long recording would be mostly the companion's own voice.
+      if (at === 0 || !recording || Date.now() - opened > 4_000) {
+        drop();
+        listenWhileSpeaking();
+      }
+      spoken.push(beat.text);
       const began = Date.now();
       // Sound that ends at once did not play, so leave time to read instead.
       speak(source, played => {
@@ -235,7 +314,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
         return listen();
       }
       setPhase('thinking');
-      const context = contextForTurn();
+      const context = { ...contextForTurn(), ...(spoken.length > 0 && { spoken: spoken.join(' ').slice(-1_500) }) };
       const result = await sendQuestion(file, context, signal).catch(() => null).finally(() => forgetRecording(file));
       if (signal.aborted) return;
       failures.current = result ? 0 : failures.current + 1;
@@ -248,6 +327,14 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     }
 
     async function respond(result: Awaited<ReturnType<typeof sendQuestion>>) {
+      const isUnclear = result.kind === 'reply' && afterReply(result.reply) === 'askAgain';
+      if (cut && result.kind === 'reply' && result.reply === 'notHeard') {
+        // It was a noise, or the companion's own voice, so go on from the same place.
+        margin.current = Math.min(26, margin.current + 6);
+        return play(cut.beats, cut.at);
+      }
+      unclear.current = isUnclear ? unclear.current + 1 : 0;
+      if (unclear.current > 1) return listen();
       if (result.kind === 'repeat') return play(lastSpoken.current ?? prepared);
       if (result.kind === 'hint') {
         setSaid({ beats: [{ text: strings[language].answerRetry, heard: result.heard }], at: 0 });
@@ -255,7 +342,6 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       }
       if (result.kind === 'reply') {
         const action = afterReply(result.reply);
-        if (action === 'listen') return listen();
         if (action === 'mute') {
           enabled.current = false;
           setStopped(true);
@@ -289,7 +375,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       clearInterval(timer);
       clearTimeout(pause);
       stopSpeaking();
-      if (recording) pending.current = dropRecording(recorder);
+      drop();
     };
   }, [active, paying, request, recorder, session, attempt, language, caption, activity, name]);
 

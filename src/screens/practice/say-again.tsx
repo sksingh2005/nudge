@@ -11,11 +11,11 @@ import { motion } from '@/motion';
 import { colors, layout, radius, spacing } from '@/theme';
 
 /** Says the companion's line again. Its picture turns into sound bars while the companion speaks. */
-export function SayAgain({ onPress }: { onPress: () => void }) {
+export function SayAgain({ onPress, small = false }: { onPress: () => void; /** Only the picture. */ small?: boolean }) {
   const t = useStrings();
   const speaking = useSpeaking();
   return (
-    <Press testID="companion-repeat" label={t.sayAgain} onPress={onPress} style={styles.button}>
+    <Press testID="companion-repeat" label={t.sayAgain} onPress={onPress} style={[styles.button, small && styles.small]}>
       <View style={styles.picture}>
         {speaking ? (
           <SoundBars />
@@ -27,12 +27,12 @@ export function SayAgain({ onPress }: { onPress: () => void }) {
           />
         )}
       </View>
-      <AppText
+      {!small && <AppText
         variant="control"
         maxFontSizeMultiplier={layout.pinnedTextScale}
         style={{ flexShrink: 1, minWidth: 0 }}>
         {t.sayAgain}
-      </AppText>
+      </AppText>}
     </Press>
   );
 }
@@ -74,6 +74,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     borderRadius: radius.control,
   },
+  small: { flexShrink: 0, minWidth: layout.touch, marginTop: 0, justifyContent: 'center' },
   picture: { flexShrink: 0, width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
   bars: { height: 22, flexDirection: 'row', alignItems: 'center', gap: 3 },
   bar: { width: 4, height: 22, borderRadius: 2, backgroundColor: colors.ink },

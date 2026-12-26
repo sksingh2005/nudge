@@ -1,6 +1,6 @@
 import { goalClip, guidanceClip, hintClip, ruleClip, saysClip } from '@/audio/spoken';
 import { addDays, seatPlace, type Attempt } from '@/recipe/attempt';
-import type { Cue, Line, LineId, Rule, Value } from '@/recipe/types';
+import type { Cue, Line, LineId, Rule, Says, Value } from '@/recipe/types';
 import { findMistakes, needsHint, shouldSpeakUp, timesMade, type Session, type SessionAction } from '@/session/session';
 
 export type Caption = {
@@ -46,6 +46,13 @@ export function decide(
     return { ...line, highlight: action.stage === 2 && ring ? ring : current?.highlight };
   }
   if (action.type === 'unavailable') return guidance('unavailable') ?? current;
+  if (action.type === 'editRecipient') {
+    return step?.kind === 'recipient' ? { line: step.says.edit, clip: saysClip(recipeId, step.id, 'edit') } : current;
+  }
+  if (action.type === 'say') {
+    const line = step && 'says' in step && (step.says as Says)[action.about];
+    return line ? { line, clip: saysClip(recipeId, step.id, action.about) } : current;
+  }
   if (session === previous) return current;
   const say = (rule: Rule, line: LineId): Caption => {
     const id = rule.lines[line] ? line : 'first';
@@ -106,7 +113,8 @@ export function decide(
       if (shouldSpeakUp(session, attempt)) return null;
       const [wrong] = findMistakes(session, attempt);
       if (wrong && action.screen === 'what-if') return say(wrong, 'consequence');
-      if (wrong && step?.kind === 'review') {
+      const isLastLook = step?.kind === 'review' || step?.kind === 'confirm' || (step?.kind === 'pin' && (!step.guidance || step.balance));
+      if (wrong && isLastLook) {
         return { ...say(wrong, 'review'), highlight: { field: wrong.field, value: attempt.wants[wrong.field] } };
       }
       if (step?.guidance) {
@@ -127,7 +135,7 @@ export function decide(
       if (previous.screen === 'goal' && action.screen === steps[0].id) {
         return { line: goal.line, clip: goalClip(recipeId) };
       }
-      if (steps.find(({ id }) => id === action.screen)?.kind !== 'ticket') return null;
+      if (step?.kind !== 'ticket' && step?.kind !== 'receipt') return null;
       // Name something the learner really did, and prefer a mistake they put right.
       const fixed = rules.find(({ mistakeId, lines }) =>
         lines.finishFixed &&
@@ -149,6 +157,9 @@ function wrongLine({ field, mistakeId }: Rule, session: Session, { recipe, today
   if (recipe.steps.some((step) => step.kind === 'date' && step.field === field)) {
     if (chosen === 0) return 'today';
     if (addDays(today, Number(chosen)).getDay() === addDays(today, Number(wanted)).getDay()) return 'later';
+  }
+  if (recipe.steps.some((step) => step.kind === 'amount' && step.field === field)) {
+    return Number(chosen) > Number(wanted) ? 'more' : 'less';
   }
   return timesMade(mistakeId, session) % 2 === 0 ? 'again' : 'first';
 }

@@ -22,7 +22,7 @@ export function startPractice(recipe: Recipe, variationId: string, today: Date):
 export function practiceReducer(practice: Practice, action: PracticeAction): Practice {
   const { attempt, session, caption } = practice;
   if (action.type === 'startNext') {
-    return { ...startPractice(attempt.recipe, nextVariation(attempt), attempt.today), counts: practice.counts };
+    return { ...startPractice(attempt.base, nextVariation(attempt), attempt.today), counts: practice.counts };
   }
   const nudging = action.type === 'nudge';
   if (nudging && action.stage !== practice.nudges + 1) return practice;

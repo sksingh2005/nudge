@@ -3,14 +3,14 @@ import type { Line } from '@/recipe/types';
 /** Prewritten answers. They are recorded in advance, so they work when Sarvam does not. */
 export const replies = {
   notHeard: {
-    hi: 'ठीक से सुनाई नहीं दिया। माइक दबाकर एक बार और बोलिए।',
-    mr: 'नीट ऐकू आलं नाही. माइक दाबून पुन्हा एकदा बोला.',
-    en: 'I could not hear that clearly. Tap the mic and say it once more.',
+    hi: 'ठीक से सुनाई नहीं दिया। एक बार और बोलिए।',
+    mr: 'नीट ऐकू आलं नाही. पुन्हा एकदा बोला.',
+    en: 'I could not hear that clearly. Please say it once more.',
   },
   unclear: {
-    hi: 'आप क्या पूछना चाहते हैं? माइक दबाकर एक बार और बताइए।',
-    mr: 'तुम्हाला काय विचारायचं आहे? माइक दाबून पुन्हा एकदा सांगा.',
-    en: 'What would you like to ask? Tap the mic and tell me once more.',
+    hi: 'यह बात पूरी समझ नहीं आई। एक बार और बताइए, क्या पूछना है?',
+    mr: 'हे नीट समजलं नाही. पुन्हा एकदा सांगा, काय विचारायचं आहे?',
+    en: 'I did not quite follow. Tell me once more, what would you like to ask?',
   },
   newTask: {
     hi: 'वह सीखना यहाँ अभी नहीं बना है। चलिए, पहले यह अभ्यास पूरा करते हैं।',

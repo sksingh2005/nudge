@@ -12,6 +12,7 @@ import {
 
 import { useLanguage } from '@/i18n/language';
 import type { Language } from '@/i18n/strings';
+import { homeTour } from '@/recipe/pay-home';
 import type { Recipe } from '@/recipe/types';
 import { noticeDelay } from '@/motion';
 import { slide, slideArrived } from '@/screens/practice/slide';
@@ -28,13 +29,20 @@ type PracticeValue = Practice &
     setPaying: (paying: boolean) => void;
   };
 
+/** Every UPI lesson opens on the same page. The full tour of it is for the first lesson each time the app is opened. */
+let homeToured = false;
+
 const PracticeContext = createContext<PracticeValue | null>(null);
 
 export function PracticeProvider({ recipe, children }: PropsWithChildren<{ recipe: Recipe }>) {
-  const [practice, dispatch] = useReducer(practiceReducer, null, () =>
-    startPractice(recipe, recipe.variations[0].id, new Date()),
-  );
-  const { session, attempt } = practice;
+  const [practice, dispatch] = useReducer(practiceReducer, null, () => ({
+    ...startPractice(recipe, recipe.variations[0].id, new Date()),
+    counts: (homeToured ? { [homeTour]: 1 } : {}) as Record<string, number>,
+  }));
+  const { session, attempt, counts } = practice;
+  useEffect(() => {
+    if (counts[homeTour]) homeToured = true;
+  }, [counts]);
   const language = useLanguage() ?? 'hi';
   const [paying, setPaying] = useState(false);
   const asking = useQuestion(practice, language, paying);

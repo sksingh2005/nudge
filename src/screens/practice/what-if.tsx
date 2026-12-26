@@ -8,6 +8,7 @@ import { useStrings } from '@/i18n/language';
 import { stepFor } from '@/recipe/attempt';
 import { describe, fill, formatInr } from '@/recipe/describe';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
+import { ReceiptCard } from '@/screens/practice/receipt-card';
 import { StepScreen } from '@/screens/practice/step-screen';
 import { TicketCard } from '@/screens/practice/ticket-card';
 import { canOpen, findMistakes, totalInr } from '@/session/session';
@@ -21,7 +22,8 @@ export function WhatIf() {
   // The result is settled when the screen opens, so it does not change while it slides away.
   const [ended] = useState(session);
   const [rule] = findMistakes(ended, attempt);
-  if (!rule || !canOpen('review', ended, attempt)) {
+  const { steps } = attempt.recipe;
+  if (!rule || !canOpen(steps[steps.length - 1].id, ended, attempt)) {
     return <Redirect href={`/practice/${attempt.recipe.id}`} />;
   }
 
@@ -42,7 +44,11 @@ export function WhatIf() {
             total: formatInr(totalInr(ended, attempt)),
           })}
         </AppText>
-        <TicketCard session={ended} attempt={attempt} behind={colors.whatIf} />
+        {steps.some(({ kind }) => kind === 'ticket') ? (
+          <TicketCard session={ended} attempt={attempt} behind={colors.whatIf} />
+        ) : (
+          <ReceiptCard session={ended} attempt={attempt} />
+        )}
         <View style={styles.reassurance}>
           <AppText variant="lead" style={styles.words}>{t.notReal}</AppText>
         </View>

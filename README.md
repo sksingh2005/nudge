@@ -52,7 +52,8 @@ The learner picks one language at the start, and each screen uses only that lang
 | Bus booking practice, with help for a wrong date | Built. Checked in Chrome and opened on a phone in Expo Go |
 | Companion voice in Hindi, Marathi and English, with Bulbul | Prepared bus speech in all three languages. Latest Hindi streaming played in iOS Expo Go on a simulator; physical-device review remains open |
 | Asking the companion a question by voice | Built with bounded conversation memory, Sarvam recognition and answers, and streamed speech. Synthetic checks pass in all three languages; real microphone and noise checks remain open |
-| Train, UPI, and food practice | Planned |
+| UPI practice with a shop QR, mobile number, UPI ID, bank account and balance check | Built. Includes wrong names, wrong amounts, a fake refund and a caller asking for a PIN. Checked in Chromium. Phone and language reviews remain open |
+| Food practice | Planned |
 | Practice apps requested by voice | Planned |
 
 The full task list is in the [checklist](docs/CHECKLIST.md).

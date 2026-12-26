@@ -1,4 +1,4 @@
-import { beatsOf, type Beat } from '@/audio/spoken';
+import { beatsFor, type Beat } from '@/audio/spoken';
 import type { Name } from '@/companion/address';
 import type { Caption } from '@/companion/decide';
 import type { Language } from '@/i18n/strings';
@@ -14,5 +14,5 @@ export function captionBeats(
 ): Beat[] {
   const isDate = about && stepFor(about.field, attempt).kind === 'date';
   const weekday = isDate ? addDays(attempt.today, Number(about.chosen)).getDay() : undefined;
-  return beatsOf(clip, fillGoal(line, attempt, language), language, { name, weekday });
+  return beatsFor(clip, line, fillGoal(line, attempt, language), language, { name, weekday });
 }

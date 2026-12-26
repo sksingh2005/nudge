@@ -7,7 +7,20 @@ export type Text = Record<Language, string>;
 export type SpokenLanguage = Language;
 
 /** What the companion says, in beats split by " | ". A recording cannot know today's date, so a line with one needs `spoken`. */
-export type Line = Text & { spoken?: Record<SpokenLanguage, string> };
+export type Line = Text & {
+  spoken?: Record<SpokenLanguage, string>;
+  /** The part of the page that each beat is about, in the same order. '' is none. It gets a ring while the beat is said. */
+  points?: Point[];
+};
+
+export type Point =
+  | ''
+  | PayOption
+  // Payment home.
+  | 'search' | 'tiles' | 'pills' | 'people' | 'you'
+  // The pages after it. "done" is the button or the tick that leads on.
+  | 'camera' | 'slip' | 'entry' | 'code' | 'name' | 'amount' | 'details' | 'keypad' | 'erase' | 'done'
+  | 'note' | 'message' | 'choices' | 'decline' | 'tick' | 'privacy';
 
 /** A date is a number: days from today. */
 export type Value = string | number;
@@ -46,8 +59,37 @@ export type ReviewStep = StepBase & { kind: 'review' };
 export type PayStep = StepBase & { kind: 'pay' };
 export type TicketStep = StepBase & { kind: 'ticket' };
 
-export type ChoiceStep = DateStep | TripStep | SeatStep | ChooseStep | RailStep;
-export type Step = ChoiceStep | ReviewStep | PayStep | TicketStep;
+export type TransferMethod = 'mobile' | 'address' | 'bank';
+export type PayOption = TransferMethod | 'scan' | 'balance' | 'history';
+export type PayHomeStep = StepBase & { kind: 'pay-home'; target: PayOption; tiles: Record<PayOption, Text>; says: Says };
+export type RecipientStep = StepBase & { kind: 'recipient'; field: 'recipient'; method: TransferMethod; other: Text; says: Says };
+export type CallerStep = StepBase & { kind: 'caller'; field: 'caller'; message: Text; accept: Text; decline: Text };
+export type ScanStep = StepBase & { kind: 'scan'; point: Text };
+export type AmountStep = StepBase & { kind: 'amount'; field: string };
+/** Who gets the money and how much, before the PIN. */
+export type ConfirmStep = StepBase & { kind: 'confirm' };
+export type PinStep = StepBase & { kind: 'pin'; balance?: boolean; says: { wrongPin: Line } };
+/** Someone asks the learner for money. Declining it finishes the attempt. */
+export type RequestStep = StepBase & {
+  kind: 'request';
+  field: string;
+  amountInr: number;
+  from: Text;
+  message: Text;
+  accept: Text;
+  decline: Text;
+};
+export type ReceiptStep = StepBase & { kind: 'receipt'; balanceInr?: number };
+
+/** What the companion says about each thing the learner can tap. */
+export type Says = Record<string, Line>;
+
+export type ChoiceStep =
+  | DateStep | TripStep | SeatStep | ChooseStep | RailStep
+  | AmountStep | RequestStep | RecipientStep | CallerStep;
+export type Step =
+  | ChoiceStep | ReviewStep | PayStep | TicketStep
+  | PayHomeStep | ScanStep | ConfirmStep | PinStep | ReceiptStep;
 
 export type Trip = {
   id: string;
@@ -72,6 +114,9 @@ export type Rule = {
   whatIf: Text;
 };
 
+/** Lines for one kind of mistake. Without one, the first line is used. */
+type OwnLine = 'today' | 'later' | 'more' | 'less';
+
 export type LineId =
   | 'first'
   | 'again'
@@ -79,6 +124,9 @@ export type LineId =
   | 'today'
   /** The right weekday in a later week. */
   | 'later'
+  /** An amount that is too large, or too small. */
+  | 'more'
+  | 'less'
   | 'selfCorrected'
   /** On the review screen, before paying. */
   | 'review'
@@ -97,14 +145,18 @@ export type Goal = {
   line: Line;
 };
 
+/** A variation may bring its own goal, steps and rules. Its step ids must differ from the recipe's. */
 export type Variation = {
-  id: string; initial: Record<string, Value | DateRef>; railWaitlist?: { choice: string; position: number };
-};
+  id: string;
+  initial: Record<string, Value | DateRef>;
+  railWaitlist?: { choice: string; position: number };
+} & Partial<Pick<Recipe, 'goal' | 'steps' | 'rules'>>;
 
 export type Recipe = {
   id: string;
   appName: Text;
   picture: Picture;
+  /** From one city to another, or from the learner's account to a shop. */
   route: { from: Text; to: Text; fromCode?: string; destinationField?: string };
   bookingFeeInr?: number;
   goal: Goal;

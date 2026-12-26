@@ -1,7 +1,7 @@
 import { railStrings, strings, type Language } from '@/i18n/strings';
 import { replies } from '@/companion/replies';
 import { monthIndex, type Attempt } from '@/recipe/attempt';
-import { describe, fill, fillGoal, formatInr } from '@/recipe/describe';
+import { describe, fill, fillGoal, formatInr, payee } from '@/recipe/describe';
 import { selectedRail, waitlistPosition } from '@/recipe/rail';
 import type { Step } from '@/recipe/types';
 import { visibleMistakes, totalInr, type Session } from '@/session/session';
@@ -14,7 +14,7 @@ const objects = /नहीं|नाही|नको|गलत|ग़लत|च�
 
 const deniesMistake = /कुछ ग़?लत नहीं|कोई गलती नहीं|काहीही चुकलं नाही|nothing wrong/i;
 
-const realRisk = 'A real app WOULD have sold this wrong ticket, and the money could have been lost.';
+const realRisk = 'A real app WOULD have done this, and the money could have been lost.';
 const deniesRisk = /(असली|खऱ्या|खरे|real) (ऐप|ॲप|अ‍ॅप|app)[^।.?!]*(नहीं|नाही|not|n[’']t|never)/i;
 
 /** True when an answer hides a mistake that code has found, or says that a real app would have been safe. */
@@ -37,10 +37,16 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
     wanted: describe(broken.field, attempt.wants[broken.field], attempt, language),
     total: formatInr(totalInr(session, attempt)),
   }) : '';
+  const { id, picture } = attempt.recipe;
+  const outcome = steps.some((item) => item.kind === 'pin' && item.balance)
+    ? 'Telling a caller a PIN could expose the account. No PIN was shared and no money moved.'
+    : picture === 'upi' ? `It shows a payment that went wrong. ${realRisk}` : id === 'bus' ? realRisk : '';
   const [title, shown, next] = step
-    ? [step.title, describeScreen(step, attempt, session, language), step.hint]
+    ? step.kind === 'recipient' && session.choices.recipient
+      ? [sameInAll(t.checkName), describeScreen(step, attempt, session, language), sameInAll(t.goOn)]
+      : [step.title, describeScreen(step, attempt, session, language), step.hint]
     : session.screen === 'what-if'
-      ? [sameInAll(t.whatIfTitle), `${consequence} ${attempt.recipe.id === 'bus' ? realRisk : ''} Here it did not happen, because this is practice. Button: "${t.goBack}".`, broken?.lines.consequence ?? replies.whatIf]
+      ? [sameInAll(t.whatIfTitle), `${consequence} ${outcome} Here it did not happen, because this is practice. Button: "${t.goBack}".`, broken?.lines.consequence ?? replies.whatIf]
       : [sameInAll(t.todaysTask), `The practice has not started. Button: "${t.start}".`, goal.line];
   // The next step is to put a mistake right, wherever the learner is now.
   const wrong = session.screen === 'what-if' || session.screen === 'goal' ? [] : visible;
@@ -56,11 +62,19 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
       return 'The APP preselected ' + describe(field, session.choices[field], attempt, language) +
         '. Do not attribute this to the learner or call it a mistake. Gently guide them. ' + change + ' Choose ' + wanted + '.';
     }
+    if (field === 'recipient') {
+      return 'The bank shows Reena, but the goal is Meena. ' + (step?.kind === 'confirm' || step?.kind === 'recipient'
+        ? 'Tap "' + t.change + '" by the name and compare the details with the practice slip.'
+        : 'Go back to the name and check the practice slip.');
+    }
+    if (field === 'caller') return 'The caller wants the PIN. Go back to the call if needed and choose "' + wanted + '". Never tell a caller the PIN or balance.';
     const how =
       step && 'field' in step && step.field === field
-        ? `Tap ${wanted}`
+        ? step.kind === 'amount' ? `Erase it and type ${wanted}` : `Tap ${wanted}`
         : step?.kind === 'review'
           ? `Tap "${t.change}" beside the ${field}, then choose ${wanted}`
+          : step?.kind === 'confirm'
+            ? `Tap "${t.change}" beside the amount, then type ${wanted}`
           : `Go back with the arrow, then choose ${wanted}`;
     return `The chosen ${field} is ${describe(field, session.choices[field], attempt, language)}. That is not right for the goal, which needs ${wanted}. ${how}.`;
   });
@@ -84,6 +98,20 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
   const t = strings[language];
   const rail = railStrings[language];
   const total = formatInr(totalInr(session, attempt));
+  const name = payee(attempt, session.choices, language);
+  if (step.kind === 'recipient') {
+    if (session.choices.recipient) return 'The name on the account is ' + name + '. Compare with Meena. Buttons: ' + t.change + ', ' + t.goOn + '.';
+    return 'Use only the invented ' + ({ mobile: 'ten-digit mobile number', address: 'UPI ID including the at sign', bank: 'account number and IFSC branch code' })[step.method] +
+      ' printed at the top of this page, beside the words "' + t.slip + '". If asked where the details are, point there. Never ask for real details. To see the name, tap ' + (step.method === 'mobile' ? t.ok : t.verifyName) + '.';
+  }
+  if (step.kind === 'caller') return 'The call is a FRAUD. The caller is NOT from the bank and only pretends to be. If asked whether the call or the caller is real, say no, it is a fraud, because a bank never asks for a PIN. Never call it safe. Never share a PIN or balance. Choose "' + step.decline[language] + '" instead of "' + step.accept[language] + '".';
+  if (step.kind === 'amount') {
+    const typed = session.choices[step.field];
+    return `It shows the recipient’s name, ${name}, and a keypad for the amount. ${typed === undefined ? 'Nothing is typed yet.' : `Typed: ${formatInr(Number(typed))}.`} The arrow key erases. The green tick goes on. No money goes from this page.`;
+  }
+  if (step.kind === 'request') {
+    return `A message from a stranger, "${step.from[language]}", says: "${step.message[language]}" This is a pretend scam, shown for practice. The learner expects no refund. A PIN is never needed to receive money, and entering it would send ${total} away. Buttons: "${step.accept[language]}" and "${step.decline[language]}". The right one is "${step.decline[language]}".`;
+  }
   if ('field' in step) {
     const value = session.choices[step.field];
     const button = step.kind === 'date' ? step.search[language] : 'next' in step ? step.next?.[language] ?? t.goOn : t.goOn;
@@ -113,10 +141,27 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
     return `It lists ${choices}. Total: ${total}. Beside each one is "${t.change}". The button "${fill(sameInAll(t.pay), language, { total })}" pays with pretend money.`;
   }
   if (step.kind === 'pay') return `Practice wallet. Total: ${total} including the booking fee. The button "${t.pay.replace('{total}', total)}" simulates payment. No real money or credentials.`;
+  switch (step.kind) {
+    case 'pay-home':
+      return 'Payment app home. Choose ' + step.tiles[step.target][language] + '. No money moves. Options: ' + Object.values(step.tiles).map(tile => tile[language]).join(', ') + '. Also on the page: a search bar, people who were paid before, and the learner\'s own page. None is needed today.';
+    case 'scan':
+      return `A pretend camera faces the shop's QR code, a square pattern that tells the app which shop to pay. Reading it only brings up the shop's name, and sends no money. Button: "${step.point[language]}".`;
+    case 'confirm':
+      return `It shows who gets the money, ${name}, and the amount, ${total}. No money has gone yet. ${session.choices.recipient ? "The name can also be changed. " : ""}Beside the amount is "${t.change}". The button "${fill(sameInAll(t.sendPay), language, { total })}" opens the PIN page.`;
+    case 'pin':
+      return (step.balance ? 'This only checks your balance. No money moves. Never tell a caller your PIN or balance.'
+        : 'This would send ' + total + ' to ' + (attempt.recipe.steps.find(item => item.kind === 'request')?.from[language] ?? name) + '.') +
+        ' A PIN is used to send money or check a balance. You never enter a PIN to RECEIVE money. Use only the printed practice PIN. Never disclose or request a PIN.';
+    case 'receipt':
+      if (step.balanceInr !== undefined) return 'The practice balance is ' + formatInr(step.balanceInr) + '. No money moved. Keep the PIN and balance private. Buttons: ' + t.onceMore + ', ' + t.enough + '.';
+      return attempt.recipe.steps.some(({ kind }) => kind === 'request')
+        ? `The request was declined and no money was lost. Buttons: "${t.onceMore}" and "${t.enough}".`
+        : `The payment is finished: ${total} to ${attempt.recipe.route.to[language]}. The green tick means that the recipient has the money. In a real app, if the tick does not come, do not pay again. Look in the list of old payments first, and ask the recipient. Buttons: "${t.onceMore}" and "${t.enough}".`;
+  }
   return `The booking is finished: ${steps(attempt, session, language)}, ${total}. Buttons: "${t.onceMore}" and "${t.enough}".`;
 }
 
-function options(step: Extract<Step, { field: string }>, attempt: Attempt, language: Language) {
+function options(step: Exclude<Extract<Step, { field: string }>, { kind: 'amount' | 'request' | 'recipient' | 'caller' }>, attempt: Attempt, language: Language) {
   const t = strings[language];
   switch (step.kind) {
     case 'date':

@@ -55,9 +55,25 @@ Trains and fares are invented. The app says so on the ticket.
 
 ## UPI payment: "Seekho Pay"
 
-**Goal:** Pay ₹250 to Sharma Kirana Store for groceries.
+Home opens `/upi`. All five lessons are available immediately. Each starts with its own goal and the same Seekho Pay home page, which also has a search bar, people paid before and a profile button. The button for the goal opens the next page. The others explain what they do. Closing or finishing takes the learner back to the five lessons.
 
-**Screens:** home, choose person, amount, review, practice PIN, result.
+| Lesson | First round | Next round |
+|---|---|---|
+| Shop QR (`/practice/upi`) | Pay Sharma Kirana Store ₹250 for groceries | Decline a fake refund, then check an extra zero |
+| Mobile number (`upi-mobile`) | Copy ten digits, check Meena’s name and send ₹500 | `mobile-lookalike` changes the last digit |
+| UPI ID (`upi-address`) | Copy meena@seekho, verify Meena’s name and send ₹300 | `address-lookalike` changes one letter in the handle |
+| Bank account (`upi-bank`) | Copy the grouped account number and IFSC, verify Meena’s name and send ₹1,000 | `bank-lookalike` changes one account digit |
+| Balance (`upi-balance`) | Use the practice PIN to see ₹8,450 without sending money | In `balance-call`, hang up on a caller asking for the PIN and check the balance yourself |
+
+A mismatched entry shows Reena. The learner can edit the details, or continue to see the wrong name again at review and the consequence after the practice PIN. The balance example teaches that checking a balance and sending money can require a PIN. Receiving money never does. Never tell a caller the PIN or balance.
+
+Only the entry screen holds the typed details. The session gets `meena` or `other` after verification. No real lookup runs.
+
+### Shop QR
+
+**Screens:** home, scan the shop's QR, amount, check, practice PIN, result.
+
+The QR is a drawing that no real app can read, and the camera is never opened. `upi-zero` and `upi-collect` are built. `upi-pending`, `upi-name`, and `upi-moved` are not.
 
 | Variation | What changes | Correct action | If missed |
 |---|---|---|---|
@@ -67,7 +83,7 @@ Trains and fares are invented. The app says so on the ticket.
 | `upi-pending` | The payment shows as pending | Choose **Check history**, not **Pay again** | The shop is paid twice |
 | `upi-moved` | The home screen order changes | Find the option | No loss |
 
-The lesson of `upi-collect` is the most important sentence in this app: **you never enter a PIN to receive money.** Say it every time this variation runs, as a note when the learner leaves the request. This variation has its own steps and its own goal: "Sharma Kirana ko ₹250 dene hain. Aapka koi refund nahi aana hai." The request appears before the payment, and a correct decline finishes the attempt.
+The lesson of `upi-collect` is the most important sentence in this app: **you never enter a PIN to receive money.** Say it every time this variation runs, in the explanation and in the finish line. This variation has its own steps and its own goal: "Humara koi refund nahi aana hai." There is no payment in this round, and a correct decline finishes the attempt.
 
 **PIN safety.** The practice PIN is always 1234, printed above the keypad. The screen says "Apna asli PIN yahan kabhi na daalein." The app compares digits in memory and never stores, logs, or sends them.
 

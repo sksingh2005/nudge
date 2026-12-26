@@ -16,7 +16,7 @@ Use a light inset for information the learner needs to refer to while making a c
 | A review or receipt | [Booking review](../src/screens/practice/steps/review.tsx) and [practice ticket](../src/screens/practice/ticket-card.tsx) |
 | A button or text treatment | [Shared button](../src/components/button.tsx) and [app text](../src/components/app-text.tsx) |
 
-Keep UPI and food in the same visual system as bus and train. Use payment controls, menus, carts, and receipts that look familiar to the learner. The practice, companion, and consequence areas keep their own colour roles across all tasks.
+Keep food in the same visual system as bus and train. UPI is the one exception: inside Seekho Pay the screens look like a real payment app, with blue buttons, a grey page, white cards and one still banner. See [Seekho Pay home](#seekho-pay-home). Use payment controls, menus, carts, and receipts that look familiar to the learner. The practice, companion, and consequence areas keep their own colour roles across all tasks.
 
 ## Main idea: two layers
 
@@ -53,6 +53,9 @@ The learner must always know which part is the practice app and which part is th
 | `line` | `#75877F` | Control outlines and ruled lists |
 | `action` | `#0B6655` | Primary buttons and filled selections with white text. Also used for links, icons, and the masthead rule |
 | `actionSoft` | `#D5E6E0` | Selected row fill, quiet dividers, and light parts of pictograms |
+| `pay` | `#0F56B3` | Buttons, tiles and links inside Seekho Pay, with white text. The tick stays `action`, because the companion calls it green |
+| `pay-soft`, `pay-hill` | `#DCE9FA`, `#A9C9EE` | Seekho Pay's banner and its picture |
+| `faces` | Brown, purple, teal, rose | Circles behind the first letter of a person's name, with white text |
 | `companion` | `#FFC53D` | Microphone and highlight ring, with `ink` text |
 | `companionSoft` | `#FFF0C7` | Companion strip, with `ink` text |
 | `whatIf` | `#45489B` | "What would have happened" background, with white text |
@@ -84,7 +87,7 @@ Use sentence case. Do not use all capitals. Use tabular figures for prices.
 - Design learner screens at 360 × 740 first. Sizes are density-independent pixels and match CSS pixels on the web. On a wide screen, Home puts its heading and its tasks side by side, up to 1040 px. Secondary and practice screens keep one centred column up to 430 px. The web introduction has its own wider story layout.
 - Use a 4 px spacing scale: 4, 8, 12, 16, 24, 32.
 - Screen edges have 16 px of padding.
-- Corners are 12 px for cards, 10 px for controls, and full for the microphone only. A sheet on Android has 28 px top corners. iOS picks its own.
+- Corners are 12 px for cards, 18 px for the tiles in Seekho Pay, 10 px for controls, and full for the microphone only. A sheet on Android has 28 px top corners. iOS picks its own.
 - Standard buttons are at least 52 px high. Leave 8 px between standalone controls. Contiguous Service Desk rows are at least 72 px high, separated by a thin rule. Use 32 px task pictograms, 24 px standard action icons, and a 64 px Home microphone. Practice uses a labelled mute button.
 - Never cover the highlighted control with the companion strip. Scroll the control into view first.
 - Do not require a swipe, long press, or double tap.
@@ -134,7 +137,11 @@ The practice bar repeats the goal on every later screen, so the learner can refe
 
 Put the fixed route in a light inset with a circle, line, and square. Show the chosen date in full under the route. The calendar button shows the month and year beside a horizontal row of outlined day buttons. Label today and the first day of a new month. Put the full-width search button below the date controls. A right date gets a spoken next action.
 
-Use ruled rows for results and review. Keep the fare close to the action and mark a selected result with a check or another visible indicator. On review, place each **Change** action beside the value it edits. Keep the companion compact in quiet states, and keep replay on its own row whenever it is available. During pretend payment the strip says "Aaram se, koi jaldi nahi" and shows no microphone.
+Use ruled rows for results and review. Keep the fare close to the action and mark a selected result with a check or another visible indicator. On review, place each **Change** action beside the value it edits. Keep the companion compact in quiet states, and keep replay on its own row whenever it is available, except in Seekho Pay, where it is a picture beside the other controls so that the keypad fits. During pretend payment the strip says "Aaram se, koi jaldi nahi" and shows no microphone.
+
+### Seekho Pay home
+
+Laid out like the home page of a real payment app: search bar, banner, four square buttons, balance and past payments, people, and a bottom bar with **Scan QR**. It has no brand's name, logo or pictures. The banner stands still, holds no offer, and is left out on phones shorter than 700 px. Every button that is not needed explains itself. The `/upi` page has the same look, and each button there opens a lesson. Its companion strip says what the page is for, and has **Phir se suniye** and a way to ask for something else.
 
 ### Journey date sheet
 
@@ -168,6 +175,7 @@ The companion has no face. A cartoon child would feel childish, and a realistic 
 - Android slides a new screen in from the right and slides it back out, in about 200 ms. iOS uses its own push and swipe back. Sheets use each platform's own movement.
 - The strip opens in 180 ms. Each short explanation is spoken continuously. Its complete caption stays in the existing bounded scroll area; do not animate guessed word timings or move controls during playback.
 - The highlight ring pulses twice, then stays still.
+- While the companion describes a part of a page, a marigold ring closes in on that part, in its shape, and glows twice. It moves with each beat and stays on the last one. It scrolls the page only when the part is out of view. With reduced motion it fades in and does not glow.
 - The web slides practice screens too, in 260 ms, through `slide.web.ts`. Older browsers swap them at once.
 - **Wapas chalein** plays one 500 ms backward slide on the web, and the platform's own on a phone. Apart from changing screens and the practice app movements below, it is the only large movement in the app. Nothing bounces.
 - With reduced motion turned on, replace every movement with a fade. Screen changes follow the phone's setting, even if it changes while the app is open. On Android, that setting makes a sheet appear at once.

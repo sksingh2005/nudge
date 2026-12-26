@@ -79,6 +79,7 @@ export default function RootLayout() {
         <Stack.Screen name="home" options={{ title: 'Nudge', headerShown: false }} />
         {/* A practice app brings its own bar, so that it never looks like the rest of Nudge. */}
         <Stack.Screen name="practice/[recipeId]" options={{ headerShown: false }} />
+        <Stack.Screen name="upi" options={{ headerShown: !isWeb }} />
         {/* The web shows the Bus or Train choice as a full page. */}
         {!isWeb && (
           <Stack.Screen

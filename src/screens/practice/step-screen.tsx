@@ -1,18 +1,11 @@
 import Head from 'expo-router/head';
 import { SymbolView } from 'expo-symbols';
-import {
-  createContext,
-  use,
-  useEffect,
-  useRef,
-  type ComponentRef,
-  type PropsWithChildren,
-  type ReactNode,
-} from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
+import type { PropsWithChildren, ReactNode } from 'react';
+import { ScrollView, StyleSheet, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { AppText } from '@/components/app-text';
+import { PointContext, RevealContext, useReveal } from '@/components/highlight';
 import { Press } from '@/components/press';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { useStrings } from '@/i18n/language';
@@ -20,9 +13,7 @@ import { motion } from '@/motion';
 import { useArrive, usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { colors, layout, radius, spacing } from '@/theme';
 
-type ViewRef = ComponentRef<typeof View>;
-
-const RevealContext = createContext<(target: ViewRef | null) => void>(() => {});
+export { Highlight } from '@/components/highlight';
 
 /** One screen of a practice app: its own title bar, content that scrolls, and a bar with its button. */
 export function StepScreen({
@@ -30,7 +21,9 @@ export function StepScreen({
   title,
   subtitle,
   canGoBack = true,
+  header,
   footer,
+  tabs,
   footerShown = true,
   whatIf = false,
   children,
@@ -39,6 +32,10 @@ export function StepScreen({
   title: string;
   subtitle?: string;
   canGoBack?: boolean;
+  /** Takes the place of the title bar, such as the search bar of a payment app. */
+  header?: ReactNode;
+  /** The bar at the bottom of an app's home page. */
+  tabs?: ReactNode;
   footer?: ReactNode;
   /** The bar rises when this turns true. Its space is kept, so nothing under a finger moves. */
   footerShown?: boolean;
@@ -47,22 +44,14 @@ export function StepScreen({
 }>) {
   useArrive(id);
   const t = useStrings();
-  const { activity, wake } = usePractice();
+  const { attempt, activity, wake, session, line } = usePractice();
   const { back } = usePracticeNav();
   const { height, fontScale } = useWindowDimensions();
   const largeText = fontScale >= 1.5;
   const reducedMotion = useReducedMotion();
-  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
-  const content = useRef<ViewRef>(null);
-  const viewHeight = useRef(0);
-
-  function reveal(target: ViewRef | null) {
-    if (!target || !content.current) return;
-    target.measureLayout(content.current, (_x, y, _width, height) => {
-      const centred = y - (viewHeight.current - height) / 2;
-      scroll.current?.scrollTo({ y: Math.max(0, centred), animated: !reducedMotion });
-    });
-  }
+  const { scroll, content, onLayout, onScroll, reveal } = useReveal();
+  // Only the page in view is being talked about, and one below it may have the same parts.
+  const point = session.screen === id ? line?.point : undefined;
 
   const titleText = (
     <>
@@ -79,10 +68,12 @@ export function StepScreen({
   const titlePadding = [styles.titlePadding, !canGoBack && styles.titlesAlone];
 
   return (
-    <View onPointerDown={wake} onTouchStart={wake} style={[styles.screen, whatIf && styles.whatIf]}>
+    <PointContext value={point}>
+    <View onPointerDown={wake} onTouchStart={wake} style={[styles.screen, attempt.recipe.picture === 'upi' && styles.upi, whatIf && styles.whatIf]}>
       <Head>
         <title>{`${title} - Nudge`}</title>
       </Head>
+      {header ? <View style={styles.ownHeader}>{header}</View> : (
       <View style={[styles.header, whatIf && styles.whatIfRule]}>
         {canGoBack && (
           <Press label={t.back} onPress={back} style={styles.back}>
@@ -104,22 +95,25 @@ export function StepScreen({
           <View style={[styles.titles, titlePadding]}>{titleText}</View>
         )}
       </View>
+      )}
 
       <ScrollView
         ref={scroll}
-        onScroll={activity}
         keyboardShouldPersistTaps="handled"
+        onScroll={(event) => {
+          activity();
+          onScroll(event);
+        }}
         scrollEventThrottle={200}
         style={styles.scroll}
         contentContainerStyle={styles.content}
-        onLayout={({ nativeEvent }) => {
-          viewHeight.current = nativeEvent.layout.height;
-        }}>
+        onLayout={onLayout}>
         <View ref={content} collapsable={false} style={styles.inner}>
           <RevealContext value={reveal}>{children}</RevealContext>
         </View>
       </ScrollView>
 
+      {tabs && <View style={styles.tabs}>{tabs}</View>}
       {footer && (
         <View style={styles.footerSpace}>
           <Animated.View
@@ -150,53 +144,14 @@ export function StepScreen({
         </View>
       )}
     </View>
-  );
-}
-
-/** Rings the one control that the companion points to, and scrolls it into view. */
-export function Highlight({
-  on,
-  style,
-  children,
-}: PropsWithChildren<{ on: boolean; style?: StyleProp<ViewStyle> }>) {
-  const reveal = use(RevealContext);
-  const reducedMotion = useReducedMotion();
-  const target = useRef<ViewRef>(null);
-
-  useEffect(() => {
-    if (!on) return;
-    // By then the companion's words have taken their space.
-    const timer = setTimeout(() => reveal(target.current), motion.strip);
-    return () => clearTimeout(timer);
-    // reveal is new on every render, and scrolling again would fight the learner's finger.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [on]);
-
-  return (
-    <View ref={target} collapsable={false} style={style}>
-      {children}
-      {on && (
-        <Animated.View
-          style={[
-            styles.ring,
-            {
-              animationName: reducedMotion
-                ? { from: { opacity: 0 } }
-                : { '50%': { transform: [{ scale: 1.12 }] } },
-              animationDuration: motion.ring,
-              animationIterationCount: reducedMotion ? 1 : 2,
-              animationTimingFunction: 'ease-in-out',
-            },
-          ]}>
-          <View style={styles.ringInner} />
-        </Animated.View>
-      )}
-    </View>
+    </PointContext>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.card },
+  /** Seekho Pay has white cards on grey, as payment apps do. */
+  upi: { backgroundColor: colors.page },
   whatIf: { backgroundColor: colors.whatIf },
   onWhatIf: { color: colors.onWhatIf },
   header: {
@@ -208,6 +163,8 @@ const styles = StyleSheet.create({
     borderColor: colors.actionSoft,
   },
   whatIfRule: { borderColor: colors.whatIfSoft },
+  ownHeader: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xs },
+  tabs: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
   back: {
     width: layout.touch,
     height: layout.touch,
@@ -230,18 +187,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
   },
   unreachable: { visibility: 'hidden' } as ViewStyle,
-  ring: {
-    position: 'absolute',
-    inset: -3,
-    borderWidth: 2,
-    borderColor: colors.ink,
-    borderRadius: radius.card + 3,
-    pointerEvents: 'none',
-  },
-  ringInner: {
-    flex: 1,
-    borderWidth: 4,
-    borderColor: colors.companion,
-    borderRadius: radius.card + 1,
-  },
 });

@@ -17,10 +17,19 @@ export const questionRecording: RecordingOptions = {
   numberOfChannels: 1,
   bitRate: 32_000,
   isMeteringEnabled: true,
-  android: { outputFormat: 'mpeg4', audioEncoder: 'aac' },
+  // Made for calls: it removes the phone's own speaker, so that the learner can talk over the companion.
+  android: { audioSource: 'voice_communication', outputFormat: 'mpeg4', audioEncoder: 'aac' },
   ios: { outputFormat: IOSOutputFormat.MPEG4AAC, audioQuality: AudioQuality.HIGH },
   web: { mimeType: 'audio/webm', bitsPerSecond: 32_000 },
 };
+
+/**
+ * Whether the microphone can be open while the companion speaks. On an iPhone
+ * that makes the companion quiet, and nothing removes its voice from the recording.
+ */
+export const canTalkOver = () =>
+  process.env.EXPO_OS === 'android' ||
+  (process.env.EXPO_OS === 'web' && !/iPhone|iPad/.test(navigator.userAgent) && !(/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1));
 
 /** An iPhone plays sound quietly through the earpiece while recording is allowed, so it is on only then. */
 const allowRecording = (allowsRecording: boolean) =>

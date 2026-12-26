@@ -37,7 +37,11 @@ The date step also has two return invitations and two confirmations. Alternate t
 
 ### Beats
 
-The aim is to teach, not to get the booking finished. A line is spoken in beats, split by ` | ` in the recipe. The separators divide thoughts for editing only. Synthesize the whole short explanation in one request and display its full caption in the bounded scroll area. Do not stitch separate voices or invent caption timestamps. A short 90 ms breath follows the complete explanation; a new screen settles for 180 ms before its line starts. Punctuation already supplies the sentence pauses. A tap stops the line at once, and the companion moves on to what was tapped. After the last beat it listens. If speech fails, leave the caption up long enough to read, including the final beat.
+The aim is to teach, not to get the booking finished. A line is spoken in beats, split by ` | ` in the recipe. The separators divide thoughts for editing only. Synthesize the whole short explanation in one request and display its full caption in the bounded scroll area. Do not stitch separate voices or invent caption timestamps. A short 150 ms breath follows the complete explanation; a new screen settles for 180 ms before its line starts. Punctuation already supplies the sentence pauses. A tap stops the line at once, and the companion moves on to what was tapped. After the last beat it listens. If speech fails, leave the caption up long enough to read, including the final beat.
+
+A line may also name the part of the page that each beat is about, in `points`. That part gets a ring while its beat is said, so the learner sees what is meant. Such a line is the one exception to the rule above: each beat is its own recording and caption, because one continuous recording cannot tell the app when to move the ring. A part is named only when the words are about it. The UPI pages use this. The bus and train pages do not.
+
+The UPI page speaks before any lesson is chosen. It gives its full welcome once each time the app is opened, and one short line after that. The tour of the payment home is also given once, in the first lesson, and later lessons go straight to the task.
 
 A wrong date is named by its weekday, because "yeh Ravivaar hai" teaches more than "yeh doosri tareekh hai". Today and a later Saturday have their own words. The explanation also says why it matters: a ticket works only on its own day.
 
@@ -116,7 +120,7 @@ For repeated wrong dates, alternate two recorded explanations. Both work offline
 | A different task | "Gas book karna seekhna hai" | Offers to open or build that practice app |
 | Stop | "Bas, aaj ke liye itna" | Ends warmly, with no pressure to continue |
 | Real fraud | "Kisi ne sach mein paise nikaal liye" | Gives the help described below |
-| Not clear | "Haan woh toh" | Keeps listening without interrupting |
+| Not clear | "Haan woh toh" | Asks once to hear it again. If the next one is unclear too, it listens quietly |
 
 Ask before leaving the current practice. Do not switch apps on a guess.
 
@@ -127,16 +131,17 @@ Ask before leaving the current practice. Do not switch apps on a guess.
 - It returns to practice after an unrelated question.
 - If the learner says that they lost real money to fraud, it stops practice and tells them to call 1930, India's cybercrime helpline, and their bank. This line is prewritten. Both a keyword check in code and Prism can trigger it.
 - Start begins hands-free practice. After speaking, listen again. An action interrupts the current turn and brings the companion along to the new screen. Mute or a spoken stop keeps listening off until the learner chooses to unmute.
-- Leave silence and unclear speech unanswered. Rest after about a minute of quiet. A tap or another companion line wakes listening. Never listen during playback, a request, pretend payment or in the background.
+- The learner can talk over the companion. It stops at once and listens. **Let me speak** does the same with a tap, for noisy rooms and for iPhones. If it was only noise, the companion goes on from the same sentence.
+- Never meet a question with silence. Leave only silence itself unanswered. Rest after about a minute of quiet. A tap or another companion line wakes listening. Never listen during a request, pretend payment or in the background.
 - Keep the last six answered exchanges only in memory during the current attempt, including across taps and screens. Clear them on a new attempt, language/name change or spoken stop. Send them as separate user and assistant messages to resolve follow-ups; current screen facts always override earlier advice. Acknowledge worries in everyday words. Replay the last spoken line rather than falling back to the screen's opening tour.
 
 ### Speech delivery
 
 Hindi, Marathi and English have prepared Bulbul recordings. Live replies use the same speaker and exact audio profile as prepared speech in that language: 24 kHz MP3, pace 1.0, pitch 0, loudness 1 and preprocessing enabled. Do not change pace based on punctuation. Temperature is omitted because the official docs disagree about whether v4 Flash uses it. New clients play a signed GET request to `/api/speak`; the server streams Bulbul MP3 at 24 kHz. The signing text travels in a header, never the URL. The Sarvam key stays on the server. Native playback and browsers with MP3 MediaSource support can begin before synthesis completes. Browsers without that capability download the clip first. The existing POST response remains for older clients.
 
-This is streaming speech output, not simultaneous listening and speaking. Spoken interruption and realtime transcription still require a separate, proven microphone/echo prototype. Silence detection stays at 1.3 seconds until tested with real hesitant speech.
+The learner can already talk over the companion on Android and most browsers. This is not realtime transcription, which still requires a separate, proven prototype. An iPhone has only the button. Silence detection stays at 1.3 seconds until tested with real hesitant speech.
 
-Keep Say again visible whenever a replayable line exists, including while speaking, preparing, thinking or listening. Replay has its own row above the interruption/listening and microphone controls. Goal and pretend-payment screens retain their existing quiet controls.
+Keep Say again visible whenever a replayable line exists, including while speaking, preparing, thinking or listening. Replay has its own row above the interruption/listening and microphone controls. Goal and pretend-payment screens retain their existing quiet controls. On the UPI pages the strip shares its space with a keypad, so replay is a picture button in the same row.
 
 ## Memory
 

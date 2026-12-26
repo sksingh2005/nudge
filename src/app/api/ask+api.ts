@@ -1,5 +1,6 @@
 import type { AskResult } from '@/companion/ask';
 import { brief, isFalseComfort } from '@/companion/brief';
+import { withoutEcho } from '@/companion/echo';
 import { isTooOften, sign } from '@/server/guard';
 import { readContext } from '@/server/read-context';
 import { answer, hear, understand } from '@/server/sarvam';
@@ -8,7 +9,7 @@ const LARGEST = 1_000_000;
 
 /** A spoken question about the screen in, an answer in text out. Nothing is stored or logged. */
 export async function POST(request: Request) {
-  if (Number(request.headers.get('content-length')) > LARGEST + 14_000) return refuse(413);
+  if (Number(request.headers.get('content-length')) > LARGEST + 22_000) return refuse(413);
   // React Native's own FormData type has no get().
   const form = (await request.formData().catch(() => null)) as { get(name: string): unknown } | null;
   const audio = form?.get('audio');
@@ -25,16 +26,17 @@ export async function POST(request: Request) {
 
 async function reply(
   audio: Blob,
-  { attempt, session, language, history, name, lastSaid }: NonNullable<ReturnType<typeof readContext>>,
+  { attempt, session, language, history, name, lastSaid, spoken }: NonNullable<ReturnType<typeof readContext>>,
   signal: AbortSignal,
 ): Promise<AskResult> {
-  const heard = await hear(audio, language, signal);
+  const heard = withoutEcho(await hear(audio, language, signal), spoken);
   if (!heard) return { kind: 'reply', reply: 'notHeard' };
 
   // Both at once, because most of what learners say is a question.
+  const scamLesson = attempt.recipe.steps.some(({ kind }) => kind === 'request' || kind === 'caller');
   const facts = brief(attempt, session, language);
   const [meaning, text] = await Promise.all([
-    understand(heard, history.length > 0, signal),
+    understand(heard, history.length > 0, signal, scamLesson),
     answer(heard, facts, language, history, name, signal, { lastSaid }).catch(report),
   ]);
   if (meaning === 'repeat') return { kind: 'repeat', heard };

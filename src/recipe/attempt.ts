@@ -1,8 +1,12 @@
+import { railChoice } from '@/recipe/rail';
 import type { ChoiceStep, DateRef, Recipe, SeatPlace, Step, Value, Variation } from '@/recipe/types';
 
 /** A recipe with one variation applied and every date worked out for today. */
 export type Attempt = {
+  /** With the variation's own goal, steps and rules in place. */
   recipe: Recipe;
+  /** As it was written, for building the next attempt. */
+  base: Recipe;
   variationId: string;
   today: Date;
   wants: Record<string, Value>;
@@ -13,15 +17,25 @@ export type Attempt = {
 export function buildAttempt(recipe: Recipe, variationId: string, today: Date): Attempt {
   const variation = recipe.variations.find(({ id }) => id === variationId);
   if (!variation) throw new Error(`${recipe.id} has no variation "${variationId}"`);
+  const applied = { ...recipe, ...parts(variation) };
   return {
-    recipe,
+    recipe: applied,
+    base: recipe,
     variationId,
     today,
-    wants: resolveAll(recipe.goal.wants, today),
+    wants: resolveAll(applied.goal.wants, today),
     initial: resolveAll(variation.initial, today),
     railWaitlist: variation.railWaitlist,
   };
 }
+
+const parts = ({ id: _id, initial: _initial, ...own }: Variation) => own;
+
+/** The recipe in every form that a learner can meet. */
+export const formsOf = (recipe: Recipe): Recipe[] => [
+  recipe,
+  ...recipe.variations.filter(({ steps }) => steps).map((variation) => ({ ...recipe, ...parts(variation) })),
+];
 
 /** Takes the variations in order, then starts again. */
 export function nextVariation({ recipe, variationId }: Attempt) {
@@ -61,4 +75,28 @@ function daysUntil({ weekday, plusDays = 0 }: DateRef, today: Date) {
 export function monthIndex(today: Date, offset: number) {
   const date = addDays(today, offset);
   return 12 * (date.getFullYear() - today.getFullYear()) + date.getMonth() - today.getMonth();
+}
+
+/** The same choice allowlist protects local events and server context. */
+export function isPossible(step: ChoiceStep, value: unknown): value is Value {
+  const isWhole = typeof value === 'number' && Number.isInteger(value);
+  switch (step.kind) {
+    case 'date':
+      return isWhole && value >= 0 && value < step.days;
+    case 'trip':
+      return step.trips.some(({ id }) => id === value);
+    case 'choose':
+      return step.options.some(({ id }) => id === value);
+    case 'rail':
+      return typeof value === 'string' && railChoice(step, value) !== undefined;
+    case 'seat':
+      return isWhole && value >= 1 && value <= step.rows * 4;
+    case 'amount':
+      return isWhole && value >= 1 && value <= 99_999;
+    case 'recipient':
+      return value === 'meena' || value === 'other';
+    case 'caller':
+    case 'request':
+      return value === 'accept' || value === 'decline';
+  }
 }

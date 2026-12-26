@@ -14,8 +14,14 @@ export const motion = {
   thinkingDelay: 400,
 } as const;
 
+/** A breath between two beats, and a moment for a tap to land or a screen to settle before the first. */
+export const breath = 150;
+export const settle = 180;
+/** How long a beat stays up when there is no sound to follow. */
+export const readingTime = (text: string) => Math.max(2_200, text.length * 60);
+
 /** Waits that a real app would have. Nothing is really being fetched. */
-export const actedWait = { list: 650, payment: 1300 } as const;
+export const actedWait = { list: 650, scan: 1200, payment: 1300 } as const;
 
 /** How long the companion lets the learner notice a wrong choice. */
 export const noticeDelay = 1000;

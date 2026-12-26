@@ -1,3 +1,4 @@
+import { RecipientScreen } from '@/screens/practice/steps/recipient';
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 
@@ -7,6 +8,13 @@ import { ChooseScreen } from '@/screens/practice/steps/choose';
 import { DateScreen } from '@/screens/practice/steps/date';
 import { PayScreen } from '@/screens/practice/steps/pay';
 import { RailScreen } from '@/screens/practice/steps/rail';
+import { AmountScreen } from '@/screens/practice/steps/amount';
+import { ConfirmScreen } from '@/screens/practice/steps/confirm';
+import { PayHomeScreen } from '@/screens/practice/steps/pay-home';
+import { PinScreen } from '@/screens/practice/steps/pin';
+import { ReceiptScreen } from '@/screens/practice/steps/receipt';
+import { RequestScreen } from '@/screens/practice/steps/request';
+import { ScanScreen } from '@/screens/practice/steps/scan';
 import { ReviewScreen } from '@/screens/practice/steps/review';
 import { SeatScreen } from '@/screens/practice/steps/seat';
 import { TicketScreen } from '@/screens/practice/steps/ticket';
@@ -48,5 +56,22 @@ function StepView({ step }: { step: Step }) {
       return <PayScreen step={step} />;
     case 'ticket':
       return <TicketScreen step={step} />;
+    case 'pay-home':
+      return <PayHomeScreen step={step} />;
+    case 'scan':
+      return <ScanScreen step={step} />;
+    case 'amount':
+      return <AmountScreen step={step} />;
+    case 'confirm':
+      return <ConfirmScreen step={step} />;
+    case 'pin':
+      return <PinScreen step={step} />;
+    case 'recipient':
+      return <RecipientScreen step={step} />;
+    case 'caller':
+    case 'request':
+      return <RequestScreen step={step} />;
+    case 'receipt':
+      return <ReceiptScreen step={step} />;
   }
 }

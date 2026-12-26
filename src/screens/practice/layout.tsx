@@ -3,6 +3,8 @@ import { Stack } from 'expo-router/stack';
 import { useSyncExternalStore } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { AccentContext } from '@/components/accent';
+import { useKeyboardOpen } from '@/hooks/use-keyboard-open';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { findRecipe } from '@/recipe';
 import { NotReady } from '@/screens/not-ready';
@@ -23,12 +25,14 @@ export function PracticeLayout() {
   // The server may be on another day than the learner, so the web waits for the device's date.
   const onDevice = useSyncExternalStore(noChanges, () => true, () => false);
   const recipe = findRecipe(recipeId);
+  const typing = useKeyboardOpen();
 
   if (!recipe) return <NotReady />;
   if (!onDevice) return <View style={styles.page} />;
 
   return (
     <PracticeProvider recipe={recipe}>
+      <AccentContext value={recipe.picture === 'upi' ? colors.pay : colors.action}>
       <View style={styles.page}>
         <PracticeBar />
         <View id="practice-screens" style={styles.screens}>
@@ -40,8 +44,10 @@ export function PracticeLayout() {
             }}
           />
         </View>
-        <PracticeStrip />
+        {/* While she types, the slip needs the room more than the strip does. */}
+        {!typing && <PracticeStrip />}
       </View>
+      </AccentContext>
     </PracticeProvider>
   );
 }

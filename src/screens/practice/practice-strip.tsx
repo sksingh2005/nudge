@@ -21,6 +21,8 @@ export function PracticeStrip() {
   const reducedMotion = useReducedMotion();
   const t = useStrings();
   const { attempt, session, paying, phase, mode, line, longest, sayAgain, toggle, interrupt, finish, activity } = usePractice();
+  // A payment page has a keypad, so the strip under it stays low.
+  const oneRow = attempt.recipe.picture === 'upi';
   const listening = phase === 'listening';
   const canInterrupt = phase === 'speaking' || phase === 'preparing' || phase === 'thinking';
   const step = attempt.recipe.steps.find(({ id }) => id === session.screen);
@@ -46,8 +48,9 @@ export function PracticeStrip() {
   const text = words();
   const controls = !paying && session.screen !== 'goal' && (
     <>
-      {sayAgain && <SayAgain onPress={sayAgain} />}
+      {sayAgain && !oneRow && <SayAgain onPress={sayAgain} />}
       <View style={[styles.row, styles.controls]}>
+        {sayAgain && oneRow && <SayAgain small onPress={sayAgain} />}
         {canInterrupt ? (
           <Press testID="companion-interrupt" label={t.speakNow} onPress={interrupt} style={[styles.control, styles.interrupt]}>
             <AppText variant="control" maxFontSizeMultiplier={layout.pinnedTextScale}>{t.speakNow}</AppText>

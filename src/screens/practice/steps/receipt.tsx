@@ -1,0 +1,84 @@
+import { Redirect, useFocusEffect, useRouter } from 'expo-router';
+import { Stack } from 'expo-router/stack';
+import { SymbolView } from 'expo-symbols';
+import { useCallback, useState } from 'react';
+import { BackHandler, StyleSheet, useWindowDimensions, View } from 'react-native';
+import Animated from 'react-native-reanimated';
+
+import { Button } from '@/components/button';
+import { Pointed } from '@/components/highlight';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { useStrings } from '@/i18n/language';
+import { motion } from '@/motion';
+import type { ReceiptStep } from '@/recipe/types';
+import { usePractice, usePracticeNav } from '@/screens/practice/provider';
+import { ReceiptCard } from '@/screens/practice/receipt-card';
+import { StepScreen } from '@/screens/practice/step-screen';
+import { findMistakes } from '@/session/session';
+import { colors, layout, radius, spacing } from '@/theme';
+
+/** The end of a right payment, or of a request that was declined. */
+export function ReceiptScreen({ step }: { step: ReceiptStep }) {
+  const t = useStrings();
+  const short = useWindowDimensions().height < 700;
+  const router = useRouter();
+  const reducedMotion = useReducedMotion();
+  const { onceMore } = usePracticeNav();
+  const { attempt, session, language } = usePractice();
+  // Starting over must not empty the receipt as it slides away.
+  const [ended] = useState({ session, attempt });
+
+  // The payment is over, so Android's back button leaves instead of returning to the PIN.
+  useFocusEffect(
+    useCallback(() => {
+      const back = BackHandler.addEventListener('hardwareBackPress', () => {
+        router.dismissTo('/upi');
+        return true;
+      });
+      return () => back.remove();
+    }, [router]),
+  );
+
+  if (findMistakes(ended.session, ended.attempt).length > 0) {
+    return <Redirect href={`/practice/${attempt.recipe.id}/what-if`} />;
+  }
+
+  return (
+    <StepScreen
+      id={step.id}
+      title={step.title[language]}
+      canGoBack={false}
+      footer={
+        <View style={styles.footer}>
+          <Button label={t.onceMore} onPress={onceMore} />
+          <Button secondary label={t.enough} onPress={() => router.dismissTo('/upi')} />
+        </View>
+      }>
+      <Stack.Screen options={{ gestureEnabled: false }} />
+      {step.balanceInr === undefined && (
+        <Pointed at="tick" corner={radius.full} style={styles.tick}>
+          <Animated.View
+            style={[
+              {
+                animationName: { from: { opacity: 0, transform: [{ scale: reducedMotion ? 1 : 0.9 }] } },
+                animationDuration: motion.bar,
+                animationTimingFunction: motion.easeOut,
+              },
+            ]}>
+            <SymbolView
+              name={{ ios: 'checkmark.circle.fill', android: 'check_circle', web: 'check_circle' }}
+              size={short ? spacing.xxl : layout.mic}
+              tintColor={colors.action}
+            />
+          </Animated.View>
+        </Pointed>
+      )}
+      <ReceiptCard paid {...ended} />
+    </StepScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  footer: { gap: spacing.sm },
+  tick: { alignSelf: 'center' },
+});

@@ -51,8 +51,8 @@ const meanings = {
 export type Meaning = keyof typeof meanings;
 
 /** Prism: what the learner means. A failure counts as a question, but fraud words never do. */
-export async function understand(heard: string, followUp = false, signal?: AbortSignal): Promise<Meaning> {
-  if (mentionsFraud(heard)) return 'realFraud';
+export async function understand(heard: string, followUp = false, signal?: AbortSignal, scamLesson = false): Promise<Meaning> {
+  if (mentionsFraud(heard, scamLesson)) return 'realFraud';
   if (followUp && /^(और )?(उसके बाद|फिर|आगे क्या|मग पुढे|त्यानंतर|and then|what next)[?.।! ]*$/i.test(heard)) return 'question';
   if (/^(बस|रुकिए|रुको|थांबा|थांब|पुरे|stop|(?:माइक |माईक )?बंद (करो|करें|कीजिए|करा))[।.! ]*$/i.test(heard)) return 'stop';
   try {
@@ -60,7 +60,7 @@ export async function understand(heard: string, followUp = false, signal?: Abort
       '/v2/systemone',
       {
         model: 'sarvam-prism',
-        state: `An older learner is practising how to book a travel ticket in an app. They said: ${heard}`,
+        state: `An older learner is using a pretend app for practice, such as booking a travel ticket or a UPI payment.${scamLesson ? ' The screen shows a pretend scam message, so asking whether it is fraud is a question.' : ''} They said: ${heard}`,
         questions: {
           intent: { type: 'choice', instructions: 'What does the learner mean?', criteria: meanings },
         },
@@ -144,8 +144,10 @@ const dayAndNumber = /[\p{L}\p{M}]+, \d+/gu;
  */
 export function checked(content: unknown, given: string, language: Language) {
   const whole = typeof content === 'string' ? content.replace(/[*_#`"“”]/g, '').replace(/\s+/g, ' ').trim() : '';
+  // The buttons show these in Latin letters, so the model copies them.
+  const native = language === 'en' ? whole : whole.replace(/\bPIN\b/gi, 'पिन').replace(/\bQR\b/gi, 'क्यूआर').replace(/\bUPI\b/gi, 'यूपीआई');
   // A full stop inside a time or a price has no space after it.
-  const text = whole.split(/(?<=[।.?!])\s+/).slice(0, 2).join(' ');
+  const text = native.split(/(?<=[।.?!])\s+/).slice(0, 2).join(' ');
   const readable = language === 'en' ? /^[^\u0900-\u097F]+$/ : /^[^A-Za-z]*[\u0900-\u097F][^A-Za-z]*$/;
   if (text.split(/\s+/).length > 40 || text.length > 300 || !readable.test(text)) throw new Error('The answer is too long or in another script');
   const numbers: string[] = given.match(/\d+/g) ?? [];

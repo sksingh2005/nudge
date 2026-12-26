@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 
+import { useAccent } from '@/components/accent';
 import { AppText } from '@/components/app-text';
 import { Press } from '@/components/press';
 import { colors, layout, radius, spacing } from '@/theme';
@@ -15,12 +16,13 @@ export function Button({
   secondary?: boolean;
   disabled?: boolean;
 }) {
+  const accent = useAccent();
   return (
     <Press
       label={label}
       onPress={onPress}
       disabled={disabled}
-      style={[styles.button, secondary && styles.secondary]}>
+      style={[styles.button, { backgroundColor: accent }, secondary && styles.secondary]}>
       <AppText
         variant="control"
         maxFontSizeMultiplier={layout.pinnedTextScale}
@@ -40,7 +42,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xl,
     borderRadius: radius.control,
     borderCurve: 'continuous',
-    backgroundColor: colors.action,
   },
   secondary: { borderWidth: 1, borderColor: colors.line, backgroundColor: colors.card },
   label: { color: colors.onAction, textAlign: 'center' },

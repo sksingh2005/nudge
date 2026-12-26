@@ -18,6 +18,7 @@ export function PracticeBar() {
   const router = useRouter();
   const t = useStrings();
   const { attempt, session, language } = usePractice();
+  const upi = attempt.recipe.picture === 'upi';
   const words = (
     <>
       <View style={styles.notice}>
@@ -25,7 +26,7 @@ export function PracticeBar() {
           aria-hidden
           name={{ ios: 'checkmark.shield', android: 'verified_user', web: 'verified_user' }}
           size={layout.icon}
-          tintColor={colors.action}
+          tintColor={upi ? colors.pay : colors.action}
         />
         <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale} style={styles.note}>
           {t.noRealMoney}
@@ -33,14 +34,14 @@ export function PracticeBar() {
       </View>
       {/* The goal screen already says all of this in large type. */}
       {session.screen !== 'goal' && (
-        <AppText variant="control" maxFontSizeMultiplier={layout.pinnedTextScale} style={styles.goal}>
+        <AppText variant="control" maxFontSizeMultiplier={layout.pinnedTextScale} style={!upi && styles.goal}>
           {fillGoal(attempt.recipe.goal.short, attempt, language)}
         </AppText>
       )}
     </>
   );
   return (
-    <View style={[styles.bar, { paddingTop: insets.top }]}>
+    <View style={[styles.bar, upi && styles.upiBar, { paddingTop: insets.top }]}>
       <View style={styles.row}>
         {fontScale >= 1.5 ? (
           <ScrollView
@@ -50,9 +51,9 @@ export function PracticeBar() {
             {words}
           </ScrollView>
         ) : (
-          <View style={[styles.words, styles.wordsPadding]}>{words}</View>
+          <View style={[styles.words, styles.wordsPadding, upi && styles.upiWords]}>{words}</View>
         )}
-        <Press label={t.leave} onPress={() => router.dismissTo(homeRoute)} style={styles.close}>
+        <Press label={t.leave} onPress={() => router.dismissTo(upi ? '/upi' : homeRoute)} style={styles.close}>
           <SymbolView
             name={{ ios: 'xmark', android: 'close', web: 'close' }}
             size={26}
@@ -71,6 +72,9 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderColor: colors.line,
   },
+  upiBar: { backgroundColor: colors.card, borderBottomWidth: 0 },
+  /** Payment pages have a keypad, so the bar above it stays low. */
+  upiWords: { paddingVertical: spacing.xs / 2 },
   row: {
     width: '100%',
     maxWidth: layout.maxWidth,

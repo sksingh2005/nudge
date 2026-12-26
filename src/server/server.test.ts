@@ -104,6 +104,9 @@ describe('answers', () => {
     expect(() => checked('क'.repeat(301), given, 'hi')).toThrow();
   });
 
+  it('may name PIN and QR, which are then written in the script the learner reads', () =>
+    expect(checked('QR वाला बटन दबाइए। PIN किसी को न बताइए।', given, 'hi')).toBe('क्यूआर वाला बटन दबाइए। पिन किसी को न बताइए।'));
+
   it('are cut to two sentences', () =>
     expect(checked('एक है। दो है। तीन है।', given, 'hi')).toBe('एक है। दो है।'));
 
@@ -193,4 +196,37 @@ it('keeps the actual conversation for follow-ups while supplying current facts a
     if (previousKey === undefined) delete process.env.SARVAM_API_KEY;
     else process.env.SARVAM_API_KEY = previousKey;
   }
+});
+
+it('tells the model that the balance caller is a fraud', () => {
+  const facts = briefFor({ recipeId: 'upi-balance', variationId: 'balance-call', screen: 'call', choices: {} });
+  expect(facts).toContain('The caller is NOT from the bank');
+});
+
+describe('the UPI practice', () => {
+  const upi = (change: object) => ({ recipeId: 'upi', variationId: 'plain', choices: {}, ...change });
+
+  it.each([
+    ['an amount that is not a number', { screen: 'amount', choices: { amount: '250' } }],
+    ['an amount that does not fit on the keypad', { screen: 'amount', choices: { amount: 100_000 } }],
+    ['an answer that is not a button', { variationId: 'upi-collect', screen: 'notice', choices: { request: 'x' } }],
+    ['a screen of the other variation', { screen: 'notice' }],
+  ])('refuses %s', (_name, change) => expect(read(upi(change))).toBeNull());
+
+  it.each([
+    ...['goal', 'home', 'scan', 'amount', 'review', 'pin', 'done', 'what-if'].map((screen) => ['plain', screen, { amount: 250 }]),
+    ...['goal', 'notice', 'notice-pin', 'safe', 'what-if'].map((screen) => ['upi-collect', screen, { request: 'decline' }]),
+  ] as [string, string, object][])('has complete facts in %s on %s', (variationId, screen, choices) => {
+    const facts = briefFor(upi({ variationId, screen, choices }));
+    expect(facts).not.toMatch(/[{}]|undefined|NaN/);
+    expect(facts).toContain('What to do next');
+    // The model is never told the PIN, so it can never say one.
+    expect(facts).not.toContain('1234');
+  });
+
+  it('says how to put a wrong amount right', () => {
+    const wrong = { choices: { amount: 2500 } };
+    expect(briefFor(upi({ screen: 'amount', ...wrong }))).toContain('Erase it and type ₹250');
+    expect(briefFor(upi({ screen: 'review', ...wrong }))).toContain('Tap "Change" beside the amount');
+  });
 });

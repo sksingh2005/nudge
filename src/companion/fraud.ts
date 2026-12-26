@@ -7,4 +7,11 @@ const words = [
 ];
 
 /** A safety net under Prism. Either one is enough to give the 1930 helpline. */
-export const mentionsFraud = (heard: string) => words.some((word) => word.test(heard));
+export function mentionsFraud(heard: string, scamLesson = false) {
+  // In the scam lesson "is this fraud?" is the right thing to ask, so only something that has happened counts.
+  const [named, ...taken] = words;
+  if (taken.some((word) => word.test(heard))) return true;
+  return named.test(heard) && (!scamLesson || happened.test(heard));
+}
+
+const happened = /हुआ|हुई|हो गय|झाल|ठग लिया|फसवल|मेरे साथ|माझी|माझ्या|\b(scammed|happened|was|lost)\b/i;

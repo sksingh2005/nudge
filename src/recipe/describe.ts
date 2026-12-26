@@ -49,6 +49,13 @@ export function describe(field: string, value: Value, attempt: Attempt, language
     }
     case 'seat':
       return String(value);
+    case 'amount':
+      return formatInr(Number(value));
+    case 'recipient':
+      return (value === 'other' ? step.other : attempt.recipe.route.to)[language];
+    case 'caller':
+    case 'request':
+      return (value === 'decline' ? step.decline : step.accept)[language];
   }
 }
 
@@ -64,4 +71,9 @@ export function fillGoal(text: Text, attempt: Attempt, language: Language) {
     describe(field, value, attempt, language),
   ]);
   return fill(text, language, Object.fromEntries(values));
+}
+
+/** The name shown by the practice bank, even if it differs from the goal. */
+export function payee(attempt: Attempt, choices: Record<string, Value>, language: Language) {
+  return choices.recipient ? describe('recipient', choices.recipient, attempt, language) : attempt.recipe.route.to[language];
 }

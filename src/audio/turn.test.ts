@@ -1,4 +1,4 @@
-import { afterReply, listenForSpeech } from '@/audio/turn';
+import { afterReply, enoughToStop, listenForSpeech, listenOver } from '@/audio/turn';
 
 it.each([-70, -32])('hears speech over a room at %i dB and waits through a pause', (noise) => {
   const sample = listenForSpeech();
@@ -38,9 +38,38 @@ it('hears a learner who is already speaking when the microphone opens', () => {
   expect(result).toBe('speech');
 });
 
-it('listens through unclear input but stops for a break or real fraud', () => {
-  expect(afterReply('notHeard')).toBe('listen');
-  expect(afterReply('unclear')).toBe('listen');
+it('goes on listening to a learner who has cut in, and hears the end', () => {
+  const sample = listenForSpeech(true);
+  const speech = (t: number) => (t % 600 < 200 ? -45 : -14);
+  let t = 2000;
+  for (; t <= 4000; t += 100) expect(sample(speech(t), t)).toBe('speech');
+  let result = '';
+  while (result !== 'send' && t < 9000) result = sample(-60, t += 100);
+  expect(t).toBeLessThan(5700);
+});
+
+describe('while the companion speaks', () => {
+  const echo = (t: number) => -46 + ((t / 100) * 5) % 9;
+
+  it('is not stopped by its own voice, a quiet room or a bump', () => {
+    for (const level of [echo, () => -160, (t: number) => (t === 2000 ? -8 : echo(t))]) {
+      const sample = listenOver();
+      for (let t = 0; t <= 9000; t += 100) expect(sample(level(t), t)).toBeLessThan(enoughToStop);
+    }
+  });
+
+  it('stops within a second when the learner talks', () => {
+    const sample = listenOver();
+    for (let t = 0; t < 2000; t += 100) sample(echo(t), t);
+    let t = 2000;
+    while (sample(t % 400 < 100 ? echo(t) : -18, t) < enoughToStop) t += 100;
+    expect(t).toBeLessThan(3000);
+  });
+});
+
+it('asks once more after unclear input, but stops for a break or real fraud', () => {
+  expect(afterReply('notHeard')).toBe('askAgain');
+  expect(afterReply('unclear')).toBe('askAgain');
   expect(afterReply('stop')).toBe('mute');
   expect(afterReply('realFraud')).toBe('mute');
   expect(afterReply('newTask')).toBe('answer');

@@ -11,6 +11,8 @@ export type AskContext = {
   history?: Turn[];
   lastSaid?: LastSaid;
   learnerChoices?: string[];
+  /** What the companion was saying when the learner cut in, only to remove it from the recording. */
+  spoken?: string;
   recipeId: string;
   variationId: string;
   language: Language;
