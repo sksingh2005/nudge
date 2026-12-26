@@ -2,7 +2,7 @@ import { Link } from 'expo-router';
 import Head from 'expo-router/head';
 import { type ComponentProps, type CSSProperties } from 'react';
 
-import { Story } from './story';
+import { LearnNext, Story } from './story';
 import { useStory } from './use-story';
 import { Mark } from '@/components/mark';
 import { colors, fonts, layout } from '@/theme';
@@ -34,11 +34,11 @@ function Anchor({ onPress: _onPress, ...props }: ComponentProps<'a'> & { onPress
   return <a {...props} />;
 }
 
-function OpenApp() {
+function OpenApp({ label = 'Try Nudge' }: { label?: string }) {
   return (
     <Link href="/home" asChild>
       <Anchor className={styles.button}>
-        Try Nudge
+        {label}
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
           <path d="M3 12h17m-7-7 7 7-7 7" />
         </svg>
@@ -58,44 +58,46 @@ export function Landing() {
         <meta property="og:description" content={description} />
       </Head>
       <main>
+        <svg className={styles.thread} data-thread aria-hidden="true" focusable="false">
+          <path />
+          <circle r="8" />
+        </svg>
         <div className={styles.opening}>
           <header>
             <Mark size={layout.pictogram} />Nudge
-            <a href="#examples">See how it works <span aria-hidden="true">↓</span></a>
+            <OpenApp label="Open app" />
           </header>
           <section className={styles.hero}>
             <div>
-              <h1>Let Maa take <span>the lead.</span></h1>
-              <p>Maa can practise booking bus and train tickets or paying by UPI. If she picks the wrong date or adds an extra zero, Nudge talks her through it.</p>
-              <OpenApp />
-              <p className={styles.status}>Ask a question aloud in Hindi, Marathi or English. No real tickets or money are involved.</p>
+              <h1 lang="hi">“बेटा, तू ही कर दे।<br /><span>गलत हो गया तो?”</span></h1>
+              <p className={styles.translation}>“You do it for me. What if I get it wrong?”</p>
+              <p>A safe place to practise everyday apps, with a voice companion in Hindi, Marathi or English.</p>
+              <a className={styles.button} href="#examples">Try booking with Maa
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M12 3v18m-7-7 7 7 7-7" />
+                </svg></a>
             </div>
             <img
               src={require('./mum-1402.webp').uri}
               srcSet={`${require('./mum-700.webp').uri} 700w, ${require('./mum-1402.webp').uri} 1402w`}
-              sizes="(max-width: 784px) 90vw, (max-width: 1440px) 50vw, 700px"
+              sizes="(max-width: 784px) 100vw, 60vw"
               width="1402" height="1122" fetchPriority="high"
               alt="Maa tries an app herself while her daughter sits beside her."
             />
           </section>
         </div>
-        <section className={styles.chapter} data-chapter="fear">
-          <div className={styles.pin}>
-            <h2 lang="hi">“बेटा, तू ही कर दे। गलत हो गया तो?”</h2>
-            <p>“You do it for me. What if I get it wrong?”</p>
-            <p>Imagine your mother booking a ticket. She remembers the steps. But one tap on the wrong date could cost her the fare.</p>
-          </div>
-        </section>
         <Story />
         <section className={styles.chapter} data-chapter="end">
           <div className={styles.pin}>
             <Mark size={108} />
             <h2 lang="hi">“रुक, मैं खुद करती हूँ।”</h2>
             <p>“Wait, I’ll do it myself.”</p>
-            <OpenApp />
-            <p className={styles.status}>No real bookings, money or accounts. Nudge never asks for a real PIN or OTP.</p>
           </div>
         </section>
+        <LearnNext>
+          <OpenApp />
+          <p className={styles.status}>Ask a question aloud in Hindi, Marathi or English. No real bookings or payments. Nudge never asks for a real PIN or OTP.</p>
+        </LearnNext>
       </main>
       <footer>
         Built with Sarvam for the Sarvam Year-End Hackathon
