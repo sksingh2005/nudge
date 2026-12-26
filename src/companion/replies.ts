@@ -35,6 +35,7 @@ export const replies = {
     spoken: {
       hi: 'अभ्यास यहीं रोकते हैं। अभी एक, नौ, तीन, शून्य पर फ़ोन कीजिए। यह साइबर मदद का सरकारी नंबर है। फिर अपने बैंक को भी बताइए।',
       mr: 'सराव इथेच थांबवूया. आत्ताच एक, नऊ, तीन, शून्य वर फोन करा. हा सायबर मदतीचा सरकारी नंबर आहे. मग तुमच्या बँकेलाही सांगा.',
+      en: 'Let us stop practising. Call one, nine, three, zero now, the government helpline for cyber fraud. Then tell your bank too.',
     },
   },
 } satisfies Record<string, Line>;

@@ -1,14 +1,17 @@
 import { keepAnswer, readRecording } from '@/audio/sound-file';
+import type { StreamVoice } from '@/audio/source';
 import type { AskContext, AskResult } from '@/companion/ask';
 
 /** Longer than the server's own limits added together. */
 const patience = 17_000;
+type AnswerResult = AskResult & { speechUrl?: string };
 
 async function post(path: string, body: FormData | string, signal: AbortSignal) {
   const request = new AbortController();
   const stop = () => request.abort();
   const timer = setTimeout(stop, patience);
   signal.addEventListener('abort', stop);
+  if (signal.aborted) stop();
   try {
     const response = await fetch(path, {
       method: 'POST',
@@ -18,25 +21,34 @@ async function post(path: string, body: FormData | string, signal: AbortSignal) 
     });
     if (!response.ok) throw new Error(`${path} returned ${response.status}`);
     // Read here, so that the time limit covers the whole reply.
-    return await response.arrayBuffer();
+    return { body: await response.arrayBuffer(), url: response.url };
   } finally {
     clearTimeout(timer);
     signal.removeEventListener('abort', stop);
   }
 }
 
-export async function sendQuestion(recording: string, context: AskContext, signal: AbortSignal): Promise<AskResult> {
+export async function sendQuestion(recording: string, context: AskContext, signal: AbortSignal): Promise<AnswerResult> {
   const form = new FormData();
   form.append('audio', await readRecording(recording), 'question');
   form.append('context', JSON.stringify(context));
-  return JSON.parse(new TextDecoder().decode(await post('/api/ask', form, signal)));
+  const { body, url } = await post('/api/ask', form, signal);
+  const result: AnswerResult = JSON.parse(new TextDecoder().decode(body));
+  // Follow the actual API origin (Metro in development, the preview/host in production).
+  if (result.kind === 'answer' && result.stream && url) result.speechUrl = new URL('/api/speak', url).href;
+  return result;
 }
 
 /** Turns an answer into sound, and returns where to play it from. */
 export async function fetchAnswerVoice(
-  { text, signature }: Extract<AskResult, { kind: 'answer' }>,
+  { text, signature, stream, speechUrl }: Extract<AnswerResult, { kind: 'answer' }>,
   language: string,
   signal: AbortSignal,
-) {
-  return keepAnswer(await post('/api/speak', JSON.stringify({ text, language, signature }), signal));
+): Promise<string | StreamVoice> {
+  signal.throwIfAborted();
+  if (stream && speechUrl) {
+    return { uri: speechUrl, headers: { 'x-nudge-speech': encodeURIComponent(JSON.stringify({ text, language, signature })) } };
+  }
+  // An older deployment still answers the existing POST contract.
+  return keepAnswer((await post('/api/speak', JSON.stringify({ text, language, signature }), signal)).body);
 }

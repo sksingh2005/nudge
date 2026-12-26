@@ -8,9 +8,9 @@ import { forgetRecording } from '@/audio/sound-file';
 import { setVoiceLevel } from '@/audio/speaking';
 import { goalClip, guidanceClip, hintClip, replyClip, voices } from '@/audio/spoken';
 import { afterReply, listenForSpeech } from '@/audio/turn';
-import { sourceOf, useVoice } from '@/audio/use-voice';
+import { sourceOf, useVoice, type Said as VoiceSource } from '@/audio/use-voice';
 import { speak, stopSpeaking } from '@/audio/voice';
-import type { AskContext, AskResult, Turn } from '@/companion/ask';
+import type { AskContext, Turn } from '@/companion/ask';
 import { fetchAnswerVoice, sendQuestion } from '@/companion/ask-companion';
 import { captionBeats } from '@/companion/caption-text';
 import { replies, type ReplyId } from '@/companion/replies';
@@ -22,13 +22,13 @@ import { fillGoal } from '@/recipe/describe';
 import type { Practice } from '@/session/practice';
 import { shouldSpeakUp, type Session } from '@/session/session';
 
-type Answer = { text: string; heard?: string; clip?: string; sound?: string };
+type Answer = VoiceSource & { text: string; heard?: string };
 /** What the companion is saying, and which beat of it. */
 type Said = { beats: Answer[]; at: number };
 
 /** A breath between two beats, and a moment for a tap to land or a screen to settle before the first. */
-const breath = 180;
-const settle = 350;
+const breath = 90;
+const settle = 180;
 /** How long a beat stays up when there is no sound to follow. */
 const readingTime = (text: string) => Math.max(2_200, text.length * 60);
 type Phase = 'idle' | 'opening' | 'listening' | 'thinking' | 'preparing' | 'speaking' | 'rest';
@@ -55,6 +55,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
   }, []));
   const [request, setRequest] = useState<{ replay?: Answer[] }>({});
   const history = useRef<Turn[]>([]);
+  const lastSpoken = useRef<Answer[] | null>(null);
   const access = useRef<Promise<boolean> | null>(null);
   const enabled = useRef(false);
   const previous = useRef<{ caption: Practice['caption']; request: typeof request } | null>(null);
@@ -93,9 +94,10 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
 
   useEffect(() => {
     history.current = [];
+    lastSpoken.current = null;
     setStopped(false);
     setSaid(null);
-  }, [session, language]);
+  }, [attempt, language, name]);
 
   useEffect(() => {
     if (!active || paying) {
@@ -107,7 +109,6 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     let timer: ReturnType<typeof setInterval>;
     let pause: ReturnType<typeof setTimeout>;
     let recording = false;
-    let last: Answer[] | null = null;
     const changed = previous.current?.caption !== caption;
     const replay = previous.current?.request !== request && request.replay;
     previous.current = { caption, request };
@@ -164,22 +165,21 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     function play(beats: Answer[] | null, at = 0) {
       if (signal.aborted) return;
       if (!beats) return listen();
-      last = beats;
+      lastSpoken.current = beats;
       const beat = beats[at];
       setSaid({ beats, at });
       const isLast = at === beats.length - 1;
       const next = (wait: number) => {
         if (signal.aborted) return;
         activity();
-        if (isLast) return listen();
-        pause = setTimeout(() => play(beats, at + 1), wait);
+        pause = setTimeout(() => isLast ? listen() : play(beats, at + 1), wait);
       };
       const source = sourceOf(beat, language);
       if (source === undefined) return next(readingTime(beat.text));
       setPhase('speaking');
       const began = Date.now();
       // Sound that ends at once did not play, so leave time to read instead.
-      speak(source, () => next(Date.now() - began < 300 ? readingTime(beat.text) : breath));
+      speak(source, played => next(!played || Date.now() - began < 300 ? readingTime(beat.text) : breath));
     }
 
     async function finish(send: boolean) {
@@ -215,8 +215,8 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       play([hint(attempt, session, language)]);
     }
 
-    async function respond(result: AskResult) {
-      if (result.kind === 'repeat') return play(last ?? prepared);
+    async function respond(result: Awaited<ReturnType<typeof sendQuestion>>) {
+      if (result.kind === 'repeat') return play(lastSpoken.current ?? prepared);
       if (result.kind === 'hint') return playHint();
       if (result.kind === 'reply') {
         const action = afterReply(result.reply);

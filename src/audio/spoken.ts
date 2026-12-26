@@ -8,6 +8,7 @@ import type { Line, LineId, Recipe, SpokenLanguage } from '@/recipe/types';
 export const voices: Record<SpokenLanguage, { code: string; speaker: string }> = {
   hi: { code: 'hi-IN', speaker: 'roopa_hi_companion' },
   mr: { code: 'mr-IN', speaker: 'ishita_mr_conversational' },
+  en: { code: 'en-IN', speaker: 'aparna_en_companion' },
 };
 
 export function speechSettings(text: string, language: SpokenLanguage) {

@@ -37,7 +37,7 @@ The date step also has two return invitations and two confirmations. Alternate t
 
 ### Beats
 
-The aim is to teach, not to get the booking finished. A line is spoken in beats, split by ` | ` in the recipe. Each beat is one thought with its own recording and caption, and a short breath follows it. A tap stops the line at once, and the companion moves on to what was tapped. After the last beat it listens.
+The aim is to teach, not to get the booking finished. A line is spoken in beats, split by ` | ` in the recipe. Each beat is one thought with its own recording and caption. A short 90 ms breath follows playback; a new screen settles for 180 ms before its line starts. Punctuation already supplies the sentence pauses. A tap stops the line at once, and the companion moves on to what was tapped. After the last beat it listens. If speech fails, leave the caption up long enough to read, including the final beat.
 
 A wrong date is named by its weekday, because "yeh Ravivaar hai" teaches more than "yeh doosri tareekh hai". Today and a later Saturday have their own words. The explanation also says why it matters: a ticket works only on its own day.
 
@@ -122,13 +122,19 @@ Ask before leaving the current practice. Do not switch apps on a guess.
 
 ### Questions
 
-- The companion answers about the current screen and goal in at most two sentences.
-- It gives a hint first. It gives the direct answer when the learner asks again.
+- The companion answers about the current screen and goal in at most two complete, short sentences, 40 words and 300 characters. One useful thought at a time; do not pad an answer with stock greetings or reassurance.
+- It answers the question with a concrete next action when appropriate. When asked again, explain differently instead of looping the same hint.
 - It returns to practice after an unrelated question.
 - If the learner says that they lost real money to fraud, it stops practice and tells them to call 1930, India's cybercrime helpline, and their bank. This line is prewritten. Both a keyword check in code and Prism can trigger it.
 - Start begins hands-free practice. After speaking, listen again. An action interrupts the current turn and brings the companion along to the new screen. Mute or a spoken stop keeps listening off until the learner chooses to unmute.
 - Leave silence and unclear speech unanswered. Rest after about a minute of quiet. A tap or another companion line wakes listening. Never listen during playback, a request, pretend payment or in the background.
-- Keep the last three answered exchanges only in memory on the current screen. Use their topics to understand a follow-up. Acknowledge worries in everyday words and invite another question where it fits.
+- Keep the last three answered exchanges only in memory during the current attempt, including across taps and screens. Clear them on a new attempt, language/name change, mute or stop. Send them as separate user and assistant messages to resolve follow-ups; current screen facts always override earlier advice. Acknowledge worries in everyday words. Replay the last spoken line rather than falling back to the screen's opening tour.
+
+### Speech delivery
+
+Hindi, Marathi and English have prepared Bulbul recordings. Live replies use the same speaker as prepared speech in that language. New clients play a signed GET request to `/api/speak`; the server streams Bulbul MP3 at 24 kHz. The signing text travels in a header, never the URL. The Sarvam key stays on the server. Native playback and browsers with MP3 MediaSource support can begin before synthesis completes. Browsers without that capability download the clip first. The existing POST response remains for older clients.
+
+This is streaming speech output, not simultaneous listening and speaking. Spoken interruption and realtime transcription still require a separate, proven microphone/echo prototype. Silence detection stays at 1.3 seconds until tested with real hesitant speech.
 
 ## Memory
 

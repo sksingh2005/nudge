@@ -4,6 +4,11 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
+if (process.argv.includes('--voice-flow')) {
+	await import('./check-voice.mjs');
+	process.exit(process.exitCode ?? 0);
+}
+
 const key = process.env.SARVAM_API_KEY;
 if (!key) throw new Error("SARVAM_API_KEY is missing from .env.local");
 

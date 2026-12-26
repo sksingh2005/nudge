@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   if (audio.size > LARGEST) return refuse(413);
   if (isTooOften(request)) return refuse(429);
 
-  const result = await reply(audio, context).catch(report);
+  const result = await reply(audio, context, request.signal).catch(report);
   // The app must know that this is our failure, and not a silent room.
   if (!result) return refuse(502);
   return Response.json(result, { headers: { 'Cache-Control': 'no-store' } });
@@ -26,21 +26,22 @@ export async function POST(request: Request) {
 async function reply(
   audio: Blob,
   { attempt, session, language, history, name }: NonNullable<ReturnType<typeof readContext>>,
+  signal: AbortSignal,
 ): Promise<AskResult> {
-  const heard = await hear(audio, language);
+  const heard = await hear(audio, language, signal);
   if (!heard) return { kind: 'reply', reply: 'notHeard' };
 
   // Both at once, because most of what learners say is a question.
   const facts = brief(attempt, session, language);
   const [meaning, text] = await Promise.all([
-    understand(heard, history.length > 0),
-    answer(heard, facts, language, history, name).catch(report),
+    understand(heard, history.length > 0, signal),
+    answer(heard, facts, language, history, name, signal).catch(report),
   ]);
   if (meaning === 'repeat') return { kind: 'repeat', heard };
   if (meaning !== 'question') return { kind: 'reply', heard, reply: meaning };
   // Code decides what is right, so an answer that disagrees with it is not given.
   if (!text || isFalseComfort(text, facts)) return { kind: 'hint', heard };
-  return { kind: 'answer', heard, text, signature: sign(text, language) };
+  return { kind: 'answer', heard, text, signature: sign(text, language), stream: true };
 }
 
 /** Logs what failed, and never what was said. */

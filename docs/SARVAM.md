@@ -153,6 +153,12 @@ For answers and explanations, use `sarvam-105b-conversations`. It has no reasoni
 
 ## Limits and cost
 
+### Companion streaming check, December 26
+
+`node --env-file=.env.local scripts/test-sarvam.mjs --voice-flow` ran one two-question synthetic conversation per language and transcribed each generated answer. Hindi, Marathi and English passed. Time for both answer calls together was 850 / 868 / 448 ms; time from requesting TTS to first received audio bytes was 241 / 331 / 211 ms respectively. These are single laptop calls, not a benchmark or device playback measurements. No real learner, hesitant speech, noise or interruption was tested.
+
+Live speech uses `/text-to-speech/stream`, MP3 at 24 kHz; prepared speech remains REST at 44.1 kHz. English now uses `aparna_en_companion`. Its first preparation sent 6,497 characters for 116 clips. Shorter teaching lines then sent another 3,319 characters across all languages; the current set is 327 clips, 109 per language. Unchanged Hindi and Marathi recordings were reused. The new wording and English voice still need human listening approval. See [voice plan](VOICE_PLAN.md).
+
 | Product | Requests per minute, pay as you go | Price before GST |
 |---|---|---|
 | Saaras | 150 | ₹0.49 per minute of audio |

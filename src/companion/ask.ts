@@ -22,7 +22,7 @@ export type AskContext = {
 
 export type AskResult =
   /** A live answer. `signature` lets /api/speak read out this text and no other. */
-  | { kind: 'answer'; heard: string; text: string; signature: string }
+  | { kind: 'answer'; heard: string; text: string; signature: string; stream?: boolean }
   | { kind: 'reply'; heard?: string; reply: ReplyId }
   /** Say the last line again. */
   | { kind: 'repeat'; heard: string }

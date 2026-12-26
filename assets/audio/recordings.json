@@ -1,4 +1,18 @@
 {
+  "bus/bus/kept/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "To change it, tap another one. If not, tap Continue below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/bus/kept/0-1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "बदलनी हो तो दूसरी पर दबाइए, नहीं तो नीचे आगे बढ़िए दबाइए।",
@@ -20,6 +34,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/bus/kept/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The bus you chose is still chosen.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -55,6 +83,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/bus/says/neela-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "There is no AC, but it has the lowest fare. If you like it, tap Continue below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/bus/says/neela-1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "एसी नहीं है, पर किराया सबसे कम है। ठीक लगे, तो नीचे आगे बढ़िए दबाइए।",
@@ -76,6 +118,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/bus/says/neela.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This is Neela Tara. It leaves at nine in the morning.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -111,6 +167,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/bus/says/sooraj-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "It has AC, so the fare is a little higher. If you like it, tap Continue below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/bus/says/sooraj-1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "एसी है, इसलिए किराया थोड़ा ज़्यादा है। ठीक लगे, तो नीचे आगे बढ़िए दबाइए।",
@@ -132,6 +202,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/bus/says/sooraj.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This is Sooraj Kiran. It leaves at half past seven in the morning.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -167,6 +251,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/bus/stuck/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Take the first to get there sooner, or the second to save money.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/bus/stuck/0-1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "जल्दी पहुँचना हो तो पहली बस, और पैसे बचाने हों तो दूसरी।",
@@ -189,6 +287,20 @@
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
       "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/bus/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Wondering which one to take? Both are fine.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.94,
       "temperature": 0.75,
       "enable_preprocessing": true,
       "output_audio_codec": "mp3",
@@ -223,6 +335,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/bus/unavailable/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You did nothing wrong. The other two buses have room, so look at those.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/bus/unavailable/0-1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "आपसे कुछ गलत नहीं हुआ। बाकी दोनों बसों में जगह है, उनमें से देखिए।",
@@ -244,6 +370,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/bus/unavailable/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Every seat on this bus is taken, so it cannot be chosen.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -279,9 +419,23 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/bus/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check both and tap the bus you prefer.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/bus/welcome/0-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "बाईं तरफ़ समय है, कब चलेगी और कब पहुँचेगी। दाईं तरफ़ किराया है।",
+    "text": "समय और किराया देखकर जो बस ठीक लगे, उस पर दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -295,7 +449,7 @@
   },
   "bus/bus/welcome/0-1.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "डावीकडे वेळ आहे, कधी सुटेल आणि कधी पोहोचेल. उजवीकडे भाडं आहे.",
+    "text": "वेळ आणि भाडं बघून जी बस बरी वाटेल, तिच्यावर दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -307,27 +461,13 @@
       "speech_sample_rate": 44100
     }
   },
-  "bus/bus/welcome/0-2.hi": {
-    "speaker": "roopa_hi_companion",
-    "text": "दोनों देखकर जो ठीक लगे, उस बस पर दबाइए।",
+  "bus/bus/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Here are the buses. The times are on the left and the fare is on the right.",
     "settings": {
       "model": "bulbul:v4-flash",
-      "language_code": "hi-IN",
-      "speaker": "roopa_hi_companion",
-      "pace": 0.97,
-      "temperature": 0.75,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 44100
-    }
-  },
-  "bus/bus/welcome/0-2.mr": {
-    "speaker": "ishita_mr_conversational",
-    "text": "दोन्ही बघून जी बरी वाटेल, त्या बसवर दाबा.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "mr-IN",
-      "speaker": "ishita_mr_conversational",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -337,7 +477,7 @@
   },
   "bus/bus/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "ये रहीं उस दिन की बसें।",
+    "text": "ये रहीं बसें। बाईं तरफ़ चलने और पहुँचने का समय है, दाईं तरफ़ किराया।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -351,11 +491,25 @@
   },
   "bus/bus/welcome/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "या बघा, त्या दिवसाच्या बस.",
+    "text": "या बघा बस. डावीकडे सुटायची आणि पोहोचायची वेळ आहे, उजवीकडे भाडं.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/bus/welcome/1-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look at the time and the fare, and choose one.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -391,6 +545,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/bus/welcome/1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The buses are here.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/bus/welcome/1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "बसें यहीं हैं।",
@@ -419,9 +587,23 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/date/calendar/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "When you find our Saturday, tap that date.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/date/calendar/0-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "ऊपर महीने का नाम है। बगल का तीर दबाने से महीना बदलता है।",
+    "text": "हमारा शनिवार मिल जाए, तो उस तारीख पर दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -435,7 +617,7 @@
   },
   "bus/date/calendar/0-1.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "वर महिन्याचं नाव आहे. बाजूचा बाण दाबला की महिना बदलतो.",
+    "text": "आपला शनिवार सापडला, की त्या तारखेवर दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -447,27 +629,13 @@
       "speech_sample_rate": 44100
     }
   },
-  "bus/date/calendar/0-2.hi": {
-    "speaker": "roopa_hi_companion",
-    "text": "शनिवार मिल जाए, तो उसी पर दबा दीजिए।",
+  "bus/date/calendar/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the month at the top. Use the arrow beside it to change months.",
     "settings": {
       "model": "bulbul:v4-flash",
-      "language_code": "hi-IN",
-      "speaker": "roopa_hi_companion",
-      "pace": 0.97,
-      "temperature": 0.75,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 44100
-    }
-  },
-  "bus/date/calendar/0-2.mr": {
-    "speaker": "ishita_mr_conversational",
-    "text": "शनिवार सापडला, की त्यावरच दाबा.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "mr-IN",
-      "speaker": "ishita_mr_conversational",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -477,7 +645,7 @@
   },
   "bus/date/calendar/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यह पूरे महीने का कैलेंडर है।",
+    "text": "ऊपर महीने का नाम देखिए। महीना बदलना हो, तो बगल का तीर दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -491,7 +659,7 @@
   },
   "bus/date/calendar/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "हे पूर्ण महिन्याचं कॅलेंडर आहे.",
+    "text": "वर महिन्याचं नाव बघा. महिना बदलायचा असेल, तर बाजूचा बाण दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -503,9 +671,23 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/date/right/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Now tap Search buses to see the buses for that day.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/date/right/0-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "टिकट लेते समय तारीख ऐसे ही देखनी होती है।",
+    "text": "अब बसें खोजिए दबाइए। उस दिन की बसें दिख जाएँगी।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -519,7 +701,7 @@
   },
   "bus/date/right/0-1.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "तिकीट काढताना तारीख अशीच बघायची असते.",
+    "text": "आता बस शोधा दाबा. त्या दिवसाच्या बस दिसतील.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -531,27 +713,13 @@
       "speech_sample_rate": 44100
     }
   },
-  "bus/date/right/0-2.hi": {
-    "speaker": "roopa_hi_companion",
-    "text": "अब नीचे बसें खोजिए दबाइए। देखते हैं, उस दिन कौन-सी बसें हैं।",
+  "bus/date/right/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Yes, that's our Saturday.",
     "settings": {
       "model": "bulbul:v4-flash",
-      "language_code": "hi-IN",
-      "speaker": "roopa_hi_companion",
-      "pace": 0.97,
-      "temperature": 0.75,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 44100
-    }
-  },
-  "bus/date/right/0-2.mr": {
-    "speaker": "ishita_mr_conversational",
-    "text": "आता खाली बस शोधा दाबा. बघूया, त्या दिवशी कोणत्या बस आहेत.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "mr-IN",
-      "speaker": "ishita_mr_conversational",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -561,7 +729,7 @@
   },
   "bus/date/right/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "हाँ, यही वाला शनिवार!",
+    "text": "हाँ, यही शनिवार चाहिए था।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -575,11 +743,25 @@
   },
   "bus/date/right/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "हो, हाच शनिवार!",
+    "text": "हो, हाच शनिवार हवा होता.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/date/right/1-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Now tap Search buses to see that day's buses.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -615,6 +797,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/date/right/1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "There, Saturday is set.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/date/right/1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "बस, शनिवार हो गया।",
@@ -636,6 +832,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/date/show/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The date with the yellow ring is our Saturday. Tap it.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -671,6 +881,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/date/show/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Let's look together.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/date/show/0.hi": {
     "speaker": "roopa_hi_companion",
     "text": "चलिए, साथ में देखते हैं।",
@@ -692,6 +916,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/date/stuck/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Each date has its day written under it. Look for Sat.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -727,6 +965,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/date/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Take your time, there is no hurry.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/date/stuck/0.hi": {
     "speaker": "roopa_hi_companion",
     "text": "आराम से, कोई जल्दी नहीं है।",
@@ -755,9 +1007,23 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/date/today/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Today is selected here. Slide the dates to find Saturday, or open the calendar.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/date/today/0-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "ऊपर देखिए, लिखा है कहाँ से कहाँ जाना है। लखनऊ से रामपुर।",
+    "text": "यहाँ अभी आज की तारीख लगी है। शनिवार ढूँढने के लिए तारीखें खिसकाइए, या कैलेंडर खोलिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -771,7 +1037,7 @@
   },
   "bus/date/today/0-1.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "वर बघा, कुठून कुठे जायचं ते लिहिलं आहे. लखनऊ ते रामपूर.",
+    "text": "इथे आत्ता आजची तारीख आहे. शनिवार शोधण्यासाठी तारखा सरकवा, किंवा कॅलेंडर उघडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -783,55 +1049,13 @@
       "speech_sample_rate": 44100
     }
   },
-  "bus/date/today/0-2.hi": {
-    "speaker": "roopa_hi_companion",
-    "text": "नीचे जाने की तारीख है। अभी आज की चुनी हुई है, पर हमें आने वाले शनिवार को जाना है।",
+  "bus/date/today/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Let's book a ticket from Lucknow to Rampur for Saturday.",
     "settings": {
       "model": "bulbul:v4-flash",
-      "language_code": "hi-IN",
-      "speaker": "roopa_hi_companion",
-      "pace": 0.97,
-      "temperature": 0.75,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 44100
-    }
-  },
-  "bus/date/today/0-2.mr": {
-    "speaker": "ishita_mr_conversational",
-    "text": "खाली जायची तारीख आहे. आत्ता आजची निवडलेली आहे, पण आपल्याला येत्या शनिवारी जायचं आहे.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "mr-IN",
-      "speaker": "ishita_mr_conversational",
-      "pace": 0.97,
-      "temperature": 0.75,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 44100
-    }
-  },
-  "bus/date/today/0-3.hi": {
-    "speaker": "roopa_hi_companion",
-    "text": "तारीखें उँगली से खिसकाइए, और शनिवार ढूँढिए।",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "hi-IN",
-      "speaker": "roopa_hi_companion",
-      "pace": 0.97,
-      "temperature": 0.75,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 44100
-    }
-  },
-  "bus/date/today/0-3.mr": {
-    "speaker": "ishita_mr_conversational",
-    "text": "तारखा बोटाने सरकवा, आणि शनिवार शोधा.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "mr-IN",
-      "speaker": "ishita_mr_conversational",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -841,7 +1065,7 @@
   },
   "bus/date/today/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "चलिए, आज साथ में बस का टिकट बुक करते हैं।",
+    "text": "चलिए, लखनऊ से रामपुर का टिकट लेते हैं। हमें शनिवार को जाना है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -853,9 +1077,23 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/date/today/0.maa.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Maa, let's book a ticket from Lucknow to Rampur for Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/date/today/0.maa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "माँ, चलिए, आज साथ में बस का टिकट बुक करते हैं।",
+    "text": "माँ, चलिए, लखनऊ से रामपुर का टिकट लेते हैं। हमें शनिवार को जाना है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -869,7 +1107,7 @@
   },
   "bus/date/today/0.maa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आई, चला, आज आपण मिळून बसचं तिकीट काढूया.",
+    "text": "आई, चला, लखनऊ ते रामपूरचं तिकीट काढूया. आपल्याला शनिवारी जायचं आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -883,7 +1121,7 @@
   },
   "bus/date/today/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "चला, आज आपण मिळून बसचं तिकीट काढूया.",
+    "text": "चला, लखनऊ ते रामपूरचं तिकीट काढूया. आपल्याला शनिवारी जायचं आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -895,9 +1133,23 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/date/today/0.papa.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Papa, let's book a ticket from Lucknow to Rampur for Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/date/today/0.papa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पापा, चलिए, आज साथ में बस का टिकट बुक करते हैं।",
+    "text": "पापा, चलिए, लखनऊ से रामपुर का टिकट लेते हैं। हमें शनिवार को जाना है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -911,11 +1163,25 @@
   },
   "bus/date/today/0.papa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "बाबा, चला, आज आपण मिळून बसचं तिकीट काढूया.",
+    "text": "बाबा, चला, लखनऊ ते रामपूरचं तिकीट काढूया. आपल्याला शनिवारी जायचं आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/date/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "We need to go this coming Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -951,6 +1217,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/date/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look at the date at the top. Is it ours, or should we change it?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.94,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/date/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
     "text": "ऊपर जो तारीख लिखी है, वह हमारी है या बदलनी है, एक बार देखिए।",
@@ -972,6 +1252,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/date/welcome/1-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Slide to find it, or open the calendar on the left. We want Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -1007,6 +1301,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/date/welcome/1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This is where we change the date.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/date/welcome/1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "तारीख यहीं से बदलती है।",
@@ -1028,6 +1336,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/goal.en": {
+    "speaker": "aparna_en_companion",
+    "text": "We need to go from Lucknow to Rampur on Saturday. First, choose the date.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -1063,6 +1385,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/hint/bus.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look at the times and prices, and tap any one bus.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/hint/bus.hi": {
     "speaker": "roopa_hi_companion",
     "text": "समय और दाम देखकर कोई भी एक बस दबाइए।",
@@ -1084,6 +1420,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/hint/date.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Slide the dates or open the calendar to choose our Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -1119,6 +1469,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/hint/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Read it all once. If it is right, tap the button to pay at the bottom.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/hint/review.hi": {
     "speaker": "roopa_hi_companion",
     "text": "एक बार सब पढ़ लीजिए। सही हो तो नीचे पैसे देने वाला बटन दबाइए।",
@@ -1140,6 +1504,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/hint/seat.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The white seats are free. Tap any one of them.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -1175,6 +1553,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/hint/ticket.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Your ticket is ready. You can practise once more from the button below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/hint/ticket.hi": {
     "speaker": "roopa_hi_companion",
     "text": "आपका टिकट बन गया है। चाहें तो नीचे से एक बार और अभ्यास कीजिए।",
@@ -1196,6 +1588,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/review/stuck/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In a real app it says Pay. Here it is only practice.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -1231,6 +1637,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/review/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "When you have read it all, tap the button below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/review/stuck/0.hi": {
     "speaker": "roopa_hi_companion",
     "text": "सब पढ़ लिया हो, तो नीचे वाला बटन दबाइए।",
@@ -1259,9 +1679,23 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/review/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "If it looks right, tap the payment button below. No real money is used here.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/review/welcome/0-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "तारीख, बस और सीट पढ़ लीजिए। कुछ बदलना हो, तो उसके सामने बदलिए लिखा है।",
+    "text": "सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए। यहाँ असली पैसे नहीं लगेंगे।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1275,7 +1709,7 @@
   },
   "bus/review/welcome/0-1.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "तारीख, बस आणि सीट वाचून घ्या. काही बदलायचं असेल, तर त्यासमोर बदला लिहिलं आहे.",
+    "text": "सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा. इथे खरे पैसे लागणार नाहीत.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1287,27 +1721,13 @@
       "speech_sample_rate": 44100
     }
   },
-  "bus/review/welcome/0-2.hi": {
-    "speaker": "roopa_hi_companion",
-    "text": "सब ठीक लगे, तो नीचे वाला बटन पैसे देने का है। यहाँ असली पैसे नहीं लगेंगे।",
+  "bus/review/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the date, bus and seat before paying. Tap Change beside anything you want to change.",
     "settings": {
       "model": "bulbul:v4-flash",
-      "language_code": "hi-IN",
-      "speaker": "roopa_hi_companion",
-      "pace": 0.97,
-      "temperature": 0.75,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 44100
-    }
-  },
-  "bus/review/welcome/0-2.mr": {
-    "speaker": "ishita_mr_conversational",
-    "text": "सगळं ठीक वाटलं, तर खालचं बटण पैसे देण्याचं आहे. इथे खरे पैसे लागणार नाहीत.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "mr-IN",
-      "speaker": "ishita_mr_conversational",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -1317,7 +1737,7 @@
   },
   "bus/review/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यह सबसे ज़रूरी पन्ना है। पैसे देने से पहले यहीं सब देख लेते हैं।",
+    "text": "पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1329,9 +1749,23 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/review/welcome/0.maa.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Maa, check the date, bus and seat before paying. Tap Change beside anything you want to change.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/review/welcome/0.maa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "माँ, यह सबसे ज़रूरी पन्ना है। पैसे देने से पहले यहीं सब देख लेते हैं।",
+    "text": "माँ, पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1345,7 +1779,7 @@
   },
   "bus/review/welcome/0.maa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आई, हे सगळ्यात महत्त्वाचं पान आहे. पैसे देण्याआधी इथेच सगळं बघून घेऊया.",
+    "text": "आई, पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1359,7 +1793,7 @@
   },
   "bus/review/welcome/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "हे सगळ्यात महत्त्वाचं पान आहे. पैसे देण्याआधी इथेच सगळं बघून घेऊया.",
+    "text": "पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1371,9 +1805,23 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/review/welcome/0.papa.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Papa, check the date, bus and seat before paying. Tap Change beside anything you want to change.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/review/welcome/0.papa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पापा, यह सबसे ज़रूरी पन्ना है। पैसे देने से पहले यहीं सब देख लेते हैं।",
+    "text": "पापा, पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1387,11 +1835,25 @@
   },
   "bus/review/welcome/0.papa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "बाबा, हे सगळ्यात महत्त्वाचं पान आहे. पैसे देण्याआधी इथेच सगळं बघून घेऊया.",
+    "text": "बाबा, पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/review/welcome/1-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Date, bus, seat. If it is all right, tap the button below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -1427,6 +1889,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/review/welcome/1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Let's look once more before we pay.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/review/welcome/1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "पैसे देने से पहले, एक बार फिर देख लेते हैं।",
@@ -1448,6 +1924,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/seat/kept/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "If you are happy with it, tap Continue below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -1483,6 +1973,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/seat/kept/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Your seat is still the one you chose.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/seat/kept/0.hi": {
     "speaker": "roopa_hi_companion",
     "text": "सीट भी वही है, जो आपने चुनी थी।",
@@ -1504,6 +2008,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/seat/says/aisle-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "For a window, tap one at the side. If not, tap Continue.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -1539,6 +2057,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/seat/says/aisle.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This seat is by the aisle, so getting up is easier.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/seat/says/aisle.hi": {
     "speaker": "roopa_hi_companion",
     "text": "यह बीच के रास्ते वाली सीट है। उठना-बैठना आसान रहेगा।",
@@ -1567,9 +2099,23 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/seat/says/window-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Tap another seat to change it, or tap Continue if you like this one.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/seat/says/window-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पसंद है, तो नीचे आगे बढ़िए दबाइए।",
+    "text": "बदलनी हो तो दूसरी सीट दबाइए, नहीं तो आगे बढ़िए दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1583,7 +2129,7 @@
   },
   "bus/seat/says/window-1.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आवडली, तर खाली पुढे जा दाबा.",
+    "text": "बदलायची असेल तर दुसरी सीट दाबा, नाहीतर पुढे जा दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1595,9 +2141,23 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/seat/says/window.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This seat is by the window.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/seat/says/window.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "खिड़की वाली सीट! बाहर देखते हुए जाएँगे।",
+    "text": "यह खिड़की वाली सीट है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1611,11 +2171,25 @@
   },
   "bus/seat/says/window.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "खिडकीजवळची सीट! बाहेर बघत जाऊया.",
+    "text": "ही खिडकीजवळची सीट आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/seat/stuck/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Try tapping any one. If you don't like it, you can change it.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -1651,6 +2225,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/seat/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "A white seat is a free seat.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/seat/stuck/0.hi": {
     "speaker": "roopa_hi_companion",
     "text": "जो सीट सफ़ेद है, वह खाली है।",
@@ -1672,6 +2260,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/seat/unavailable/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Never mind, look for another white one.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -1707,6 +2309,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/seat/unavailable/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Someone else has this seat, so it cannot be chosen.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/seat/unavailable/0.hi": {
     "speaker": "roopa_hi_companion",
     "text": "यह सीट किसी और ने ले ली है, इसलिए दब नहीं रही।",
@@ -1735,9 +2351,23 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/seat/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "For a window, tap a white seat at the side. You can change it afterwards.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/seat/welcome/0-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "सफ़ेद सीटें खाली हैं। जिन पर लकीर है, वे भर चुकी हैं।",
+    "text": "खिड़की चाहिए तो किनारे की सफ़ेद सीट पर दबाइए। बाद में बदल भी सकते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1751,7 +2381,7 @@
   },
   "bus/seat/welcome/0-1.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "पांढऱ्या सीट रिकाम्या आहेत. ज्यांवर रेघ आहे, त्या भरल्या आहेत.",
+    "text": "खिडकी हवी असेल तर कडेच्या पांढऱ्या सीटवर दाबा. नंतर बदलताही येते.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1763,27 +2393,13 @@
       "speech_sample_rate": 44100
     }
   },
-  "bus/seat/welcome/0-2.hi": {
-    "speaker": "roopa_hi_companion",
-    "text": "दोनों किनारों पर खिड़की है। जहाँ बैठना हो, उस सीट पर दबाइए।",
+  "bus/seat/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Now choose a seat. White ones are free; crossed-out ones are taken.",
     "settings": {
       "model": "bulbul:v4-flash",
-      "language_code": "hi-IN",
-      "speaker": "roopa_hi_companion",
-      "pace": 0.97,
-      "temperature": 0.75,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 44100
-    }
-  },
-  "bus/seat/welcome/0-2.mr": {
-    "speaker": "ishita_mr_conversational",
-    "text": "दोन्ही कडेला खिडकी आहे. जिथे बसायचं असेल, त्या सीटवर दाबा.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "mr-IN",
-      "speaker": "ishita_mr_conversational",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -1793,7 +2409,7 @@
   },
   "bus/seat/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अब बस अंदर से दिख रही है। सबसे ऊपर ड्राइवर बैठता है।",
+    "text": "अब सीट चुन लेते हैं। सफ़ेद वाली खाली हैं, लकीर वाली भर चुकी हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1807,11 +2423,25 @@
   },
   "bus/seat/welcome/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आता बस आतून दिसतेय. सगळ्यात वर ड्रायव्हर बसतो.",
+    "text": "आता सीट निवडूया. पांढऱ्या रिकाम्या आहेत, रेघ असलेल्या भरल्या आहेत.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/seat/welcome/1-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Tap any one of the white ones.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -1847,6 +2477,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/seat/welcome/1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This is where we choose the seat.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/seat/welcome/1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "सीट यहीं से चुनते हैं।",
@@ -1875,6 +2519,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/again-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "See the yellow ring? Our Saturday is there.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.94,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/again-1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "पीला घेरा देखिए। हमारा शनिवार वहीं है।",
@@ -1896,6 +2554,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/again.0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Sunday is chosen now. That's all right, the buttons are close together and it happens.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -1931,6 +2603,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/again.1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Monday is chosen now. That's all right, the buttons are close together and it happens.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/again.1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "अभी सोमवार चुना हुआ है। कोई बात नहीं, बटन पास-पास हैं, ऐसा हो जाता है।",
@@ -1952,6 +2638,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/again.2.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Tuesday is chosen now. That's all right, the buttons are close together and it happens.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -1987,6 +2687,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/again.3.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Wednesday is chosen now. That's all right, the buttons are close together and it happens.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/again.3.hi": {
     "speaker": "roopa_hi_companion",
     "text": "अभी बुधवार चुना हुआ है। कोई बात नहीं, बटन पास-पास हैं, ऐसा हो जाता है।",
@@ -2008,6 +2722,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/again.4.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Thursday is chosen now. That's all right, the buttons are close together and it happens.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2043,6 +2771,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/again.5.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Friday is chosen now. That's all right, the buttons are close together and it happens.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/again.5.hi": {
     "speaker": "roopa_hi_companion",
     "text": "अभी शुक्रवार चुना हुआ है। कोई बात नहीं, बटन पास-पास हैं, ऐसा हो जाता है।",
@@ -2064,6 +2806,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/again.6.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Saturday is chosen now. That's all right, the buttons are close together and it happens.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2099,6 +2855,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/consequence-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "But a real app would have made a ticket for the wrong day, and the money could have been lost.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/consequence-1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "पर असली ऐप में टिकट गलत दिन का बन जाता, और पैसे जा सकते थे।",
@@ -2120,6 +2890,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/consequence-2.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That is why we check the date before we pay. Come, let's go back and fix it.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2155,6 +2939,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Don't worry, this did not really happen.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/consequence.hi": {
     "speaker": "roopa_hi_companion",
     "text": "घबराइए मत, यह सच में नहीं हुआ।",
@@ -2162,6 +2960,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
       "speaker": "roopa_hi_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/consequence.maa.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Maa, don't worry, this did not really happen.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2211,6 +3023,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/consequence.papa.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Papa, don't worry, this did not really happen.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/consequence.papa.hi": {
     "speaker": "roopa_hi_companion",
     "text": "पापा, घबराइए मत, यह सच में नहीं हुआ।",
@@ -2232,6 +3058,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/finishFixed-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The date went wrong for a moment, but you changed it and put it right.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2267,6 +3107,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/finishFixed-2.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In a real app too, you can change it like this before you pay.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/finishFixed-2.hi": {
     "speaker": "roopa_hi_companion",
     "text": "असली ऐप में भी, पैसे देने से पहले ऐसे ही बदल सकते हैं।",
@@ -2295,6 +3149,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/finishFixed.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The ticket is ready, and the day is right!",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/finishFixed.hi": {
     "speaker": "roopa_hi_companion",
     "text": "टिकट बन गया, और दिन भी सही है!",
@@ -2302,6 +3170,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
       "speaker": "roopa_hi_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/finishFixed.maa.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Maa, the ticket is ready, and the day is right!",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2351,6 +3233,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/finishFixed.papa.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Papa, the ticket is ready, and the day is right!",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/finishFixed.papa.hi": {
     "speaker": "roopa_hi_companion",
     "text": "पापा, टिकट बन गया, और दिन भी सही है!",
@@ -2372,6 +3268,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/finishRight-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You chose the date with care, so the day is right.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2407,6 +3317,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/finishRight-2.en": {
+    "speaker": "aparna_en_companion",
+    "text": "When you get a real ticket, check the date, time and seat just like this.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/finishRight-2.hi": {
     "speaker": "roopa_hi_companion",
     "text": "असली टिकट मिले, तब भी तारीख, समय और सीट ऐसे ही देख लीजिए।",
@@ -2435,6 +3359,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/finishRight.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look, the ticket is ready!",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/finishRight.hi": {
     "speaker": "roopa_hi_companion",
     "text": "देखिए, टिकट बन गया!",
@@ -2442,6 +3380,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
       "speaker": "roopa_hi_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/finishRight.maa.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Maa, look, the ticket is ready!",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2491,6 +3443,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/finishRight.papa.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Papa, look, the ticket is ready!",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/finishRight.papa.hi": {
     "speaker": "roopa_hi_companion",
     "text": "पापा, देखिए, टिकट बन गया!",
@@ -2512,6 +3478,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/first-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "A ticket works only on the day printed on it.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2547,6 +3527,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/first-2.en": {
+    "speaker": "aparna_en_companion",
+    "text": "We can change it. Tap the date in the yellow ring.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/first-2.hi": {
     "speaker": "roopa_hi_companion",
     "text": "बदलना आसान है। पीले घेरे वाली तारीख दबाइए।",
@@ -2568,6 +3562,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/first.0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look, this is Sunday. We need to go on Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2603,6 +3611,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/first.1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look, this is Monday. We need to go on Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/first.1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "देखिए, यह सोमवार है। हमें तो शनिवार को जाना है।",
@@ -2624,6 +3646,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/first.2.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look, this is Tuesday. We need to go on Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2659,6 +3695,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/first.3.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look, this is Wednesday. We need to go on Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/first.3.hi": {
     "speaker": "roopa_hi_companion",
     "text": "देखिए, यह बुधवार है। हमें तो शनिवार को जाना है।",
@@ -2680,6 +3730,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/first.4.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look, this is Thursday. We need to go on Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2715,6 +3779,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/first.5.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look, this is Friday. We need to go on Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/first.5.hi": {
     "speaker": "roopa_hi_companion",
     "text": "देखिए, यह शुक्रवार है। हमें तो शनिवार को जाना है।",
@@ -2736,6 +3814,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/first.6.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look, this is Saturday. We need to go on Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2771,6 +3863,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/later-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "We need to go this coming Saturday. It is in the yellow ring.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/later-1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "हमें इसी आने वाले शनिवार को जाना है। वह पीले घेरे में है।",
@@ -2792,6 +3898,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/later.en": {
+    "speaker": "aparna_en_companion",
+    "text": "It is a Saturday, but from a later week.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2827,6 +3947,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/review-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "We need to go this coming Saturday, but a different day is written here.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/review-1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "हमें आने वाले शनिवार को जाना है, पर यहाँ दूसरा दिन लिखा है।",
@@ -2848,6 +3982,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/review-2.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Tap Change beside the date. Everything else will stay the same.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2883,6 +4031,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look at the date once more before we pay.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/review.hi": {
     "speaker": "roopa_hi_companion",
     "text": "पैसे देने से पहले, तारीख एक बार फिर देखिए।",
@@ -2890,6 +4052,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
       "speaker": "roopa_hi_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/review.maa.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Maa, look at the date once more before we pay.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2939,6 +4115,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/review.papa.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Papa, look at the date once more before we pay.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/review.papa.hi": {
     "speaker": "roopa_hi_companion",
     "text": "पापा, पैसे देने से पहले, तारीख एक बार फिर देखिए।",
@@ -2960,6 +4150,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/selfCorrected-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Now tap Search buses, and we'll see that day's buses.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -2995,6 +4199,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Oh nice, you noticed it and changed the date yourself!",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/selfCorrected.hi": {
     "speaker": "roopa_hi_companion",
     "text": "अरे वाह, आपने खुद देखकर तारीख बदल ली!",
@@ -3016,6 +4234,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "bus/wrong-date/today-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "First tap the date in the yellow ring, then we'll search for buses.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -3051,6 +4283,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "bus/wrong-date/today.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Today's date is still chosen. We need to go this coming Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "bus/wrong-date/today.hi": {
     "speaker": "roopa_hi_companion",
     "text": "अभी आज की ही तारीख चुनी हुई है। हमें आने वाले शनिवार को जाना है।",
@@ -3072,6 +4318,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "companion/newTask.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That practice is not ready here yet. Let us finish this one first.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -3107,6 +4367,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "companion/notHeard.en": {
+    "speaker": "aparna_en_companion",
+    "text": "I could not hear that clearly. Tap the mic and say it once more.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "companion/notHeard.hi": {
     "speaker": "roopa_hi_companion",
     "text": "ठीक से सुनाई नहीं दिया। माइक दबाकर एक बार और बोलिए।",
@@ -3128,6 +4402,20 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "companion/realFraud.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Let us stop practising. Call one, nine, three, zero now, the government helpline for cyber fraud. Then tell your bank too.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
       "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
@@ -3163,6 +4451,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "companion/stop.en": {
+    "speaker": "aparna_en_companion",
+    "text": "All right, that is enough for today. To close, tap the corner at the top.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "companion/stop.hi": {
     "speaker": "roopa_hi_companion",
     "text": "ठीक है, आज के लिए इतना ही। बंद करने के लिए ऊपर कोने में दबाइए।",
@@ -3191,6 +4493,20 @@
       "speech_sample_rate": 44100
     }
   },
+  "companion/unclear.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you like to ask? Tap the mic and tell me once more.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.94,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
   "companion/unclear.hi": {
     "speaker": "roopa_hi_companion",
     "text": "आप क्या पूछना चाहते हैं? माइक दबाकर एक बार और बताइए।",
@@ -3213,6 +4529,20 @@
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
       "pace": 0.94,
+      "temperature": 0.75,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 44100
+    }
+  },
+  "companion/whatIf.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Do not worry, this did not really happen. Tap the button at the bottom, and we will put it right.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 0.97,
       "temperature": 0.75,
       "enable_preprocessing": true,
       "output_audio_codec": "mp3",

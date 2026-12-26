@@ -108,7 +108,9 @@ Differences from the plan below:
 
 Optional step guidance holds ordered welcome, right, stuck and show lines. The practice reducer rotates them and counts hints per visit. The provider times the one-second explanation and the two twenty-second waits. `welcome` is the tour of a screen, `kept` is for coming back to a choice, and `unavailable` answers a tap on something taken. `says` on a trip or seat step answers each choice. `beatsOf` in `src/audio/spoken.ts` splits a line into beats and picks the recording for the name and weekday, for both the captions and `make-audio`. `src/learner.ts` keeps the name on the device.
 
-The question hook serializes recorder opens and closes. A new choice, navigation, mute, background or payment cancels the current turn. Playback completion starts listening again. A 100 ms meter sample drives both the bars and local speech detection. Discard quiet clips, rest after 60 seconds and resume on activity. Keep at most three signed replies and their questions in memory. Validate shape, lengths, language and answer signature server-side, then pass only fixed topic labels to the model.
+The question hook serializes recorder opens and closes. A new choice, navigation, mute, background or payment cancels the current turn. Playback completion starts listening again. A 100 ms meter sample drives both the bars and local speech detection. Discard quiet clips, rest after 60 seconds and resume on activity. Keep at most three signed replies and their questions in memory within the attempt, across taps and screen changes. Clear them on new attempt, language/name change, mute or stop. Validate shape, lengths, language and answer signature server-side; pass bounded user/assistant messages as conversational context. Current server-rebuilt screen facts take precedence. Preserve the last spoken line for repeat.
+
+`/api/ask` advertises streaming support on an answer. The client resolves `/api/speak` against the actual response URL, so Metro, previews and production use their own API server. A signed header on GET carries the text and language. The server validates it before forwarding Bulbul's 24 kHz MP3 stream. Native `expo-audio` plays the remote source with headers and a small forward buffer. Web uses MP3 MediaSource where supported and falls back to a complete Blob otherwise. New speech, mute and navigation cancel remote playback. The existing POST route remains compatible with older deployments/clients. Prepared audio remains at 44.1 kHz in all three languages.
 
 ## Core types
 
@@ -283,6 +285,7 @@ function nextVariation(memory: Memory, recipe: Recipe): string;
 | `POST /api/explain` | Rule, current value, earlier explanations | `{ text }` |
 | `POST /api/recipe` | Confirmed task text | `{ recipe }` or `{ unsupported: true, reason }` |
 | `POST /api/speak` | An answer from `/api/ask`, its language and its signature | MP3 audio |
+| `GET /api/speak` | URL-encoded JSON in `x-nudge-speech` containing the signed answer and language | Streaming MP3; no text or key in its URL |
 
 `/api/ask` rebuilds the attempt from our own recipe, so the app cannot send its own facts. `src/companion/brief.ts` writes those facts, including what code found wrong. The meaning is `question`, `repeat`, `newTask`, `stop`, `realFraud`, or `unclear`. Saaras runs first, then Prism and Sarvam-105B together. The fraud keyword check in code runs too, and either one can set `realFraud`.
 
