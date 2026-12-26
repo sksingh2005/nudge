@@ -40,16 +40,21 @@ function TicketSheet() {
   const maxHeight = frame.height - insets.top - below - spacing.lg;
   return (
     <View style={[styles.sheet, { maxHeight, paddingBottom: spacing.lg + inside }]}>
-      <ScrollView
-        style={styles.choices}
-        contentContainerStyle={styles.choicesContent}
-        alwaysBounceVertical={false}
-        nestedScrollEnabled>
+      {/* Keep the scroll view out of the native sheet's full-screen scroll layout. */}
+      <View collapsable={false}>
         <AppText variant="title" accessibilityRole="header">
           {t.whichTicket}
         </AppText>
-        <TicketChoices />
-      </ScrollView>
+      </View>
+      <View collapsable={false} style={styles.choices}>
+        <ScrollView
+          style={styles.choices}
+          contentInsetAdjustmentBehavior="never"
+          alwaysBounceVertical={false}
+          nestedScrollEnabled>
+          <TicketChoices />
+        </ScrollView>
+      </View>
       <PressLink href="/" dismissTo label={t.close} style={styles.close}>
         <AppText variant="control">{t.close}</AppText>
       </PressLink>
@@ -71,7 +76,6 @@ function TicketChoices() {
 const styles = StyleSheet.create({
   sheet: { gap: spacing.lg, paddingTop: spacing.xl, paddingHorizontal: spacing.lg, backgroundColor: colors.card },
   choices: { flexGrow: 0, flexShrink: 1 },
-  choicesContent: { gap: spacing.lg },
   close: {
     minHeight: layout.touch,
     alignItems: 'center',
