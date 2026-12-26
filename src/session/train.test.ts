@@ -16,7 +16,7 @@ const passenger = [arrive('passenger'), choose('passenger', 'sunita'), arrive('r
 
 it.each(train.variations.map(({ id }) => id))('can book a confirmed Sleeper ticket for Sunita in %s', variation => {
   const { attempt, session, caption } = play(variation,
-    ...journey, choose('service', 'nahar-sl'), ...passenger, arrive('pay'), arrive('ticket'));
+    ...journey, choose('service', 'nahar-sl'), ...passenger, arrive('pay'), arrive('confirm'), arrive('pin'), arrive('ticket'));
   expect(canOpen('ticket', session, attempt)).toBe(true);
   expect(findMistakes(session, attempt)).toEqual([]);
   expect(totalInr(session, attempt)).toBe(335);
@@ -50,7 +50,7 @@ it('uses the selected station on the journey and keeps the passenger when rewind
   const wrongStation = play('plain', arrive('station'), choose('station', 'rampurhat'));
   expect(describeRoute(wrongStation.attempt, wrongStation.session.choices, 'en')).toMatchObject({ to: 'Rampur Hat', toCode: 'RPH' });
   expect(unexplainedMistake(wrongStation.session, wrongStation.attempt)?.mistakeId).toBe('train-name');
-  const attempt = play('train-waitlist', ...journey, choose('service', 'savera-sl'), { type: 'explain' }, ...passenger, arrive('pay'), arrive('what-if'));
+  const attempt = play('train-waitlist', ...journey, choose('service', 'savera-sl'), { type: 'explain' }, ...passenger, arrive('pay'), arrive('confirm'), arrive('pin'), arrive('what-if'));
   expect(attempt.caption?.clip).toBe('train/train-waitlist/consequence');
   const corrected = [
     { type: 'rewind', mistakeId: 'train-waitlist' } as const,

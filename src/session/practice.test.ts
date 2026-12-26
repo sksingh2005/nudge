@@ -140,6 +140,10 @@ describe('every variation', () => {
       choose('date', SATURDAY),
       choose('bus', 'neela'),
       choose('seat', 4),
+      { type: 'arrive', screen: 'review' },
+      { type: 'arrive', screen: 'pay' },
+      { type: 'arrive', screen: 'confirm' },
+      { type: 'arrive', screen: 'pin' },
       { type: 'arrive', screen: 'ticket' },
     );
     expect(findMistakes(done.session, done.attempt)).toEqual([]);

@@ -39,7 +39,7 @@ The date step also has two return invitations and two confirmations. Alternate t
 
 The aim is to teach, not to get the booking finished. A line is spoken in beats, split by ` | ` in the recipe. The separators divide thoughts for editing only. Synthesize the whole short explanation in one request and display its full caption in the bounded scroll area. Do not stitch separate voices or invent caption timestamps. A short 150 ms breath follows the complete explanation; a new screen settles for 180 ms before its line starts. Punctuation already supplies the sentence pauses. A tap stops the line at once, and the companion moves on to what was tapped. After the last beat it listens. If speech fails, leave the caption up long enough to read, including the final beat.
 
-A line may also name the part of the page that each beat is about, in `points`. That part gets a ring while its beat is said, so the learner sees what is meant. Such a line is the one exception to the rule above: each beat is its own recording and caption, because one continuous recording cannot tell the app when to move the ring. A part is named only when the words are about it. The UPI pages use this. The bus and train pages do not.
+A line may also name the part of the page that each beat is about, in `points`. That part gets a ring while its beat is said, so the learner sees what is meant. Such a line is the one exception to the rule above: each beat is its own recording and caption, because one continuous recording cannot tell the app when to move the ring. A part is named only when the words are about it. The UPI pages use this, including the checkout opened from bus and train bookings. The microphone stays off while the keypad for a practice PIN is open. Recorded speech and replay still work.
 
 The UPI page speaks before any lesson is chosen. It gives its full welcome once each time the app is opened, and one short line after that. The tour of the payment home is also given once, in the first lesson, and later lessons go straight to the task.
 
@@ -141,7 +141,7 @@ Hindi, Marathi and English have prepared Bulbul recordings. Live replies use the
 
 The learner can already talk over the companion on Android and most browsers. This is not realtime transcription, which still requires a separate, proven prototype. An iPhone has only the button. Silence detection stays at 1.3 seconds until tested with real hesitant speech.
 
-Keep Say again visible whenever a replayable line exists, including while speaking, preparing, thinking or listening. Replay has its own row above the interruption/listening and microphone controls. Goal and pretend-payment screens retain their existing quiet controls. On the UPI pages the strip shares its space with a keypad, so replay is a picture button in the same row.
+Keep Say again visible whenever a replayable line exists, including while speaking, preparing, thinking or listening. Replay uses a speaker button beside the other controls. Expand longer captions to read the full guidance. Keep replay beside the PIN caption while the microphone is off.
 
 ## Memory
 

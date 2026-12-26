@@ -17,8 +17,7 @@ export function PracticeBar() {
   const { height, fontScale } = useWindowDimensions();
   const router = useRouter();
   const t = useStrings();
-  const { attempt, session, language } = usePractice();
-  const upi = attempt.recipe.picture === 'upi';
+  const { attempt, session, language, inPayApp: upi } = usePractice();
   const words = (
     <>
       <View style={styles.notice}>
@@ -33,7 +32,7 @@ export function PracticeBar() {
         </AppText>
       </View>
       {/* The goal screen already says all of this in large type. */}
-      {session.screen !== 'goal' && (
+      {session.screen !== 'goal' && session.screen !== 'pin' && (
         <AppText variant="control" maxFontSizeMultiplier={layout.pinnedTextScale} style={!upi && styles.goal}>
           {fillGoal(attempt.recipe.goal.short, attempt, language)}
         </AppText>
@@ -53,7 +52,7 @@ export function PracticeBar() {
         ) : (
           <View style={[styles.words, styles.wordsPadding, upi && styles.upiWords]}>{words}</View>
         )}
-        <Press label={t.leave} onPress={() => router.dismissTo(upi ? '/upi' : homeRoute)} style={styles.close}>
+        <Press label={t.leave} onPress={() => router.dismissTo(attempt.recipe.picture === 'upi' ? '/upi' : homeRoute)} style={styles.close}>
           <SymbolView
             name={{ ios: 'xmark', android: 'close', web: 'close' }}
             size={26}

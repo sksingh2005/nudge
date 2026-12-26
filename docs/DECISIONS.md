@@ -48,7 +48,7 @@ These are written into the docs as the working plan. The user has not confirmed 
 | Web opens the introduction at `/` and Home at `/home`. Native keeps Home at `/`. | Families can share the story or link straight to practice. In-app Home links skip the introduction. |
 | Practice apps are data | One companion works in all of them, and new ones can be generated |
 | Audio for ready recipes is prepared in advance | The companion answers at once and the demo survives an outage |
-| The bus app is finished with one mistake, the wrong date, before anything else is added | The user asked on December 25 for one thing done well and easy to change later. Both cities are filled in, every bus meets the goal, and payment has no PIN yet |
+| The bus app is finished with one mistake, the wrong date, before anything else is added | The user asked on December 25 for one thing done well and easy to change later. Both cities are filled in, every bus meets the goal, and the first version ended with a single tap to pay |
 | The goal holds the right values, and rules compare against it | A rule can never disagree with the goal the learner reads. UPI amounts and food counts fit the same shape |
 | Navigation decides which screen is open, and tells the session | The back gesture, the browser and our own buttons then all behave the same |
 | Recordings name the weekday, and the caption adds the full date | A recording cannot know the date. `spoken` in the recipe holds the words to record |
@@ -68,7 +68,7 @@ These are written into the docs as the working plan. The user has not confirmed 
 | Retain conservative silence detection. Let the learner talk over the companion where the platform removes echo | The collaborator wanted this tested on phones first. The user then found that the companion neither stopped nor answered when talked over. Android and browsers cancel echo, and the server removes the companion's own words. An iPhone stays half-duplex with a button. A test on real phones remains open. |
 | UPI screens use white and grey, with blue for buttons and tiles and green for ticks | On December 26 the user did not like large green boxes, and later asked for the look of a real payment app |
 | Seekho Pay copies the layout of a real payment app's home page, and no brand's name, logo or pictures | On December 26 the user shared a screenshot, so that the learner recognises the real app. It stays light, because the app has one theme |
-| UPI is its own practice, separate from paying for a bus ticket | On December 26 the user said that a friend is building the bus payment. The keypad in `src/screens/practice/keypad.tsx` can serve both |
+| Bus and train checkout open Seekho Pay with the fare and merchant filled in | On December 26 the user asked to connect both bookings to the existing UPI experience. This replaces the earlier plan for separate bus payment work. Keep the standalone lessons. Use recorded guidance, silence the microphone during PIN entry and return to the booking after the simulated result. |
 | On December 26 the user asked to choose a UPI task before opening Seekho Pay | Offer QR, mobile number, UPI ID, bank account and balance together. Keep the original QR link working and teach the same payment grid in each lesson |
 | Keep every recipient entry local to its screen | A learner might type real details. Code compares them with a fictional slip and passes only a name match to the session and companion |
 | Distinguish checking the balance from sending money | Both use a practice PIN. Checking the balance moves no money, and receiving money never requires a PIN |
@@ -91,7 +91,7 @@ These are written into the docs as the working plan. The user has not confirmed 
 
 | Add explicit interruption and recover to listening | Physical iPhone feedback exposed missed replies and repeated completed instructions. Let me speak cancels the active turn without erasing memory. Failed answers no longer restart hints or silently mute; completed selections remain quiet on repeats. Automatic simultaneous listening/playback is still unimplemented. |
 
-Review follow-up: keep Say again visible whenever replay is available, including during speech, thinking and listening. Put replay on its own row so interruption and microphone controls remain reachable on narrow screens.
+Review follow-up: keep Say again visible whenever replay is available, including during speech, thinking and listening. On December 26 the user reported that the tray obscured booking options. Use a compact replay button alongside the other controls and let learners expand the two-line caption.
 
 Review follow-up: automatic guidance and its speech use a separate allowance (12 requests/minute, 120/hour); learner questions and their speech retain 24/minute, 360/hour. Bind the allowance to the server-signed speech purpose, preserving existing question signatures, so clients cannot choose which budget pays for speech. Failed automatic reactions count only against guidance.
 

@@ -2879,6 +2879,186 @@
       "speech_sample_rate": 24000
     }
   },
+  "checkout/confirm/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "If both look right, tap the button below. Next we’ll use the practice पिन.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "checkout/confirm/welcome/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सही हों तो नीचे वाला बटन दबाइए। फिर अभ्यास वाला पिन डालेंगे।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "checkout/confirm/welcome/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "बरोबर असेल तर खालचं बटण दाबा. मग सरावाचा पिन टाकूया.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "checkout/confirm/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Seekho Pay is open. Check the booking app’s name and the fare.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "checkout/confirm/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सीखो पे खुल गया है। टिकट बुक करने वाले ऐप का नाम और रकम मिला लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "checkout/confirm/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "शिका पे उघडलं आहे. तिकीट बुक करणाऱ्या ॲपचं नाव आणि रक्कम तपासा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "checkout/pay/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Tap Seekho Pay below. No money will move yet.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "checkout/pay/welcome/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अब नीचे सीखो पे दबाइए। अभी पैसे नहीं जाएँगे।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "checkout/pay/welcome/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आता खाली शिका पे दाबा. अजून पैसे जाणार नाहीत.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "checkout/pay/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the total fare.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "checkout/pay/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "टिकट की कुल रकम देख लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "checkout/pay/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तिकिटाची एकूण रक्कम पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/newTask.en": {
     "speaker": "aparna_en_companion",
     "text": "That practice is not ready here yet. Let us finish this one first.",
@@ -3857,51 +4037,6 @@
   "train/hint/passenger.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "जतन केलेल्या प्रवाशांत सुनीता देवी शोधा. नाव निवडून प्रवासाची माहिती तपासा.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "mr-IN",
-      "speaker": "ishita_mr_conversational",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "train/hint/pay.en": {
-    "speaker": "aparna_en_companion",
-    "text": "The amount shown includes the booking fee. Tap the payment button to make the practice payment.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "en-IN",
-      "speaker": "aparna_en_companion",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "train/hint/pay.hi": {
-    "speaker": "roopa_hi_companion",
-    "text": "दिखाई गई रकम में बुकिंग शुल्क है। अभ्यास का भुगतान करने के लिए नीचे वाला बटन दबाइए।",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "hi-IN",
-      "speaker": "roopa_hi_companion",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "train/hint/pay.mr": {
-    "speaker": "ishita_mr_conversational",
-    "text": "दाखवलेल्या रकमेत बुकिंग शुल्क आहे. सरावाचं पेमेंट करण्यासाठी खालचं बटण दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",

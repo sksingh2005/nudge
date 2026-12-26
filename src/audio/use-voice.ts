@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 
+import { voiceOwner } from '@/audio/spoken';
 import { clips } from '@/audio/clips';
 import { prepareVoice } from '@/audio/voice';
 import type { StreamVoice } from '@/audio/source';
@@ -17,7 +18,7 @@ export function sourceOf(said: Said | null, language: Language) {
 export function useVoice(language: Language, recipeId: string, screens: string[], name?: string) {
   const wanted = screens.join();
   useEffect(() => {
-    const folders = wanted.split(',').map((screen) => `${recipeId}/${screen}/`);
+    const folders = wanted.split(',').map((screen) => `${voiceOwner(recipeId, screen)}/${screen}/`);
     const needed = Object.keys(clips).filter((clip) => {
       // Hints and repeated mistakes are rare, so they are not worth the learner's data yet.
       if (!clip.endsWith(`.${language}`) || /\/(stuck|show|again|later|hint)\b/.test(clip)) return false;

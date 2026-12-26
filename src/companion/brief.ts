@@ -2,6 +2,7 @@ import { railStrings, strings, type Language } from '@/i18n/strings';
 import { replies } from '@/companion/replies';
 import { monthIndex, type Attempt } from '@/recipe/attempt';
 import { describe, fill, fillGoal, formatInr, payee } from '@/recipe/describe';
+import { payName } from '@/recipe/pay-home';
 import { selectedRail, waitlistPosition } from '@/recipe/rail';
 import type { Step } from '@/recipe/types';
 import { visibleMistakes, totalInr, type Session } from '@/session/session';
@@ -132,22 +133,22 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
   }
   if (step.kind === 'review') {
     const choices = steps(attempt, session, language);
-    if (attempt.recipe.steps.some(item => item.kind === 'pay')) {
+    if (attempt.recipe.picture === 'train') {
       const booking = selectedRail(attempt, session.choices);
       const position = waitlistPosition(attempt, booking?.travelClass.id);
       const status = position === undefined ? 'Available for a confirmed berth' : `WL ${position}, waitlisted without a confirmed berth`;
       return `It lists ${choices}. Availability: ${status}. Total: ${total} including the booking fee. Beside each choice is "${t.change}". The button "${rail.toPayment}" opens practice payment.`;
     }
-    return `It lists ${choices}. Total: ${total}. Beside each one is "${t.change}". The button "${fill(sameInAll(t.pay), language, { total })}" pays with pretend money.`;
+    return `It lists ${choices}. Total: ${total}. Beside each one is "${t.change}". The button "${rail.toPayment}" opens practice payment.`;
   }
-  if (step.kind === 'pay') return `Practice wallet. Total: ${total} including the booking fee. The button "${t.pay.replace('{total}', total)}" simulates payment. No real money or credentials.`;
+  if (step.kind === 'pay') return `Choose a UPI app. Tap "${payName[language]}" to review ${total} for ${name}. No money has moved. No real money or credentials.`;
   switch (step.kind) {
     case 'pay-home':
       return 'Payment app home. Choose ' + step.tiles[step.target][language] + '. No money moves. Options: ' + Object.values(step.tiles).map(tile => tile[language]).join(', ') + '. Also on the page: a search bar, people who were paid before, and the learner\'s own page. None is needed today.';
     case 'scan':
       return `A pretend camera faces the shop's QR code, a square pattern that tells the app which shop to pay. Reading it only brings up the shop's name, and sends no money. Button: "${step.point[language]}".`;
     case 'confirm':
-      return `It shows who gets the money, ${name}, and the amount, ${total}. No money has gone yet. ${session.choices.recipient ? "The name can also be changed. " : ""}Beside the amount is "${t.change}". The button "${fill(sameInAll(t.sendPay), language, { total })}" opens the PIN page.`;
+      return `It shows who gets the money, ${name}, and the amount, ${total}. No money has gone yet. ${session.choices.recipient ? "The name can also be changed. " : ""}${attempt.recipe.picture === 'upi' ? `Beside the amount is "${t.change}".` : "The fare is fixed. Go back to change the booking."} The button "${fill(sameInAll(t.sendPay), language, { total })}" opens the PIN page.`;
     case 'pin':
       return (step.balance ? 'This only checks your balance. No money moves. Never tell a caller your PIN or balance.'
         : 'This would send ' + total + ' to ' + (attempt.recipe.steps.find(item => item.kind === 'request')?.from[language] ?? name) + '.') +

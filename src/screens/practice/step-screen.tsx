@@ -4,6 +4,7 @@ import type { PropsWithChildren, ReactNode } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { AccentContext } from '@/components/accent';
 import { AppText } from '@/components/app-text';
 import { PointContext, RevealContext, useReveal } from '@/components/highlight';
 import { Press } from '@/components/press';
@@ -45,6 +46,8 @@ export function StepScreen({
   useArrive(id);
   const t = useStrings();
   const { attempt, activity, wake, session, line } = usePractice();
+  const kind = attempt.recipe.steps.find(step => step.id === id)?.kind;
+  const upi = attempt.recipe.picture === 'upi' || kind === 'confirm' || kind === 'pin';
   const { back } = usePracticeNav();
   const { height, fontScale } = useWindowDimensions();
   const largeText = fontScale >= 1.5;
@@ -68,8 +71,9 @@ export function StepScreen({
   const titlePadding = [styles.titlePadding, !canGoBack && styles.titlesAlone];
 
   return (
+    <AccentContext value={upi ? colors.pay : colors.action}>
     <PointContext value={point}>
-    <View onPointerDown={wake} onTouchStart={wake} style={[styles.screen, attempt.recipe.picture === 'upi' && styles.upi, whatIf && styles.whatIf]}>
+    <View onPointerDown={wake} onTouchStart={wake} style={[styles.screen, upi && styles.upi, whatIf && styles.whatIf]}>
       <Head>
         <title>{`${title} - Nudge`}</title>
       </Head>
@@ -145,6 +149,7 @@ export function StepScreen({
       )}
     </View>
     </PointContext>
+    </AccentContext>
   );
 }
 

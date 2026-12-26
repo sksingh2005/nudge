@@ -1,4 +1,5 @@
 import { SymbolView } from 'expo-symbols';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,7 +12,7 @@ import { motion } from '@/motion';
 import { VoiceLevel } from '@/screens/practice/ask-controls';
 import { usePractice } from '@/screens/practice/provider';
 import { SayAgain } from '@/screens/practice/say-again';
-import { colors, layout, radius, spacing } from '@/theme';
+import { colors, layout, radius, spacing, type as typography } from '@/theme';
 
 /** The companion, in writing and aloud, and the microphone to ask it something. */
 export function PracticeStrip() {
@@ -21,8 +22,6 @@ export function PracticeStrip() {
   const reducedMotion = useReducedMotion();
   const t = useStrings();
   const { attempt, session, paying, phase, mode, line, longest, sayAgain, toggle, interrupt, finish, activity } = usePractice();
-  // A payment page has a keypad, so the strip under it stays low.
-  const oneRow = attempt.recipe.picture === 'upi';
   const listening = phase === 'listening';
   const canInterrupt = phase === 'speaking' || phase === 'preparing' || phase === 'thinking';
   const step = attempt.recipe.steps.find(({ id }) => id === session.screen);
@@ -40,17 +39,26 @@ export function PracticeStrip() {
     if (phase === 'opening') return t.micOpening;
     if (phase === 'thinking') return t.thinking;
     if (line) return line.text;
+    if (step?.kind === 'pin') return t.neverReal;
     if (mode === 'blocked') return t.micBlocked;
     if (listening) return t.listening;
     return isRight ? t.right : t.ask;
   }
 
   const text = words();
-  const controls = !paying && session.screen !== 'goal' && (
+  const [expandedText, setExpandedText] = useState<string>();
+  const [contentHeight, setContentHeight] = useState(0);
+  const compact = Boolean(line && !paying && step?.kind !== 'pin' && session.screen !== 'goal');
+  const preview = Math.ceil(2 * typography.body.lineHeight * Math.min(fontScale, layout.pinnedTextScale));
+  const expandable = compact && contentHeight > preview + 1;
+  const expanded = expandable && expandedText === text;
+  const captionHeight = compact
+    ? expanded ? Math.max(preview, height * 0.32) : preview
+    : height * (largeText || step?.kind === 'pin' ? 0.16 : 0.22);
+  const controls = !paying && session.screen !== 'goal' && step?.kind !== 'pin' && (
     <>
-      {sayAgain && !oneRow && <SayAgain onPress={sayAgain} />}
       <View style={[styles.row, styles.controls]}>
-        {sayAgain && oneRow && <SayAgain small onPress={sayAgain} />}
+        {sayAgain && <SayAgain small onPress={sayAgain} />}
         {canInterrupt ? (
           <Press testID="companion-interrupt" label={t.speakNow} onPress={interrupt} style={[styles.control, styles.interrupt]}>
             <AppText variant="control" maxFontSizeMultiplier={layout.pinnedTextScale}>{t.speakNow}</AppText>
@@ -80,17 +88,20 @@ export function PracticeStrip() {
   );
 
   return (
-    <View onPointerDown={activity} onTouchStart={activity} style={[styles.strip, { paddingBottom: insets.bottom + spacing.md }]}>
+    <View onPointerDown={activity} onTouchStart={activity} style={[styles.strip, { paddingBottom: Math.max(insets.bottom, spacing.xs) }]}>
       <View style={[styles.column, styles.row]}>
         {/* With very large text the words scroll, so that the ringed control stays in view. */}
+        {!paying && step?.kind === 'pin' && sayAgain && <SayAgain small onPress={sayAgain} />}
         <ScrollView
+          key={text}
           aria-live="polite"
+          onContentSizeChange={(_, measured) => setContentHeight(measured)}
           onScroll={activity}
-          style={[styles.scroll, { maxHeight: height * (largeText ? 0.13 : 0.22) }]}
+          style={[styles.scroll, { maxHeight: captionHeight }]}
           alwaysBounceVertical={false}>
           {line && text === line.text && longest !== text && (
             <AppText
-              variant="caption"
+              variant={compact ? 'body' : 'caption'}
               maxFontSizeMultiplier={layout.pinnedTextScale}
               style={styles.room}
               aria-hidden
@@ -122,17 +133,36 @@ export function PracticeStrip() {
                 />
               )}
               <AppText
-                variant={line ? 'caption' : 'body'}
+                variant={line && !compact ? 'caption' : 'body'}
                 maxFontSizeMultiplier={layout.pinnedTextScale}
                 style={styles.words}>
                 {text}
               </AppText>
             </View>
-            {mode === 'blocked' && line && phase === 'idle' && (
+            {step?.kind !== 'pin' && mode === 'blocked' && line && phase === 'idle' && (
               <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>{t.micBlocked}</AppText>
             )}
           </Animated.View>
         </ScrollView>
+        {compact && (
+          <View style={styles.control}>
+            {expandable && (
+              <Press
+                label={expanded ? t.collapseGuidance : t.expandGuidance}
+                accessibilityState={{ expanded }}
+                onPress={() => setExpandedText(expanded ? undefined : text)}
+                style={styles.control}>
+                <SymbolView
+                  name={expanded
+                    ? { ios: 'chevron.down', android: 'expand_more', web: 'expand_more' }
+                    : { ios: 'chevron.up', android: 'expand_less', web: 'expand_less' }}
+                  size={layout.icon}
+                  tintColor={colors.ink}
+                />
+              </Press>
+            )}
+          </View>
+        )}
       </View>
       {controls && (largeText ? (
         <ScrollView

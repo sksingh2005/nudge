@@ -1,3 +1,4 @@
+import { ticketPayment } from '@/recipe/ticket-payment';
 import type { Recipe, Text } from '@/recipe/types';
 
 const text = (en: string, hi: string, mr: string): Text => ({ en, hi, mr });
@@ -137,12 +138,7 @@ export const train: Recipe = {
         'स्टेशन, तारीख, क्लास, उपलब्धता और यात्री का नाम देख लीजिए। | कुल में बुकिंग शुल्क जुड़ा है।',
         'स्थानक, तारीख, वर्ग, उपलब्धता आणि प्रवाशाचं नाव पाहा. | एकूण रकमेत बुकिंग शुल्क आहे.'),
     },
-    {
-      kind: 'pay', id: 'pay', title: text('Payment', 'भुगतान', 'भरणा'),
-      hint: text('The amount shown includes the booking fee. | Tap the payment button to make the practice payment.',
-        'दिखाई गई रकम में बुकिंग शुल्क है। | अभ्यास का भुगतान करने के लिए नीचे वाला बटन दबाइए।',
-        'दाखवलेल्या रकमेत बुकिंग शुल्क आहे. | सरावाचं पेमेंट करण्यासाठी खालचं बटण दाबा.'),
-    },
+    ...ticketPayment,
     { kind: 'ticket', id: 'ticket', title: text('Ticket details', 'टिकट की जानकारी', 'तिकिटाची माहिती'), hint: finish },
   ],
   rules: [
