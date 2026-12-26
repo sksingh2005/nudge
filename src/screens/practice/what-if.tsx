@@ -1,6 +1,6 @@
 import { Redirect } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
@@ -11,7 +11,7 @@ import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { StepScreen } from '@/screens/practice/step-screen';
 import { TicketCard } from '@/screens/practice/ticket-card';
 import { canOpen, findMistakes, totalInr } from '@/session/session';
-import { colors } from '@/theme';
+import { colors, spacing } from '@/theme';
 
 /** Shows what the mistake would have led to. The indigo says that it did not happen. */
 export function WhatIf() {
@@ -43,13 +43,14 @@ export function WhatIf() {
           })}
         </AppText>
         <TicketCard session={ended} attempt={attempt} behind={colors.whatIf} />
-        <AppText variant="lead" style={styles.words}>
-          {t.notReal}
-        </AppText>
+        <View style={styles.reassurance}>
+          <AppText variant="lead" style={styles.words}>{t.notReal}</AppText>
+        </View>
     </StepScreen>
   );
 }
 
 const styles = StyleSheet.create({
   words: { color: colors.onWhatIf },
+  reassurance: { paddingTop: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.whatIfSoft },
 });

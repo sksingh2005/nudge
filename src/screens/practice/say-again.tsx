@@ -27,7 +27,12 @@ export function SayAgain({ onPress }: { onPress: () => void }) {
           />
         )}
       </View>
-      <AppText variant="control" style={{ flexShrink: 1, minWidth: 0 }}>{t.sayAgain}</AppText>
+      <AppText
+        variant="control"
+        maxFontSizeMultiplier={layout.pinnedTextScale}
+        style={{ flexShrink: 1, minWidth: 0 }}>
+        {t.sayAgain}
+      </AppText>
     </Press>
   );
 }

@@ -79,7 +79,7 @@ export function DateRow({ trigger, days, chosen, target, choose, open }: Props) 
                   selected={selected}
                   onPress={() => choose(offset)}
                   style={[styles.chip, selected && styles.selected]}>
-                  <AppText variant="lead" style={selected && styles.onAction}>{day.getDate()}</AppText>
+                  <AppText variant="lead" style={[styles.day, selected && styles.onAction]}>{day.getDate()}</AppText>
                   <AppText variant="small" style={selected && styles.onAction}>
                     {datePart(day, language, { weekday: 'short' })}
                   </AppText>
@@ -94,10 +94,12 @@ export function DateRow({ trigger, days, chosen, target, choose, open }: Props) 
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  row: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.xs },
   month: {
-    minWidth: layout.touch, maxWidth: '38%', minHeight: layout.touch, paddingRight: spacing.sm,
-    alignItems: 'center', justifyContent: 'center', borderRightWidth: StyleSheet.hairlineWidth, borderColor: colors.line,
+    minWidth: layout.touch, maxWidth: '38%', minHeight: layout.touch,
+    paddingHorizontal: spacing.sm, marginBottom: spacing.xs,
+    alignItems: 'center', justifyContent: 'center',
+    borderWidth: 1, borderColor: colors.line, borderRadius: radius.control, borderCurve: 'continuous',
   },
   monthName: { color: colors.action, textAlign: 'center' },
   scroll: { flex: 1 },
@@ -105,8 +107,10 @@ const styles = StyleSheet.create({
   note: { textAlign: 'center', color: colors.action },
   chip: {
     minHeight: layout.touch, paddingVertical: spacing.xs, alignItems: 'center', justifyContent: 'center',
-    borderRadius: radius.control, backgroundColor: colors.page,
+    borderRadius: radius.control, borderCurve: 'continuous', backgroundColor: colors.card,
+    borderWidth: 1, borderColor: colors.line,
   },
-  selected: { backgroundColor: colors.action },
+  selected: { backgroundColor: colors.action, borderColor: colors.action },
+  day: { fontVariant: ['tabular-nums'] },
   onAction: { color: colors.onAction },
 });

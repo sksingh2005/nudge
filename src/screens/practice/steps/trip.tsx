@@ -1,3 +1,4 @@
+import { SymbolView } from 'expo-symbols';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -13,7 +14,7 @@ import type { Trip, TripStep } from '@/recipe/types';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { Highlight, StepScreen } from '@/screens/practice/step-screen';
 import { useDateLine } from '@/screens/practice/use-date-line';
-import { colors, radius, spacing } from '@/theme';
+import { colors, layout, radius, spacing } from '@/theme';
 
 export function TripScreen({ step }: { step: TripStep }) {
   const t = useStrings();
@@ -85,7 +86,17 @@ function TripCard({ trip, selected, onPress }: { trip: Trip; selected: boolean; 
           {price}
         </AppText>
       </View>
-      <AppText variant="control">{name}</AppText>
+      <View style={styles.operator}>
+        <AppText variant="control" style={styles.operatorName}>{name}</AppText>
+        {selected && (
+          <SymbolView
+            aria-hidden
+            name={{ ios: 'checkmark', android: 'check', web: 'check' }}
+            size={layout.icon}
+            tintColor={colors.action}
+          />
+        )}
+      </View>
       <AppText variant="small">
         {trip.duration[language]} · {trip.detail[language]}
       </AppText>
@@ -93,8 +104,8 @@ function TripCard({ trip, selected, onPress }: { trip: Trip; selected: boolean; 
   );
 }
 
-/** Grey cards in the shape of the real ones, as a real app shows while it searches. */
-function Skeletons({ count, label }: { count: number; label: string }) {
+/** Placeholder rows in the shape of the results while the practice app searches. */
+export function Skeletons({ count, label }: { count: number; label: string }) {
   const reducedMotion = useReducedMotion();
   return (
     <View style={styles.list} role="status" aria-label={label}>
@@ -120,7 +131,7 @@ function Skeletons({ count, label }: { count: number; label: string }) {
   );
 }
 
-const fadeIn = {
+export const fadeIn = {
   animationName: { from: { opacity: 0 } },
   animationDuration: motion.choice,
   animationTimingFunction: motion.easeOut,
@@ -132,16 +143,17 @@ const styles = StyleSheet.create({
   list: { gap: spacing.md },
   card: {
     minHeight: 122,
-    padding: spacing.lg,
-    borderWidth: 2,
-    borderColor: colors.card,
-    borderRadius: radius.card,
-    borderCurve: 'continuous',
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.sm,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.line,
     backgroundColor: colors.card,
   },
-  chosen: { borderColor: colors.action },
-  soldOut: { borderColor: colors.actionSoft, backgroundColor: colors.page },
+  chosen: { borderColor: colors.action, backgroundColor: colors.actionSoft },
+  soldOut: { backgroundColor: colors.page },
   line: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: spacing.md },
+  operator: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  operatorName: { flex: 1 },
   numbers: { fontVariant: ['tabular-nums'] },
   muted: { color: colors.muted },
   bones: { gap: spacing.md, paddingTop: spacing.xs },

@@ -1,4 +1,5 @@
 import { isChoice, stepFor, type Attempt } from '@/recipe/attempt';
+import { selectedRail, waitlistPosition } from '@/recipe/rail';
 import type { Rule, Value } from '@/recipe/types';
 
 export type Session = {
@@ -46,11 +47,12 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
       const events: SessionEvent[] = [...session.events, { type: 'chose', field, value }];
       const next = { ...session, calendar: undefined, choices: { ...session.choices, [field]: value } };
       const rules = attempt.recipe.rules.filter((rule) => rule.field === field);
+      const fixed = rules.every(rule => !isBroken(rule, next, attempt));
       for (const rule of rules) {
         // Replacing a default isn't correcting a mistake the learner made.
         const chosen = session.events.some(event => event.type === 'chose' && event.field === field);
         const unnoticed = chosen && isBroken(rule, session, attempt) && !session.explained.includes(rule.mistakeId);
-        if (unnoticed && !isBroken(rule, next, attempt)) {
+        if (unnoticed && fixed) {
           events.push({ type: 'selfCorrected', mistakeId: rule.mistakeId });
         }
       }
@@ -82,6 +84,15 @@ export function findMistakes(session: Session, attempt: Attempt): Rule[] {
   return attempt.recipe.rules.filter((rule) => isBroken(rule, session, attempt));
 }
 
+/** Future setup defaults should not interrupt a lesson before the learner sees them. */
+export function visibleMistakes(session: Session, attempt: Attempt): Rule[] {
+  const { steps } = attempt.recipe;
+  const current = steps.findIndex(({ id }) => id === session.screen);
+  return findMistakes(session, attempt).filter(({ field }) => current < 0 ||
+    steps.indexOf(stepFor(field, attempt)) <= current ||
+    session.events.some(event => event.type === 'chose' && event.field === field));
+}
+
 /** A mistake on this screen that the learner has not been told about. Continue waits for it. */
 export function unexplainedMistake(session: Session, attempt: Attempt): Rule | undefined {
   return findMistakes(session, attempt).find(
@@ -108,6 +119,8 @@ export function needsHint(session: Session, attempt: Attempt): boolean {
   const step = attempt.recipe.steps.find(({ id }) => id === session.screen);
   if (!step?.guidance?.stuck) return false;
   if (!('field' in step)) return findMistakes(session, attempt).length === 0;
+  if (step.kind === 'rail') return !(step.field in session.choices) ||
+    findMistakes(session, attempt).some(rule => rule.field === step.field);
   const wanted = attempt.wants[step.field];
   return wanted === undefined ? !(step.field in session.choices) : session.choices[step.field] !== wanted;
 }
@@ -127,12 +140,21 @@ export function canOpen(stepId: string, session: Session, { recipe }: Attempt) {
 
 export function totalInr(session: Session, { recipe }: Attempt) {
   return recipe.steps.reduce((total, step) => {
+    if (step.kind === 'rail') {
+      const picked = step.trains.flatMap(train => train.classes).find(option => option.id === session.choices[step.field]);
+      return total + (picked ? picked.priceInr + (recipe.bookingFeeInr ?? 0) : 0);
+    }
     if (step.kind !== 'trip') return total;
     const trip = step.trips.find(({ id }) => id === session.choices[step.field]);
     return total + (trip?.priceInr ?? 0);
   }, 0);
 }
 
-function isBroken({ field }: Rule, { choices }: Session, { wants }: Attempt) {
-  return field in choices && choices[field] !== wants[field];
+function isBroken({ field, check }: Rule, session: Session, attempt: Attempt) {
+  const { choices } = session;
+  if (!(field in choices)) return false;
+  if (check?.kind === 'rail-availability') return waitlistPosition(attempt, choices[field]) !== undefined;
+  if (check?.kind === 'rail-class') return selectedRail(attempt, choices)?.travelClass.code !== check.code ||
+    totalInr(session, attempt) > check.limitInr;
+  return choices[field] !== attempt.wants[field];
 }

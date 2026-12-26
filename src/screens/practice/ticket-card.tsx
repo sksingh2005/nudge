@@ -2,8 +2,10 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { useStrings } from '@/i18n/language';
+import { railStrings } from '@/i18n/strings';
 import type { Attempt } from '@/recipe/attempt';
-import { describe, formatInr } from '@/recipe/describe';
+import { describe, describeRoute, formatInr } from '@/recipe/describe';
+import { selectedRail, waitlistPosition } from '@/recipe/rail';
 import { usePractice } from '@/screens/practice/provider';
 import { totalInr, type Session } from '@/session/session';
 import { colors, radius, spacing } from '@/theme';
@@ -12,7 +14,7 @@ import { colors, radius, spacing } from '@/theme';
 export function TicketCard({
   session,
   attempt,
-  behind = colors.page,
+  behind = colors.card,
 }: {
   session: Session;
   attempt: Attempt;
@@ -21,13 +23,19 @@ export function TicketCard({
 }) {
   const t = useStrings();
   const { language } = usePractice();
-  const { route, steps } = attempt.recipe;
+  const { steps } = attempt.recipe;
+  const route = describeRoute(attempt, session.choices, language);
+  const rail = railStrings[language];
+  const booking = selectedRail(attempt, session.choices);
+  const waitlist = waitlistPosition(attempt, booking?.travelClass.id);
+  const passenger = steps.find(step => step.kind === 'choose' && step.field !== attempt.recipe.route.destinationField);
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, behind === colors.whatIf && styles.counterfactual]}>
       <View style={styles.top}>
-        <AppText variant="title" style={styles.onAction}>
-          {route.from[language]} → {route.to[language]}
+        <AppText variant="title">
+          {route.from} → {route.to}
         </AppText>
+        {route.fromCode && <AppText variant="small">{route.fromCode} → {route.toCode}</AppText>}
       </View>
       <View style={styles.body}>
         {steps.map((step) => {
@@ -35,6 +43,7 @@ export function TicketCard({
           const value = describe(step.field, session.choices[step.field], attempt, language);
           if (step.kind === 'date') return <Row key={step.id} label={t.date} value={value} strong />;
           if (step.kind === 'seat') return <Row key={step.id} label={t.seat} value={value} />;
+          if (step.kind !== 'trip') return null;
           const trip = step.trips.find(({ id }) => id === session.choices[step.field]);
           return (
             <View key={step.id} style={styles.rows}>
@@ -43,6 +52,16 @@ export function TicketCard({
             </View>
           );
         })}
+        {booking && (
+          <View style={styles.rows}>
+            <Row label={t.train} value={`${booking.train.name[language]} · ${booking.train.number} · ${booking.travelClass.code}`} />
+            <Row label={t.time} value={`${booking.train.departs} – ${booking.train.arrives}`} />
+            {passenger?.kind === 'choose' && <Row label={rail.passenger} value={describe(passenger.field, session.choices[passenger.field], attempt, language)} />}
+            <Row label={rail.bookingStatus} value={waitlist === undefined ? rail.confirmed : `WL ${waitlist} · ${rail.waitlisted}`} strong />
+            {waitlist === undefined && <Row label={rail.coach} value={`${booking.travelClass.coach} · ${rail.berth} ${booking.travelClass.berth}`} />}
+            <Row label={rail.reference} value={`MR-SIM-${booking.train.number}`} />
+          </View>
+        )}
         <Row label={t.total} value={formatInr(totalInr(session, attempt))} />
       </View>
       <View style={styles.tear}>
@@ -51,7 +70,7 @@ export function TicketCard({
         <View style={[styles.notch, styles.right, { backgroundColor: behind }]} />
       </View>
       <AppText variant="small" style={styles.stub}>
-        {t.practiceTicket}
+        {booking ? rail.inventedTicket : t.practiceTicket}
       </AppText>
     </View>
   );
@@ -72,18 +91,23 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: radius.card,
     borderCurve: 'continuous',
-    backgroundColor: colors.card,
+    backgroundColor: colors.page,
     overflow: 'hidden',
   },
-  top: { paddingVertical: spacing.md, paddingHorizontal: spacing.lg, backgroundColor: colors.action },
-  onAction: { color: colors.onAction },
+  counterfactual: { backgroundColor: colors.whatIfSoft },
+  top: {
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.lg,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.line,
+  },
   body: { gap: spacing.sm, padding: spacing.lg, paddingBottom: spacing.sm },
   rows: { gap: spacing.sm },
   row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: spacing.lg },
   label: { color: colors.muted },
   value: { flexShrink: 1, textAlign: 'right', fontVariant: ['tabular-nums'] },
   tear: { height: 20, justifyContent: 'center' },
-  dashes: { marginHorizontal: spacing.lg, borderTopWidth: 2, borderStyle: 'dashed', borderColor: colors.line },
+  dashes: { marginHorizontal: spacing.lg, borderTopWidth: 1, borderStyle: 'dashed', borderColor: colors.line },
   notch: { position: 'absolute', width: 20, height: 20, borderRadius: 10 },
   left: { left: -10 },
   right: { right: -10 },

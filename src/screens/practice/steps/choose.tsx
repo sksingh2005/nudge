@@ -1,0 +1,101 @@
+import { useState } from 'react';
+import { Keyboard, StyleSheet, TextInput, View } from 'react-native';
+
+import { AppText } from '@/components/app-text';
+import { Button } from '@/components/button';
+import { Press } from '@/components/press';
+import { useStrings } from '@/i18n/language';
+import { railStrings } from '@/i18n/strings';
+import { selectedRail } from '@/recipe/rail';
+import type { ChooseStep } from '@/recipe/types';
+import { usePractice, usePracticeNav } from '@/screens/practice/provider';
+import { Highlight, StepScreen } from '@/screens/practice/step-screen';
+import { colors, layout, radius, spacing, type } from '@/theme';
+
+export function ChooseScreen({ step }: { step: ChooseStep }) {
+  const t = useStrings();
+  const { attempt, session, caption, dispatch, language, activity } = usePractice();
+  const { goOn } = usePracticeNav();
+  const [query, setQuery] = useState('');
+  const rail = railStrings[language];
+  const search = step.search?.[language];
+  const matches = query.trim().toLocaleLowerCase().normalize('NFC');
+  const target = caption?.highlight?.field === step.field ? caption.highlight.value : undefined;
+  const options = step.options.filter(option => option.id === target || [
+    ...Object.values(option.label), option.detail?.[language], option.code, ...(option.aliases ?? []),
+  ].some(term => term?.toLocaleLowerCase().normalize('NFC').includes(matches)));
+  const picked = session.choices[step.field];
+  const route = attempt.recipe.route;
+  const booking = selectedRail(attempt, session.choices);
+  const subtitle = search ? `${t.origin} ${route.from[language]} · ${route.fromCode}` : booking &&
+    `${booking.train.name[language]} · ${booking.travelClass.label[language]}`;
+
+  return (
+    <StepScreen
+      id={step.id}
+      title={step.title[language]}
+      subtitle={subtitle}
+      footer={<Button label={step.next?.[language] ?? t.goOn} disabled={picked === undefined} onPress={() => goOn(step.id)} />}>
+      {search && (
+        <View style={styles.search}>
+          <TextInput
+            accessibilityLabel={search}
+            placeholder={search}
+            placeholderTextColor={colors.muted}
+            value={query}
+            onChangeText={value => { activity(); setQuery(value); }}
+            maxLength={60}
+            autoCorrect={false}
+            autoCapitalize="none"
+            style={styles.input}
+          />
+          {!!query && <Press label={rail.clearSearch} style={styles.clear} onPress={() => setQuery('')}>
+            <AppText variant="lead" aria-hidden>×</AppText>
+          </Press>}
+        </View>
+      )}
+      <AppText variant="lead" accessibilityRole="header">{step.label[language]}</AppText>
+      {options.length === 0 && <AppText variant="small" aria-live="polite">{rail.noStations}</AppText>}
+      {options.map(option => (
+        <Highlight key={option.id} on={target === option.id}>
+          <Press
+            accessibilityState={{ selected: option.id === picked }}
+            label={[option.label[language], option.code, option.detail?.[language]].filter(Boolean).join(', ')}
+            selected={option.id === picked}
+            style={[styles.option, picked === option.id && styles.selected]}
+            onPress={() => {
+              Keyboard.dismiss();
+              if (search) setQuery('');
+              dispatch({ type: 'choose', field: step.field, value: option.id });
+            }}>
+            <View style={styles.words}>
+              <AppText variant="lead">{option.label[language]}</AppText>
+              {option.detail && <AppText variant="small">{option.detail[language]}</AppText>}
+            </View>
+            {option.code && <AppText variant="control" style={styles.code}>{option.code}</AppText>}
+            <View aria-hidden style={[styles.radio, option.id === picked && styles.radioSelected]} />
+          </Press>
+        </Highlight>
+      ))}
+    </StepScreen>
+  );
+}
+
+const styles = StyleSheet.create({
+  search: {
+    flexDirection: 'row', backgroundColor: colors.page, borderColor: colors.line,
+    borderWidth: 1, borderRadius: radius.control, borderCurve: 'continuous',
+  },
+  input: { ...type.body, minHeight: layout.touch, flex: 1, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, minWidth: 0 },
+  clear: { minWidth: layout.touch, minHeight: layout.touch, justifyContent: 'center', alignItems: 'center' },
+  option: {
+    flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md, minHeight: layout.touch,
+    paddingHorizontal: spacing.sm, paddingVertical: spacing.md, backgroundColor: colors.card,
+    borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line,
+  },
+  selected: { borderColor: colors.action, backgroundColor: colors.actionSoft },
+  words: { flexGrow: 1, flexBasis: 100 },
+  code: { color: colors.action },
+  radio: { width: 20, height: 20, borderWidth: 1, borderColor: colors.line, borderRadius: radius.full },
+  radioSelected: { borderWidth: 6, borderColor: colors.action },
+});

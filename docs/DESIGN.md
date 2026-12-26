@@ -1,14 +1,30 @@
 # Design
 
-This doc defines how the app looks and behaves on screen. Use only the tokens listed here.
+This is the design reference for Nudge. Apply Service Desk to new screens and practice apps. Use the existing tokens in [`src/theme.ts`](../src/theme.ts) for native and web.
+
+## Service Desk
+
+Start with a white canvas, a clear heading, and a shared left edge for labels and controls. Group related choices with thin rules. Home uses a slim green masthead rule, a reassurance beside a short green line, and one list of large task rows. Use the same list treatment for language, name, and ticket choices.
+
+Use a light inset for information the learner needs to refer to while making a choice, such as a route, a seat map, or a fare. Give the main action on each step the solid green button. Use outlines for secondary buttons and underlined text for actions such as changing a value on review. Keep dividers and outlines flat. Shadows, gradients, decorative badges, and promotional banners fall outside this visual style.
+
+| When adding | Start from |
+|---|---|
+| A task list or a destination link | [Home](../src/screens/home/index.tsx), [task rows](../src/components/task-row.tsx), and [shared list styles](../src/components/service-list.ts) |
+| A set of choices | [Language choices](../src/components/language-list.tsx) for settings, or [station and passenger choices](../src/screens/practice/steps/choose.tsx) inside practice |
+| A practice step | [Step layout](../src/screens/practice/step-screen.tsx), [goal bar](../src/screens/practice/practice-bar.tsx), and [companion strip](../src/screens/practice/practice-strip.tsx) |
+| A review or receipt | [Booking review](../src/screens/practice/steps/review.tsx) and [practice ticket](../src/screens/practice/ticket-card.tsx) |
+| A button or text treatment | [Shared button](../src/components/button.tsx) and [app text](../src/components/app-text.tsx) |
+
+Keep UPI and food in the same visual system as bus and train. Use payment controls, menus, carts, and receipts that look familiar to the learner. The practice, companion, and consequence areas keep their own colour roles across all tasks.
 
 ## Main idea: two layers
 
 The learner must always know which part is the practice app and which part is the companion.
 
-- **The practice app** looks like an ordinary Indian service app: white cards, labels in the learner's language, and normal controls. Making it look like a toy would weaken the practice.
-- **The companion** sits in a marigold strip at the bottom of the screen. Marigold is used for nothing else, except the dot in the logo, which stands for the companion.
-- **"What would have happened"** turns the whole screen indigo. The change tells the learner that this did not happen.
+- **The practice app** uses a white service screen with labels in the learner's language and familiar controls. The goal and safety notice stay in the light practice bar above it.
+- **The companion** sits in a marigold strip below the practice controls. Reserve marigold for the companion, the control it points to, and the logo dot that represents it.
+- **"What would have happened"** turns the practice area indigo. That area shows the possible result while the goal bar and companion stay familiar.
 
 ```text
 +------------------------------+
@@ -30,17 +46,17 @@ The learner must always know which part is the practice app and which part is th
 
 | Token | Value | Use |
 |---|---|---|
-| `page` | `#F1F5F3` | Background |
-| `card` | `#FFFFFF` | Practice app cards |
+| `page` | `#F1F5F3` | Inset fields and alternate paper surfaces |
+| `card` | `#FFFFFF` | Main canvas and white surfaces |
 | `ink` | `#17302B` | Main text |
 | `muted` | `#4A615B` | Secondary text |
-| `line` | `#75877F` | Control borders |
-| `action` | `#0B6655` | Main buttons and selected items, with white text |
-| `action-soft` | `#D5E6E0` | Light parts of the drawn pictures |
+| `line` | `#75877F` | Control outlines and ruled lists |
+| `action` | `#0B6655` | Primary buttons and filled selections with white text. Also used for links, icons, and the masthead rule |
+| `actionSoft` | `#D5E6E0` | Selected row fill, quiet dividers, and light parts of pictograms |
 | `companion` | `#FFC53D` | Microphone and highlight ring, with `ink` text |
-| `companion-soft` | `#FFF0C7` | Companion strip, with `ink` text |
-| `whatif` | `#45489B` | "What would have happened" background, with white text |
-| `whatif-soft` | `#E9E9FA` | Cards on that screen, with `ink` text |
+| `companionSoft` | `#FFF0C7` | Companion strip, with `ink` text |
+| `whatIf` | `#45489B` | "What would have happened" background, with white text |
+| `whatIfSoft` | `#E9E9FA` | Receipt on that screen, with `ink` text |
 
 Measured contrast: every text pair above is at least 6:1, and `line` is at least 3.4:1 on `page` and `card`.
 
@@ -54,7 +70,7 @@ Use **Mukta** for Latin and Devanagari. Use **Mukta Malar** if Tamil is added. B
 
 | Use | Size and line height | Weight |
 |---|---|---|
-| Home heading | 32/44 px | 700 |
+| Home heading | 34/44 px | 700 |
 | Screen title | 26/34 px | 700 |
 | Row titles and bar titles | 21/30 px | 600 |
 | Companion caption | 21/31 px | 500 |
@@ -65,16 +81,16 @@ Use sentence case. Do not use all capitals. Use tabular figures for prices.
 
 ## Layout and touch
 
-- Design at 360 x 740 first. All sizes in this doc are density-independent pixels, which match CSS pixels on the web. On a wide screen, Home puts its heading and its tasks side by side, up to 1040 px. Every other screen keeps one column of up to 430 px, centred, with no fake phone frame.
+- Design learner screens at 360 × 740 first. Sizes are density-independent pixels and match CSS pixels on the web. On a wide screen, Home puts its heading and its tasks side by side, up to 1040 px. Secondary and practice screens keep one centred column up to 430 px. The web introduction has its own wider story layout.
 - Use a 4 px spacing scale: 4, 8, 12, 16, 24, 32.
 - Screen edges have 16 px of padding.
 - Corners are 12 px for cards, 10 px for controls, and full for the microphone only. A sheet on Android has 28 px top corners. iOS picks its own.
-- Touch targets are at least 52 px high with 8 px between them. The round Home microphone is 64 px. Practice uses a labelled mute button.
+- Standard buttons are at least 52 px high. Leave 8 px between standalone controls. Contiguous Service Desk rows are at least 72 px high, separated by a thin rule. Use 32 px task pictograms, 24 px standard action icons, and a 64 px Home microphone. Practice uses a labelled mute button.
 - Never cover the highlighted control with the companion strip. Scroll the control into view first.
 - Do not require a swipe, long press, or double tap.
 - Android and iOS use their own navigation bar and back gesture. The web draws the back arrow and title at the top of the column.
 - A practice app draws its own title bar and back arrow inside its screens, as real service apps do. The practice bar above and the companion strip below stay still while those screens move.
-- On Android and iOS, use the platform's own screens, sheets, and back gesture. Never draw an imitation in JavaScript.
+- On Android and iOS, use native screen transitions, the native Bus or Train sheet, and the platform back gesture. The journey calendar is contained within the practice area so the parent goal bar and companion remain available.
 - A sheet rises over the screen it belongs to and is as tall as its contents. It always has a heading and a labelled button to close it, because dragging it down or tapping outside is not obvious. With very large text its choices scroll, and the close button stays in view.
 - A pressed control ripples on Android and dims on iOS. On the web it also gets a green outline when the mouse is over it.
 
@@ -86,7 +102,7 @@ The website introduces Nudge in English with Hindi dialogue and short English me
 The opening shows a mother using her phone with her daughter beside her. Green links
 open the app preview. Say which screens work today and label the planned examples.
 
-The text scrolls normally. On wide screens a phone stays alongside the text and switches
+Use the Service Desk masthead, white surfaces, and thin rules around the existing photo and story. The text scrolls normally. On wide screens a preview stays alongside the text and switches
 between a bus date, a train station, a UPI amount and a food order. Use Hindi inside the
 phone and English outside it. An indigo ticket shows what the wrong day could cost.
 Three attempts show the companion stepping back. The logo dot tips the card at the end.
@@ -98,7 +114,7 @@ the text and screen cannot fit together, show the complete story in reading orde
 
 - Title: "Aaj kya seekhein?"
 - The chosen language is shown at the top beside a globe. Tapping it opens the list of languages.
-- One large row for each ready practice app. Each row has a drawn picture from `src/components/art.tsx`, a name, and a plain line, such as "Ghar ka khana mangwana".
+- One large row for each practice entry. Each row has a small drawn picture from `src/components/art.tsx`, a name, a plain line such as "Ghar ka khana mangwana", and a disclosure arrow.
 - The first row is "Ticket book karna". It opens a choice of two large buttons, **Bus** and **Train**. On Android and iOS the choice is a sheet over Home, with **Band kijiye** to close it. On the web it is a full page. Going back from the bus or train practice leads to Home on Android and iOS.
 - The companion strip stays at the bottom with **Kuch aur seekhna hai?** and a microphone. The Bus and Train page on the web shows it too. The sheet does not, because Home and its strip are right behind it.
 - Every row can be opened. Show "Pichli baar yahan the" on the latest one. Do not show percentages, stars, or locks.
@@ -112,11 +128,13 @@ First ask for the language: Hindi, Marathi or English, each written in its own s
 
 Show the goal as a short note in large type, such as "Lucknow se Rampur (UP). Shanivaar. ₹500 tak." The button is **Start**. Explain hands-free questions in the learner's language. Web asks for microphone access on this tap and unlocks audio. Phones explain and request access after language selection if permission is undetermined. Refusal leaves practice fully usable.
 
-The practice bar repeats the goal in one line on every later screen, so the learner never has to remember it. **Help me more** and **Help me less** arrive with the support levels.
+The practice bar repeats the goal on every later screen, so the learner can refer to it while making choices. Let the goal wrap, and let it scroll within the bar at large text sizes. **Help me more** and **Help me less** arrive with the support levels.
 
 ### Practice
 
-Follow the layout above. When the companion is silent, its strip shrinks to one row. During the pretend payment that row says "Aaram se, koi jaldi nahi" and has no microphone. The search card shows the fixed route with a circle, line and square. Below it, the chosen date is written in full. The calendar button shows the month and year beside a horizontal row of day buttons. Label today and the first day of a new month. The full-width search button stays inside the card. A right date gets a spoken next action. With very large text the words stop at about a quarter of the screen and scroll.
+Put the fixed route in a light inset with a circle, line, and square. Show the chosen date in full under the route. The calendar button shows the month and year beside a horizontal row of outlined day buttons. Label today and the first day of a new month. Put the full-width search button below the date controls. A right date gets a spoken next action.
+
+Use ruled rows for results and review. Keep the fare close to the action and mark a selected result with a check or another visible indicator. On review, place each **Change** action beside the value it edits. Keep the companion compact in quiet states, and keep replay on its own row whenever it is available. During pretend payment the strip says "Aaram se, koi jaldi nahi" and shows no microphone.
 
 ### Journey date sheet
 
@@ -162,7 +180,7 @@ Practice apps move the way Indian bus, train, UPI, and food apps move, so that t
 
 | App | Movements to match |
 |---|---|
-| Bus | Choosing a day fills it in at once. **Search buses** opens the results. The bus list loads as grey placeholder cards, then fills. A chosen seat fills at once and the fare bar rises from the bottom |
+| Bus | Choosing a day fills it in at once. **Search buses** opens the results. The bus list loads as placeholder rows, then fills. A chosen seat fills at once and the fare bar rises from the bottom |
 | Train | The train list loads the same way. Tapping a class updates its seat status and fare in place |
 | UPI | The PIN screen opens over the payment. Digits become dots. A short "processing" wait leads to a result with a drawn tick |
 | Food | **Add** turns into a minus, count, plus control. The cart bar rises from the bottom and its total changes in place |
@@ -176,9 +194,12 @@ Practice apps move the way Indian bus, train, UPI, and food apps move, so that t
 
 - Everything spoken has a caption, and everything shown as an icon has a label.
 - Text can grow to 200% without hiding a control.
+- At large accessibility sizes, the pinned goal, screen title, action footer, and companion have bounded scroll areas so the practice screen still has room. Text in these areas and shared action buttons scales up to 200%. Scrollable practice content can follow larger system sizes.
 - Never use colour alone to show meaning.
 - Announce companion captions to screen readers with a polite live region.
 - Stop companion audio when the learner taps the microphone.
+
+When reviewing a new screen, check the phone layout and wider web layout. On supported native targets, check the close and back actions, touch feedback, and an accessibility text size around 200%. In practice, follow a correct choice and one correction. Confirm that the goal can still be read, the highlighted control can be reached, and the companion controls are available.
 
 ## On-screen words
 

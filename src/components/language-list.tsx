@@ -1,11 +1,13 @@
 import { SymbolView } from 'expo-symbols';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
+import { Press } from '@/components/press';
+import { serviceList } from '@/components/service-list';
 import { tapHaptic } from '@/haptics';
 import { setLanguage, useLanguage } from '@/i18n/language';
 import { languages, type Language } from '@/i18n/strings';
-import { colors, layout, radius, spacing } from '@/theme';
+import { colors, layout } from '@/theme';
 
 /** The list of languages. It shows on first launch and on the language screen. */
 export function LanguageList({ onChoose }: { onChoose?: () => void }) {
@@ -18,56 +20,31 @@ export function LanguageList({ onChoose }: { onChoose?: () => void }) {
   }
 
   return (
-    <View style={styles.list}>
+    <View style={serviceList.group}>
       {languages.map(({ code, name, invite }) => (
-        <Pressable
+        <Press
           key={code}
           testID={`language-${code}`}
-          accessibilityRole="button"
-          accessibilityLabel={name}
+          label={name}
+          selected={code === chosen}
           accessibilityState={{ selected: code === chosen }}
           accessibilityLanguage={code}
-          android_ripple={{ color: colors.ripple, foreground: true }}
           onPress={() => choose(code)}
-          style={({ pressed }) => [
-            styles.row,
-            code === chosen && styles.chosen,
-            pressed && process.env.EXPO_OS !== 'android' && styles.dim,
-          ]}>
-          <View style={styles.words}>
-            <AppText variant="title">{name}</AppText>
-            <AppText style={styles.invite}>{invite}</AppText>
+          style={[serviceList.row, code === chosen && serviceList.selected]}>
+          <View style={serviceList.words}>
+            <AppText variant="lead">{name}</AppText>
+            <AppText variant="small">{invite}</AppText>
           </View>
           {code === chosen && (
             <SymbolView
+              aria-hidden
               name={{ ios: 'checkmark', android: 'check', web: 'check' }}
-              size={28}
+              size={layout.icon}
               tintColor={colors.action}
             />
           )}
-        </Pressable>
+        </Press>
       ))}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  list: { gap: spacing.md },
-  row: {
-    minHeight: layout.touch,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.lg,
-    padding: spacing.xl,
-    borderWidth: 2,
-    borderColor: colors.card,
-    borderRadius: radius.card,
-    borderCurve: 'continuous',
-    backgroundColor: colors.card,
-    overflow: 'hidden',
-  },
-  chosen: { borderColor: colors.action },
-  dim: { opacity: 0.7 },
-  words: { flex: 1 },
-  invite: { color: colors.muted },
-});

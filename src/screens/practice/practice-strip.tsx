@@ -11,12 +11,13 @@ import { motion } from '@/motion';
 import { VoiceLevel } from '@/screens/practice/ask-controls';
 import { usePractice } from '@/screens/practice/provider';
 import { SayAgain } from '@/screens/practice/say-again';
-import { colors, layout, spacing } from '@/theme';
+import { colors, layout, radius, spacing } from '@/theme';
 
 /** The companion, in writing and aloud, and the microphone to ask it something. */
 export function PracticeStrip() {
   const insets = useSafeAreaInsets();
   const { height, fontScale } = useWindowDimensions();
+  const largeText = fontScale >= 1.5;
   const reducedMotion = useReducedMotion();
   const t = useStrings();
   const { attempt, session, paying, phase, mode, line, longest, sayAgain, toggle, interrupt, finish, activity } = usePractice();
@@ -43,6 +44,37 @@ export function PracticeStrip() {
   }
 
   const text = words();
+  const controls = !paying && session.screen !== 'goal' && (
+    <>
+      {sayAgain && <SayAgain onPress={sayAgain} />}
+      <View style={[styles.row, styles.controls]}>
+        {canInterrupt ? (
+          <Press testID="companion-interrupt" label={t.speakNow} onPress={interrupt} style={[styles.control, styles.interrupt]}>
+            <AppText variant="control" maxFontSizeMultiplier={layout.pinnedTextScale}>{t.speakNow}</AppText>
+          </Press>
+        ) : listening ? (
+          <View style={styles.status} accessibilityLiveRegion="polite">
+            {!largeText && <VoiceLevel />}
+            {line && (
+              <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale} style={styles.words}>
+                {t.listening}
+              </AppText>
+            )}
+          </View>
+        ) : <View />}
+        {listening && !largeText && (
+          <Press label={t.done} onPress={finish} style={styles.control}>
+            <AppText variant="small">{t.done}</AppText>
+          </Press>
+        )}
+        <Press label={mode === 'on' ? t.stopMic : t.unmute} onPress={toggle} style={[styles.control, styles.mic]}>
+          <AppText variant="control" maxFontSizeMultiplier={layout.pinnedTextScale} style={styles.micLabel}>
+            {mode === 'on' ? t.stopMic : t.unmute}
+          </AppText>
+        </Press>
+      </View>
+    </>
+  );
 
   return (
     <View onPointerDown={activity} onTouchStart={activity} style={[styles.strip, { paddingBottom: insets.bottom + spacing.md }]}>
@@ -51,10 +83,15 @@ export function PracticeStrip() {
         <ScrollView
           aria-live="polite"
           onScroll={activity}
-          style={[styles.scroll, { maxHeight: height * 0.22 }]}
+          style={[styles.scroll, { maxHeight: height * (largeText ? 0.13 : 0.22) }]}
           alwaysBounceVertical={false}>
           {line && text === line.text && longest !== text && (
-            <AppText variant="caption" style={styles.room} aria-hidden importantForAccessibility="no-hide-descendants">
+            <AppText
+              variant="caption"
+              maxFontSizeMultiplier={layout.pinnedTextScale}
+              style={styles.room}
+              aria-hidden
+              importantForAccessibility="no-hide-descendants">
               {longest}
             </AppText>
           )}
@@ -69,7 +106,7 @@ export function PracticeStrip() {
               animationFillMode: 'backwards',
             }]}>
             {line?.heard && phase !== 'thinking' && (
-              <AppText variant="small">
+              <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>
                 {t.youAsked} {line.heard}
               </AppText>
             )}
@@ -81,36 +118,29 @@ export function PracticeStrip() {
                   tintColor={colors.action}
                 />
               )}
-              <AppText variant={line ? 'caption' : 'body'} style={styles.words}>
+              <AppText
+                variant={line ? 'caption' : 'body'}
+                maxFontSizeMultiplier={layout.pinnedTextScale}
+                style={styles.words}>
                 {text}
               </AppText>
             </View>
-            {mode === 'blocked' && line && phase === 'idle' && <AppText variant="small">{t.micBlocked}</AppText>}
+            {mode === 'blocked' && line && phase === 'idle' && (
+              <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>{t.micBlocked}</AppText>
+            )}
           </Animated.View>
         </ScrollView>
       </View>
-      {!paying && session.screen !== 'goal' && (
-        <View style={[styles.column, styles.row, styles.controls]}>
-          {canInterrupt ? (
-            <Press testID="companion-interrupt" label={t.speakNow} onPress={interrupt} style={[styles.control, styles.interrupt]}>
-              <AppText variant="control">{t.speakNow}</AppText>
-            </Press>
-          ) : listening ? (
-            <View style={styles.status} accessibilityLiveRegion="polite">
-              {fontScale < 1.5 && <VoiceLevel />}
-              {line && <AppText variant="small" style={styles.words}>{t.listening}</AppText>}
-            </View>
-          ) : sayAgain ? <SayAgain onPress={sayAgain} /> : <View />}
-          {phase === 'listening' && fontScale < 1.5 && (
-            <Press label={t.done} onPress={finish} style={styles.control}>
-              <AppText variant="small">{t.done}</AppText>
-            </Press>
-          )}
-          <Press label={mode === 'on' ? t.stopMic : t.unmute} onPress={toggle} style={[styles.control, styles.mic]}>
-            <AppText variant="control">{mode === 'on' ? t.stopMic : t.unmute}</AppText>
-          </Press>
-        </View>
-      )}
+      {controls && (largeText ? (
+        <ScrollView
+          alwaysBounceVertical={false}
+          onScroll={activity}
+          style={[styles.column, { maxHeight: Math.max(layout.touch, height * 0.17 - insets.bottom) }]}>
+          {controls}
+        </ScrollView>
+      ) : (
+        <View style={styles.column}>{controls}</View>
+      ))}
     </View>
   );
 }
@@ -118,9 +148,11 @@ export function PracticeStrip() {
 const styles = StyleSheet.create({
   strip: {
     alignItems: 'center',
-    paddingTop: spacing.md,
+    paddingTop: spacing.sm,
     paddingHorizontal: spacing.lg,
     backgroundColor: colors.companionSoft,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.line,
   },
   column: { width: '100%', maxWidth: layout.maxWidth - 2 * spacing.lg },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
@@ -132,5 +164,14 @@ const styles = StyleSheet.create({
   status: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   control: { minHeight: layout.touch, minWidth: layout.touch, alignItems: 'center', justifyContent: 'center' },
   interrupt: { flex: 1 },
-  mic: { backgroundColor: colors.companion, borderRadius: 12, paddingHorizontal: spacing.sm, maxWidth: '42%' },
+  mic: {
+    backgroundColor: colors.companion,
+    borderRadius: radius.control,
+    borderCurve: 'continuous',
+    borderWidth: 1,
+    borderColor: colors.ink,
+    paddingHorizontal: spacing.sm,
+    maxWidth: '42%',
+  },
+  micLabel: { textAlign: 'center' },
 });

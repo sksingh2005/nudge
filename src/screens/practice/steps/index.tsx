@@ -3,7 +3,10 @@ import { useState } from 'react';
 
 import type { Step } from '@/recipe/types';
 import { usePractice } from '@/screens/practice/provider';
+import { ChooseScreen } from '@/screens/practice/steps/choose';
 import { DateScreen } from '@/screens/practice/steps/date';
+import { PayScreen } from '@/screens/practice/steps/pay';
+import { RailScreen } from '@/screens/practice/steps/rail';
 import { ReviewScreen } from '@/screens/practice/steps/review';
 import { SeatScreen } from '@/screens/practice/steps/seat';
 import { TicketScreen } from '@/screens/practice/steps/ticket';
@@ -29,14 +32,20 @@ function RecipeStep({ stepId }: { stepId: string }) {
 /** A new kind of step needs one case here. */
 function StepView({ step }: { step: Step }) {
   switch (step.kind) {
+    case 'choose':
+      return <ChooseScreen step={step} />;
     case 'date':
       return <DateScreen step={step} />;
     case 'trip':
       return <TripScreen step={step} />;
+    case 'rail':
+      return <RailScreen step={step} />;
     case 'seat':
       return <SeatScreen step={step} />;
     case 'review':
       return <ReviewScreen step={step} />;
+    case 'pay':
+      return <PayScreen step={step} />;
     case 'ticket':
       return <TicketScreen step={step} />;
   }

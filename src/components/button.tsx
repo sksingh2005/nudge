@@ -21,7 +21,10 @@ export function Button({
       onPress={onPress}
       disabled={disabled}
       style={[styles.button, secondary && styles.secondary]}>
-      <AppText variant="control" style={[styles.label, secondary && styles.secondaryLabel]}>
+      <AppText
+        variant="control"
+        maxFontSizeMultiplier={layout.pinnedTextScale}
+        style={[styles.label, secondary && styles.secondaryLabel]}>
         {label}
       </AppText>
     </Press>

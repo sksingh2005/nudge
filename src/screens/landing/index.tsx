@@ -5,7 +5,7 @@ import { type ComponentProps, type CSSProperties } from 'react';
 import { Story } from './story';
 import { useStory } from './use-story';
 import { Mark } from '@/components/mark';
-import { colors, fonts } from '@/theme';
+import { colors, fonts, layout } from '@/theme';
 
 import styles from './landing.module.css';
 
@@ -60,7 +60,7 @@ export function Landing() {
       <main>
         <div className={styles.opening}>
           <header>
-            <Mark size={40} />Nudge
+            <Mark size={layout.pictogram} />Nudge
             <a href="#examples">See how it works <span aria-hidden="true">↓</span></a>
           </header>
           <section className={styles.hero}>
@@ -68,7 +68,7 @@ export function Landing() {
               <h1>Let Maa take <span>the lead.</span></h1>
               <p>We’re building a safe place for parents to practise everyday apps, with a voice companion to explain mistakes in their own language.</p>
               <OpenApp />
-              <p className={styles.status}>Try the bus ticket practice today. The companion speaks Hindi and Marathi. More practices are coming.</p>
+              <p className={styles.status}>Practise booking a bus or train ticket with a companion who speaks Hindi, Marathi or English.</p>
             </div>
             <img
               src={require('./mum-1402.webp').uri}

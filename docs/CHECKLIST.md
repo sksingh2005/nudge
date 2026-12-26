@@ -54,10 +54,12 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 ## Phase 4: train, UPI, and food (December 27)
 
 - [ ] 4.0 Write the train recipe with its first two variations, reusing the bus screens. Add the bus or train choice. Needs 3.9. Done when tests finish every variation and a train ticket can be booked on a phone with the movement in [Design](DESIGN.md).
+  - Built after the collaborator approved the train step. See [Train booking research](TRAIN_RESEARCH.md). The plain, wrong-date and waitlist scenarios finish in headless Chrome at 360 px. Hindi and Marathi plain bookings and the English bus checkout also passed there. The iOS bundle launched to Nudge onboarding. Phone booking and motion checks remain open.
 - [ ] 4.1 Write the UPI recipe with its first three variations and add the number and request steps. Done when tests finish every variation and the movement matches [Design](DESIGN.md) on a phone.
 - [ ] 4.2 Check PIN safety. Done when the PIN is absent from storage, logs, session state, and network requests.
 - [ ] 4.3 Write the food recipe. Needs 4.1. Done when tests finish every variation and the movement matches [Design](DESIGN.md) on a phone.
 - [ ] 4.4 Write lines and prepare audio for train, UPI, and food. Needs 3.4. Done when a Hindi speaker approves them.
+  - Train lines are recorded in Hindi, Marathi and English. A browser run played the train recordings with the online companion endpoints blocked. Listening review by a Hindi speaker is pending.
 
 ## Phase 5: "Kuch aur seekhna hai?" (December 28)
 

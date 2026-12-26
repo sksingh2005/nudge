@@ -1,9 +1,10 @@
-import { strings, type Language } from '@/i18n/strings';
+import { railStrings, strings, type Language } from '@/i18n/strings';
 import { replies } from '@/companion/replies';
 import { monthIndex, type Attempt } from '@/recipe/attempt';
 import { describe, fill, fillGoal, formatInr } from '@/recipe/describe';
+import { selectedRail, waitlistPosition } from '@/recipe/rail';
 import type { Step } from '@/recipe/types';
-import { findMistakes, totalInr, type Session } from '@/session/session';
+import { visibleMistakes, totalInr, type Session } from '@/session/session';
 
 /** What the brief says while a choice is wrong. */
 const alarm = 'SOMETHING IS WRONG NOW.';
@@ -29,13 +30,20 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
   const { goal, steps } = attempt.recipe;
   const t = strings[language];
   const step = steps.find(({ id }) => id === session.screen);
+  const visible = visibleMistakes(session, attempt);
+  const [broken] = visible;
+  const consequence = broken ? fill(broken.whatIf, language, {
+    chosen: describe(broken.field, session.choices[broken.field], attempt, language),
+    wanted: describe(broken.field, attempt.wants[broken.field], attempt, language),
+    total: formatInr(totalInr(session, attempt)),
+  }) : '';
   const [title, shown, next] = step
     ? [step.title, describeScreen(step, attempt, session, language), step.hint]
     : session.screen === 'what-if'
-      ? [sameInAll(t.whatIfTitle), `It shows a ticket for the wrong day. ${realRisk} Here it did not happen, because this is practice. Button: "${t.goBack}".`, replies.whatIf]
+      ? [sameInAll(t.whatIfTitle), `${consequence} ${attempt.recipe.id === 'bus' ? realRisk : ''} Here it did not happen, because this is practice. Button: "${t.goBack}".`, broken?.lines.consequence ?? replies.whatIf]
       : [sameInAll(t.todaysTask), `The practice has not started. Button: "${t.start}".`, goal.line];
   // The next step is to put a mistake right, wherever the learner is now.
-  const wrong = session.screen === 'what-if' || session.screen === 'goal' ? [] : findMistakes(session, attempt);
+  const wrong = session.screen === 'what-if' || session.screen === 'goal' ? [] : visible;
   const fixes = wrong.map(({ field }) => {
     const wanted = describe(field, attempt.wants[field], attempt, language);
     if (step?.kind === 'date' && session.choices[field] === attempt.initial[field] &&
@@ -74,10 +82,11 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
 
 function describeScreen(step: Step, attempt: Attempt, session: Session, language: Language) {
   const t = strings[language];
+  const rail = railStrings[language];
   const total = formatInr(totalInr(session, attempt));
   if ('field' in step) {
     const value = session.choices[step.field];
-    const button = step.kind === 'date' ? step.search[language] : t.goOn;
+    const button = step.kind === 'date' ? step.search[language] : 'next' in step ? step.next?.[language] ?? t.goOn : t.goOn;
     if (step.kind === 'date' && session.calendar !== undefined) {
       const target = monthIndex(attempt.today, Number(attempt.wants[step.field]));
       const direction = target > session.calendar ? t.nextMonth : t.previousMonth;
@@ -91,20 +100,38 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
     const next = attempt.recipe.steps[attempt.recipe.steps.indexOf(step) + 1];
     const destination = next?.kind === 'trip' ? 'the list of available buses' : next?.title[language];
     const after = destination ? ' After choosing correctly, tap "' + button + '" to see ' + destination + '.' : '';
-    return `${options(step, language)} ${chosen}${after}`;
+    return `${options(step, attempt, language)} ${chosen}${after}`;
   }
   if (step.kind === 'review') {
     const choices = steps(attempt, session, language);
+    if (attempt.recipe.steps.some(item => item.kind === 'pay')) {
+      const booking = selectedRail(attempt, session.choices);
+      const position = waitlistPosition(attempt, booking?.travelClass.id);
+      const status = position === undefined ? 'Available for a confirmed berth' : `WL ${position}, waitlisted without a confirmed berth`;
+      return `It lists ${choices}. Availability: ${status}. Total: ${total} including the booking fee. Beside each choice is "${t.change}". The button "${rail.toPayment}" opens practice payment.`;
+    }
     return `It lists ${choices}. Total: ${total}. Beside each one is "${t.change}". The button "${fill(sameInAll(t.pay), language, { total })}" pays with pretend money.`;
   }
+  if (step.kind === 'pay') return `Practice wallet. Total: ${total} including the booking fee. The button "${t.pay.replace('{total}', total)}" simulates payment. No real money or credentials.`;
   return `The booking is finished: ${steps(attempt, session, language)}, ${total}. Buttons: "${t.onceMore}" and "${t.enough}".`;
 }
 
-function options(step: Extract<Step, { field: string }>, language: Language) {
+function options(step: Extract<Step, { field: string }>, attempt: Attempt, language: Language) {
   const t = strings[language];
   switch (step.kind) {
     case 'date':
       return 'Slide the date row left to see later dates or tap the calendar on its left to open a month. Tapping a day selects it.';
+    case 'choose':
+      return `${step.label[language]}: ${step.options.map(option => [option.label[language], option.code, option.detail?.[language]].filter(Boolean).join(', ')).join('; ')}.${step.search ? ' The learner can filter by station name or code.' : ' The passenger names are fictional.'}`;
+    case 'rail':
+      return `Choose a travel class on a train. SL means Sleeper, 3A means AC three tier. WL means waitlisted without a confirmed berth. Trains: ${step.trains.map(train => {
+        const classes = train.classes.map(option => {
+          const position = waitlistPosition(attempt, option.id);
+          const status = position === undefined ? `${option.seats} available` : `WL ${position}`;
+          return `${option.label[language]} (${option.code}), ${status}, ${formatInr(option.priceInr + (attempt.recipe.bookingFeeInr ?? 0))} total`;
+        });
+        return `${train.name[language]} (${train.number}), ${train.departs} to ${train.arrives}: ${classes.join('; ')}`;
+      }).join('. ')}.`;
     case 'trip':
       return `Buses: ${step.trips
         .map((trip) =>

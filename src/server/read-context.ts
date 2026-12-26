@@ -5,6 +5,7 @@ import { isName, type Name } from '@/companion/address';
 import { strings } from '@/i18n/strings';
 import { findRecipe } from '@/recipe';
 import { buildAttempt, isChoice, monthIndex, type Attempt } from '@/recipe/attempt';
+import { railChoice } from '@/recipe/rail';
 import type { ChoiceStep, Value } from '@/recipe/types';
 import { startSession, type Session } from '@/session/session';
 
@@ -88,6 +89,10 @@ function isPossible(step: ChoiceStep, value: unknown): value is Value {
       return isWhole && value >= 0 && value < step.days;
     case 'trip':
       return step.trips.some(({ id }) => id === value);
+    case 'choose':
+      return step.options.some(({ id }) => id === value);
+    case 'rail':
+      return typeof value === 'string' && railChoice(step, value) !== undefined;
     case 'seat':
       return isWhole && value >= 1 && value <= step.rows * 4;
   }

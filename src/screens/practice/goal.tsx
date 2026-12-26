@@ -9,7 +9,7 @@ import { useStrings } from '@/i18n/language';
 import { fillGoal } from '@/recipe/describe';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { StepScreen } from '@/screens/practice/step-screen';
-import { colors, radius, spacing } from '@/theme';
+import { colors, layout, spacing } from '@/theme';
 
 export function Goal() {
   const t = useStrings();
@@ -39,12 +39,12 @@ export function Goal() {
         <AppText variant="display" accessibilityRole="header" style={styles.title}>
           {t.todaysTask}
         </AppText>
-        <Art picture={picture} size={88} />
+        <Art picture={picture} size={layout.pictogram} />
       </View>
       <View style={styles.note}>
         {goal.facts.map(({ label, value }) => (
-          <View key={label.en}>
-            <AppText style={styles.label}>{label[language]}</AppText>
+          <View key={label.en} style={styles.fact}>
+            <AppText variant="small">{label[language]}</AppText>
             <AppText variant="lead">{fillGoal(value, attempt, language)}</AppText>
           </View>
         ))}
@@ -56,12 +56,10 @@ export function Goal() {
 const styles = StyleSheet.create({
   heading: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   title: { flex: 1 },
-  note: {
-    gap: spacing.lg,
-    padding: spacing.xl,
-    borderRadius: radius.card,
-    borderCurve: 'continuous',
-    backgroundColor: colors.card,
+  note: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
+  fact: {
+    paddingVertical: spacing.md,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.line,
   },
-  label: { color: colors.muted },
 });

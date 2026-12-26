@@ -6,7 +6,7 @@ import { Button } from '@/components/button';
 import { useStrings } from '@/i18n/language';
 import { motion } from '@/motion';
 import { addDays } from '@/recipe/attempt';
-import { formatDate } from '@/recipe/describe';
+import { describeRoute, formatDate } from '@/recipe/describe';
 import type { DateStep } from '@/recipe/types';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { StepScreen } from '@/screens/practice/step-screen';
@@ -20,7 +20,7 @@ export function DateScreen({ step }: { step: DateStep }) {
   const t = useStrings();
   const { attempt, session, caption, nudges, dispatch, language } = usePractice();
   const { goOn } = usePracticeNav();
-  const { route } = attempt.recipe;
+  const route = describeRoute(attempt, session.choices, language);
   const chosen = Number(session.choices[step.field] ?? 0);
   const wanted = Number(attempt.wants[step.field]);
   const { calendar } = session;
@@ -69,17 +69,17 @@ export function DateScreen({ step }: { step: DateStep }) {
               <View style={styles.screen}>
                 <View style={styles.place}>
                   <AppText variant="small">{t.origin}</AppText>
-                  <AppText variant="lead">{route.from[language]}</AppText>
+                  <AppText variant="lead">{route.from}{route.fromCode && ` · ${route.fromCode}`}</AppText>
                 </View>
                 <View style={[styles.place, styles.destination]}>
                   <AppText variant="small">{t.destination}</AppText>
-                  <AppText variant="lead">{route.to[language]}</AppText>
+                  <AppText variant="lead">{route.to}{route.toCode && ` · ${route.toCode}`}</AppText>
                 </View>
               </View>
             </View>
-            <View>
+            <View style={styles.date}>
               <AppText variant="small">{t.journeyDate}</AppText>
-              <AppText variant="lead" aria-live="polite">{formatDate(addDays(attempt.today, chosen), language)}</AppText>
+              <AppText variant="title" aria-live="polite">{formatDate(addDays(attempt.today, chosen), language)}</AppText>
               <DateRow
                 trigger={trigger}
                 days={step.days}
@@ -108,17 +108,16 @@ export function DateScreen({ step }: { step: DateStep }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  card: {
-    backgroundColor: colors.card, borderRadius: radius.card, padding: spacing.lg, gap: spacing.lg,
-  },
+  card: { gap: spacing.md },
   route: {
     backgroundColor: colors.page, borderRadius: radius.control, flexDirection: 'row',
-    paddingHorizontal: spacing.lg, gap: spacing.md,
+    borderCurve: 'continuous', paddingHorizontal: spacing.md, gap: spacing.md,
   },
-  markers: { alignItems: 'center', paddingVertical: spacing.xl },
+  markers: { alignItems: 'center', paddingVertical: spacing.lg },
   dot: { width: 14, height: 14, borderWidth: 4, borderColor: colors.action, borderRadius: radius.full },
   line: { width: 2, flex: 1, backgroundColor: colors.action },
   square: { width: 14, height: 14, borderWidth: 4, borderColor: colors.action },
   place: { paddingVertical: spacing.sm },
   destination: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
+  date: { gap: spacing.xs },
 });
