@@ -197,7 +197,6 @@
 .page[data-motion] [data-chapter=end] rect { transform-origin: 63px 84px; transform: rotate(calc(14deg * var(--roll,1))); }
 @container (max-width: 62rem) {
   .attempts { grid-template-columns: minmax(0,22rem); justify-content: center; }
-  .hero { grid-template-columns: 47% 51%; }
 }
 @container (max-width: 48.99rem) {
   .page header { max-width: 30rem; padding-block: .5rem; font-size: 1.5rem; flex-wrap: wrap; }
