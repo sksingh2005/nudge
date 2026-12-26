@@ -2,11 +2,12 @@ import { useEffect } from 'react';
 
 import { clips } from '@/audio/clips';
 import { prepareVoice } from '@/audio/voice';
+import type { StreamVoice } from '@/audio/source';
 import { names } from '@/companion/address';
 import type { Language } from '@/i18n/strings';
 
 /** Something the companion says: a recording in the app, or a live answer. */
-export type Said = { clip?: string; sound?: string };
+export type Said = { clip?: string; sound?: string | StreamVoice };
 
 export function sourceOf(said: Said | null, language: Language) {
   return said?.sound ?? (said?.clip ? clips[`${said.clip}.${language}`] : undefined);

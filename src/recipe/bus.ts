@@ -3,7 +3,7 @@ import type { DateRef, Recipe } from '@/recipe/types';
 const saturday: DateRef = { weekday: 6 };
 
 /**
- * The companion's lines are spoken in beats, split by " | ". {name} is what the
+ * The companion's lines have editing thoughts split by " | ", spoken as one utterance. {name} is what the
  * learner asked to be called, and only a first beat may hold it.
  *
  * Every bus here is invented, and every one meets the goal. Only the date can go wrong so far.
@@ -30,6 +30,7 @@ export const bus: Recipe = {
       spoken: {
         hi: 'हमें शनिवार को लखनऊ से रामपुर जाना है। पहले तारीख चुनिए।',
         mr: 'आपल्याला शनिवारी लखनऊहून रामपूरला जायचं आहे. आधी तारीख निवडा.',
+        en: 'We need to go from Lucknow to Rampur on Saturday. First, choose the date.',
       },
     },
     facts: [
@@ -62,9 +63,9 @@ export const bus: Recipe = {
       search: { hi: 'बसें खोजिए', mr: 'बस शोधा', en: 'Search buses' },
       guidance: {
         today: [{
-          hi: '{name}, चलिए, आज साथ में बस का टिकट बुक करते हैं। | ऊपर देखिए, लिखा है कहाँ से कहाँ जाना है। लखनऊ से रामपुर। | नीचे जाने की तारीख है। अभी आज की चुनी हुई है, पर हमें आने वाले शनिवार को जाना है। | तारीखें उँगली से खिसकाइए, और शनिवार ढूँढिए।',
-          mr: '{name}, चला, आज आपण मिळून बसचं तिकीट काढूया. | वर बघा, कुठून कुठे जायचं ते लिहिलं आहे. लखनऊ ते रामपूर. | खाली जायची तारीख आहे. आत्ता आजची निवडलेली आहे, पण आपल्याला येत्या शनिवारी जायचं आहे. | तारखा बोटाने सरकवा, आणि शनिवार शोधा.',
-          en: "{name}, let's book a bus ticket together today. | Look at the top. It says where we start and where we go: Lucknow to Rampur. | Below it is the travel date. Today is chosen now, but we need to go this coming Saturday. | Slide the dates with your finger and find Saturday.",
+          hi: '{name}, चलिए, लखनऊ से रामपुर का टिकट लेते हैं। हमें शनिवार को जाना है। | यहाँ अभी आज की तारीख लगी है। शनिवार ढूँढने के लिए तारीखें खिसकाइए, या कैलेंडर खोलिए।',
+          mr: '{name}, चला, लखनऊ ते रामपूरचं तिकीट काढूया. आपल्याला शनिवारी जायचं आहे. | इथे आत्ता आजची तारीख आहे. शनिवार शोधण्यासाठी तारखा सरकवा, किंवा कॅलेंडर उघडा.',
+          en: "{name}, let's book a ticket from Lucknow to Rampur for Saturday. | Today is selected here. Slide the dates to find Saturday, or open the calendar.",
         }],
         welcome: [{
           hi: 'ऊपर जो तारीख लिखी है, वह हमारी है या बदलनी है, एक बार देखिए। | हमें आने वाले शनिवार को जाना है।',
@@ -76,14 +77,14 @@ export const bus: Recipe = {
           en: 'This is where we change the date. | Slide to find it, or open the calendar on the left. We want Saturday.',
         }],
         calendar: [{
-          hi: 'यह पूरे महीने का कैलेंडर है। | ऊपर महीने का नाम है। बगल का तीर दबाने से महीना बदलता है। | शनिवार मिल जाए, तो उसी पर दबा दीजिए।',
-          mr: 'हे पूर्ण महिन्याचं कॅलेंडर आहे. | वर महिन्याचं नाव आहे. बाजूचा बाण दाबला की महिना बदलतो. | शनिवार सापडला, की त्यावरच दाबा.',
-          en: 'This is the calendar for the whole month. | The name of the month is at the top. The arrow beside it changes the month. | When you find Saturday, tap it.',
+          hi: 'ऊपर महीने का नाम देखिए। महीना बदलना हो, तो बगल का तीर दबाइए। | हमारा शनिवार मिल जाए, तो उस तारीख पर दबाइए।',
+          mr: 'वर महिन्याचं नाव बघा. महिना बदलायचा असेल, तर बाजूचा बाण दाबा. | आपला शनिवार सापडला, की त्या तारखेवर दाबा.',
+          en: 'Check the month at the top. Use the arrow beside it to change months. | When you find our Saturday, tap that date.',
         }],
         right: [{
-          hi: 'हाँ, यही वाला शनिवार! | टिकट लेते समय तारीख ऐसे ही देखनी होती है। | अब नीचे बसें खोजिए दबाइए। देखते हैं, उस दिन कौन-सी बसें हैं।',
-          mr: 'हो, हाच शनिवार! | तिकीट काढताना तारीख अशीच बघायची असते. | आता खाली बस शोधा दाबा. बघूया, त्या दिवशी कोणत्या बस आहेत.',
-          en: "Yes, that's our Saturday! | This is how we check the date whenever we book. | Now tap Search buses below, and we'll see which buses run that day.",
+          hi: 'हाँ, यही शनिवार चाहिए था। | अब बसें खोजिए दबाइए। उस दिन की बसें दिख जाएँगी।',
+          mr: 'हो, हाच शनिवार हवा होता. | आता बस शोधा दाबा. त्या दिवसाच्या बस दिसतील.',
+          en: "Yes, that's our Saturday. | Now tap Search buses to see the buses for that day.",
         }, {
           hi: 'बस, शनिवार हो गया। | अब बसें खोजिए दबाइए, तो उस दिन की बसें दिख जाएँगी।',
           mr: 'झालं, शनिवार निवडला. | आता बस शोधा दाबा, म्हणजे त्या दिवसाच्या बस दिसतील.',
@@ -113,9 +114,9 @@ export const bus: Recipe = {
       title: { hi: 'बस चुनिए', mr: 'बस निवडा', en: 'Choose a bus' },
       guidance: {
         welcome: [{
-          hi: 'ये रहीं उस दिन की बसें। | बाईं तरफ़ समय है, कब चलेगी और कब पहुँचेगी। दाईं तरफ़ किराया है। | दोनों देखकर जो ठीक लगे, उस बस पर दबाइए।',
-          mr: 'या बघा, त्या दिवसाच्या बस. | डावीकडे वेळ आहे, कधी सुटेल आणि कधी पोहोचेल. उजवीकडे भाडं आहे. | दोन्ही बघून जी बरी वाटेल, त्या बसवर दाबा.',
-          en: 'Here are the buses for that day. | On the left is the time it leaves and the time it arrives. On the right is the fare. | Look at both, and tap the bus you like.',
+          hi: 'ये रहीं बसें। बाईं तरफ़ चलने और पहुँचने का समय है, दाईं तरफ़ किराया। | समय और किराया देखकर जो बस ठीक लगे, उस पर दबाइए।',
+          mr: 'या बघा बस. डावीकडे सुटायची आणि पोहोचायची वेळ आहे, उजवीकडे भाडं. | वेळ आणि भाडं बघून जी बस बरी वाटेल, तिच्यावर दाबा.',
+          en: 'Here are the buses. The times are on the left and the fare is on the right. | Check both and tap the bus you prefer.',
         }, {
           hi: 'बसें यहीं हैं। | समय और किराया देखिए, और एक बस चुन लीजिए।',
           mr: 'बस इथेच आहेत. | वेळ आणि भाडं बघा, आणि एक बस निवडा.',
@@ -192,9 +193,9 @@ export const bus: Recipe = {
       rows: 7,
       says: {
         window: {
-          hi: 'खिड़की वाली सीट! बाहर देखते हुए जाएँगे। | पसंद है, तो नीचे आगे बढ़िए दबाइए।',
-          mr: 'खिडकीजवळची सीट! बाहेर बघत जाऊया. | आवडली, तर खाली पुढे जा दाबा.',
-          en: 'A window seat! We can look outside all the way. | If you like it, tap Continue below.',
+          hi: 'यह खिड़की वाली सीट है। | बदलनी हो तो दूसरी सीट दबाइए, नहीं तो आगे बढ़िए दबाइए।',
+          mr: 'ही खिडकीजवळची सीट आहे. | बदलायची असेल तर दुसरी सीट दाबा, नाहीतर पुढे जा दाबा.',
+          en: 'This seat is by the window. | Tap another seat to change it, or tap Continue if you like this one.',
         },
         aisle: {
           hi: 'यह बीच के रास्ते वाली सीट है। उठना-बैठना आसान रहेगा। | खिड़की चाहिए तो किनारे वाली दबाइए, नहीं तो आगे बढ़िए दबाइए।',
@@ -206,9 +207,9 @@ export const bus: Recipe = {
       title: { hi: 'सीट चुनिए', mr: 'सीट निवडा', en: 'Choose a seat' },
       guidance: {
         welcome: [{
-          hi: 'अब बस अंदर से दिख रही है। सबसे ऊपर ड्राइवर बैठता है। | सफ़ेद सीटें खाली हैं। जिन पर लकीर है, वे भर चुकी हैं। | दोनों किनारों पर खिड़की है। जहाँ बैठना हो, उस सीट पर दबाइए।',
-          mr: 'आता बस आतून दिसतेय. सगळ्यात वर ड्रायव्हर बसतो. | पांढऱ्या सीट रिकाम्या आहेत. ज्यांवर रेघ आहे, त्या भरल्या आहेत. | दोन्ही कडेला खिडकी आहे. जिथे बसायचं असेल, त्या सीटवर दाबा.',
-          en: 'Now we see the bus from inside. The driver sits at the top. | White seats are free. The ones with a line through them are taken. | The windows are on both sides. Tap the seat where you want to sit.',
+          hi: 'अब सीट चुन लेते हैं। सफ़ेद वाली खाली हैं, लकीर वाली भर चुकी हैं। | खिड़की चाहिए तो किनारे की सफ़ेद सीट पर दबाइए। बाद में बदल भी सकते हैं।',
+          mr: 'आता सीट निवडूया. पांढऱ्या रिकाम्या आहेत, रेघ असलेल्या भरल्या आहेत. | खिडकी हवी असेल तर कडेच्या पांढऱ्या सीटवर दाबा. नंतर बदलताही येते.',
+          en: 'Now choose a seat. White ones are free; crossed-out ones are taken. | For a window, tap a white seat at the side. You can change it afterwards.',
         }, {
           hi: 'सीट यहीं से चुनते हैं। | सफ़ेद वाली में से कोई एक दबाइए।',
           mr: 'सीट इथूनच निवडायची. | पांढऱ्या सीटमधली कोणतीही एक दाबा.',
@@ -242,9 +243,9 @@ export const bus: Recipe = {
       title: { hi: 'एक बार देख लीजिए', mr: 'एकदा पाहून घ्या', en: 'Check your booking' },
       guidance: {
         welcome: [{
-          hi: '{name}, यह सबसे ज़रूरी पन्ना है। पैसे देने से पहले यहीं सब देख लेते हैं। | तारीख, बस और सीट पढ़ लीजिए। कुछ बदलना हो, तो उसके सामने बदलिए लिखा है। | सब ठीक लगे, तो नीचे वाला बटन पैसे देने का है। यहाँ असली पैसे नहीं लगेंगे।',
-          mr: '{name}, हे सगळ्यात महत्त्वाचं पान आहे. पैसे देण्याआधी इथेच सगळं बघून घेऊया. | तारीख, बस आणि सीट वाचून घ्या. काही बदलायचं असेल, तर त्यासमोर बदला लिहिलं आहे. | सगळं ठीक वाटलं, तर खालचं बटण पैसे देण्याचं आहे. इथे खरे पैसे लागणार नाहीत.',
-          en: '{name}, this is the most important page. We check everything here before we pay. | Read the date, the bus and the seat. To change one, tap Change beside it. | If it all looks right, the button below is for paying. No real money is used here.',
+          hi: '{name}, पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए। | सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए। यहाँ असली पैसे नहीं लगेंगे।',
+          mr: '{name}, पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा. | सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा. इथे खरे पैसे लागणार नाहीत.',
+          en: '{name}, check the date, bus and seat before paying. Tap Change beside anything you want to change. | If it looks right, tap the payment button below. No real money is used here.',
         }, {
           hi: 'पैसे देने से पहले, एक बार फिर देख लेते हैं। | तारीख, बस, सीट। सब ठीक है, तो नीचे वाला बटन दबाइए।',
           mr: 'पैसे देण्याआधी, पुन्हा एकदा बघून घेऊया. | तारीख, बस, सीट. सगळं ठीक असेल, तर खालचं बटण दाबा.',

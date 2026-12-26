@@ -22,6 +22,7 @@ export function LanguageList({ onChoose }: { onChoose?: () => void }) {
       {languages.map(({ code, name, invite }) => (
         <Pressable
           key={code}
+          testID={`language-${code}`}
           accessibilityRole="button"
           accessibilityLabel={name}
           accessibilityState={{ selected: code === chosen }}

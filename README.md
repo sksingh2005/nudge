@@ -37,9 +37,9 @@ Code decides whether a tap is a mistake, because it knows the goal and the scree
 |---|---|---|
 | Hindi (हिन्दी) | Yes | Yes, `roopa_hi_companion` |
 | Marathi (मराठी) | Yes | Yes, `ishita_mr_conversational` |
-| English | Yes | Captions only |
+| English | Yes | Yes, `aparna_en_companion` |
 
-The learner picks one language at the start, and each screen uses only that language. A native speaker has not checked the Marathi yet.
+The learner picks one language at the start, and each screen uses only that language. The latest wording and English voice still need human listening review; a native speaker has not approved the Marathi.
 
 ## Status
 
@@ -50,8 +50,8 @@ The learner picks one language at the start, and each screen uses only that lang
 | Home screen, bus or train choice, and a choice of Hindi, Marathi or English | Built |
 | Website landing page, with design previews of the practices | Built |
 | Bus booking practice, with help for a wrong date | Built. Checked in Chrome and opened on a phone in Expo Go |
-| Companion voice in Hindi and Marathi, with Bulbul | Built for the bus practice. Checked in Chrome and heard on a phone in Expo Go |
-| Asking the companion a question by voice | Next |
+| Companion voice in Hindi, Marathi and English, with Bulbul | Prepared bus speech in all three languages. Latest Hindi streaming played in iOS Expo Go on a simulator; physical-device review remains open |
+| Asking the companion a question by voice | Built with bounded conversation memory, Sarvam recognition and answers, and streamed speech. Synthetic checks pass in all three languages; real microphone and noise checks remain open |
 | Train, UPI, and food practice | Planned |
 | Practice apps requested by voice | Planned |
 
@@ -61,7 +61,7 @@ The full task list is in the [checklist](docs/CHECKLIST.md).
 
 **Bulbul works in the app today.** It speaks the companion's lines in the bus practice. [`scripts/make-audio.mjs`](scripts/make-audio.mjs) records them in advance, so the companion answers at once and keeps working if the network is slow.
 
-The other products pass live calls in our [test script](scripts/test-sarvam.mjs) and are not connected to the app screens yet.
+Saaras, Prism and Sarvam Conversations power spoken questions about the current screen. Current screen facts are rebuilt on the server, and code checks each answer before speech. New clients stream live Bulbul audio through the server; prepared audio keeps ready practice usable during an outage. Generated practice apps and automatic language expansion remain planned.
 
 | Product | Job in Nudge |
 |---|---|
@@ -86,7 +86,7 @@ pnpm web
 
 Then open http://localhost:8081. For Android, run `pnpm android` with an emulator or a connected phone.
 
-The screens work without a Sarvam key. To run the Sarvam checks, create a file named `.env.local` in the project folder:
+The screens and prepared speech work without a Sarvam key. For live questions and Sarvam checks, create `.env.local` in the project folder:
 
 ```bash
 SARVAM_API_KEY=your_key_here
@@ -98,7 +98,9 @@ Then run:
 node --env-file=.env.local scripts/test-sarvam.mjs
 ```
 
-The checks use a small amount of Sarvam credit. Git ignores `.env.local`, so your key stays on your computer.
+Restart the dev server after adding the key. For the focused synthetic conversation/streaming check in all three languages, run `node --env-file=.env.local scripts/test-sarvam.mjs --voice-flow`. The checks use Sarvam credit. Git ignores `.env.local`; the key stays server-side and must never use an `EXPO_PUBLIC_` name.
+
+For Expo Go, start the dev server with `pnpm start` and open its QR code. An installed production native app calls the deployed server configured by Expo Router's `origin`. See the [voice plan and validation notes](docs/VOICE_PLAN.md) for current limitations.
 
 ## Safety
 

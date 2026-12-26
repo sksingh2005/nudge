@@ -1,0 +1,91 @@
+import { createAudioPlayer } from 'expo-audio';
+
+jest.mock('expo-audio', () => ({ createAudioPlayer: jest.fn(), setAudioModeAsync: jest.fn().mockResolvedValue(undefined) }));
+jest.mock('@/audio/speaking', () => ({ setSpeaking: jest.fn() }));
+
+// The Node preset otherwise resolves voice.web.ts; exercise the native adapter explicitly.
+const { speak, stopSpeaking } = jest.requireActual('./voice.ts') as typeof import('./voice');
+
+type Status = { playing?: boolean; didJustFinish?: boolean; error?: string };
+type TestPlayer = { play: jest.Mock; pause: jest.Mock; release: jest.Mock; seekTo: jest.Mock; remove: jest.Mock; emit: (status: Status) => void };
+const players: TestPlayer[] = [];
+
+beforeEach(() => {
+  jest.useFakeTimers();
+  stopSpeaking();
+  players.length = 0;
+  jest.clearAllMocks();
+  jest.mocked(createAudioPlayer).mockImplementation(() => {
+    let emit = (_status: Status) => {};
+    const player: TestPlayer = {
+      play: jest.fn(), pause: jest.fn(), release: jest.fn(), seekTo: jest.fn().mockResolvedValue(undefined),
+      remove: jest.fn(), emit: status => emit(status),
+    };
+    players.push(player);
+    return { ...player, addListener: jest.fn((_event, listener) => {
+      emit = listener;
+      return { remove: player.remove };
+    }) } as unknown as ReturnType<typeof createAudioPlayer>;
+  });
+});
+
+afterEach(() => { stopSpeaking(); jest.useRealTimers(); });
+
+it('passes a signed remote source to the native player without downloading it first', () => {
+  const source = { uri: 'https://nudge.test/api/speak', headers: { 'x-nudge-speech': 'signed-answer' } };
+  const done = jest.fn();
+  speak(source, done);
+  expect(createAudioPlayer).toHaveBeenCalledWith(source, expect.objectContaining({ preferredForwardBufferDuration: 0.3 }));
+  expect(players[0].play).toHaveBeenCalledTimes(1);
+  players[0].emit({ didJustFinish: true });
+  expect(done).toHaveBeenCalledWith(true);
+});
+
+it('releases an interrupted request and ignores its delayed completion event', () => {
+  const first = jest.fn();
+  const next = jest.fn();
+  speak('first', first);
+  const old = players[0];
+  stopSpeaking();
+  expect(old.remove).toHaveBeenCalled();
+  expect(old.release).toHaveBeenCalled();
+  speak('next', next);
+  old.emit({ didJustFinish: true });
+  expect(first).not.toHaveBeenCalled();
+  expect(next).not.toHaveBeenCalled();
+  players[1].emit({ didJustFinish: true });
+  expect(next).toHaveBeenCalledWith(true);
+});
+
+it('repeats a completed answer without another synthesis request', async () => {
+  const source = { uri: 'https://nudge.test/api/speak', headers: { 'x-nudge-speech': 'repeat-answer' } };
+  speak(source);
+  players[0].emit({ didJustFinish: true });
+  speak(source);
+  await Promise.resolve();
+  expect(createAudioPlayer).toHaveBeenCalledTimes(1);
+  expect(players[0].seekTo).toHaveBeenCalledWith(0);
+  expect(players[0].play).toHaveBeenCalledTimes(2);
+});
+
+it('does not resume a cancelled seek when another turn has started', async () => {
+  let resolve!: () => void;
+  speak('completed');
+  players[0].emit({ didJustFinish: true });
+  const old = players[0];
+  old.seekTo.mockReturnValue(new Promise<void>(done => { resolve = done; }));
+  speak('completed');
+  stopSpeaking();
+  speak('new turn');
+  resolve();
+  await Promise.resolve();
+  expect(old.play).toHaveBeenCalledTimes(1);
+});
+
+it('returns to the caption if the player never finishes', () => {
+  const done = jest.fn();
+  speak('stalled', done);
+  jest.advanceTimersByTime(30_000);
+  expect(done).toHaveBeenCalledWith(false);
+  expect(players[0].release).toHaveBeenCalled();
+});

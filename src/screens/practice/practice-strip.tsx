@@ -19,8 +19,9 @@ export function PracticeStrip() {
   const { height, fontScale } = useWindowDimensions();
   const reducedMotion = useReducedMotion();
   const t = useStrings();
-  const { attempt, session, paying, phase, mode, line, longest, sayAgain, toggle, finish, activity } = usePractice();
-  const listening = phase === 'listening' || phase === 'opening';
+  const { attempt, session, paying, phase, mode, line, longest, sayAgain, toggle, interrupt, finish, activity } = usePractice();
+  const listening = phase === 'listening';
+  const canInterrupt = phase === 'speaking' || phase === 'preparing' || phase === 'thinking';
   const step = attempt.recipe.steps.find(({ id }) => id === session.screen);
   const field = step && 'field' in step ? step.field : undefined;
   const isRight =
@@ -33,6 +34,7 @@ export function PracticeStrip() {
   function words() {
     if (session.screen === 'goal') return t.micReason;
     if (paying) return t.quiet;
+    if (phase === 'opening') return t.micOpening;
     if (phase === 'thinking') return t.thinking;
     if (line) return line.text;
     if (mode === 'blocked') return t.micBlocked;
@@ -89,7 +91,11 @@ export function PracticeStrip() {
       </View>
       {!paying && session.screen !== 'goal' && (
         <View style={[styles.column, styles.row, styles.controls]}>
-          {listening ? (
+          {canInterrupt ? (
+            <Press testID="companion-interrupt" label={t.speakNow} onPress={interrupt} style={[styles.control, styles.interrupt]}>
+              <AppText variant="control">{t.speakNow}</AppText>
+            </Press>
+          ) : listening ? (
             <View style={styles.status} accessibilityLiveRegion="polite">
               {fontScale < 1.5 && <VoiceLevel />}
               {line && <AppText variant="small" style={styles.words}>{t.listening}</AppText>}
@@ -125,5 +131,6 @@ const styles = StyleSheet.create({
   controls: { justifyContent: 'space-between' },
   status: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   control: { minHeight: layout.touch, minWidth: layout.touch, alignItems: 'center', justifyContent: 'center' },
+  interrupt: { flex: 1 },
   mic: { backgroundColor: colors.companion, borderRadius: 12, paddingHorizontal: spacing.sm, maxWidth: '42%' },
 });
