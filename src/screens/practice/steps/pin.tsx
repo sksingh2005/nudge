@@ -1,11 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { Stack } from 'expo-router/stack';
+import { SymbolView } from 'expo-symbols';
+import { useCallback, useState } from 'react';
 import { ActivityIndicator, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { Pointed } from '@/components/highlight';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { useStrings } from '@/i18n/language';
 import { actedWait } from '@/motion';
 import { formatInr, payee } from '@/recipe/describe';
+import { payName } from '@/recipe/pay-home';
 import type { PinStep } from '@/recipe/types';
 import { PRACTICE_PIN } from '@/recipe/upi';
 import { Keypad } from '@/screens/practice/keypad';
@@ -20,15 +25,17 @@ import { colors, radius, spacing } from '@/theme';
  */
 export function PinScreen({ step }: { step: PinStep }) {
   const t = useStrings();
+  const reduced = useReducedMotion();
   const { attempt, session, language, paying, setPaying, dispatch, activity } = usePractice();
   const { goOn, open } = usePracticeNav();
+  const [paid, setPaid] = useState(false);
   const [pin, setPin] = useState('');
   // The practice PIN and the warning must be above the keypad, even on a very short phone.
-  const short = useWindowDimensions().height < 700;
+  const short = useWindowDimensions().height < 710;
   const { steps } = attempt.recipe;
   const request = steps.find((each) => each.kind === 'request');
 
-  const progress = step.balance ? t.looking : t.paying;
+  const progress = paid ? t.paid : step.balance ? t.looking : t.paying;
 
   function finish() {
     setPin('');
@@ -36,28 +43,44 @@ export function PinScreen({ step }: { step: PinStep }) {
     setPaying(true);
   }
 
-  useEffect(() => {
-    if (!paying) return;
+  useFocusEffect(useCallback(() => {
+    if (!paying || session.screen !== step.id) return;
+    const wrong = findMistakes(session, attempt).length > 0;
+    const showTick = !wrong && attempt.recipe.picture !== 'upi';
+    const tick = showTick ? setTimeout(() => setPaid(true), actedWait.payment / 2) : undefined;
     const timer = setTimeout(() => {
       setPaying(false);
       // A wrong payment never reaches a success message.
-      if (findMistakes(session, attempt).length > 0) open('what-if');
+      if (wrong) open('what-if');
       else goOn(step.id);
     }, actedWait.payment);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(tick);
+      setPaid(false);
+      setPaying(false);
+    };
     // Nothing can change while the payment is on screen.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [paying]);
+  }, [paying, session.screen, step.id]));
+
+  useFocusEffect(useCallback(() => () => setPin(''), []));
 
   return (
     <StepScreen
       id={step.id}
-      title={step.title[language]}
+      title={paying ? payName[language] : step.title[language]}
       canGoBack={!paying}
       footer={
         paying ? (
           <View style={styles.paying} role="status" aria-label={progress}>
-            <ActivityIndicator size="large" color={colors.pay} />
+            {paid ? (
+              <SymbolView
+                name={{ ios: 'checkmark.circle.fill', android: 'check_circle', web: 'check_circle' }}
+                size={48}
+                tintColor={colors.action}
+              />
+            ) : <ActivityIndicator size="large" color={colors.pay} />}
             <AppText variant="control">{progress}</AppText>
           </View>
         ) : (
@@ -76,6 +99,7 @@ export function PinScreen({ step }: { step: PinStep }) {
           />
         )
       }>
+      <Stack.Screen options={{ gestureEnabled: !paying, animation: reduced ? 'fade' : 'slide_from_bottom' }} />
       <View style={[styles.body, short && styles.bodyShort]}>
         <View style={[styles.card, short && styles.cardShort]}>
           {step.balance ? (
@@ -92,25 +116,27 @@ export function PinScreen({ step }: { step: PinStep }) {
                   {formatInr(totalInr(session, attempt))}
                 </AppText>
               </View>
-              <AppText variant="small">{t.willLeave}</AppText>
+              {!paying && <AppText variant="small">{t.willLeave}</AppText>}
             </>
           )}
         </View>
-        <View style={short ? styles.beside : styles.body}>
-          <View style={styles.dots} role="img" aria-label={`${t.digits}: ${pin.length}`}>
-            {Array.from(PRACTICE_PIN, (_, index) => (
-              <View key={index} style={[styles.dot, short && styles.dotShort, index < pin.length && styles.full]} />
-            ))}
+        {!paying && <>
+          <View style={short ? styles.beside : styles.body}>
+            <View style={styles.dots} role="img" aria-label={`${t.digits}: ${pin.length}`}>
+              {Array.from(PRACTICE_PIN, (_, index) => (
+                <View key={index} style={[styles.dot, short && styles.dotShort, index < pin.length && styles.full]} />
+              ))}
+            </View>
+            <Pointed at="note" style={styles.note}>
+              <AppText style={styles.centred}>
+                {t.practicePin}: <AppText variant="lead">{PRACTICE_PIN}</AppText>
+              </AppText>
+            </Pointed>
           </View>
-          <Pointed at="note" style={styles.note}>
-            <AppText style={styles.centred}>
-              {t.practicePin}: <AppText variant="lead">{PRACTICE_PIN}</AppText>
-            </AppText>
-          </Pointed>
-        </View>
-        <AppText variant="small" style={[styles.centred, !short && styles.warning]}>
-          {t.neverReal}
-        </AppText>
+          <AppText variant="small" style={[styles.centred, !short && styles.warning]}>
+            {t.neverReal}
+          </AppText>
+        </>}
       </View>
     </StepScreen>
   );

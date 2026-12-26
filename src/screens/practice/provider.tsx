@@ -26,6 +26,7 @@ type PracticeValue = Practice &
     dispatch: Dispatch<PracticeAction>;
     /** True while the pretend payment runs. Nothing else can be tapped then. */
     paying: boolean;
+    inPayApp: boolean;
     setPaying: (paying: boolean) => void;
   };
 
@@ -45,6 +46,8 @@ export function PracticeProvider({ recipe, children }: PropsWithChildren<{ recip
   }, [counts]);
   const language = useLanguage() ?? 'hi';
   const [paying, setPaying] = useState(false);
+  const current = recipe.steps.find(step => step.id === session.screen);
+  const inPayApp = recipe.picture === 'upi' || current?.kind === 'confirm' || current?.kind === 'pin';
   const asking = useQuestion(practice, language, paying);
   const { phase, active, lastActivity } = asking;
   const quiet = active && (phase === 'idle' || phase === 'listening' || phase === 'rest');
@@ -70,7 +73,7 @@ export function PracticeProvider({ recipe, children }: PropsWithChildren<{ recip
   }, [speakUp, session.choices]);
 
   return (
-    <PracticeContext value={{ ...practice, ...asking, language, dispatch, paying, setPaying }}>
+    <PracticeContext value={{ ...practice, ...asking, language, dispatch, inPayApp, paying, setPaying }}>
       {children}
     </PracticeContext>
   );
@@ -108,7 +111,7 @@ export function usePracticeNav() {
       if (session.screen !== from) return;
       if (unexplainedMistake(session, attempt)) return dispatch({ type: 'explain' });
       const next = steps[steps.findIndex((step) => step.id === from) + 1];
-      slide('forward', () => router.navigate(`${base}/${next.id}`));
+      slide(next.kind === 'pin' || next.kind === 'pay' ? 'sheet' : 'forward', () => router.navigate(`${base}/${next.id}`));
     },
     back: () =>
       slide('back', () => (router.canGoBack() ? router.back() : router.replace(base))),

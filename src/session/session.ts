@@ -56,7 +56,7 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
     case 'choose': {
       const { field, value } = action;
       // Only the lookup outcome may leave the recipient screen. PINs have no choice field.
-      if (attempt.recipe.picture === 'upi') {
+      if (attempt.recipe.steps.some(step => step.kind === 'pin')) {
         const step = attempt.recipe.steps.filter(isChoice).find(item => item.field === field);
         if (!step || !isPossible(step, value)) return session;
       }

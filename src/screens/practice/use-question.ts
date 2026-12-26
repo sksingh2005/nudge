@@ -115,6 +115,8 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       setPhase('idle');
       return;
     }
+    const kind = attempt.recipe.steps.find(step => step.id === session.screen)?.kind;
+    const privateEntry = kind === 'pin';
     const controller = new AbortController();
     const { signal } = controller;
     let timer: ReturnType<typeof setInterval>;
@@ -156,7 +158,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       if (!prepared || signal.aborted) return;
       // Keep corrections and unavailable choices on their code-selected recordings.
       // Payment lessons always say their checked words, which the ring also follows.
-      const adaptable = attempt.recipe.picture !== 'upi' && (caption?.rotation && !caption.clip.includes('/unavailable/') || caption?.clip.includes('/says/'));
+      const adaptable = !privateEntry && kind !== 'pay' && kind !== 'confirm' && attempt.recipe.picture !== 'upi' && (caption?.rotation && !caption.clip.includes('/unavailable/') || caption?.clip.includes('/says/'));
       if (!adaptable) return play(prepared);
       setPhase('preparing');
       const result = await fetchGuidance(contextForTurn(), prepared[0].clip, signal).catch(() => null);
@@ -200,7 +202,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
 
     /** Opens the microphone while the companion speaks, so that the learner can cut in. */
     function listenWhileSpeaking() {
-      if (!enabled.current || session.screen === 'goal' || !canTalkOver()) return;
+      if (privateEntry || !enabled.current || session.screen === 'goal' || !canTalkOver()) return;
       record(() => {
         const sample = listenOver(margin.current);
         timer = setInterval(() => {
@@ -247,7 +249,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     function listen(force = learnerHasFloor) {
       if (signal.aborted) return;
       cut = null;
-      if (!enabled.current || session.screen === 'goal' || (!force && shouldSpeakUp(session, attempt))) {
+      if (privateEntry || !enabled.current || session.screen === 'goal' || (!force && shouldSpeakUp(session, attempt))) {
         drop();
         return setPhase('idle');
       }
@@ -363,7 +365,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
 
     void pending.current.then(async () => {
       if (signal.aborted) return;
-      if (enabled.current && !(await access.current) && !signal.aborted) block();
+      if (!privateEntry && enabled.current && !(await access.current) && !signal.aborted) block();
       if (signal.aborted) return;
       if (listenRequested) listen(true);
       else if (replay) play(replay);

@@ -20,9 +20,9 @@ export function PracticeStrip() {
   const largeText = fontScale >= 1.5;
   const reducedMotion = useReducedMotion();
   const t = useStrings();
-  const { attempt, session, paying, phase, mode, line, longest, sayAgain, toggle, interrupt, finish, activity } = usePractice();
+  const { attempt, session, inPayApp, paying, phase, mode, line, longest, sayAgain, toggle, interrupt, finish, activity } = usePractice();
   // A payment page has a keypad, so the strip under it stays low.
-  const oneRow = attempt.recipe.picture === 'upi';
+  const oneRow = inPayApp || session.screen === 'pay';
   const listening = phase === 'listening';
   const canInterrupt = phase === 'speaking' || phase === 'preparing' || phase === 'thinking';
   const step = attempt.recipe.steps.find(({ id }) => id === session.screen);
@@ -40,13 +40,14 @@ export function PracticeStrip() {
     if (phase === 'opening') return t.micOpening;
     if (phase === 'thinking') return t.thinking;
     if (line) return line.text;
+    if (step?.kind === 'pin') return t.neverReal;
     if (mode === 'blocked') return t.micBlocked;
     if (listening) return t.listening;
     return isRight ? t.right : t.ask;
   }
 
   const text = words();
-  const controls = !paying && session.screen !== 'goal' && (
+  const controls = !paying && session.screen !== 'goal' && step?.kind !== 'pin' && (
     <>
       {sayAgain && !oneRow && <SayAgain onPress={sayAgain} />}
       <View style={[styles.row, styles.controls]}>
@@ -83,10 +84,11 @@ export function PracticeStrip() {
     <View onPointerDown={activity} onTouchStart={activity} style={[styles.strip, { paddingBottom: insets.bottom + spacing.md }]}>
       <View style={[styles.column, styles.row]}>
         {/* With very large text the words scroll, so that the ringed control stays in view. */}
+        {!paying && step?.kind === 'pin' && sayAgain && <SayAgain small onPress={sayAgain} />}
         <ScrollView
           aria-live="polite"
           onScroll={activity}
-          style={[styles.scroll, { maxHeight: height * (largeText ? 0.13 : 0.22) }]}
+          style={[styles.scroll, { maxHeight: height * (largeText || step?.kind === 'pin' ? 0.16 : 0.22) }]}
           alwaysBounceVertical={false}>
           {line && text === line.text && longest !== text && (
             <AppText
@@ -128,7 +130,7 @@ export function PracticeStrip() {
                 {text}
               </AppText>
             </View>
-            {mode === 'blocked' && line && phase === 'idle' && (
+            {step?.kind !== 'pin' && mode === 'blocked' && line && phase === 'idle' && (
               <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>{t.micBlocked}</AppText>
             )}
           </Animated.View>

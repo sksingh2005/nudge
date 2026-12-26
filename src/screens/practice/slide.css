@@ -16,6 +16,9 @@ html[data-slide=back]::view-transition-new(practice) { animation: practice-from-
 html[data-slide=rewind]::view-transition-old(practice) { z-index: 1; animation: practice-to-right 500ms cubic-bezier(0.32, 0.72, 0, 1) both; }
 html[data-slide=rewind]::view-transition-new(practice) { animation: practice-from-left 500ms cubic-bezier(0.32, 0.72, 0, 1) both; }
 
+html[data-slide=sheet]::view-transition-old(practice) { animation: none; }
+html[data-slide=sheet]::view-transition-new(practice) { animation: practice-rise 260ms cubic-bezier(0.32, 0.72, 0, 1) both; }
+@keyframes practice-rise { from { transform: translateY(100%); } }
 @keyframes practice-to-left { to { transform: translateX(-30%); } }
 @keyframes practice-from-right { from { transform: translateX(100%); } }
 @keyframes practice-to-right { to { transform: translateX(100%); } }
