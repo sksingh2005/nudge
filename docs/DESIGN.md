@@ -102,13 +102,22 @@ Use sentence case. Do not use all capitals. Use tabular figures for prices.
 ### Landing
 
 The website introduces Nudge in English with Hindi dialogue and short English meanings.
-The opening shows a mother using her phone with her daughter beside her. Green links
-open the practice app. Say which screens work today and label the planned examples.
+The opening shows a mother using her phone with her daughter beside her. Links open the practice app. Say which screens work today and label the planned examples.
 
-Use the Service Desk masthead, white surfaces, and thin rules around the existing photo and story. The text scrolls normally. On wide screens a preview stays alongside the text and switches
-between a bus date, a train station, a UPI amount and a food order. Use Hindi inside the
-phone and English outside it. An indigo ticket shows what the wrong day could cost.
-Three attempts show the companion stepping back. The logo dot tips the card at the end.
+The landing page opens with Maa’s question beside the family illustration on dark green.
+Use cream for the question Maa is afraid to ask and repeat that colour on dark green
+for her closing line. Pair Mukta with italic serif emphasis in the English story.
+A small waveform connects each translated hint with the caption on the phone.
+Keep a direct link to the app above the story. A marigold link leads to the single interactive example, a bus booking.
+Choosing a day updates a Hindi caption, its translation and a perforated practice ticket.
+A wrong date shows the possible ₹450 loss in indigo. Choosing Saturday straightens
+the ticket and turns it green. The example stays local to the page.
+The phone moves from the bus date through seat selection and fare review to the completed practice ticket. Keep all three attempts and Maa’s closing quote together. Only then show the illustrated overview of everyday skills and the link to open the app.
+Show UPI and train practice without more demos. Label future skills clearly.
+Use Hindi inside the phone and English outside it.
+Three illustrative attempts show how the companion could step back. The marigold dot follows a curved line from the opening logo to the closing card.
+On wide screens the phone frame stays in place while its contents slide up with the
+next paragraph. On small screens each phone rises gently into view in reading order.
 
 Scrolling back reverses the story. With reduced motion, without JavaScript or when
 the text and screen cannot fit together, show the complete story in reading order.

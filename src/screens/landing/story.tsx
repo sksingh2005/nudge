@@ -1,43 +1,52 @@
+import { useRef, useState, type ReactNode } from 'react';
+
 import { Art } from '@/components/art';
 
 import s from './landing.module.css';
 
-const tasks = [
+const chapters = [
   {
     picture: 'bus', title: 'बस का टिकट', goal: 'शनिवार, 26 दिसंबर की बस चुनिए', button: 'सीट चुनें',
-    heading: 'She keeps the phone in her hands.',
-    story: 'She taps Sunday instead of Saturday. Nudge explains why the day matters and shows her where to change it.',
+    heading: <>She keeps the phone <em>in her hands.</em></>,
+    story: 'When Maa picks Sunday, Nudge points to Saturday. She can change the date herself without entering her route again.',
     hindi: 'आपने 27 तारीख चुनी है। हमें शनिवार को जाना है। कोई बात नहीं, 26 पर दबाइए।',
     english: 'You picked the 27th. We’re going on Saturday. That’s okay, tap 26.',
-    result: 'Saturday, 26 December',
   },
   {
-    picture: 'train', title: 'ट्रेन का टिकट', goal: 'उत्तर प्रदेश वाला रामपुर चुनिए', button: 'ट्रेन देखें',
-    heading: 'Two stations sound almost the same.',
-    story: 'Rampur Hat appears alongside Rampur. When she taps it, Nudge reminds her to check the state before she books.',
-    hindi: 'रामपुर हाट पश्चिम बंगाल में है। हमें उत्तर प्रदेश जाना है। नीचे रामपुर चुनिए।',
-    english: 'Rampur Hat is in West Bengal. We need Uttar Pradesh. Choose Rampur below.',
-    result: 'Rampur, Uttar Pradesh',
+    picture: 'seat', title: 'सीट चुनिए', goal: 'खिड़की के पास एक सीट चुनिए', button: 'आगे बढ़ें',
+    heading: <>A <em>window seat</em> for the ride home.</>,
+    story: 'Maa chooses the 7 am bus. She wants to sit by the window, so Nudge helps her read the seat map.',
+    hindi: 'सीट 5 खिड़की के पास है। बीच में चलने का रास्ता है।',
+    english: 'Seat 5 is by the window. The gap down the middle is the aisle.',
   },
   {
-    picture: 'upi', title: 'यूपीआई भुगतान', goal: 'किराने के लिए ₹250 देने हैं', button: 'आगे बढ़ें',
-    heading: 'One extra zero changes everything.',
-    story: 'Her bill is ₹250, but the amount says ₹2,500. She can catch that extra zero without losing a rupee.',
-    hindi: 'यहाँ 2,500 रुपये लिखे हैं। बिल 250 रुपये का है। रकम पर दबाकर आखिरी शून्य हटाइए।',
-    english: 'The amount says ₹2,500. The bill is ₹250. Tap the amount and remove the last zero.',
-    result: '₹250 for groceries',
+    picture: 'review', title: 'टिकट जाँचिए', goal: 'किराया ₹500 तक होना चाहिए', button: 'भुगतान का अभ्यास',
+    heading: <>One last look <em>before paying.</em></>,
+    story: 'She checks the date, seat and fare. At ₹450, the trip fits her ₹500 budget. She can still go back and change anything.',
+    hindi: 'शनिवार, सीट 5 और कुल ₹450। यहाँ असली पैसे नहीं कटेंगे।',
+    english: 'Saturday, seat 5 and ₹450 in total. No real money will be charged.',
   },
   {
-    picture: 'food', title: 'खाना मँगवाना', goal: 'दो शाकाहारी थालियाँ मँगाइए', button: 'ऑर्डर देखें',
-    heading: 'Dinner for two. A cart for three.',
-    story: 'In this planned example, she spots an extra thali and takes it out without starting over.',
-    hindi: 'यहाँ तीन थालियाँ हैं। हमें दो चाहिए। एक कम करने के लिए माइनस दबाइए।',
-    english: 'There are three thalis here. We need two. Tap minus once to take one out.',
-    result: 'Two veg thalis · ₹240',
+    picture: 'ticket', title: 'अभ्यास का टिकट', goal: 'कोई असली बुकिंग नहीं हुई।',
+    heading: <><em>Her ticket,</em> in her hands.</>,
+    story: 'After a pretend payment, Maa gets her practice ticket. The day, seat and fare are just as she chose them.',
+    hindi: 'आपने खुद तारीख बदली। अब टिकट शनिवार का है।',
+    english: 'You changed the date yourself. Your ticket is for Saturday.',
   },
 ] as const;
 
-type Task = typeof tasks[number];
+const overview = {
+  picture: 'overview', title: 'आज क्या सीखें?', goal: 'असली पैसे नहीं लगते।',
+  heading: <>What would you like to <em>learn next?</em></>,
+  story: 'Maybe it’s paying the local grocer by UPI. Maybe it’s finding the right train home. Nudge gives you a place to practise both, one tap at a time.',
+  hindi: 'आप क्या सीखना चाहेंगे?',
+} as const;
+
+type Chapter = typeof chapters[number] | typeof overview;
+
+function chapterArt(picture: Chapter['picture']) {
+  return picture === 'bus' || picture === 'seat' ? 'bus' : 'ticket';
+}
 
 function Dates() {
   return (
@@ -50,60 +59,81 @@ function Dates() {
   );
 }
 
-function Choices({ picture }: Pick<Task, 'picture'>) {
-  switch (picture) {
-    case 'bus': return (
+function Choices({ picture }: Pick<Chapter, 'picture'>) {
+  if (picture === 'seat') {
+    return (
       <>
-        <div className={s.panel}>
-          <strong>लखनऊ → रामपुर</strong>
-          <p>दिसंबर 2026</p>
-          <div className={s.week}>
-            {['बु', 'गु', 'शु', 'श', 'र', 'सो', 'मं'].map((day, i) =>
-              <span key={day} className={i === 3 ? s.right : i === 4 ? s.wrong : undefined}>{day}<b>{23 + i}</b></span>)}
-          </div>
+        <div className={s.panel}><strong>लखनऊ → रामपुर</strong>शनिवार · सुबह 7:00</div>
+        <div className={s.seats}>
+          {Array.from({ length: 16 }, (_, i) =>
+            <span key={i} className={i === 4 ? s.selected : undefined}>{i === 4 ? '✓ ' : ''}{i + 1}</span>)}
         </div>
-        <b>उपलब्ध बसें</b>
-        {['07:00 → 12:30', '10:15 → 16:00'].map((time, i) =>
-          <div className={s.row} key={time}>
-            <div>{time}<small>{i ? 'साधारण बस · 8 सीटें' : 'एसी बस · 12 सीटें'}</small></div>
-            <b>{i ? '₹350' : '₹450'}</b>
-          </div>)}
-      </>
-    );
-    case 'train': return (
-      <>
-        <div className={s.panel}>कहाँ से<strong>लखनऊ</strong>कहाँ तक<strong>रामपुर</strong></div>
-        <b>मिलते-जुलते स्टेशन</b>
-        <div className={`${s.row} ${s.wrong}`}>रामपुर हाट <span>पश्चिम बंगाल</span></div>
-        <div className={`${s.row} ${s.right}`}>रामपुर <span>उत्तर प्रदेश</span></div>
-      </>
-    );
-    case 'upi': return (
-      <>
-        <div className={s.payee}>शर्मा किराना स्टोर<small>दुकान पर भुगतान</small></div>
-        <div className={`${s.amount} ${s.right}`}><span className={s.value} data-choice="₹2,500" data-fixed="₹250" /></div>
-        <div className={s.keys}>{[1,2,3,4,5,6,7,8,9,'.',0,'⌫'].map(key => <span key={key}>{key}</span>)}</div>
-      </>
-    );
-    case 'food': return (
-      <>
-        <div className={s.row}>घर पर डिलीवरी <span>30 मिनट</span></div>
-        <b>आपकी टोकरी</b>
-        <div className={s.row}>
-          <div>शाकाहारी थाली<small>₹120 प्रति थाली</small></div>
-          <div className={s.quantity}><span className={s.right}>−</span>
-            <span className={s.value} data-choice="3" data-fixed="2" /><span>+</span></div>
-        </div>
-        <div className={s.row}>कुल रकम <b className={s.value} data-choice="₹360" data-fixed="₹240" /></div>
-        <b>साथ में कुछ और?</b>
-        <div className={s.row}>रायता · ₹30 <span>+ जोड़ें</span></div>
-        <div className={s.row}>सलाद · ₹40 <span>+ जोड़ें</span></div>
+        <div className={s.row}>सीट 5 <b>₹450</b></div>
       </>
     );
   }
+  if (picture === 'review') {
+    return (
+      <>
+        <div className={s.panel}><strong>लखनऊ → रामपुर</strong>सुबह 7:00 → दोपहर 12:30</div>
+        <div className={s.row}>तारीख <b>शनिवार, 26 दिसंबर</b></div>
+        <div className={s.row}>सीट <b>5 · खिड़की के पास</b></div>
+        <div className={s.row}>कुल किराया <b>₹450</b></div>
+      </>
+    );
+  }
+  if (picture === 'ticket') {
+    return (
+      <div className={s.receipt}>
+        <Art picture="bus" size={56} />
+        <strong>लखनऊ → रामपुर</strong>
+        <b>शनिवार, 26 दिसंबर</b>
+        <div>सुबह 7:00 → दोपहर 12:30</div>
+        <div>सीट 5 · खिड़की के पास</div>
+        <div>कुल किराया <b>₹450</b></div>
+      </div>
+    );
+  }
+  if (picture === 'overview') {
+    return (
+      <>
+        <div className={s.skill}><Art picture="upi" size={48} />यूपीआई से पैसे भेजना</div>
+        <div className={s.skill}><Art picture="train" size={48} />ट्रेन का टिकट लेना</div>
+        <div className={s.skill}><Art picture="bus" size={48} />बस का टिकट लेना</div>
+        <div className={s.skill}><Art picture="food" size={48} /><div>खाना मँगवाना<small>जल्द आ रहा है</small></div></div>
+      </>
+    );
+  }
+  return (
+    <>
+      <div className={s.panel}>
+        <strong>लखनऊ → रामपुर</strong>
+        <p>दिसंबर 2026</p>
+        <div className={s.week}>
+          {['बु', 'गु', 'शु', 'श', 'र', 'सो', 'मं'].map((day, i) =>
+            <span key={day} className={i === 3 ? s.right : i === 4 ? s.wrong : undefined}>{day}<b>{23 + i}</b></span>)}
+        </div>
+      </div>
+      <b>उपलब्ध बसें</b>
+      {['07:00 → 12:30', '10:15 → 16:00'].map((time, i) =>
+        <div className={s.row} key={time}>
+          <div>{time}<small>{i ? 'साधारण बस · 8 सीटें' : 'एसी बस · 12 सीटें'}</small></div>
+          <b>{i ? '₹350' : '₹450'}</b>
+        </div>)}
+    </>
+  );
 }
 
-function Phone({ task }: { task: Task }) {
+function VoiceMark() {
+  return (
+    <svg className={s.voiceMark} viewBox="0 0 28 24" aria-hidden="true" fill="none"
+      stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+      <path d="M2 10v4m6-9v14m6-17v20m6-15v10m6-7v4" />
+    </svg>
+  );
+}
+
+function Phone({ task }: { task: Chapter }) {
   return (
     <div className={s.device} aria-hidden="true" lang="hi">
       <div className={s.phone}>
@@ -115,14 +145,16 @@ function Phone({ task }: { task: Task }) {
               <path d="M33 4h11v6H33zM47 5h1v4h-1z"/>
             </svg>
           </div>
-          <div className={s.trip}>← {task.title}<Art picture={task.picture} size={38} /></div>
-          <div className={s.goal}>अभ्यास · {task.goal}</div>
-          <div className={s.app}><Choices picture={task.picture} /></div>
-          <div className={s.next}>{task.button} →</div>
-          <div className={s.voice}>
-            <b>▮ı▮ı &nbsp; साथ में सीखें</b>
-            <div>{task.hindi}</div>
-            <div>✓ आपने खुद बदल लिया।</div>
+          <div className={s.slide}>
+            <div className={s.trip}>← {task.title}<Art picture={chapterArt(task.picture)} size={38} /></div>
+            <div className={s.goal}>अभ्यास · {task.goal}</div>
+            <div className={s.app} data-picture={task.picture}><Choices picture={task.picture} /></div>
+            {'button' in task && <div className={s.next}>{task.button} →</div>}
+            <div className={s.voice}>
+              <b><VoiceMark />साथ में सीखें</b>
+              <div>{task.hindi}</div>
+              {task.picture === 'bus' && <div>✓ आपने खुद बदल लिया।</div>}
+            </div>
           </div>
         </div>
       </div>
@@ -130,58 +162,111 @@ function Phone({ task }: { task: Task }) {
   );
 }
 
+const days = [
+  { date: 25, name: 'Friday', hindi: 'शुक्रवार', hint: 'यह शुक्रवार है। शनिवार एक दिन बाद है।' },
+  { date: 26, name: 'Saturday', hindi: 'शनिवार', hint: 'जी, शनिवार 26 दिसंबर। आपने खुद चुन लिया।' },
+  { date: 27, name: 'Sunday', hindi: 'रविवार', hint: 'यह रविवार है। शनिवार एक दिन पहले है।' },
+] as const;
+
+function DateDemo() {
+  const [day, setDay] = useState<typeof days[number]>();
+  const calendar = useRef<HTMLDivElement>(null);
+  const correct = day?.date === 26;
+  return (
+    <div className={s.exercise} data-stop>
+      <div>
+        <h2 id="demo-heading">
+          {correct ? 'Right day.' : day ? 'Wrong day.' : 'Go ahead.'}<br />
+          <em>{correct ? 'Same route.' : day ? '₹0 lost.' : 'Tap Sunday.'}</em>
+        </h2>
+        <p>{correct ? 'Maa has her Saturday ticket. The route and fare stayed the same.'
+          : day ? 'Maa needs a Saturday bus to Rampur. Change just the date to fix her ticket.'
+          : 'Maa needs a Saturday bus to Rampur. Try Sunday and see how Nudge helps.'}</p>
+        <div ref={calendar} className={s.calendar} role="group" aria-label="Choose a day in December 2026">
+          {days.map(option => (
+            <button key={option.date} type="button" aria-pressed={day === option}
+              onClick={() => setDay(option)}>
+              {option.name}<b>{option.date}</b>
+            </button>
+          ))}
+        </div>
+        <div className={s.caption} role="status" aria-atomic="true">
+          <VoiceMark />
+          <span lang="hi">{day?.hint ?? 'आराम से कोई भी तारीख चुनिए।'}</span>
+          {correct ? 'Saturday selected. You did it yourself.' : day
+            ? `That’s ${day.name}. Tap Saturday, the 26th.`
+            : 'Take your time. Choose any date.'}
+        </div>
+      </div>
+      <div className={s.outcome}>
+        <div className={s.ticket} data-correct={correct}>
+          <div><span>Practice ticket</span><span>December 2026</span></div>
+          <strong>Lucknow <svg viewBox="0 0 64 16" aria-label="to" role="img" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="5" cy="8" r="4" /><path d="M10 8h51m-7-6 7 6-7 6"/>
+          </svg> Rampur</strong>
+          <div key={day?.date} className={s.travelDate}>{day ? `${day.name}, ${day.date} December` : 'Choose a travel date'}</div>
+          <div className={s.stub}><span aria-hidden="true" />₹450</div>
+        </div>
+        <p>{day && !correct ? 'A real mistake could cost ₹450. Here, Maa pays ₹0.' : 'Nothing is booked. No money changes hands.'}</p>
+        <button type="button" disabled={!day} className={s.retry} onClick={() => {
+          setDay(undefined);
+          calendar.current?.querySelector('button')?.focus();
+        }}>Try again</button>
+      </div>
+    </div>
+  );
+}
+
+export function LearnNext({ children }: { children: ReactNode }) {
+  return (
+    <section className={s.overview} id="learn-next" aria-labelledby="next-heading">
+      <div className={s.copy}>
+        <h2 id="next-heading">{overview.heading}</h2>
+        <p>{overview.story}</p>
+        <p className={s.future}>Food ordering is planned, too. Our goal is to let you name any everyday task and have Nudge build a practice version for you.</p>
+        {children}
+      </div>
+      <Phone task={overview} />
+    </section>
+  );
+}
+
 export function Story() {
   return (
     <>
-      <section className={s.deck} id="examples" aria-label="Practice examples">
-        {tasks.map(task => (
+      <section className={s.demo} id="examples" aria-labelledby="demo-heading" tabIndex={-1}>
+        <DateDemo />
+        <noscript>Sunday is the 27th. Nudge helps Maa switch to Saturday the 26th without changing her route.</noscript>
+      </section>
+      <section className={s.deck} aria-label="How Nudge helps">
+        {chapters.map(task => (
           <article key={task.picture} data-scene className={s.scene}>
-            <div className={s.copy}>
-              <div className={s.label}>
-                <Art picture={task.picture} size={40} />
-                <span>{task.picture === 'upi' ? 'UPI' : task.picture} practice{task.picture === 'food' ? ' · Planned' : ''}</span>
-              </div>
+            <div className={s.copy} data-stop>
               <h2>{task.heading}</h2>
               <p>{task.story}</p>
-              <blockquote>“{task.english}”</blockquote>
+              <blockquote><VoiceMark /><span>“{task.english}”</span></blockquote>
             </div>
             <Phone task={task} />
           </article>
         ))}
       </section>
-      <section className={s.chapter} data-chapter="whatif">
-          <div className={s.whatif}>
-            <h2>What if she’d booked Sunday?</h2>
-            <div className={s.ticket}>
-              <div>Lucknow → Rampur</div>
-              <div>Sunday, 27 December <strong>₹450</strong></div>
-            </div>
-            <p>She could have lost the ₹450 fare.</p>
-            <h3 lang="hi">यह सच में नहीं हुआ।</h3>
-            <p>Nothing was booked. No money left her account.</p>
-          </div>
-          <div className={s.safe}>
-            <Art picture="bus" size={96} />
-            <h2>Back to Saturday.</h2>
-            <p>She changes the date and keeps the bus and seat she chose.</p>
-            <div className={s.correct}><Dates /></div>
-          </div>
-      </section>
       <section className={s.chapter} data-chapter="practice">
         <div className={s.pin}>
-          <div className={s.practice}>
-            <h2>How practice could change.</h2>
+          <div className={s.practice} data-stop>
+            <h2>A little less help <em>each time.</em></h2>
             <p>Imagine three trips. At first she needs the exact date. Later, a reminder to check the day might be enough.</p>
             <div className={s.attempts}>
               {['Travel on Saturday', 'Travel on Friday', 'Travel on Monday'].map((goal, index) => (
                 <div key={goal} className={s.attempt} data-attempt>
-                  <strong>Attempt {index + 1}</strong>
+                  <strong>{['A clear hint', 'A gentle reminder', 'On her own'][index]}</strong>
                   <div>{goal}</div>
                   <Dates />
                   <div className={s.help}>
                     {index === 0 && <span lang="hi">शनिवार को जाना है। 26 पर दबाइए।</span>}
                     {index === 1 && <span lang="hi">ज़रा दिन देखिए।</span>}
-                    {index === 2 && '✓'}
+                    {index === 2 && <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                      <path d="M6 16l7 7 13-15" stroke="currentColor" fill="none" strokeWidth="3" strokeLinecap="round" />
+                    </svg>}
                   </div>
                   <p>{['“We’re going on Saturday. Tap 26.”', '“Take a look at the day.”', 'She picks Monday on her own.'][index]}</p>
                 </div>
@@ -193,5 +278,3 @@ export function Story() {
     </>
   );
 }
-
-

@@ -4,6 +4,8 @@
 
 | Decision | Reason |
 |---|---|
+| Keep one interactive bus demo on the landing page | The user wants the page to show the range of skills through an overview while visitors follow one story. |
+| Open the website with Maa’s question, then let visitors correct a practice ticket | The user chose the illustrated conversation, interactive dates and paper ticket for the landing page. The learner screens keep Service Desk. |
 | Removing fear and building confidence is the goal | Fear of a mistake stops people, more than missing knowledge |
 | The companion is the centre of the product | It acts like a son or daughter sitting beside the learner |
 | It explains a mistake when it happens, in the learner's language | That is when the explanation is useful |
