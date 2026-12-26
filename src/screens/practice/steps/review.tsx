@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
@@ -16,9 +16,8 @@ import { colors, layout, radius, spacing } from '@/theme';
 
 export function ReviewScreen({ step }: { step: ReviewStep }) {
   const t = useStrings();
-  const { attempt, session, language } = usePractice();
+  const { attempt, session, language, paying, setPaying } = usePractice();
   const { goOn, open, returnTo } = usePracticeNav();
-  const [paying, setPaying] = useState(false);
   const { route, steps } = attempt.recipe;
   const total = formatInr(totalInr(session, attempt));
   const labels: Record<ChoiceStep['kind'], string> = { date: t.date, trip: t.bus, seat: t.seat };

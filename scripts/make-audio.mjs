@@ -1,4 +1,4 @@
-// Records the companion's lines with Bulbul, straight from the words in src/recipe/.
+// Records the companion's lines with Bulbul, straight from the words in src/recipe/ and src/companion/replies.ts.
 // It skips a line whose words and voice have not changed, so that a rerun costs nothing.
 // Run: pnpm make-audio
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -11,7 +11,7 @@ registerHooks({
 		next(name.startsWith("@/") ? new URL(`../src/${name.slice(2)}.ts`, import.meta.url).href : name, context),
 });
 const { recipes } = await import("../src/recipe/index.ts");
-const { recordingsFor, voices } = await import("../src/audio/spoken.ts");
+const { allRecordings, speechSettings } = await import("../src/audio/spoken.ts");
 
 const key = process.env.SARVAM_API_KEY;
 if (!key) throw new Error("SARVAM_API_KEY is missing from .env.local");
@@ -23,18 +23,10 @@ async function record({ text, speaker, language }) {
 	const response = await fetch("https://api.sarvam.ai/text-to-speech", {
 		method: "POST",
 		headers: { "api-subscription-key": key, "Content-Type": "application/json" },
-		body: JSON.stringify({
-			model: "bulbul:v4-flash",
-			text,
-			language_code: voices[language].code,
-			speaker,
-			pace: 0.9,
-			enable_preprocessing: true,
-			output_audio_codec: "mp3",
-		}),
+		body: JSON.stringify({ text, ...speechSettings(text, language) }),
 		signal: AbortSignal.timeout(45_000),
 	});
-	if (!response.ok) throw new Error(`HTTP ${response.status}: ${(await response.text()).slice(0, 300)}`);
+	if (!response.ok) throw new Error(`HTTP ${response.status}`);
 	return Buffer.from((await response.json()).audios[0], "base64");
 }
 
@@ -53,12 +45,12 @@ const failures = [];
 let characters = 0;
 
 await Promise.all(
-	Object.values(recipes)
-		.flatMap(recordingsFor)
+	allRecordings(Object.values(recipes))
 		.map(async (recording) => {
 			const { clip, language, speaker, text } = recording;
 			const name = `${clip}.${language}`;
-			const same = before[name]?.text === text && before[name]?.speaker === speaker;
+			const settings = speechSettings(text, language);
+			const same = JSON.stringify(before[name]?.settings) === JSON.stringify(settings) && before[name]?.text === text && before[name]?.speaker === speaker;
 			try {
 				if (!same) {
 					const audio = await record(recording);
@@ -66,7 +58,7 @@ await Promise.all(
 					writeFileSync(`${FOLDER}/${name}.mp3`, audio);
 					characters += text.length;
 				}
-				after[name] = { speaker, text };
+				after[name] = { speaker, text, settings };
 			} catch (error) {
 				// Keep the old entry, so that the next run tries this line again.
 				if (before[name]) after[name] = before[name];

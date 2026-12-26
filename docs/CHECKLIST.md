@@ -31,21 +31,22 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 - [ ] 2.1 Write the bus recipe with `plain` and the first three variations. Add `bus-seat` and `bus-moved` after phase 3. Needs 1.5. Done when tests finish every variation. `plain` and `bus-date` are built. `bus-name` and `bus-extra` are next.
 - [ ] 2.2 Build home, goal, and practice screens with the practice bar. Needs 1.3. Done when they match [Design](DESIGN.md) at 360 px and at text size 200%.
 - [ ] 2.3 Build the choose, date, seat, review, pin, and result steps. Needs 1.5. Done when the plain booking works on a phone and its movement matches [Design](DESIGN.md) beside a recording of a real bus app. Built for the web on December 25, without the PIN step. Not yet tried on a phone or beside a recording.
+- [ ] 2.3a Check the December 26 search card on a phone. Confirm that both the date row and calendar select the January goal, Android Back closes just the sheet, and the microphone remains available. Web checks alone do not cover native behaviour.
 - [ ] 2.4 Build the "what would have happened" and finish screens. Needs 2.3. Done when **Wapas chalein** keeps earlier correct choices. Built and checked on the web on December 25. Not yet tried on a phone.
 
 ## Phase 3: the companion (December 26 to 27)
 
-- [ ] 3.1 Write the companion policy. Needs 1.5. Done when every row of the event and level tables in [Companion](COMPANION.md) has a passing test. Level 1 is built for the wrong date. Levels 2 and 3 and stuck hints are open.
-- [ ] 3.2 Build the companion strip and all six states. Needs 2.2. Done when each state can be opened and matches [Design](DESIGN.md). Speaking and quiet are built. The other states need the microphone.
-- [ ] 3.3 Write the Hindi bus lines. Done when a Hindi speaker has read them aloud and approved them. Lines for the wrong date are written in Hindi and Marathi. Nobody has approved them yet.
+- [ ] 3.1 Write the companion policy. Needs 1.5. Done when every row of the event and level tables in [Companion](COMPANION.md) has a passing test. Level 1 is built for the wrong date. The date step has two quiet hints and spoken confirmations. Levels 2 and 3 are open.
+- [ ] 3.2 Build the companion strip and all six states. Needs 2.2. Done when each state can be opened and matches [Design](DESIGN.md). All are built, and all but Thinking were seen in Chrome on December 26.
+- [ ] 3.3 Write the Hindi bus lines. Done when a Hindi speaker has read them aloud and approved them. The date step has Hindi and Marathi invitations, confirmations, corrections and quiet hints. Nobody has approved them yet.
 - [ ] 3.4 Choose a voice and prepare bus audio with Bulbul. Needs 1.2 and 3.3. Done when every bus line has a file that plays on the web and Android. The wrong date is recorded in both languages and plays in Chrome. The user heard it in Expo Go on their phone on December 25. The user approved both voices that day.
 - [ ] 3.5 Explain a wrong date aloud. Needs 3.1, 3.2, and 3.4. Done when speech starts within 1.5 seconds of the wrong tap on a phone, including the 1 second delay. In Chrome, speech starts 1.1 seconds after the wrong tap. Not yet measured on a phone.
-- [ ] 3.6 Add stuck hints. Done when they never play over other audio.
-- [ ] 3.7 Add spoken questions through `/api/listen`, `/api/answer`, and `/api/speak`. Done when five Hindi questions get answers that are right for the current screen and at most two sentences, on Android and desktop Chrome.
-- [ ] 3.7a Add Prism intents to `/api/listen`. Needs 3.7. Done when 20 recorded Hindi sentences are tested, the result is written down, and every fraud sentence is caught.
-- [ ] 3.8 Add new wording for repeated mistakes. Done when a failed call still plays the prewritten line.
+- [ ] 3.6 Add stuck hints. Done when they never play over other audio. In headless Chrome, both date hints played with the fake microphone closed. The silent run sent zero questions. Real-device checks are still open.
+- [ ] 3.7 Add spoken questions through `/api/ask` and `/api/speak`. Done when five Hindi questions get answers that are right for the current screen and at most two sentences, on Android and desktop Chrome. The routes pass with synthetic Hindi and Marathi speech, and the whole flow works in headless Chrome. Not yet tried on a phone or with a real voice. The companion answers directly. December 26 hands-free Chrome checks used synthetic speech and a fake microphone. Phone permission, real voices and background recovery on devices still need checking.
+- [ ] 3.7a Add Prism intents to `/api/ask`. Needs 3.7. Done when 20 recorded Hindi sentences are tested, the result is written down, and every fraud sentence is caught. Built. Six such sentences were tested, three of them about fraud, all correct.
+- [ ] 3.8 Add new wording for repeated mistakes. Done when a failed call still plays the prewritten line. The date step alternates local recordings without making a call.
 - [ ] 3.9 Add learner memory, level changes, and next-variation choice. Done when a missed date brings `bus-date` next.
-- [ ] 3.10 Add rate limits, input limits, and fallbacks. Needs 3.7 and 3.8. Done when a ready session works with the Sarvam key removed.
+- [ ] 3.10 Add rate limits, input limits, and fallbacks. Needs 3.7 and 3.8. Done when a ready session works with the Sarvam key removed. Limits and fallbacks are built for questions. Task 3.8 is open.
 
 **Check here:** give the bus app to one person who has not seen it. Fix what confuses them before continuing.
 

@@ -6,9 +6,12 @@ export const motion = {
   choice: 160,
   strip: 180,
   bar: 240,
+  sheet: 260,
   ring: 450,
   skeleton: 900,
   soundBar: 320,
+  voiceLevel: 100,
+  thinkingDelay: 400,
 } as const;
 
 /** Waits that a real app would have. Nothing is really being fetched. */

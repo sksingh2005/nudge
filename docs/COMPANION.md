@@ -16,16 +16,19 @@ The companion is a patient grown-up child sitting beside the learner. It has tim
 
 | Event | How code detects it | What the companion does |
 |---|---|---|
-| Start | The learner taps **Start** | Says the goal in one or two sentences |
+| Start | The learner taps **Start** | Invites the learner to find the Saturday bus together |
 | Variation note | The learner enters or leaves a step that has a note | Says the note at every level |
 | Mistake | A choice breaks the goal | Follows the support level below |
-| Self-correction | The learner replaces a wrong choice before the companion speaks | Says "Aapne khud pakad liya" once |
+| Right date | A date matches the goal, including after an explanation | Confirms Saturday and names **बसें खोजिए** or **बस शोधा** |
+| Self-correction | The learner replaces a wrong choice before the companion speaks | Acknowledges the change and names the next button |
 | Stuck | 20 seconds with no tap, scroll, or typing, and no audio playing | Gives a hint about where to look |
 | Still stuck | 20 more seconds of the same | Highlights the correct control and says why |
-| Question | The learner taps the microphone and speaks | Answers about the current screen |
+| Question | The learner speaks while the strip says it is listening | Answers about the current screen |
 | Finish | The goal is met | Names one specific thing the learner did well |
 
-The companion is silent at every other time. Correct taps get a small visual tick, not speech.
+The first plain opening explains that today is already selected. Replacing that default is a normal choice. A self-correction requires an earlier learner tap. On the first calendar opening, suggest checking the month and using the arrow. For later openings stay quiet. The ring follows the target from the date row to the day grid, or to the month arrow when the day is off the current page.
+
+The date step also has two return invitations and two confirmations. Alternate them in order, including on return visits. Other intermediate steps have no automatic lines yet. Give at most two quiet hints per date visit, only until the right date is selected. Listening is quiet time. Speech, taps and scrolling restart the wait. Close the mic before either hint and resume after playback.
 
 ## Support levels
 
@@ -43,6 +46,8 @@ Each practice app has its own level. A new learner starts at level 1.
 - Never announce a level as a score. Say "Is baar aap khud koshish kijiye. Zaroorat ho toh mic dabaiye."
 
 ### Exact timing
+
+On the bus search card, **Search buses** serves as **Continue**.
 
 - **A preselected wrong value, level 1.** Explain it when the learner taps **Continue**, so that they can notice it first. Stay on the same step.
 - **A tap on Continue during the 1 second delay, level 1.** Treat it the same way. Explain, and stay on the step.
@@ -65,7 +70,7 @@ Use this order, in at most three short sentences:
 
 The screen highlights the control while the sentence plays. The companion never changes the value itself.
 
-If the same mistake happens again, do not repeat the sentence. Ask Sarvam-105B for a different explanation, using the learner's earlier attempts.
+For repeated wrong dates, alternate two recorded explanations. Both work offline.
 
 ## The "what would have happened" screen
 
@@ -89,7 +94,7 @@ If the same mistake happens again, do not repeat the sentence. Ask Sarvam-105B f
 | "Galat!" | "Ek baar date dekhiye." |
 | "Yeh toh easy hai." | "Aaram se, koi jaldi nahi." |
 | "Phir se wahi galti." | "Ise doosre tareeke se dekhte hain." |
-| "Bilkul sahi!" after every tap | Nothing. Show the tick. |
+| "Bilkul sahi!" after every tap | Name the choice and next action on the date step. Elsewhere a tick is enough. |
 
 ## What the learner says
 
@@ -100,7 +105,7 @@ If the same mistake happens again, do not repeat the sentence. Ask Sarvam-105B f
 | A different task | "Gas book karna seekhna hai" | Offers to open or build that practice app |
 | Stop | "Bas, aaj ke liye itna" | Ends warmly, with no pressure to continue |
 | Real fraud | "Kisi ne sach mein paise nikaal liye" | Gives the help described below |
-| Not clear | "Haan woh toh" | Asks "Aap kya poochna chahte hain?" |
+| Not clear | "Haan woh toh" | Keeps listening without interrupting |
 
 Ask before leaving the current practice. Do not switch apps on a guess.
 
@@ -110,7 +115,9 @@ Ask before leaving the current practice. Do not switch apps on a guess.
 - It gives a hint first. It gives the direct answer when the learner asks again.
 - It returns to practice after an unrelated question.
 - If the learner says that they lost real money to fraud, it stops practice and tells them to call 1930, India's cybercrime helpline, and their bank. This line is prewritten. Both a keyword check in code and Prism can trigger it.
-- If it did not hear clearly, it says so and offers the microphone again. It does not guess.
+- Start begins hands-free practice. After speaking, listen again. An action interrupts the current turn and brings the companion along to the new screen. Mute or a spoken stop keeps listening off until the learner chooses to unmute.
+- Leave silence and unclear speech unanswered. Rest after about a minute of quiet. A tap or another companion line wakes listening. Never listen during playback, a request, pretend payment or in the background.
+- Keep the last three answered exchanges only in memory on the current screen. Use their topics to understand a follow-up. Acknowledge worries in everyday words and invite another question where it fits.
 
 ## Memory
 

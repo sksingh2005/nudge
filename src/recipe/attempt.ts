@@ -51,3 +51,9 @@ function resolveAll(values: Record<string, Value | DateRef>, today: Date) {
 function daysUntil({ weekday, plusDays = 0 }: DateRef, today: Date) {
   return ((weekday - today.getDay() + 6) % 7) + 1 + plusDays;
 }
+
+/** Calendar months from the one containing today, including across a new year. */
+export function monthIndex(today: Date, offset: number) {
+  const date = addDays(today, offset);
+  return 12 * (date.getFullYear() - today.getFullYear()) + date.getMonth() - today.getMonth();
+}

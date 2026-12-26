@@ -1,0 +1,30 @@
+import type { ReplyId } from '@/companion/replies';
+import type { Language } from '@/i18n/strings';
+import type { Value } from '@/recipe/types';
+
+export type Turn = { heard: string; text: string; signature: string };
+
+/** Only the server rebuilds the screen facts. */
+export type AskContext = {
+  history?: Turn[];
+  recipeId: string;
+  variationId: string;
+  language: Language;
+  /** The learner's own date, as YYYY-MM-DD. */
+  today: string;
+  screen: string;
+  calendar?: number;
+  choices: Record<string, Value>;
+};
+
+export type AskResult =
+  /** A live answer. `signature` lets /api/speak read out this text and no other. */
+  | { kind: 'answer'; heard: string; text: string; signature: string }
+  | { kind: 'reply'; heard?: string; reply: ReplyId }
+  /** Say the last line again. */
+  | { kind: 'repeat'; heard: string }
+  /** The answer failed, so say where to look on this screen. */
+  | { kind: 'hint'; heard: string };
+
+/** The longest recording, in seconds. Saaras stops at 30. */
+export const longestQuestion = 24;

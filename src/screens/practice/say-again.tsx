@@ -27,7 +27,7 @@ export function SayAgain({ onPress }: { onPress: () => void }) {
           />
         )}
       </View>
-      <AppText variant="control">{t.sayAgain}</AppText>
+      <AppText variant="control" style={{ flexShrink: 1, minWidth: 0 }}>{t.sayAgain}</AppText>
     </Press>
   );
 }
@@ -58,6 +58,7 @@ function SoundBars() {
 
 const styles = StyleSheet.create({
   button: {
+    flexShrink: 1,
     minHeight: layout.touch,
     flexDirection: 'row',
     alignItems: 'center',
@@ -68,7 +69,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm,
     borderRadius: radius.control,
   },
-  picture: { width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
+  picture: { flexShrink: 0, width: 28, height: 28, alignItems: 'center', justifyContent: 'center' },
   bars: { height: 22, flexDirection: 'row', alignItems: 'center', gap: 3 },
   bar: { width: 4, height: 22, borderRadius: 2, backgroundColor: colors.ink },
 });

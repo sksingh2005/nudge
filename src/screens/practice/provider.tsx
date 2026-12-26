@@ -5,25 +5,56 @@ import {
   useCallback,
   useEffect,
   useReducer,
+  useState,
   type Dispatch,
   type PropsWithChildren,
 } from 'react';
 
 import { useLanguage } from '@/i18n/language';
+import type { Language } from '@/i18n/strings';
 import type { Recipe } from '@/recipe/types';
 import { noticeDelay } from '@/motion';
 import { slide, slideArrived } from '@/screens/practice/slide';
+import { useQuestion } from '@/screens/practice/use-question';
 import { practiceReducer, startPractice, type Practice, type PracticeAction } from '@/session/practice';
 import { shouldSpeakUp, unexplainedMistake } from '@/session/session';
 
-const PracticeContext = createContext<(Practice & { dispatch: Dispatch<PracticeAction> }) | null>(null);
+type PracticeValue = Practice &
+  ReturnType<typeof useQuestion> & {
+    language: Language;
+    dispatch: Dispatch<PracticeAction>;
+    /** True while the pretend payment runs. Nothing else can be tapped then. */
+    paying: boolean;
+    setPaying: (paying: boolean) => void;
+  };
+
+const PracticeContext = createContext<PracticeValue | null>(null);
 
 export function PracticeProvider({ recipe, children }: PropsWithChildren<{ recipe: Recipe }>) {
   const [practice, dispatch] = useReducer(practiceReducer, null, () =>
     startPractice(recipe, recipe.variations[0].id, new Date()),
   );
   const { session, attempt } = practice;
-  const speakUp = shouldSpeakUp(session, attempt);
+  const language = useLanguage() ?? 'hi';
+  const [paying, setPaying] = useState(false);
+  const asking = useQuestion(practice, language, paying);
+  const { phase, active, lastActivity } = asking;
+  const quiet = active && (phase === 'idle' || phase === 'listening' || phase === 'rest');
+  const speakUp = quiet && shouldSpeakUp(session, attempt);
+  const step = recipe.steps.find(({ id }) => id === session.screen);
+  const canNudge =
+    quiet && !asking.stopped && practice.nudges < 2 &&
+    step?.guidance && 'field' in step && session.choices[step.field] !== attempt.wants[step.field];
+
+  useEffect(() => {
+    if (!canNudge) return;
+    const timer = setInterval(() => {
+      if (Date.now() - lastActivity.current >= 20_000) {
+        dispatch({ type: 'nudge', stage: practice.nudges === 0 ? 1 : 2 });
+      }
+    }, 250);
+    return () => clearInterval(timer);
+  }, [canNudge, practice.nudges, lastActivity]);
 
   // A new choice starts the wait again, so the learner always gets the full second.
   useEffect(() => {
@@ -32,13 +63,17 @@ export function PracticeProvider({ recipe, children }: PropsWithChildren<{ recip
     return () => clearTimeout(timer);
   }, [speakUp, session.choices]);
 
-  return <PracticeContext value={{ ...practice, dispatch }}>{children}</PracticeContext>;
+  return (
+    <PracticeContext value={{ ...practice, ...asking, language, dispatch, paying, setPaying }}>
+      {children}
+    </PracticeContext>
+  );
 }
 
 export function usePractice() {
   const practice = use(PracticeContext);
   if (!practice) throw new Error('usePractice needs a PracticeProvider');
-  return { ...practice, language: useLanguage() ?? 'hi' };
+  return practice;
 }
 
 /** Reports the screen on view, however the learner reached it, including a back gesture. */

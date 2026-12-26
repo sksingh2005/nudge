@@ -4,6 +4,8 @@ import type { Rule, Value } from '@/recipe/types';
 export type Session = {
   /** The screen the learner is on. Navigation owns it, and `arrive` reports it here. */
   screen: string;
+  /** Month relative to today, only while the date sheet is open. */
+  calendar?: number;
   choices: Record<string, Value>;
   /** Mistakes already explained for the value chosen now. */
   explained: string[];
@@ -16,6 +18,7 @@ export type SessionEvent =
   | { type: 'selfCorrected'; mistakeId: string };
 
 export type SessionAction =
+  | { type: 'calendar'; month?: number }
   | { type: 'arrive'; screen: string }
   | { type: 'choose'; field: string; value: Value }
   /** The companion points out the mistake on this screen. */
@@ -29,17 +32,22 @@ export function startSession(attempt: Attempt): Session {
 
 export function reduce(session: Session, action: SessionAction, attempt: Attempt): Session {
   switch (action.type) {
+    case 'calendar':
+      return { ...session, calendar: action.month };
+
     case 'arrive':
-      return session.screen === action.screen ? session : { ...session, screen: action.screen };
+      return session.screen === action.screen ? session : { ...session, calendar: undefined, screen: action.screen };
 
     case 'choose': {
       const { field, value } = action;
-      if (session.choices[field] === value) return session;
+      // A second tap is a fresh turn, even on the same day.
       const events: SessionEvent[] = [...session.events, { type: 'chose', field, value }];
-      const next = { ...session, choices: { ...session.choices, [field]: value } };
+      const next = { ...session, calendar: undefined, choices: { ...session.choices, [field]: value } };
       const rules = attempt.recipe.rules.filter((rule) => rule.field === field);
       for (const rule of rules) {
-        const unnoticed = isBroken(rule, session, attempt) && !session.explained.includes(rule.mistakeId);
+        // Replacing a default isn't correcting a mistake the learner made.
+        const chosen = session.events.some(event => event.type === 'chose' && event.field === field);
+        const unnoticed = chosen && isBroken(rule, session, attempt) && !session.explained.includes(rule.mistakeId);
         if (unnoticed && !isBroken(rule, next, attempt)) {
           events.push({ type: 'selfCorrected', mistakeId: rule.mistakeId });
         }

@@ -1,144 +1,124 @@
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useRef, type ComponentRef } from 'react';
+import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
-import { Press } from '@/components/press';
 import { useStrings } from '@/i18n/language';
-import type { Language } from '@/i18n/strings';
+import { motion } from '@/motion';
 import { addDays } from '@/recipe/attempt';
-import { datePart, describe, formatDate } from '@/recipe/describe';
+import { formatDate } from '@/recipe/describe';
 import type { DateStep } from '@/recipe/types';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
-import { Highlight, StepScreen } from '@/screens/practice/step-screen';
-import { colors, layout, radius, spacing } from '@/theme';
+import { StepScreen } from '@/screens/practice/step-screen';
+import { DateRow } from '@/screens/practice/steps/date-row';
+import { DateSheet } from '@/screens/practice/steps/date-sheet';
+import { colors, radius, spacing } from '@/theme';
+
+type Target = ComponentRef<typeof View>;
 
 export function DateScreen({ step }: { step: DateStep }) {
   const t = useStrings();
-  const { attempt, session, caption, dispatch, language } = usePractice();
+  const { attempt, session, caption, nudges, dispatch, language } = usePractice();
   const { goOn } = usePracticeNav();
   const { route } = attempt.recipe;
-  const chosen = session.choices[step.field];
-
-  return (
-    <StepScreen
-      id={step.id}
-      title={step.title[language]}
-      subtitle={`${route.from[language]} → ${route.to[language]}`}
-      footerShown={chosen !== undefined}
-      footer={
-        <View style={styles.footer}>
-          <AppText variant="control" style={styles.summary}>
-            {chosen === undefined ? '' : describe(step.field, chosen, attempt, language)}
-          </AppText>
-          <Button label={t.goOn} onPress={() => goOn(step.id)} />
-        </View>
-      }>
-      {monthsFrom(attempt.today, step.days).map((month) => (
-        <Month key={month[0].offset} days={month} language={language}>
-          {({ offset, date }) => (
-            <Highlight
-              key={offset}
-              on={caption?.highlight?.field === step.field && caption.highlight.value === offset}
-              style={styles.cell}>
-              <Press
-                label={formatDate(date, language)}
-                selected={offset === chosen}
-                disabled={offset < 0 || offset >= step.days}
-                onPress={() => dispatch({ type: 'choose', field: step.field, value: offset })}
-                style={[styles.day, offset === chosen && styles.chosen]}>
-                <AppText
-                  variant={offset < 0 || offset >= step.days ? 'body' : 'control'}
-                  style={[
-                    (offset < 0 || offset >= step.days) && styles.closed,
-                    offset === chosen && styles.onAction,
-                  ]}>
-                  {date.getDate()}
-                </AppText>
-              </Press>
-            </Highlight>
-          )}
-        </Month>
-      ))}
-    </StepScreen>
+  const chosen = Number(session.choices[step.field] ?? 0);
+  const wanted = Number(attempt.wants[step.field]);
+  const { calendar } = session;
+  const open = calendar !== undefined;
+  const explained = attempt.recipe.rules.some(
+    rule => rule.field === step.field && session.explained.includes(rule.mistakeId),
   );
-}
+  const target = chosen !== wanted && (explained || nudges === 2 || caption?.highlight?.field === step.field)
+    ? wanted : undefined;
+  const content = useRef<Target>(null);
+  const trigger = useRef<Target>(null);
+  const close = useRef<Target>(null);
+  const restore = useRef(false);
 
-type Day = { offset: number; date: Date };
+  useEffect(() => {
+    if (process.env.EXPO_OS === 'web' && content.current) {
+      // aria-hidden alone leaves the controls behind the sheet in the tab order.
+      (content.current as unknown as HTMLElement).inert = open;
+    }
+    if (!open && !restore.current) return;
+    restore.current = open;
+    // The entering animation briefly hides the sheet on web.
+    const timer = setTimeout(() => {
+      const control = open ? close.current : trigger.current;
+      if (!control) return;
+      if (process.env.EXPO_OS === 'web') control.focus();
+      else AccessibilityInfo.sendAccessibilityEvent(control, 'focus');
+    }, open ? motion.sheet : 0);
+    return () => clearTimeout(timer);
+  }, [open]);
 
-function Month({
-  days,
-  language,
-  children,
-}: {
-  days: Day[];
-  language: Language;
-  children: (day: Day) => React.ReactNode;
-}) {
-  const first = days[0].date;
-  const blanks = first.getDay();
+  const choose = (value: number) => dispatch({ type: 'choose', field: step.field, value });
+  const show = (month?: number) => dispatch({ type: 'calendar', month });
+
   return (
-    <View style={styles.month}>
-      <AppText variant="control" accessibilityRole="header" style={styles.monthName}>
-        {datePart(first, language, { month: 'long' })} {first.getFullYear()}
-      </AppText>
-      <View style={styles.week} aria-hidden>
-        {/* 4 January 2026 is a Sunday, so these are the seven weekdays in order. */}
-        {[4, 5, 6, 7, 8, 9, 10].map((date) => (
-          <AppText key={date} variant="small" maxFontSizeMultiplier={1.2} style={styles.weekday}>
-            {datePart(new Date(2026, 0, date), language, { weekday: 'short' })}
-          </AppText>
-        ))}
+    <View style={styles.screen}>
+      <View ref={content} style={styles.screen} aria-hidden={open} pointerEvents={open ? 'none' : 'auto'}>
+        <StepScreen id={step.id} title={step.title[language]}>
+          <View style={styles.card}>
+            <View style={styles.route}>
+              <View style={styles.markers} aria-hidden>
+                <View style={styles.dot} />
+                <View style={styles.line} />
+                <View style={styles.square} />
+              </View>
+              <View style={styles.screen}>
+                <View style={styles.place}>
+                  <AppText variant="small">{t.origin}</AppText>
+                  <AppText variant="lead">{route.from[language]}</AppText>
+                </View>
+                <View style={[styles.place, styles.destination]}>
+                  <AppText variant="small">{t.destination}</AppText>
+                  <AppText variant="lead">{route.to[language]}</AppText>
+                </View>
+              </View>
+            </View>
+            <View>
+              <AppText variant="small">{t.journeyDate}</AppText>
+              <AppText variant="lead" aria-live="polite">{formatDate(addDays(attempt.today, chosen), language)}</AppText>
+              <DateRow
+                trigger={trigger}
+                days={step.days}
+                chosen={chosen}
+                target={open ? undefined : target}
+                choose={choose}
+                open={month => show(month)}
+              />
+            </View>
+            <Button label={step.search[language]} onPress={() => goOn(step.id)} />
+          </View>
+        </StepScreen>
       </View>
-      <View style={styles.grid}>
-        {blanks > 0 && <View style={{ width: `${(blanks * 100) / 7}%` }} />}
-        {days.map(children)}
-      </View>
+      <DateSheet
+        close={close}
+        month={calendar}
+        days={step.days}
+        chosen={chosen}
+        target={target}
+        choose={choose}
+        show={show}
+      />
     </View>
   );
 }
 
-/** From the week with today to the end of the last month on sale. Past weeks would only push the right day down. */
-function monthsFrom(today: Date, days: number): Day[][] {
-  const last = addDays(today, days - 1);
-  const months: Day[][] = [];
-  const weekStart = Math.max(1, today.getDate() - today.getDay());
-  let first = new Date(today.getFullYear(), today.getMonth(), weekStart);
-  let offset = weekStart - today.getDate();
-  while (first <= last) {
-    const length = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate() - first.getDate() + 1;
-    const start = offset;
-    months.push(Array.from({ length }, (_, i) => ({ offset: start + i, date: addDays(today, start + i) })));
-    offset += length;
-    first = new Date(first.getFullYear(), first.getMonth() + 1, 1);
-  }
-  return months;
-}
-
 const styles = StyleSheet.create({
-  footer: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
-  summary: { flexGrow: 1, flexBasis: 140 },
-  month: {
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.xs,
-    borderRadius: radius.card,
-    borderCurve: 'continuous',
-    backgroundColor: colors.card,
+  screen: { flex: 1 },
+  card: {
+    backgroundColor: colors.card, borderRadius: radius.card, padding: spacing.lg, gap: spacing.lg,
   },
-  monthName: { paddingHorizontal: spacing.sm, paddingBottom: spacing.sm },
-  week: { flexDirection: 'row' },
-  weekday: { flex: 1, textAlign: 'center' },
-  // Leaves room for the ring on the first week.
-  grid: { paddingTop: spacing.xs, flexDirection: 'row', flexWrap: 'wrap' },
-  // Seven to a row leaves about 46 px each on a small phone, so the height makes up the target.
-  cell: { width: `${100 / 7}%`, height: layout.touch, padding: 1 },
-  day: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radius.card,
-    borderCurve: 'continuous',
+  route: {
+    backgroundColor: colors.page, borderRadius: radius.control, flexDirection: 'row',
+    paddingHorizontal: spacing.lg, gap: spacing.md,
   },
-  chosen: { backgroundColor: colors.action },
-  closed: { color: colors.line },
-  onAction: { color: colors.onAction },
+  markers: { alignItems: 'center', paddingVertical: spacing.xl },
+  dot: { width: 14, height: 14, borderWidth: 4, borderColor: colors.action, borderRadius: radius.full },
+  line: { width: 2, flex: 1, backgroundColor: colors.action },
+  square: { width: 14, height: 14, borderWidth: 4, borderColor: colors.action },
+  place: { paddingVertical: spacing.sm },
+  destination: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
 });

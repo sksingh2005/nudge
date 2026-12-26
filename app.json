@@ -22,7 +22,7 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
-      "expo-router",
+      ["expo-router", { "origin": "https://nudge-helper.vercel.app" }],
       [
         "expo-splash-screen",
         {
@@ -34,8 +34,8 @@
       [
         "expo-audio",
         {
-          "microphonePermission": false,
-          "recordAudioAndroid": false,
+          "microphonePermission": "During practice, Nudge listens between replies so you can ask questions hands-free. You can mute it anytime.",
+          "recordAudioAndroid": true,
           "enableBackgroundPlayback": false
         }
       ],

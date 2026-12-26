@@ -1,0 +1,52 @@
+import type { AskResult } from '@/companion/ask';
+import { brief, isFalseComfort } from '@/companion/brief';
+import { isTooOften, sign } from '@/server/guard';
+import { readContext } from '@/server/read-context';
+import { answer, hear, understand } from '@/server/sarvam';
+
+const LARGEST = 1_000_000;
+
+/** A spoken question about the screen in, an answer in text out. Nothing is stored or logged. */
+export async function POST(request: Request) {
+  if (Number(request.headers.get('content-length')) > LARGEST + 14_000) return refuse(413);
+  // React Native's own FormData type has no get().
+  const form = (await request.formData().catch(() => null)) as { get(name: string): unknown } | null;
+  const audio = form?.get('audio');
+  const context = readContext(form?.get('context'));
+  if (!context || !(audio instanceof Blob) || audio.size === 0) return refuse(400);
+  if (audio.size > LARGEST) return refuse(413);
+  if (isTooOften(request)) return refuse(429);
+
+  const result = await reply(audio, context).catch(report);
+  // The app must know that this is our failure, and not a silent room.
+  if (!result) return refuse(502);
+  return Response.json(result, { headers: { 'Cache-Control': 'no-store' } });
+}
+
+async function reply(
+  audio: Blob,
+  { attempt, session, language, history }: NonNullable<ReturnType<typeof readContext>>,
+): Promise<AskResult> {
+  const heard = await hear(audio, language);
+  if (!heard) return { kind: 'reply', reply: 'notHeard' };
+
+  // Both at once, because most of what learners say is a question.
+  const facts = brief(attempt, session, language);
+  const [meaning, text] = await Promise.all([
+    understand(heard, history.length > 0),
+    answer(heard, facts, language, history).catch(report),
+  ]);
+  if (meaning === 'repeat') return { kind: 'repeat', heard };
+  if (meaning !== 'question') return { kind: 'reply', heard, reply: meaning };
+  // Code decides what is right, so an answer that disagrees with it is not given.
+  if (!text || isFalseComfort(text, facts)) return { kind: 'hint', heard };
+  return { kind: 'answer', heard, text, signature: sign(text, language) };
+}
+
+/** Logs what failed, and never what was said. */
+function report(error: unknown) {
+  console.warn('ask:', error instanceof Error ? error.message : 'failed');
+  return null;
+}
+
+const refuse = (status: number) => new Response(null, { status });

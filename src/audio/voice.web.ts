@@ -18,24 +18,45 @@ function getAudio() {
   const update = () => setSpeaking(!audio!.paused && !audio!.ended && audio!.src !== SILENCE);
   audio.onplaying = update;
   audio.onpause = update;
-  audio.onended = update;
-  audio.onerror = () => setSpeaking(false);
+  audio.onended = () => {
+    update();
+    if (audio?.ended) {
+      complete();
+    }
+  };
+  audio.onerror = () => {
+    setSpeaking(false);
+    complete();
+  };
   return audio;
+}
+
+function complete() {
+  const callback = finished;
+  finished = undefined;
+  callback?.();
 }
 
 function play(source: string) {
   const voice = getAudio();
   voice.src = source;
   // Blocked, offline, or replaced by the next line. The caption is still there.
-  voice.play().catch(() => {});
+  const callback = finished;
+  voice.play().catch(() => {
+    if (finished === callback) complete();
+  });
 }
 
-export function speak(clip: number) {
-  play(Asset.fromModule(clip).uri);
+export function speak(clip: number | string, onEnd?: () => void) {
+  finished = onEnd;
+  play(typeof clip === 'string' ? clip : Asset.fromModule(clip).uri);
 }
+
+let finished: (() => void) | undefined;
 
 export function stopSpeaking() {
-  audio?.pause();
+  finished = undefined;
+  if (audio && audio.src !== SILENCE) audio.pause();
   setSpeaking(false);
 }
 

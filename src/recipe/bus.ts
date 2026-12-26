@@ -53,13 +53,70 @@ export const bus: Recipe = {
       field: 'date',
       // Enough to reach the day after next Saturday, and to feel like a real calendar.
       days: 30,
-      title: { hi: 'किस दिन जाना है?', mr: 'कोणत्या दिवशी जायचं?', en: 'Which day are you going?' },
+      title: { hi: 'चलो बस', mr: 'चलो बस', en: 'Chalo Bus' },
+      search: { hi: 'बसें खोजिए', mr: 'बस शोधा', en: 'Search buses' },
+      guidance: {
+        today: [{
+          hi: 'आज की तारीख पहले से चुनी है। चलिए, तारीखें खिसकाकर अपना शनिवार ढूँढते हैं।',
+          mr: 'आजची तारीख आधीच निवडली आहे. चला, तारखा सरकवून आपला शनिवार शोधूया.',
+          en: "Today is already selected. Let's slide the dates to find our Saturday.",
+        }],
+        welcome: [
+          {
+            hi: 'चलिए, शनिवार को रामपुर चलते हैं। कैलेंडर खोलकर सबसे ऊपर लिखी तारीख चुनिए।',
+            mr: 'चला, शनिवारी रामपूरला जाऊया. कॅलेंडर उघडून सगळ्यात वर लिहिलेली तारीख निवडा.',
+            en: "Let's go to Rampur on Saturday. Open the calendar and choose the date at the top.",
+          },
+          {
+            hi: 'शनिवार की बस देखनी है ना? तारीखें खिसकाइए या कैलेंडर खोलिए।',
+            mr: 'शनिवारची बस बघायची आहे ना? तारखा सरकवा किंवा कॅलेंडर उघडा.',
+            en: 'Looking for a Saturday bus? Slide the dates or open the calendar.',
+          },
+        ],
+        calendar: [{
+          hi: 'पहले महीना देख लीजिए। बदलना हो तो बगल का तीर दबाइए।',
+          mr: 'आधी महिना बघा. बदलायचा असेल तर बाजूचा बाण दाबा.',
+          en: 'Check the month first. Tap the arrow beside it to change months.',
+        }],
+        right: [
+          {
+            hi: 'हाँ, इसी शनिवार को जाना है। अब बसें खोजिए दबाइए।',
+            mr: 'हो, याच शनिवारी जायचंय. आता बस शोधा दाबा.',
+            en: "Yes, that's our Saturday. Now tap Search buses.",
+          },
+          {
+            hi: 'बस, शनिवार चुन लिया आपने। चलिए, नीचे बसें खोजिए दबाते हैं।',
+            mr: 'झालं, शनिवार निवडलात तुम्ही. चला, खाली बस शोधा दाबूया.',
+            en: "You've picked Saturday. Let's tap Search buses below.",
+          },
+        ],
+        stuck: [{
+          hi: 'आराम से, कोई जल्दी नहीं। सबसे ऊपर तारीख और महीना लिखा है, एक बार देख लीजिए।',
+          mr: 'सावकाश, घाई नाही. सगळ्यात वर तारीख आणि महिना लिहिला आहे, एकदा बघा.',
+          en: 'Take your time. Look at the date and month at the top.',
+        }],
+        show: [{
+          hi: 'चलिए, शनिवार ढूँढते हैं। पीला घेरा देखिए, वहीं दबाइए।',
+          mr: 'चला, शनिवार शोधूया. पिवळी चौकट दिसतेय, तिथे दाबा.',
+          en: "Let's find Saturday. Tap inside the yellow ring.",
+        }],
+      },
+      hint: {
+        hi: 'शनिवार की तारीख चुनने के लिए तारीखें खिसकाइए या कैलेंडर खोलिए।',
+        mr: 'शनिवारची तारीख निवडण्यासाठी तारखा सरकवा किंवा कॅलेंडर उघडा.',
+        en: 'Slide the dates or open the calendar to choose our Saturday.',
+      },
     },
     {
       id: 'bus',
       kind: 'trip',
       field: 'bus',
       title: { hi: 'बस चुनिए', mr: 'बस निवडा', en: 'Choose a bus' },
+      hint: {
+        hi: 'समय और दाम देखकर कोई भी एक बस दबाइए।',
+        mr: 'वेळ आणि भाडं पाहून कोणतीही एक बस दाबा.',
+        en: 'Look at the times and prices, and tap any one bus.',
+      },
       trips: [
         {
           id: 'sooraj',
@@ -100,16 +157,31 @@ export const bus: Recipe = {
       rows: 7,
       taken: [1, 2, 6, 7, 12, 13, 14, 19, 24, 27],
       title: { hi: 'सीट चुनिए', mr: 'सीट निवडा', en: 'Choose a seat' },
+      hint: {
+        hi: 'सफ़ेद वाली सीट खाली है। उनमें से कोई भी एक दबाइए।',
+        mr: 'पांढरी सीट रिकामी आहे. त्यातली कोणतीही एक दाबा.',
+        en: 'The white seats are free. Tap any one of them.',
+      },
     },
     {
       id: 'review',
       kind: 'review',
       title: { hi: 'एक बार देख लीजिए', mr: 'एकदा पाहून घ्या', en: 'Check your booking' },
+      hint: {
+        hi: 'एक बार सब पढ़ लीजिए। सही हो तो नीचे पैसे देने वाला बटन दबाइए।',
+        mr: 'एकदा सगळं वाचा. बरोबर असेल तर खाली पैसे देण्याचं बटण दाबा.',
+        en: 'Read it all once. If it is right, tap the button to pay at the bottom.',
+      },
     },
     {
       id: 'ticket',
       kind: 'ticket',
       title: { hi: 'टिकट बन गया', mr: 'तिकीट तयार झालं', en: 'Your ticket is ready' },
+      hint: {
+        hi: 'आपका टिकट बन गया है। चाहें तो नीचे से एक बार और अभ्यास कीजिए।',
+        mr: 'तुमचं तिकीट तयार आहे. हवं तर खालून आणखी एकदा सराव करा.',
+        en: 'Your ticket is ready. You can practise once more from the button below.',
+      },
     },
   ],
   rules: [
@@ -118,27 +190,19 @@ export const bus: Recipe = {
       field: 'date',
       lines: {
         first: {
-          hi: 'आपने {chosen} चुना है। हमें {wanted} को जाना है। कोई बात नहीं, सही तारीख यहाँ दबाइए।',
-          mr: 'तुम्ही {chosen} निवडला आहे. आपल्याला {wanted} या दिवशी जायचं आहे. काही हरकत नाही, योग्य तारीख इथे दाबा.',
-          en: 'You chose {chosen}. We need to go on {wanted}. No problem, tap the right date here.',
-          spoken: {
-            hi: 'आपने दूसरी तारीख चुनी है। हमें शनिवार को जाना है। कोई बात नहीं, सही तारीख यहाँ दबाइए।',
-            mr: 'तुम्ही दुसरी तारीख निवडली आहे. आपल्याला शनिवारी जायचं आहे. काही हरकत नाही, योग्य तारीख इथे दाबा.',
-          },
+          hi: 'अच्छा, ये दूसरी तारीख है। शनिवार के लिए पीले घेरे में दबाइए।',
+          mr: 'ही दुसरी तारीख आहे. शनिवारसाठी पिवळ्या चौकटीत दाबा.',
+          en: "That's a different date. Tap inside the yellow ring for our Saturday.",
         },
         again: {
-          hi: 'इसे दूसरे तरीके से देखते हैं। ऊपर लिखा है, {wanted}। वही तारीख यहाँ है, जिस पर पीला घेरा है।',
-          mr: 'हे वेगळ्या पद्धतीने पाहूया. वर लिहिलं आहे, {wanted}. तीच तारीख इथे आहे, पिवळ्या चौकटीत.',
-          en: "Let's look at it another way. The top of the screen says {wanted}. That date is here, with the yellow ring.",
-          spoken: {
-            hi: 'इसे दूसरे तरीके से देखते हैं। ऊपर शनिवार लिखा है। वही तारीख यहाँ है, जिस पर पीला घेरा है।',
-            mr: 'हे वेगळ्या पद्धतीने पाहूया. वर शनिवार लिहिलं आहे. तीच तारीख इथे आहे, पिवळ्या चौकटीत.',
-          },
+          hi: 'कोई बात नहीं, तारीख बदल लेते हैं। पीला घेरा देखिए, वहाँ दबाइए।',
+          mr: 'हरकत नाही, तारीख बदलूया. पिवळी चौकट बघा, तिथे दाबा.',
+          en: "That's all right, let's change the date. Tap inside the yellow ring.",
         },
         selfCorrected: {
-          hi: 'आपने खुद पकड़ लिया। अब तारीख सही है।',
-          mr: 'तुम्ही स्वतःच ओळखलंत. आता तारीख बरोबर आहे.',
-          en: 'You caught that yourself. The date is right now.',
+          hi: 'आपने खुद ही शनिवार ढूँढ लिया। अब बसें खोजिए दबाइए।',
+          mr: 'तुम्ही स्वतःच शनिवार शोधलात. आता बस शोधा दाबा.',
+          en: 'You found Saturday yourself. Now tap Search buses.',
         },
         finishRight: {
           hi: 'आपने तारीख ध्यान से चुनी। टिकट सही दिन का है।',
@@ -159,7 +223,7 @@ export const bus: Recipe = {
     },
   ],
   variations: [
-    { id: 'plain', initial: {} },
+    { id: 'plain', initial: { date: 0 } },
     // The day after the right one is already chosen, as real apps often do.
     { id: 'bus-date', initial: { date: { ...saturday, plusDays: 1 } } },
   ],

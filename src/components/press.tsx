@@ -1,3 +1,4 @@
+import type { ComponentRef, Ref } from 'react';
 import { Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 
 import { colors } from '@/theme';
@@ -10,6 +11,7 @@ export function Press({
   ...props
 }: Omit<PressableProps, 'style'> & {
   label: string;
+  ref?: Ref<ComponentRef<typeof Pressable>>;
   selected?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {

@@ -9,7 +9,7 @@ A practice app is data, called a recipe. The same screens and companion run ever
 - Choose the next variation from the learner's last mistake. If there was none, choose one not seen yet.
 - Every variation has at least one correct way to finish.
 - Build the variations marked "first" in the [checklist](CHECKLIST.md) before the others.
-- Dates are resolved when a session starts, so that the app never shows a past date. "Saturday" means the next Saturday, 1 to 7 days ahead. `bus-date` preselects the day after it.
+- Dates are resolved when a session starts, so that past dates cannot be selected. "Saturday" means the next Saturday, 1 to 7 days ahead. `bus-date` preselects the day after it.
 - App names and shops are fictional. City names may be real.
 - Every control uses the language the learner chose. The companion mentions the English word that real apps may show, once.
 
@@ -21,7 +21,9 @@ The learner taps "Ticket book karna", then chooses bus or train. These are two r
 
 **Goal:** Go from Lucknow to Rampur, Uttar Pradesh, this Saturday. One seat, up to ₹500 in total, with no extras. A window seat is preferred, but any seat is fine.
 
-**Screens:** destination (Lucknow is already filled in as the start), date, bus list, seat, review, pay, ticket.
+**Screens** include a search card with Lucknow and Rampur filled in, the bus list, seat, review, pretend payment and ticket.
+
+On the plain card today is already selected. The goal is still the first Saturday strictly after today. Swipe the date row or open the calendar and use its month arrows. Both pick the same date. **Search buses** first explains an untouched wrong default and then allows the learner to continue. The calendar shows full months with only the next 30 days including today enabled. A future train recipe can provide its own search label.
 
 | Variation | What changes | Correct action | If missed |
 |---|---|---|---|

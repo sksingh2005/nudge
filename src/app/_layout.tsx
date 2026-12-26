@@ -6,7 +6,12 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router/stack';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import { getRecordingPermissionsAsync } from 'expo-audio';
 import { useEffect } from 'react';
+import { Alert } from 'react-native';
+
+import { permission } from '@/audio/microphone';
+import { strings } from '@/i18n/strings';
 
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { loadLanguage, useLanguage } from '@/i18n/language';
@@ -38,6 +43,17 @@ export default function RootLayout() {
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();
   }, [ready]);
+
+  useEffect(() => {
+    if (!ready || isWeb || !language) return;
+    let cancelled = false;
+    getRecordingPermissionsAsync().then(({ status }) => {
+      if (cancelled || status !== 'undetermined') return;
+      const t = strings[language];
+      Alert.alert('Nudge', t.micReason, [{ text: t.goOn, onPress: () => void permission(true) }]);
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [ready, language]);
 
   // If a font fails, carry on with the system font rather than a blank screen.
   if (!ready) return null;

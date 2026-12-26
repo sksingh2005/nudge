@@ -13,7 +13,7 @@ import { colors, radius, spacing } from '@/theme';
 
 export function Goal() {
   const t = useStrings();
-  const { attempt, language } = usePractice();
+  const { attempt, language, start } = usePractice();
   const { open } = usePracticeNav();
   const { goal, steps, appName, picture, id } = attempt.recipe;
   const router = useRouter();
@@ -24,12 +24,17 @@ export function Goal() {
     if (process.env.EXPO_OS === 'web') router.prefetch(firstStep);
   }, [router, firstStep]);
 
+  function begin() {
+    start();
+    open(steps[0].id);
+  }
+
   return (
     <StepScreen
       id="goal"
       title={appName[language]}
       canGoBack={false}
-      footer={<Button label={t.start} onPress={() => open(steps[0].id)} />}>
+      footer={<Button label={t.start} onPress={begin} />}>
       <View style={styles.heading}>
         <AppText variant="display" accessibilityRole="header" style={styles.title}>
           {t.todaysTask}

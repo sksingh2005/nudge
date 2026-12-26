@@ -21,6 +21,16 @@ These are single calls from one laptop, not benchmarks.
 - Model replies mixed English into dates and sometimes used the informal "करो". The prompt must ask for "aap" verb forms and Hindi dates, and we must check the replies.
 - Clean synthetic speech is easy to recognise. Real voices in a noisy room are not tested.
 
+## Spoken questions, December 26
+
+`/api/ask` was tested with 21 questions spoken by Bulbul, 17 in Hindi and 4 in Marathi, on one laptop. Clean synthetic speech is easier than a real voice.
+
+- All 21 were understood as intended, including three about real fraud. Twenty got the expected reply, and one answer was refused and replaced by the hint.
+- Answers took 0.3 to 0.7 seconds, and their speech another 0.8 to 0.9.
+- In an earlier run, the model said "all is well" while the date was wrong, and gave a weekday that did not match its date. Code now refuses both.
+
+A December 26 check used eleven synthetic questions across four Hindi and Marathi conversations, including worries and the wrong Saturday. Prism initially missed “और उसके बाद?” so short follow-ups now have a code check after the fraud check. All eleven returned answers on the next run. Some phrasing still sounded formal. No real person or noisy room was tested.
+
 ## Where each product is used
 
 | Product | Model | Job |
@@ -36,7 +46,7 @@ The three chat and decision models run on Sarvam Token Factory.
 
 All calls send the header `api-subscription-key`. The key is in `SARVAM_API_KEY` in `.env.local`. Never name it `EXPO_PUBLIC_SARVAM_API_KEY`, because Expo puts every `EXPO_PUBLIC_` value inside the app.
 
-For the live link, add `SARVAM_API_KEY` in Vercel under Settings, Environment Variables, and mark it **Sensitive**. After a key change, deploy again. The key is not needed until the first Sarvam route is built.
+For the live link, add `SARVAM_API_KEY` in Vercel under Settings, Environment Variables, and mark it **Sensitive**. After a key change, deploy again. The microphone needs it. Without it, the companion gives its recorded hints.
 
 ## Saaras: speech to text
 
@@ -46,13 +56,14 @@ For the live link, add `SARVAM_API_KEY` in Vercel under Settings, Environment Va
 |---|---|
 | `file` | The recording |
 | `model` | `saaras:v4` |
-| `mode` | `codemix`, which writes Hindi in Devanagari and English in Latin script |
+| `mode` | `transcribe`, so that the learner sees their question in their own script |
 | `language_code` | The learner's language, such as `hi-IN` |
-| `keyterms` | JSON array of up to 50 words, such as button names on this screen |
 
-The response has `transcript` and `language_code`. The limit is 30 seconds for each request. We stop recording at 25.
+The response has `transcript` and `language_code`. The limit is 30 seconds for each request. We rotate recordings at 24 seconds, dropping quiet clips locally. After speech, a pause of about 1.3 seconds ends the turn.
 
-- **Test:** recordings from `expo-audio` on Android, iPhone, Chrome, and Safari. Phones normally record M4A, Chrome WebM with Opus, and Safari MP4. The docs list these containers but do not confirm Opus inside WebM.
+- Opus inside WebM from Chrome works. Send the file without a type: Saaras returns 400 for `audio/webm;codecs=opus`, the type that Chrome gives.
+- Quiet and background noise return an empty transcript. A file of pure zeros returned a word that nobody said.
+- **Test:** recordings from `expo-audio` on Android, iPhone, and Safari.
 
 ## Sarvam-105B: reasoning
 
@@ -123,7 +134,8 @@ For answers and explanations, use `sarvam-105b-conversations`. It has no reasoni
 	"text": "आपने 27 तारीख चुनी है।",
 	"language_code": "hi-IN",
 	"speaker": "roopa_hi_companion",
-	"pace": 0.9,
+	"pace": 0.97,
+	"temperature": 0.75,
 	"enable_preprocessing": true,
 	"output_audio_codec": "mp3"
 }
@@ -134,6 +146,7 @@ For answers and explanations, use `sarvam-105b-conversations`. It has no reasoni
 - The docs say to write each language in its own script.
 - `enable_preprocessing` reads numbers, dates, and rupees correctly.
 - An unknown `speaker` returns 400 with the valid list.
+- On December 26 we checked the [v4 Flash guidance](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/best-practices). Use persona speaker IDs, punctuation and short clauses. The model supports pace, pitch, loudness and temperature. No SSML. Both live speech and recorded lines use the same settings in `src/audio/spoken.ts`. Questions use pace 0.94. The manifest includes the settings so changed delivery is recorded again.
 - The companion speaks Hindi as `roopa_hi_companion` and Marathi as `ishita_mr_conversational`. Bulbul v4 Flash lists no Marathi Roopa. The user approved both voices by ear on December 25.
 - `pnpm make-audio` records every line in `src/recipe/`, and skips lines that have not changed. The first ten lines were 636 characters, about ₹1.27. The goal line, spoken on **Start**, came after. Saaras heard the right words in all ten on December 25, apart from small differences in spelling and two Marathi word endings.
 - **Test by ear:** `roopa_hi_companion`, `ritu_hi_customer_warm`, `simran_enhi_customer`, and `shubh_hi_customer`. Choose one that a parent finds warm and clear.

@@ -1,26 +1,7 @@
-import { useSyncExternalStore } from 'react';
+import { signal } from '@/audio/signal';
 
-let speaking = false;
-const listeners = new Set<() => void>();
+/** Only the players in voice.ts and voice.web.ts set this. */
+export const { set: setSpeaking, use: useSpeaking } = signal(false);
 
-/** Only the players in voice.ts and voice.web.ts call this. */
-export function setSpeaking(next: boolean) {
-  if (next === speaking) return;
-  speaking = next;
-  listeners.forEach((listener) => listener());
-}
-
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
-}
-
-export function useSpeaking() {
-  return useSyncExternalStore(
-    subscribe,
-    () => speaking,
-    () => false,
-  );
-}
+/** How loud the microphone is, in decibels, ten times a second while it is on. */
+export const { set: setVoiceLevel, use: useVoiceLevel } = signal<number | undefined>(undefined);

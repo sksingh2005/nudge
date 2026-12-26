@@ -1,4 +1,3 @@
-import { captionText } from '@/companion/caption-text';
 import type { Language } from '@/i18n/strings';
 import { buildAttempt } from '@/recipe/attempt';
 import { bus } from '@/recipe/bus';
@@ -39,25 +38,43 @@ describe('dates', () => {
 });
 
 describe('Start', () => {
-  it('says the goal, with the date in the caption', () => {
-    const { caption, attempt } = onDate();
-    expect(caption?.clip).toBe('bus/goal');
-    expect(captionText(caption!, attempt, 'en')).toContain('on Saturday, 26 December');
+  it('alternates invitations on return and confirmations on another visit', () => {
+    const first = onDate();
+    const back = run(first, { type: 'arrive', screen: 'goal' }, { type: 'arrive', screen: 'date' });
+    expect(first.caption?.clip).toBe('bus/date/today/0');
+    expect(back.caption?.clip).toBe('bus/date/welcome/0');
+    const chosen = run(back, choose('date', SATURDAY));
+    expect(chosen.caption?.clip).toBe('bus/date/right/0');
+    const busList = run(chosen, { type: 'arrive', screen: 'bus' });
+    expect(busList.caption).toBeNull();
+    expect(run(busList, { type: 'arrive', screen: 'date' }).caption?.clip).toBe('bus/date/right/1');
   });
 
-  it('is quiet again after the first choice, and on a later return', () => {
+  it('switches wording when a date is tapped again', () => {
     const chosen = run(onDate(), choose('date', SATURDAY));
-    expect(chosen.caption).toBeNull();
-    const back = run(chosen, { type: 'arrive', screen: 'bus' }, { type: 'arrive', screen: 'date' });
-    expect(back.caption).toBeNull();
+    expect(run(chosen, choose('date', SATURDAY)).caption?.clip).toBe('bus/date/right/1');
+    const wrong = run(chosen, choose('date', SUNDAY), explain);
+    expect(run(wrong, choose('date', SUNDAY), explain).caption?.line).toBe(lines.again);
+  });
+
+  it('offers two hints, with the ring only on the second, and stops', () => {
+    const first = run(onDate(), { type: 'nudge', stage: 1 });
+    expect(first.caption?.clip).toBe('bus/date/stuck/0');
+    expect(first.caption?.highlight).toBeUndefined();
+    const second = run(first, { type: 'nudge', stage: 2 });
+    expect(second.caption?.highlight).toEqual({ field: 'date', value: SATURDAY });
+    expect(run(second, { type: 'nudge', stage: 2 })).toBe(second);
+    const right = run(onDate(), choose('date', SATURDAY));
+    expect(run(right, { type: 'nudge', stage: 1 }).caption).toBe(right.caption);
   });
 });
 
 describe('a wrong date', () => {
-  it('stays silent about the right one', () => {
+  it('names the button after a right choice', () => {
     const state = run(onDate(), choose('date', SATURDAY));
     expect(waiting(state)).toBeUndefined();
-    expect(state.caption).toBeNull();
+    expect(state.caption?.line.hi).toContain('बसें खोजिए');
+    expect(state.caption?.line.mr).toContain('बस शोधा');
   });
 
   it('is explained once, and points to the right date', () => {
@@ -90,7 +107,7 @@ describe('a wrong date', () => {
 
   it('is not called self-corrected after an explanation', () => {
     const state = run(onDate(), choose('date', SUNDAY), explain, choose('date', SATURDAY));
-    expect(state.caption).toBeNull();
+    expect(state.caption?.clip).toBe('bus/date/right/0');
   });
 
   it('waits for Continue when the app filled it in', () => {
@@ -127,7 +144,7 @@ describe('every variation', () => {
     expect(findMistakes(done.session, done.attempt)).toEqual([]);
     expect(canOpen('ticket', done.session, done.attempt)).toBe(true);
     expect(totalInr(done.session, done.attempt)).toBe(390);
-    expect(done.caption?.line).toBe(id === 'plain' ? lines.finishRight : lines.finishFixed);
+    expect(done.caption?.line).toBe(lines.finishRight);
   });
 
   it('takes turns', () => {
@@ -158,4 +175,24 @@ it.each<Language>(['hi', 'mr', 'en'])('leaves no placeholder unfilled in %s', (l
     ...[...Object.values(lines), whatIf].map((text) => fill(text, language, values)),
   ];
   all.forEach((text) => expect(text).not.toMatch(/[{}]/));
+});
+
+it('holds a search on today and only guides the first calendar opening', () => {
+  const first = onDate();
+  expect(first.session.choices.date).toBe(0);
+  expect(speaksUp(first)).toBe(false);
+  expect(waiting(first)).toBe('wrong-date');
+  const held = run(first, explain);
+  expect(waiting(held)).toBeUndefined();
+  const open = run(held, { type: 'calendar', month: 0 });
+  expect(open.caption?.clip).toBe('bus/date/calendar/0');
+  const again = run(open, { type: 'calendar' }, { type: 'calendar', month: 0 });
+  expect(again.caption).toBeNull();
+  expect(run(again, choose('date', SATURDAY)).session.calendar).toBeUndefined();
+});
+
+it('does not count replacing the initial date as correcting a learner mistake', () => {
+  const right = run(onDate(), choose('date', SATURDAY));
+  expect(right.session.events.map(event => event.type)).toEqual(['chose']);
+  expect(right.caption?.clip).toBe('bus/date/right/0');
 });

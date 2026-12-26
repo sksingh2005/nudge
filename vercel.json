@@ -4,6 +4,7 @@
   "installCommand": "npx --yes pnpm@12.15.0 install --frozen-lockfile",
   "buildCommand": "npx expo export -p web",
   "outputDirectory": "dist/client",
+  "regions": ["bom1"],
   "functions": {
     "api/index.js": { "includeFiles": "dist/server/**" }
   },

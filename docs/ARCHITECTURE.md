@@ -7,7 +7,7 @@ One Expo SDK 58 project, installed with pnpm, runs on Android, iOS, and the web.
 | Need | Package | Installed |
 |---|---|---|
 | Screens and API routes | `expo-router` | Yes |
-| Playing and recording audio | `expo-audio` | Playing works. Recording is task 3.7 |
+| Playing and recording audio | `expo-audio` | Playback and hands-free recording |
 | Learner memory | `@react-native-async-storage/async-storage` | Task 3.9 |
 | Fonts | `expo-font` with Mukta files | Task 1.3 |
 | Data validation | `zod` | Task 1.4 |
@@ -27,12 +27,11 @@ flowchart LR
   check --> policy[Companion policy]
   policy -->|prewritten line| player[Audio player]
   policy -->|repeated mistake| explain[/api/explain/]
-  mic[Learner speaks] --> listen[/api/listen/]
-  listen -->|question| answer[/api/answer/]
-  listen -->|repeat, stop, fraud, unclear| player
-  listen -->|new task| newapp[/api/recipe/]
+  mic[Learner speaks] --> ask[/api/ask/]
+  ask -->|repeat, stop, fraud, unclear| player
+  ask -->|new task| newapp[/api/recipe/]
   explain --> speak[/api/speak/]
-  answer --> speak
+  ask -->|answer| speak
   speak --> player
 ```
 
@@ -62,8 +61,7 @@ src/
 		ticket.tsx            bus or train choice
 		language.tsx          change language
 		practice/[recipeId]/    goal, then one route for every step
-		api/listen+api.ts     speech to text, then intent
-		api/answer+api.ts     learner's question
+		api/ask+api.ts        learner's question in, answer out
 		api/explain+api.ts    new explanation for a repeated mistake
 		api/recipe+api.ts     generated practice app
 		api/speak+api.ts      text to speech
@@ -105,6 +103,12 @@ Differences from the plan below:
 - The session stores the open screen's name in place of `phase` and `stepIndex`. Screens report it with `arrive`, so there is no `continue` or `back` action.
 - `explain` marks a mistake as explained. A one second timer sends it, or **Continue** does.
 - Only support level 1 exists. Totals add up the chosen trip.
+
+### Hands-free practice
+
+Optional step guidance holds ordered welcome, right, stuck and show lines. The practice reducer rotates them and counts hints per visit. The provider times the one-second explanation and the two twenty-second waits. The date step uses both hints. Other intermediate screens only answer questions.
+
+The question hook serializes recorder opens and closes. A new choice, navigation, mute, background or payment cancels the current turn. Playback completion starts listening again. A 100 ms meter sample drives both the bars and local speech detection. Discard quiet clips, rest after 60 seconds and resume on activity. Keep at most three signed replies and their questions in memory. Validate shape, lengths, language and answer signature server-side, then pass only fixed topic labels to the model.
 
 ## Core types
 
@@ -275,15 +279,14 @@ function nextVariation(memory: Memory, recipe: Recipe): string;
 
 | Route | Input | Output |
 |---|---|---|
-| `POST /api/listen` | Audio file, up to 25 seconds | `{ transcript, language, intent }` |
-| `POST /api/answer` | Question, goal, current step, choices, last two questions | `{ text }` |
+| `POST /api/ask` | Audio file, up to 25 seconds, and the recipe id, variation, date, screen, choices, language and up to three recent exchanges | `AskResult` in `src/companion/ask.ts` |
 | `POST /api/explain` | Rule, current value, earlier explanations | `{ text }` |
 | `POST /api/recipe` | Confirmed task text | `{ recipe }` or `{ unsupported: true, reason }` |
-| `POST /api/speak` | Text up to 300 characters, language | MP3 audio |
+| `POST /api/speak` | An answer from `/api/ask`, its language and its signature | MP3 audio |
 
-`intent` is `question`, `repeat`, `newTask`, `stop`, `realFraud`, or `unclear`. Saaras runs first, then Prism. The fraud keyword check in code runs too, and either one can set `realFraud`.
+`/api/ask` rebuilds the attempt from our own recipe, so the app cannot send its own facts. `src/companion/brief.ts` writes those facts, including what code found wrong. The meaning is `question`, `repeat`, `newTask`, `stop`, `realFraud`, or `unclear`. Saaras runs first, then Prism and Sarvam-105B together. The fraud keyword check in code runs too, and either one can set `realFraud`.
 
-The routes validate input, call Sarvam, validate output, and return. They never decide whether the learner is right.
+The routes validate input, call Sarvam, validate output, and return. They never decide whether the learner is right. An answer is replaced by the step's hint if it has a number or date that is not in the facts, uses another script, or says that all is well while there is a mistake.
 
 ## When Sarvam fails
 
@@ -291,19 +294,20 @@ The routes validate input, call Sarvam, validate output, and return. They never 
 |---|---|
 | No speech audio | The caption, with no error |
 | `/api/explain` takes over 2.5 seconds or fails | The prewritten line |
-| Prism fails inside `/api/listen` | The intent is `question`, unless the fraud keyword check matches |
-| `/api/answer` fails | The current step's hint line |
-| `/api/listen` fails or hears nothing | "Theek se sunai nahi diya" and the microphone |
+| Prism fails | The intent is `question`, unless the fraud keyword check matches |
+| Sarvam-105B fails or its answer is refused | The current step's hint line |
+| `/api/ask` fails or hears nothing | No speech or unclear speech gets silence. After a failed request the companion gives a prepared hint and keeps listening. After two in a row it mutes itself until the learner unmutes. |
+| The microphone is blocked | How to turn it on, and that practice works without it |
 | `/api/recipe` fails validation twice | An honest message and the ready practice apps |
 
 Ready recipes ship with prepared audio, so a whole ready session works without Sarvam. Prepared audio must come from Bulbul.
 
 ## Public link safety
 
-- Limit requests by IP address in memory. This is a partial guard, because server instances do not share memory.
+- Limit requests by IP address in memory to 24 per minute and 360 per hour across both routes. One voiced turn takes two requests. Allow up to twelve quick turns per minute and three per minute sustained. This is a partial guard, because server instances do not share memory.
 - The prepaid Sarvam balance is the hard limit on spending. Do not turn on automatic top-up. Check the balance daily.
-- The recorder stops at 25 seconds. `/api/listen` also rejects files over 1 MB, because Chrome recordings may carry no duration.
-- Reject text over 300 characters in `/api/speak`.
+- The recorder stops at 24 seconds. `/api/ask` also rejects files over 1 MB, because Chrome recordings may carry no duration.
+- `/api/speak` reads out only text that `/api/ask` has signed. Answers are at most 300 characters.
 - Do not save recordings or transcripts. Do not log request bodies.
 - Remove the PIN step from any context sent to a model.
 - Render model output as text, never as HTML.

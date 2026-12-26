@@ -69,7 +69,7 @@ Use sentence case. Do not use all capitals. Use tabular figures for prices.
 - Use a 4 px spacing scale: 4, 8, 12, 16, 24, 32.
 - Screen edges have 16 px of padding.
 - Corners are 12 px for cards, 10 px for controls, and full for the microphone only. A sheet on Android has 28 px top corners. iOS picks its own.
-- Touch targets are at least 52 px high with 8 px between them. The microphone is 64 px.
+- Touch targets are at least 52 px high with 8 px between them. The round Home microphone is 64 px. Practice uses a labelled mute button.
 - Never cover the highlighted control with the companion strip. Scroll the control into view first.
 - Do not require a swipe, long press, or double tap.
 - Android and iOS use their own navigation bar and back gesture. The web draws the back arrow and title at the top of the column.
@@ -110,13 +110,17 @@ First ask for the language: Hindi, Marathi or English, each written in its own s
 
 ### Goal
 
-Show the goal as a short note in large type, such as "Lucknow se Rampur (UP). Shanivaar. ₹500 tak." The button is **Start**. On the web, this tap also lets the browser play audio.
+Show the goal as a short note in large type, such as "Lucknow se Rampur (UP). Shanivaar. ₹500 tak." The button is **Start**. Explain hands-free questions in the learner's language. Web asks for microphone access on this tap and unlocks audio. Phones explain and request access after language selection if permission is undetermined. Refusal leaves practice fully usable.
 
 The practice bar repeats the goal in one line on every later screen, so the learner never has to remember it. **Help me more** and **Help me less** arrive with the support levels.
 
 ### Practice
 
-Follow the layout above. When the companion is silent, its strip shrinks to one row. Until the companion can listen, that row says "Aaram se, koi jaldi nahi" and has no microphone, because a button that does nothing would confuse. After a right choice it shows a tick and "Yeh theek hai". With very large text the words stop at about a quarter of the screen and scroll.
+Follow the layout above. When the companion is silent, its strip shrinks to one row. During the pretend payment that row says "Aaram se, koi jaldi nahi" and has no microphone. The search card shows the fixed route with a circle, line and square. Below it, the chosen date is written in full. The calendar button shows the month and year beside a horizontal row of day buttons. Label today and the first day of a new month. The full-width search button stays inside the card. A right date gets a spoken next action. With very large text the words stop at about a quarter of the screen and scroll.
+
+### Journey date sheet
+
+Only the practice area dims. The goal and companion stay available. A sheet rises from the bottom of that area and shows one complete month. Dim disabled dates and use labelled month arrows within the booking window. Keep the header and close button visible while the grid scrolls. A day tap closes the sheet and updates the row. Escape, Android Back and the close button dismiss without changing the date. Return focus to the calendar button. Fade instead of sliding with reduced motion.
 
 ### What would have happened
 
@@ -130,11 +134,13 @@ The ticket itself is the finish screen. The companion names one thing the learne
 
 | State | What the learner sees |
 |---|---|
-| Quiet | One row, microphone, "Kuch poochna hai?" |
+| Quiet | Caption or question invitation and a labelled microphone toggle |
 | Speaking | Caption, sound bars beside it, **Phir se suniye** |
-| Listening | "Boliye, sun rahe hain", bars that follow the voice, **Ho gaya** |
+| Listening | "Boliye, sun rahe hain", voice bars, small optional **Ho gaya** and prominent **Mute** |
 | Thinking | "Ek second", shown only after 400 ms |
-| Not heard | "Theek se sunai nahi diya", microphone |
+| Answer | "Aapne poocha" with the words it heard, the answer, then a return to listening |
+| Microphone blocked | How to turn it on, and that practice works without it |
+| Not heard | Stay quiet and keep listening |
 | Offline | Caption only, with no error code |
 
 The companion has no face. A cartoon child would feel childish, and a realistic face would suggest a real person.
@@ -156,7 +162,7 @@ Practice apps move the way Indian bus, train, UPI, and food apps move, so that t
 
 | App | Movements to match |
 |---|---|
-| Bus | The chosen day fills in and the bar with **Continue** rises. The bus list loads as grey placeholder cards, then fills. A chosen seat fills at once and the fare bar rises from the bottom |
+| Bus | Choosing a day fills it in at once. **Search buses** opens the results. The bus list loads as grey placeholder cards, then fills. A chosen seat fills at once and the fare bar rises from the bottom |
 | Train | The train list loads the same way. Tapping a class updates its seat status and fare in place |
 | UPI | The PIN screen opens over the payment. Digits become dots. A short "processing" wait leads to a result with a drawn tick |
 | Food | **Add** turns into a minus, count, plus control. The cart bar rises from the bottom and its total changes in place |

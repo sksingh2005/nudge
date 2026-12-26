@@ -17,7 +17,7 @@ import { Press } from '@/components/press';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { useStrings } from '@/i18n/language';
 import { motion } from '@/motion';
-import { useArrive, usePracticeNav } from '@/screens/practice/provider';
+import { useArrive, usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { colors, layout, radius, spacing } from '@/theme';
 
 type ViewRef = ComponentRef<typeof View>;
@@ -47,6 +47,7 @@ export function StepScreen({
 }>) {
   useArrive(id);
   const t = useStrings();
+  const { activity, wake } = usePractice();
   const { back } = usePracticeNav();
   const reducedMotion = useReducedMotion();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
@@ -62,7 +63,7 @@ export function StepScreen({
   }
 
   return (
-    <View style={[styles.screen, whatIf && styles.whatIf]}>
+    <View onPointerDown={wake} onTouchStart={wake} style={[styles.screen, whatIf && styles.whatIf]}>
       <Head>
         <title>{`${title} - Nudge`}</title>
       </Head>
@@ -86,6 +87,8 @@ export function StepScreen({
 
       <ScrollView
         ref={scroll}
+        onScroll={activity}
+        scrollEventThrottle={200}
         style={styles.scroll}
         contentContainerStyle={styles.content}
         onLayout={({ nativeEvent }) => {

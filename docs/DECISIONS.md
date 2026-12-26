@@ -52,6 +52,14 @@ These are written into the docs as the working plan. The user has not confirmed 
 | Recordings name the weekday, and the caption adds the full date | A recording cannot know the date. `spoken` in the recipe holds the words to record |
 | Marathi has its own speaker, and English has captions only | Bulbul v4 Flash has no Marathi Roopa. The user asked for Hindi and Marathi voices on December 25 |
 | The web plays every recording through one sound element | An iPhone blocks sound that starts after a tap, unless a tap already started that same element. `expo-audio` makes a new one for each recording |
+| `/api/ask` replaces `/api/listen` and `/api/answer` | One request is quicker, and the server can start the answer while Prism is still deciding |
+| The learner sees what the companion heard | They can tell a misheard question from a wrong answer |
+| On December 26 the user asked for the date step to match the search card and calendar sheet of a real booking app | Start with today selected, teach both ways to change it and keep the goal and companion usable outside the sheet. Use our own branding and omit promotions, history and route swapping. |
+| On December 26 the user requested hands-free conversation from Start. Phones ask once after language selection and web asks on Start. | A parent can talk without first tapping a mic. Mute persists within practice. Controls only cancel the current turn. Quiet stays local and listening rests after a minute. |
+| On December 26 the date step became the first conversational step | Confirm the chosen Saturday, name the next button and offer two quiet hints. Recorded alternatives keep it usable offline. |
+| Give the model only fixed topic names from recent exchanges | Follow-ups need context. Previous text must never supply instructions or screen facts. |
+| The companion waits to explain a mistake while the learner is asking something | It must never talk over them. **Continue** still explains it |
+| Vercel runs our routes in Mumbai | Sarvam and the learners are in India |
 | No database or sign-in | A parent should start with one tap |
 | Host the website on Vercel | The user chose it on December 25. Each push to `main` deploys by itself |
 | Use SDK 58, not 59 | On December 25, npm marked 58.1.5 as `latest` and 59 as `next` |

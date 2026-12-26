@@ -15,9 +15,15 @@ export type Value = string | number;
 /** The next such weekday, 1 to 7 days ahead. 0 is Sunday and 6 is Saturday. */
 export type DateRef = { weekday: 0 | 1 | 2 | 3 | 4 | 5 | 6; plusDays?: number };
 
-type StepBase = { id: string; title: Text };
+type StepBase = {
+  id: string;
+  title: Text;
+  /** Where to look, for when the learner is stuck or an answer fails. */
+  hint: Line;
+  guidance?: Partial<Record<'welcome' | 'right' | 'stuck' | 'show' | 'calendar' | 'today', [Line, ...Line[]]>>;
+};
 
-export type DateStep = StepBase & { kind: 'date'; field: string; days: number };
+export type DateStep = StepBase & { kind: 'date'; field: string; days: number; search: Text };
 export type TripStep = StepBase & { kind: 'trip'; field: string; trips: Trip[] };
 export type SeatStep = StepBase & { kind: 'seat'; field: string; rows: number; taken: number[] };
 export type ReviewStep = StepBase & { kind: 'review' };

@@ -26,7 +26,7 @@ export function PracticeBar() {
           </AppText>
           {/* The goal screen already says all of this in large type. */}
           {session.screen !== 'goal' && (
-            <AppText variant="control" style={styles.goal}>
+            <AppText variant="control">
               {fillGoal(attempt.recipe.goal.short, attempt, language)}
             </AppText>
           )}
@@ -56,7 +56,6 @@ const styles = StyleSheet.create({
   },
   words: { flex: 1, paddingVertical: spacing.xs },
   note: { color: colors.ink },
-  goal: { lineHeight: 24 },
   close: {
     width: layout.touch,
     height: layout.touch,
