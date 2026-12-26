@@ -91,7 +91,7 @@ These are written into the docs as the working plan. The user has not confirmed 
 
 | Add explicit interruption and recover to listening | Physical iPhone feedback exposed missed replies and repeated completed instructions. Let me speak cancels the active turn without erasing memory. Failed answers no longer restart hints or silently mute; completed selections remain quiet on repeats. Automatic simultaneous listening/playback is still unimplemented. |
 
-Review follow-up: keep Say again visible whenever replay is available, including during speech, thinking and listening. Put replay on its own row so interruption and microphone controls remain reachable on narrow screens.
+Review follow-up: keep Say again visible whenever replay is available, including during speech, thinking and listening. On December 26 the user reported that the tray obscured booking options. Use a compact replay button alongside the other controls and let learners expand the two-line caption.
 
 Review follow-up: automatic guidance and its speech use a separate allowance (12 requests/minute, 120/hour); learner questions and their speech retain 24/minute, 360/hour. Bind the allowance to the server-signed speech purpose, preserving existing question signatures, so clients cannot choose which budget pays for speech. Failed automatic reactions count only against guidance.
 

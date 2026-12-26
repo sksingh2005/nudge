@@ -141,7 +141,7 @@ Hindi, Marathi and English have prepared Bulbul recordings. Live replies use the
 
 The learner can already talk over the companion on Android and most browsers. This is not realtime transcription, which still requires a separate, proven prototype. An iPhone has only the button. Silence detection stays at 1.3 seconds until tested with real hesitant speech.
 
-Keep Say again visible whenever a replayable line exists, including while speaking, preparing, thinking or listening. Replay has its own row above the interruption/listening and microphone controls. Goal and pretend-payment screens retain their existing quiet controls. On the UPI pages the strip shares its space with a keypad, so replay is a picture button in the same row.
+Keep Say again visible whenever a replayable line exists, including while speaking, preparing, thinking or listening. Replay uses a speaker button beside the other controls. Expand longer captions to read the full guidance. Keep replay beside the PIN caption while the microphone is off.
 
 ## Memory
 

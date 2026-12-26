@@ -137,7 +137,7 @@ The practice bar repeats the goal on every later screen, so the learner can refe
 
 Put the fixed route in a light inset with a circle, line, and square. Show the chosen date in full under the route. The calendar button shows the month and year beside a horizontal row of outlined day buttons. Label today and the first day of a new month. Put the full-width search button below the date controls. A right date gets a spoken next action.
 
-Use ruled rows for results and review. Keep the fare close to the action and mark a selected result with a check or another visible indicator. On review, place each **Change** action beside the value it edits. Keep the companion compact in quiet states, and keep replay on its own row whenever it is available, except in Seekho Pay, where it is a picture beside the other controls so that the keypad fits. During pretend payment the strip says "Aaram se, koi jaldi nahi" and shows no microphone.
+Use ruled rows for results and review. Keep the fare close to the action and mark a selected result with a check or another visible indicator. On review, place each **Change** action beside the value it edits. Keep the companion compact with a two-line preview and an expand button for longer guidance. Replay shares the microphone control row. During pretend payment the strip says "Aaram se, koi jaldi nahi" and shows no microphone.
 
 ### Seekho Pay home
 
