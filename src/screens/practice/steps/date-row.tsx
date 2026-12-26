@@ -30,17 +30,23 @@ export function DateRow({ trigger, days, chosen, target, choose, open }: Props) 
   const stride = width + spacing.sm;
   const row = useRef<ComponentRef<typeof ScrollView>>(null);
   const [viewport, setViewport] = useState(0);
-  const [left, setLeft] = useState(0);
+  const [first, setFirst] = useState(0);
+  const left = first * stride;
   const selectedVisible = chosen * stride >= left - 1 && (chosen + 1) * stride <= left + viewport + 1;
-  const anchor = selectedVisible ? chosen : Math.min(days - 1, Math.max(0, Math.round(left / stride)));
+  const anchor = selectedVisible ? chosen : first;
   const date = addDays(today, anchor);
   const month = datePart(date, language, { month: 'long' });
 
+  // Resizing the row or clearing a hint must not undo a manual swipe.
+  const last = useRef<{ chosen: number; target?: number } | null>(null);
   useEffect(() => {
     if (!viewport) return;
+    const previous = last.current;
+    last.current = { chosen, target };
+    if (previous?.chosen === chosen && (target === undefined || previous.target === target)) return;
     const x = (target ?? chosen) * stride - (viewport - stride) / 2;
-    row.current?.scrollTo({ x: Math.max(0, x), animated: !reduced });
-  }, [chosen, target, viewport, stride, reduced]);
+    row.current?.scrollTo({ x: Math.max(0, Math.min(days * stride - viewport, x)), animated: !reduced });
+  }, [chosen, target, viewport, stride, reduced, days]);
 
   return (
     <View style={styles.row}>
@@ -51,18 +57,21 @@ export function DateRow({ trigger, days, chosen, target, choose, open }: Props) 
         style={styles.month}>
         <SymbolView name={{ ios: 'calendar', android: 'calendar_month', web: 'calendar_month' }}
           size={24} tintColor={colors.action} />
-        <AppText variant="control" style={styles.monthName}>{month}</AppText>
+        <AppText variant="small" style={styles.monthName}>{month}</AppText>
         <AppText variant="small">{date.getFullYear()}</AppText>
       </Press>
       <ScrollView
         ref={row}
         horizontal
+        directionalLockEnabled
+        bounces={false}
         style={styles.scroll}
         contentContainerStyle={styles.dates}
         onLayout={event => setViewport(event.nativeEvent.layout.width)}
         onScroll={event => {
           activity();
-          setLeft(event.nativeEvent.contentOffset.x);
+          const index = Math.round(event.nativeEvent.contentOffset.x / stride);
+          setFirst(Math.min(days - 1, Math.max(0, index)));
         }}
         scrollEventThrottle={32}
         showsHorizontalScrollIndicator={false}>
@@ -96,8 +105,8 @@ export function DateRow({ trigger, days, chosen, target, choose, open }: Props) 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.xs },
   month: {
-    minWidth: layout.touch, maxWidth: '38%', minHeight: layout.touch,
-    paddingHorizontal: spacing.sm, marginBottom: spacing.xs,
+    width: '36%', minWidth: layout.touch, minHeight: layout.touch,
+    paddingHorizontal: spacing.xs, marginBottom: spacing.xs,
     alignItems: 'center', justifyContent: 'center',
     borderWidth: 1, borderColor: colors.line, borderRadius: radius.control, borderCurve: 'continuous',
   },
