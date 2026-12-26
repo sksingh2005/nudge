@@ -176,10 +176,13 @@ function DateDemo() {
     <div className={s.exercise} data-stop>
       <div>
         <h2 id="demo-heading">
-          {correct ? 'Right day.' : day ? 'Wrong day.' : 'Go ahead.'}<br />
-          <em>{correct ? 'Same route.' : day ? '₹0 lost.' : 'Tap Sunday.'}</em>
+          <span className={s.interactive}>{correct ? 'Right day.' : day ? 'Wrong day.' : 'Go ahead.'}<br />
+            <em>{correct ? 'Same route.' : day ? '₹0 lost.' : 'Tap Sunday.'}</em>
+          </span>
+          <span className={s.staticExample}>Right day.<br /><em>Same route.</em></span>
         </h2>
-        <p>{correct ? 'Maa has her Saturday ticket. The route and fare stayed the same.'
+        <p className={s.staticExample}>Maa picked Sunday by mistake. Nudge helped her switch to Saturday the 26th without changing her route.</p>
+        <p className={s.interactive}>{correct ? 'Maa has her Saturday ticket. The route and fare stayed the same.'
           : day ? 'Maa needs a Saturday bus to Rampur. Change just the date to fix her ticket.'
           : 'Maa needs a Saturday bus to Rampur. Try Sunday and see how Nudge helps.'}</p>
         <div ref={calendar} className={s.calendar} role="group" aria-label="Choose a day in December 2026">
@@ -204,7 +207,10 @@ function DateDemo() {
           <strong>Lucknow <svg viewBox="0 0 64 16" aria-label="to" role="img" fill="none" stroke="currentColor" strokeWidth="2">
             <circle cx="5" cy="8" r="4" /><path d="M10 8h51m-7-6 7 6-7 6"/>
           </svg> Rampur</strong>
-          <div key={day?.date} className={s.travelDate}>{day ? `${day.name}, ${day.date} December` : 'Choose a travel date'}</div>
+          <div key={day?.date} className={s.travelDate}>{day ? `${day.name}, ${day.date} December` : <>
+            <span className={s.interactive}>Choose a travel date</span>
+            <span className={s.staticExample}>Saturday, 26 December</span>
+          </>}</div>
           <div className={s.stub}><span aria-hidden="true" />₹450</div>
         </div>
         <p>{day && !correct ? 'A real mistake could cost ₹450. Here, Maa pays ₹0.' : 'Nothing is booked. No money changes hands.'}</p>
@@ -236,7 +242,6 @@ export function Story() {
     <>
       <section className={s.demo} id="examples" aria-labelledby="demo-heading" tabIndex={-1}>
         <DateDemo />
-        <noscript>Sunday is the 27th. Nudge helps Maa switch to Saturday the 26th without changing her route.</noscript>
       </section>
       <section className={s.deck} aria-label="How Nudge helps">
         {chapters.map(task => (
