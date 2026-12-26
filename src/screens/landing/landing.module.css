@@ -350,8 +350,12 @@
 @container (max-width: 34rem) {
   .hero img { mask-image: linear-gradient(black 60%,transparent); }
 }
+.staticExample { display: none; }
 @media (scripting: none) {
-  .calendar,.caption,.exercise > div:first-child p { display: none; }
+  .interactive,.calendar,.caption,.demo .retry { display: none; }
+  .staticExample { display: block; }
+  .demo .ticket { background: var(--action); transform: none; }
+  .travelDate { animation: none; }
 }
 @container (max-width: 21rem) {
   .dates { grid-template-columns: repeat(2,1fr); }
