@@ -5,7 +5,7 @@ import { type ComponentProps, type CSSProperties } from 'react';
 import { Story } from './story';
 import { useStory } from './use-story';
 import { Mark } from '@/components/mark';
-import { colors, fonts } from '@/theme';
+import { colors, fonts, layout } from '@/theme';
 
 import styles from './landing.module.css';
 
@@ -60,7 +60,7 @@ export function Landing() {
       <main>
         <div className={styles.opening}>
           <header>
-            <Mark size={40} />Nudge
+            <Mark size={layout.pictogram} />Nudge
             <a href="#examples">See how it works <span aria-hidden="true">↓</span></a>
           </header>
           <section className={styles.hero}>
