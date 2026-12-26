@@ -84,3 +84,7 @@ Review follow-up: automatic guidance and its speech use a separate allowance (12
 ## Left out of this version
 
 Real bookings or payments, copies of real apps, screen recording, accounts, a family dashboard, leaderboards, dark mode, and app store releases.
+
+## Train booking
+
+The collaborator approved starting train booking after the working bus flow and asked for online research first. Meri Rail uses station search by name or code, inline train-class availability, a saved passenger, and a separate pretend checkout. The first retry scenarios are the wrong-date default and the waitlist. See [Train booking research](TRAIN_RESEARCH.md) for the screen references and scope.

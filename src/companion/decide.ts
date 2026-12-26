@@ -1,4 +1,4 @@
-import { goalClip, guidanceClip, ruleClip, saysClip } from '@/audio/spoken';
+import { goalClip, guidanceClip, hintClip, ruleClip, saysClip } from '@/audio/spoken';
 import { addDays, seatPlace, type Attempt } from '@/recipe/attempt';
 import type { Cue, Line, LineId, Rule, Value } from '@/recipe/types';
 import { findMistakes, needsHint, shouldSpeakUp, timesMade, type Session, type SessionAction } from '@/session/session';
@@ -47,11 +47,14 @@ export function decide(
   }
   if (action.type === 'unavailable') return guidance('unavailable') ?? current;
   if (session === previous) return current;
-  const say = (rule: Rule, line: LineId): Caption => ({
-    line: rule.lines[line],
-    clip: ruleClip(recipeId, rule.mistakeId, line),
-    about: { field: rule.field, chosen: session.choices[rule.field] },
-  });
+  const say = (rule: Rule, line: LineId): Caption => {
+    const id = rule.lines[line] ? line : 'first';
+    return {
+      line: rule.lines[id] ?? rule.lines.first,
+      clip: ruleClip(recipeId, rule.mistakeId, id),
+      about: { field: rule.field, chosen: session.choices[rule.field] },
+    };
+  };
 
   switch (action.type) {
     case 'calendar': {
@@ -91,11 +94,15 @@ export function decide(
         return { line: step.says[place], clip: saysClip(recipeId, step.id, place) };
       }
       return step && 'field' in step && action.field === step.field &&
-        (attempt.wants[action.field] === undefined || action.value === attempt.wants[action.field])
+        !findMistakes(session, attempt).some(rule => rule.field === action.field)
         ? guidance('right') : null;
     }
 
     case 'arrive': {
+      // Start is also the station tour for a recipe that begins with a picker.
+      if (previous.screen === 'goal' && step?.kind === 'choose' && step === steps[0]) {
+        return { line: goal.line, clip: goalClip(recipeId) };
+      }
       if (shouldSpeakUp(session, attempt)) return null;
       const [wrong] = findMistakes(session, attempt);
       if (wrong && action.screen === 'what-if') return say(wrong, 'consequence');
@@ -113,17 +120,22 @@ export function decide(
         if ('field' in step && !(step.field in attempt.wants) && step.field in session.choices) return guidance('kept');
         return guidance('welcome');
       }
+      if (step?.kind === 'pay' || (step?.kind === 'review' && steps.some(item => item.kind === 'pay'))) {
+        return { line: step.hint, clip: hintClip(recipeId, step.id) };
+      }
       // The learner has just tapped Start.
       if (previous.screen === 'goal' && action.screen === steps[0].id) {
         return { line: goal.line, clip: goalClip(recipeId) };
       }
       if (steps.find(({ id }) => id === action.screen)?.kind !== 'ticket') return null;
       // Name something the learner really did, and prefer a mistake they put right.
-      const fixed = rules.find(({ mistakeId }) =>
+      const fixed = rules.find(({ mistakeId, lines }) =>
+        lines.finishFixed &&
         session.events.some((event) => event.type !== 'chose' && event.mistakeId === mistakeId),
       );
       if (fixed) return say(fixed, 'finishFixed');
-      return rules[0] ? say(rules[0], 'finishRight') : null;
+      const finished = rules.find(rule => rule.lines.finishRight);
+      return finished ? say(finished, 'finishRight') : null;
     }
 
     case 'rewind':

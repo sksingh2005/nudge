@@ -88,6 +88,7 @@ export function StepScreen({
       <ScrollView
         ref={scroll}
         onScroll={activity}
+        keyboardShouldPersistTaps="handled"
         scrollEventThrottle={200}
         style={styles.scroll}
         contentContainerStyle={styles.content}

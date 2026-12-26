@@ -94,7 +94,7 @@ function TripCard({ trip, selected, onPress }: { trip: Trip; selected: boolean; 
 }
 
 /** Grey cards in the shape of the real ones, as a real app shows while it searches. */
-function Skeletons({ count, label }: { count: number; label: string }) {
+export function Skeletons({ count, label }: { count: number; label: string }) {
   const reducedMotion = useReducedMotion();
   return (
     <View style={styles.list} role="status" aria-label={label}>
@@ -120,7 +120,7 @@ function Skeletons({ count, label }: { count: number; label: string }) {
   );
 }
 
-const fadeIn = {
+export const fadeIn = {
   animationName: { from: { opacity: 0 } },
   animationDuration: motion.choice,
   animationTimingFunction: motion.easeOut,

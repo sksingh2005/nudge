@@ -68,7 +68,7 @@ export function Landing() {
               <h1>Let Maa take <span>the lead.</span></h1>
               <p>We’re building a safe place for parents to practise everyday apps, with a voice companion to explain mistakes in their own language.</p>
               <OpenApp />
-              <p className={styles.status}>Try the bus ticket practice today. The companion speaks Hindi and Marathi. More practices are coming.</p>
+              <p className={styles.status}>Practise booking a bus or train ticket with a companion who speaks Hindi, Marathi or English.</p>
             </div>
             <img
               src={require('./mum-1402.webp').uri}

@@ -31,13 +31,23 @@ type StepBase = {
 
 export type DateStep = StepBase & { kind: 'date'; field: string; days: number; search: Text };
 export type TripStep = StepBase & { kind: 'trip'; field: string; trips: Trip[] };
+export type ChooseStep = StepBase & {
+  kind: 'choose'; field: string; label: Text; options: ChoiceOption[]; search?: Text; next?: Text;
+};
+export type ChoiceOption = { id: string; label: Text; detail?: Text; code?: string; aliases?: string[] };
+export type RailStep = StepBase & { kind: 'rail'; field: string; trains: RailService[]; next: Text };
+export type RailClass = { id: string; code: 'SL' | '3A'; label: Text; priceInr: number; seats: number; coach: string; berth: number };
+export type RailService = {
+  name: Text; number: string; departs: string; arrives: string; duration: Text; classes: RailClass[];
+};
 export type SeatStep = StepBase & { kind: 'seat'; field: string; rows: number; taken: number[]; says: Record<SeatPlace, Line> };
 export type SeatPlace = 'window' | 'aisle';
 export type ReviewStep = StepBase & { kind: 'review' };
+export type PayStep = StepBase & { kind: 'pay' };
 export type TicketStep = StepBase & { kind: 'ticket' };
 
-export type ChoiceStep = DateStep | TripStep | SeatStep;
-export type Step = ChoiceStep | ReviewStep | TicketStep;
+export type ChoiceStep = DateStep | TripStep | SeatStep | ChooseStep | RailStep;
+export type Step = ChoiceStep | ReviewStep | PayStep | TicketStep;
 
 export type Trip = {
   id: string;
@@ -56,7 +66,8 @@ export type Trip = {
 export type Rule = {
   mistakeId: string;
   field: string;
-  lines: Record<LineId, Line>;
+  lines: Pick<Record<LineId, Line>, 'first' | 'selfCorrected' | 'review' | 'consequence'> & Partial<Record<LineId, Line>>;
+  check?: { kind: 'rail-availability' } | { kind: 'rail-class'; code: RailClass['code']; limitInr: number };
   /** Written on the "what would have happened" screen. */
   whatIf: Text;
 };
@@ -86,13 +97,16 @@ export type Goal = {
   line: Line;
 };
 
-export type Variation = { id: string; initial: Record<string, Value | DateRef> };
+export type Variation = {
+  id: string; initial: Record<string, Value | DateRef>; railWaitlist?: { choice: string; position: number };
+};
 
 export type Recipe = {
   id: string;
   appName: Text;
   picture: Picture;
-  route: { from: Text; to: Text };
+  route: { from: Text; to: Text; fromCode?: string; destinationField?: string };
+  bookingFeeInr?: number;
   goal: Goal;
   steps: Step[];
   rules: Rule[];

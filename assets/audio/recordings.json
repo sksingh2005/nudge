@@ -3148,5 +3148,2525 @@
       "output_audio_codec": "mp3",
       "speech_sample_rate": 24000
     }
+  },
+  "train/date/calendar/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the month at the top. If Saturday falls in the next month, tap the next arrow.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/calendar/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ऊपर महीना देखिए। शनिवार अगले महीने में हो तो आगे वाला तीर दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/calendar/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वरचा महिना पाहा. शनिवार पुढच्या महिन्यात असेल तर पुढचा बाण दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/right/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s the Saturday we need. Tap Search trains to see the trains for that day.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/right/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इस बार का शनिवार मिल गया। अब नीचे ट्रेनें खोजिए दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/right/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "येणारा शनिवार निवडला. आता खाली ट्रेन शोधा दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/show/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Choose the marked Saturday, then search for trains.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/show/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "घेरे वाला शनिवार चुनिए, फिर ट्रेनें खोजिए दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/show/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "खूण केलेला शनिवार निवडा, मग ट्रेन शोधा दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Choose this coming Saturday. You can use the dates in the row or open the calendar.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इस बार का शनिवार चुनिए। तारीख नीचे दिख रही है या कैलेंडर खोलकर चुन सकते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "येणारा शनिवार निवडा. खाली दिलेल्या तारखांमधून किंवा कॅलेंडरमधून निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/today/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The search starts with today selected. Our journey is this coming Saturday. Choose it in the row or the calendar.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/today/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "खोज में आज की तारीख पहले से चुनी है। हमें इस शनिवार जाना है। नीचे तारीखों में या कैलेंडर में शनिवार चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/today/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "शोधामध्ये आजची तारीख आधीच निवडली आहे. आपल्याला या शनिवारी जायचं आहे. खाली किंवा कॅलेंडरमध्ये शनिवार निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Choose this coming Saturday. You can use the dates in the row or open the calendar.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इस बार का शनिवार चुनिए। तारीख नीचे दिख रही है या कैलेंडर खोलकर चुन सकते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/date/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "येणारा शनिवार निवडा. खाली दिलेल्या तारखांमधून किंवा कॅलेंडरमधून निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/goal.en": {
+    "speaker": "aparna_en_companion",
+    "text": "We’re going from Lucknow to Rampur, Uttar Pradesh, this Saturday. Find Rampur in the station list first. We need one confirmed Sleeper berth for Sunita Devi, up to four hundred rupees.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/goal.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इस शनिवार लखनऊ से उत्तर प्रदेश के रामपुर जाना है। पहले सूची में रामपुर ढूँढिए। सुनीता देवी के लिए चार सौ रुपये तक की एक पक्की स्लीपर बर्थ चाहिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/goal.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "या शनिवारी लखनऊहून उत्तर प्रदेशातल्या रामपूरला जायचं आहे. आधी यादीत रामपूर शोधा. सुनीता देवींसाठी चारशे रुपयांपर्यंत एक निश्चित स्लीपर बर्थ हवी आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/date.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Choose this coming Saturday. You can use the dates in the row or open the calendar.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/date.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इस बार का शनिवार चुनिए। तारीख नीचे दिख रही है या कैलेंडर खोलकर चुन सकते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/date.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "येणारा शनिवार निवडा. खाली दिलेल्या तारखांमधून किंवा कॅलेंडरमधून निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/passenger.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look for Sunita Devi in the saved passenger list. Choose her name, then review the journey.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/passenger.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सेव किए यात्रियों में सुनीता देवी का नाम ढूँढिए। नाम चुनकर यात्रा की जानकारी देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/passenger.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "जतन केलेल्या प्रवाशांत सुनीता देवी शोधा. नाव निवडून प्रवासाची माहिती तपासा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/pay.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The amount shown includes the booking fee. Tap the payment button to make the practice payment.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/pay.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "दिखाई गई रकम में बुकिंग शुल्क है। अभ्यास का भुगतान करने के लिए नीचे वाला बटन दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/pay.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "दाखवलेल्या रकमेत बुकिंग शुल्क आहे. सरावाचं पेमेंट करण्यासाठी खालचं बटण दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the station, date, class, availability and passenger. The total includes the booking fee.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "स्टेशन, तारीख, क्लास, उपलब्धता और यात्री का नाम देख लीजिए। कुल में बुकिंग शुल्क जुड़ा है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "स्थानक, तारीख, वर्ग, उपलब्धता आणि प्रवाशाचं नाव पाहा. एकूण रकमेत बुकिंग शुल्क आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/station.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look for Rampur in Uttar Pradesh. Check the state below the station name.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/station.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "उत्तर प्रदेश वाला रामपुर ढूँढिए। स्टेशन के नाम के नीचे राज्य लिखा है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/station.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "उत्तर प्रदेशातलं रामपूर शोधा. स्थानकाच्या नावाखाली राज्य दिलं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/ticket.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You found an available Sleeper berth. On a real ticket, check the passenger, date and booking status again.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/ticket.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आपने स्लीपर में उपलब्ध बर्थ ढूँढ ली। असली टिकट पर नाम, तारीख और बुकिंग की स्थिति फिर से देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/ticket.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्हाला स्लीपरमध्ये उपलब्ध बर्थ मिळाली. खऱ्या तिकिटावर नाव, तारीख आणि बुकिंगची स्थिती पुन्हा तपासा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/trains.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look for Sleeper with seats available. WL means waiting list. A berth is not confirmed yet.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/trains.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "स्लीपर में जगह उपलब्ध है या नहीं, देखिए। डब्ल्यू एल का मतलब वेटिंग लिस्ट है। बर्थ अभी पक्की नहीं है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/hint/trains.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "स्लीपरमध्ये जागा उपलब्ध आहे का ते पाहा. डब्ल्यू एल म्हणजे प्रतीक्षा यादी. बर्थ अजून निश्चित नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/passenger/right/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Sunita Devi is selected. Tap Review journey to check the ticket details.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/passenger/right/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सुनीता देवी का नाम चुन लिया। अब यात्रा जाँचिए दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/passenger/right/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सुनीता देवी यांचे नाव निवडले. आता प्रवास तपासा दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/passenger/show/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look for Sunita Devi in the saved passenger list. Choose her name, then review the journey.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/passenger/show/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सेव किए यात्रियों में सुनीता देवी का नाम ढूँढिए। नाम चुनकर यात्रा की जानकारी देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/passenger/show/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "जतन केलेल्या प्रवाशांत सुनीता देवी शोधा. नाव निवडून प्रवासाची माहिती तपासा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/passenger/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look for Sunita Devi in the saved passenger list. Choose her name, then review the journey.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/passenger/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सेव किए यात्रियों में सुनीता देवी का नाम ढूँढिए। नाम चुनकर यात्रा की जानकारी देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/passenger/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "जतन केलेल्या प्रवाशांत सुनीता देवी शोधा. नाव निवडून प्रवासाची माहिती तपासा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/passenger/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look for Sunita Devi in the saved passenger list. Choose her name, then review the journey.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/passenger/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सेव किए यात्रियों में सुनीता देवी का नाम ढूँढिए। नाम चुनकर यात्रा की जानकारी देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/passenger/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "जतन केलेल्या प्रवाशांत सुनीता देवी शोधा. नाव निवडून प्रवासाची माहिती तपासा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/station/right/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Rampur, Uttar Pradesh, is selected. Now tap Choose date.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/station/right/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "उत्तर प्रदेश वाला रामपुर चुन लिया। अब तारीख चुनिए दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/station/right/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "उत्तर प्रदेशातलं रामपूर निवडलं. आता तारीख निवडा दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/station/show/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Choose Rampur in Uttar Pradesh, code R M U.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/station/show/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "उत्तर प्रदेश का रामपुर चुनिए। उसका कोड आर एम यू है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/station/show/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "उत्तर प्रदेशातलं रामपूर निवडा. त्याचा कोड आर एम यू आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/station/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Both station names start with Rampur. The state tells you which one to pick.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/station/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "दोनों नाम रामपुर से शुरू होते हैं। नीचे लिखा राज्य देखकर चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/station/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "दोन्ही नावांची सुरुवात रामपूरने होते. खाली दिलेलं राज्य पाहून निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-class/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This ticket would cost more than the budget. Go back and choose an available Sleeper fare.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-class/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इस टिकट का किराया बजट से ज़्यादा होता। वापस जाकर उपलब्ध स्लीपर चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-class/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "या तिकिटाचं भाडं बजेटपेक्षा जास्त झालं असतं. मागे जाऊन उपलब्ध स्लीपर निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-class/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This is AC three tier and it costs more than four hundred rupees. Choose a Sleeper fare with seats available.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-class/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह एसी थ्री टियर है, और इसका किराया चार सौ रुपये से ज़्यादा है। उपलब्ध स्लीपर विकल्प चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-class/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा एसी थ्री टियर आहे आणि भाडं चारशे रुपयांपेक्षा जास्त आहे. उपलब्ध स्लीपर पर्याय निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-class/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The selected class is over the budget. Tap Change beside Train to pick an available Sleeper fare.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-class/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इस क्लास का किराया बजट से ज़्यादा है। ट्रेन के पास बदलिए दबाकर उपलब्ध स्लीपर चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-class/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "या वर्गाचं भाडं बजेटपेक्षा जास्त आहे. ट्रेनजवळ बदला दाबून उपलब्ध स्लीपर निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-class/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You picked Sleeper with seats available. Tap Choose passenger.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-class/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आपने स्लीपर चुना, इसमें जगह उपलब्ध है। अब यात्री चुनिए दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-class/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही स्लीपर निवडले, त्यात जागा उपलब्ध आहे. आता प्रवासी निवडा दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That ticket would only work on the chosen date. Go back to choose this coming Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "टिकट सिर्फ़ चुनी हुई तारीख पर चलता। वापस जाकर इस बार का शनिवार चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तिकीट फक्त निवडलेल्या तारखेला चाललं असतं. मागे जाऊन येणारा शनिवार निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/finishFixed.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You changed the date to the Saturday you needed. Check the date like that on your real ticket too.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/finishFixed.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आपने तारीख बदलकर इस बार का शनिवार चुना। असली टिकट पर भी ऐसे ही तारीख देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/finishFixed.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही तारीख बदलून येणारा शनिवार निवडला. खऱ्या तिकिटावरही अशीच तारीख तपासा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/finishRight.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You found an available Sleeper berth. On a real ticket, check the passenger, date and booking status again.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/finishRight.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आपने स्लीपर में उपलब्ध बर्थ ढूँढ ली। असली टिकट पर नाम, तारीख और बुकिंग की स्थिति फिर से देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/finishRight.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्हाला स्लीपरमध्ये उपलब्ध बर्थ मिळाली. खऱ्या तिकिटावर नाव, तारीख आणि बुकिंगची स्थिती पुन्हा तपासा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That is Sunday. The ticket only works for the selected day, so pick this coming Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह रविवार है। टिकट चुने हुए दिन के लिए ही होता है। इस बार का शनिवार चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा रविवार आहे. तिकीट निवडलेल्या दिवसासाठीच असतं. येणारा शनिवार निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That is Monday. The ticket only works for the selected day, so pick this coming Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह सोमवार है। टिकट चुने हुए दिन के लिए ही होता है। इस बार का शनिवार चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा सोमवार आहे. तिकीट निवडलेल्या दिवसासाठीच असतं. येणारा शनिवार निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.2.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That is Tuesday. The ticket only works for the selected day, so pick this coming Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.2.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह मंगलवार है। टिकट चुने हुए दिन के लिए ही होता है। इस बार का शनिवार चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.2.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा मंगळवार आहे. तिकीट निवडलेल्या दिवसासाठीच असतं. येणारा शनिवार निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.3.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That is Wednesday. The ticket only works for the selected day, so pick this coming Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.3.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह बुधवार है। टिकट चुने हुए दिन के लिए ही होता है। इस बार का शनिवार चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.3.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा बुधवार आहे. तिकीट निवडलेल्या दिवसासाठीच असतं. येणारा शनिवार निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.4.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That is Thursday. The ticket only works for the selected day, so pick this coming Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.4.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह गुरुवार है। टिकट चुने हुए दिन के लिए ही होता है। इस बार का शनिवार चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.4.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा गुरुवार आहे. तिकीट निवडलेल्या दिवसासाठीच असतं. येणारा शनिवार निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.5.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That is Friday. The ticket only works for the selected day, so pick this coming Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.5.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह शुक्रवार है। टिकट चुने हुए दिन के लिए ही होता है। इस बार का शनिवार चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.5.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा शुक्रवार आहे. तिकीट निवडलेल्या दिवसासाठीच असतं. येणारा शनिवार निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.6.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That is Saturday. The ticket only works for the selected day, so pick this coming Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.6.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह शनिवार है। टिकट चुने हुए दिन के लिए ही होता है। इस बार का शनिवार चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/first.6.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा शनिवार आहे. तिकीट निवडलेल्या दिवसासाठीच असतं. येणारा शनिवार निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/later.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s a Saturday in a later week. We need this coming Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/later.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह आगे के हफ़्ते का शनिवार है। हमें इस बार का शनिवार चाहिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/later.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा नंतरच्या आठवड्यातला शनिवार आहे. आपल्याला येणारा शनिवार हवा आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Take one more look at the date. Tap Change beside it and choose this coming Saturday.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "तारीख एक बार फिर देख लेते हैं। तारीख के पास बदलिए दबाकर इस बार का शनिवार चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तारीख पुन्हा एकदा पाहूया. तारखेजवळ बदला दाबून येणारा शनिवार निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s the Saturday we need. Tap Search trains to see the trains for that day.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इस बार का शनिवार मिल गया। अब नीचे ट्रेनें खोजिए दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "येणारा शनिवार निवडला. आता खाली ट्रेन शोधा दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/today.en": {
+    "speaker": "aparna_en_companion",
+    "text": "It still shows today. We need this coming Saturday. Pick the date in the ring.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/today.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभी आज की तारीख दिख रही है। हमें इस बार का शनिवार चाहिए। घेरे वाली तारीख चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-date/today.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "अजून आजची तारीख दिसतेय. आपल्याला येणारा शनिवार हवा आहे. खूण केलेली तारीख निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-name/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The ticket would take you to a different state. Go back and choose Rampur in Uttar Pradesh.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-name/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "टिकट दूसरे राज्य का होता। वापस जाकर उत्तर प्रदेश वाला रामपुर चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-name/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हे तिकीट दुसऱ्या राज्याचं असतं. मागे जाऊन उत्तर प्रदेशातलं रामपूर निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-name/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Rampur Hat is in West Bengal. Choose Rampur, with Uttar Pradesh written underneath.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-name/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "रामपुर हाट पश्चिम बंगाल में है। जिस रामपुर के नीचे उत्तर प्रदेश लिखा है, उसे चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-name/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "रामपूर हाट पश्चिम बंगालमध्ये आहे. ज्या रामपूरखाली उत्तर प्रदेश लिहिलं आहे ते निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-name/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the destination once more. Tap Change beside Destination and look for Uttar Pradesh.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-name/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "गंतव्य फिर देख लीजिए। कहाँ जाना है के पास बदलिए दबाकर उत्तर प्रदेश वाला स्टेशन चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-name/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "गंतव्य पुन्हा पाहा. कुठे जायचे याच्या बाजूला बदला दाबून उत्तर प्रदेशातलं स्थानक निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-name/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You found Rampur in Uttar Pradesh. Tap Choose date.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-name/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "उत्तर प्रदेश वाला रामपुर मिल गया। अब तारीख चुनिए दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-name/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "उत्तर प्रदेशातलं रामपूर सापडलं. आता तारीख निवडा दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-passenger/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This ticket would be in another passenger’s name. Go back and choose Sunita Devi.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-passenger/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह टिकट किसी और यात्री के नाम होता। वापस जाकर सुनीता देवी चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-passenger/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तिकीट दुसऱ्या प्रवाशाच्या नावावर असतं. मागे जाऊन सुनीता देवी निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-passenger/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That is Meena Joshi. This ticket is for Sunita Devi. Pick her name from the saved list.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-passenger/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह मीना जोशी हैं। टिकट सुनीता देवी के लिए है। सूची से उनका नाम चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-passenger/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हे नाव मीना जोशी आहे. तिकीट सुनीता देवींसाठी आहे. यादीतून त्यांचं नाव निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-passenger/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the passenger’s name once more. Tap Change beside Saved passengers and choose Sunita Devi.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-passenger/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यात्री का नाम फिर देख लीजिए। सेव किए यात्री के पास बदलिए दबाकर सुनीता देवी चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-passenger/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "प्रवाशाचं नाव पुन्हा पाहा. जतन केलेले प्रवासी याच्या बाजूला बदला दाबून सुनीता देवी निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-passenger/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Sunita Devi is selected. Tap Review journey to check the ticket details.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-passenger/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सुनीता देवी का नाम चुन लिया। अब यात्रा जाँचिए दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-passenger/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सुनीता देवी यांचे नाव निवडले. आता प्रवास तपासा दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-waitlist/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The ticket would be waitlisted, with no confirmed berth. Go back and choose a Sleeper fare marked available.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-waitlist/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "टिकट वेटिंग लिस्ट में होता, बर्थ पक्की नहीं होती। वापस जाकर उपलब्ध स्लीपर चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-waitlist/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तिकीट प्रतीक्षा यादीत असतं, बर्थ निश्चित नसती. मागे जाऊन उपलब्ध स्लीपर निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-waitlist/finishFixed.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You found an available Sleeper berth. On a real ticket, check the passenger, date and booking status again.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-waitlist/finishFixed.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आपने स्लीपर में उपलब्ध बर्थ ढूँढ ली। असली टिकट पर नाम, तारीख और बुकिंग की स्थिति फिर से देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-waitlist/finishFixed.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्हाला स्लीपरमध्ये उपलब्ध बर्थ मिळाली. खऱ्या तिकिटावर नाव, तारीख आणि बुकिंगची स्थिती पुन्हा तपासा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-waitlist/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "WL means waiting list. This Sleeper fare does not give a confirmed berth yet. Try a Sleeper fare marked available.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-waitlist/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "डब्ल्यू एल का मतलब वेटिंग लिस्ट है। इस स्लीपर टिकट में बर्थ अभी पक्की नहीं है। उपलब्ध वाला स्लीपर चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-waitlist/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "डब्ल्यू एल म्हणजे प्रतीक्षा यादी. या स्लीपर तिकिटात बर्थ अजून निश्चित नाही. उपलब्ध स्लीपर निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-waitlist/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This class is still waitlisted. Tap Change beside Train and pick a Sleeper fare marked available.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-waitlist/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह क्लास अभी वेटिंग लिस्ट में है। ट्रेन के पास बदलिए दबाकर उपलब्ध स्लीपर चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-waitlist/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा वर्ग अजून प्रतीक्षा यादीत आहे. ट्रेनजवळ बदला दाबून उपलब्ध स्लीपर निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-waitlist/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You picked Sleeper with seats available. Tap Choose passenger.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-waitlist/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आपने स्लीपर चुना, इसमें जगह उपलब्ध है। अब यात्री चुनिए दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/train-waitlist/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही स्लीपर निवडले, त्यात जागा उपलब्ध आहे. आता प्रवासी निवडा दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/trains/right/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You picked Sleeper with seats available. Tap Choose passenger.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/trains/right/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आपने स्लीपर चुना, इसमें जगह उपलब्ध है। अब यात्री चुनिए दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/trains/right/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही स्लीपर निवडले, त्यात जागा उपलब्ध आहे. आता प्रवासी निवडा दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/trains/show/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Try the highlighted Sleeper fare. It has a berth available within the budget.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/trains/show/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "घेरे वाला स्लीपर विकल्प देखिए। उसमें बजट के अंदर बर्थ उपलब्ध है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/trains/show/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "खूण केलेला स्लीपर पर्याय पाहा. त्यात बजेटमध्ये बर्थ उपलब्ध आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/trains/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look for Sleeper with seats available. WL means waiting list. A berth is not confirmed yet.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/trains/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "स्लीपर में जगह उपलब्ध है या नहीं, देखिए। डब्ल्यू एल का मतलब वेटिंग लिस्ट है। बर्थ अभी पक्की नहीं है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/trains/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "स्लीपरमध्ये जागा उपलब्ध आहे का ते पाहा. डब्ल्यू एल म्हणजे प्रतीक्षा यादी. बर्थ अजून निश्चित नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/trains/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look for Sleeper with seats available. WL means waiting list. A berth is not confirmed yet.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/trains/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "स्लीपर में जगह उपलब्ध है या नहीं, देखिए। डब्ल्यू एल का मतलब वेटिंग लिस्ट है। बर्थ अभी पक्की नहीं है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "train/trains/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "स्लीपरमध्ये जागा उपलब्ध आहे का ते पाहा. डब्ल्यू एल म्हणजे प्रतीक्षा यादी. बर्थ अजून निश्चित नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
   }
 }
