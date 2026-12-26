@@ -20,7 +20,8 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
   const rail = railStrings[language];
   const search = step.search?.[language];
   const matches = query.trim().toLocaleLowerCase().normalize('NFC');
-  const options = step.options.filter(option => [
+  const target = caption?.highlight?.field === step.field ? caption.highlight.value : undefined;
+  const options = step.options.filter(option => option.id === target || [
     ...Object.values(option.label), option.detail?.[language], option.code, ...(option.aliases ?? []),
   ].some(term => term?.toLocaleLowerCase().normalize('NFC').includes(matches)));
   const picked = session.choices[step.field];
@@ -56,7 +57,7 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
       <AppText variant="lead" accessibilityRole="header">{step.label[language]}</AppText>
       {options.length === 0 && <AppText variant="small" aria-live="polite">{rail.noStations}</AppText>}
       {options.map(option => (
-        <Highlight key={option.id} on={caption?.highlight?.field === step.field && caption.highlight.value === option.id}>
+        <Highlight key={option.id} on={target === option.id}>
           <Press
             accessibilityState={{ selected: option.id === picked }}
             label={[option.label[language], option.code, option.detail?.[language]].filter(Boolean).join(', ')}
@@ -64,6 +65,7 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
             style={[styles.option, picked === option.id && styles.selected]}
             onPress={() => {
               Keyboard.dismiss();
+              if (search) setQuery('');
               dispatch({ type: 'choose', field: step.field, value: option.id });
             }}>
             <View style={styles.words}>
