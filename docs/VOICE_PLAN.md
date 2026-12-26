@@ -1,5 +1,11 @@
 # Natural companion voice
 
+## Second iPhone listening review
+
+The collaborator reported that the first revision still sounds robotic and changes tone/person between lines. This report supersedes any implication that passing synthetic checks establishes naturalness. The next revision synthesizes each prepared explanation as one continuous utterance, using the same 24 kHz, pace 1.0, pitch 0 and loudness 1 profile as live replies. Recipe separators remain editing boundaries, not separate audio requests. Show the complete caption in the existing bounded scroll area; do not invent word timings. Regenerate all recordings together and do not leave a mixed old/new set running. Keep one speaker per language. Provide Roopa and Aparna Hindi samples for the collaborator's listening preference before replacing the selected speaker.
+
+Research: [Bulbul best practices](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/best-practices) supports natural punctuation, complete sentences and speaker auditions. Its temperature guidance conflicts with the [Pipecat production guide](https://docs.sarvam.ai/api/integration/pipecat-production-guide), which says v4 Flash ignores temperature. Remove the parameter rather than claiming it will control consistency. Sample-rate and pace changes are confounding differences, not proof of a changed speaker. Regenerate and test; human listening remains required.
+
 The collaborator approved this work after testing Hindi in Expo Go on an iPhone. Work on `codex/natural-companion-voice`; do not merge or deploy production without their instruction.
 
 ## Goal
@@ -26,10 +32,12 @@ Baseline: 314 tests passed in four suites before implementation. The local key i
 
 ## Implemented and checked
 
-- Shortened the initial date/calendar/bus/seat/review tours and window-seat response in all three languages. Regenerated the changed recordings. The current set has 327 prepared clips, including English, with no dynamic dates baked into audio.
+- Shortened the initial date/calendar/bus/seat/review tours and window-seat response in all three languages. Regenerated the changed recordings. The first revision had 327 prepared clips, including English, with no dynamic dates baked into audio.
 - Live synthetic two-question conversations and speech round-trips passed in Hindi, Marathi and English. Exact measurements are in [Sarvam](SARVAM.md).
 - The actual Metro speech route returned streaming MP3 successfully. A direct native player test in iOS Expo Go on the simulator completed without an error; its first `playing` event was 1,718 ms after requesting one short Hindi reply. This measures one simulator run, not a physical phone or complete question-to-answer latency.
 - iOS smoke passed on `/practice/bus/date`, with an answering runtime and no reported errors in its five-second window. The screenshot showed the practice screen with the first-launch microphone explanation still open; it does not establish real microphone operation.
 - Web production export passed. Unit tests cover stream forwarding, signature rejection, old POST compatibility, conversational message context, native cancellation, stale playback events, cached replay and stalled-player recovery, alongside the existing practice and recording checks.
 
 Still open: listening review of the new wording/English voice, physical-device microphone and background/noise tests, browser progressive-playback testing, realtime transcription and spoken interruption. No parent study or claim of human-level naturalness has been made.
+
+Continuous-delivery validation: 311 tests passed across six suites (fewer asset cases because 327 separate clips became 210 whole utterances); typecheck and iOS smoke passed. No behavioural tests were removed. The new profile is shared by all languages. The collaborator chose A, Roopa, in the listening comparison. The revised app still needs a physical-phone naturalness review.

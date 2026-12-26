@@ -37,7 +37,7 @@ The date step also has two return invitations and two confirmations. Alternate t
 
 ### Beats
 
-The aim is to teach, not to get the booking finished. A line is spoken in beats, split by ` | ` in the recipe. Each beat is one thought with its own recording and caption. A short 90 ms breath follows playback; a new screen settles for 180 ms before its line starts. Punctuation already supplies the sentence pauses. A tap stops the line at once, and the companion moves on to what was tapped. After the last beat it listens. If speech fails, leave the caption up long enough to read, including the final beat.
+The aim is to teach, not to get the booking finished. A line is spoken in beats, split by ` | ` in the recipe. The separators divide thoughts for editing only. Synthesize the whole short explanation in one request and display its full caption in the bounded scroll area. Do not stitch separate voices or invent caption timestamps. A short 90 ms breath follows the complete explanation; a new screen settles for 180 ms before its line starts. Punctuation already supplies the sentence pauses. A tap stops the line at once, and the companion moves on to what was tapped. After the last beat it listens. If speech fails, leave the caption up long enough to read, including the final beat.
 
 A wrong date is named by its weekday, because "yeh Ravivaar hai" teaches more than "yeh doosri tareekh hai". Today and a later Saturday have their own words. The explanation also says why it matters: a ticket works only on its own day.
 
@@ -132,7 +132,7 @@ Ask before leaving the current practice. Do not switch apps on a guess.
 
 ### Speech delivery
 
-Hindi, Marathi and English have prepared Bulbul recordings. Live replies use the same speaker as prepared speech in that language. New clients play a signed GET request to `/api/speak`; the server streams Bulbul MP3 at 24 kHz. The signing text travels in a header, never the URL. The Sarvam key stays on the server. Native playback and browsers with MP3 MediaSource support can begin before synthesis completes. Browsers without that capability download the clip first. The existing POST response remains for older clients.
+Hindi, Marathi and English have prepared Bulbul recordings. Live replies use the same speaker and exact audio profile as prepared speech in that language: 24 kHz MP3, pace 1.0, pitch 0, loudness 1 and preprocessing enabled. Do not change pace based on punctuation. Temperature is omitted because the official docs disagree about whether v4 Flash uses it. New clients play a signed GET request to `/api/speak`; the server streams Bulbul MP3 at 24 kHz. The signing text travels in a header, never the URL. The Sarvam key stays on the server. Native playback and browsers with MP3 MediaSource support can begin before synthesis completes. Browsers without that capability download the clip first. The existing POST response remains for older clients.
 
 This is streaming speech output, not simultaneous listening and speaking. Spoken interruption and realtime transcription still require a separate, proven microphone/echo prototype. Silence detection stays at 1.3 seconds until tested with real hesitant speech.
 

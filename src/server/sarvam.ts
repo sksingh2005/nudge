@@ -166,8 +166,6 @@ export async function streamSpeech(text: string, language: SpokenLanguage, signa
   const response = await callResponse('/text-to-speech/stream', {
     text,
     ...speechSettings(text, language),
-    // Streaming supports at most 24 kHz; prepared recordings stay at 44.1 kHz.
-    speech_sample_rate: 24_000,
   }, 12_000, signal);
   if (!response.body) throw new Error('Sarvam returned no audio stream');
   return response.body;

@@ -134,8 +134,10 @@ For answers and explanations, use `sarvam-105b-conversations`. It has no reasoni
 	"text": "आपने 27 तारीख चुनी है।",
 	"language_code": "hi-IN",
 	"speaker": "roopa_hi_companion",
-	"pace": 0.97,
-	"temperature": 0.75,
+	"pace": 1.0,
+	"pitch": 0,
+	"loudness": 1.0,
+	"speech_sample_rate": 24000,
 	"enable_preprocessing": true,
 	"output_audio_codec": "mp3"
 }
@@ -146,7 +148,7 @@ For answers and explanations, use `sarvam-105b-conversations`. It has no reasoni
 - The docs say to write each language in its own script.
 - `enable_preprocessing` reads numbers, dates, and rupees correctly.
 - An unknown `speaker` returns 400 with the valid list.
-- On December 26 we checked the [v4 Flash guidance](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/best-practices). Use persona speaker IDs, punctuation and short clauses. The model supports pace, pitch, loudness and temperature. No SSML. Both live speech and recorded lines use the same settings in `src/audio/spoken.ts`. Questions use pace 0.94. The manifest includes the settings so changed delivery is recorded again.
+- On December 26 we checked the [v4 Flash guidance](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/best-practices). Use persona speaker IDs, punctuation and short clauses. No SSML. Both live speech and recordings now use the same 24 kHz, pace 1.0, pitch 0 and loudness 1 settings in `src/audio/spoken.ts`. Questions no longer change the pace. Official temperature guidance conflicts with the Pipecat guide, so the parameter is omitted. The manifest includes the settings so changed delivery is recorded again.
 - The companion speaks Hindi as `roopa_hi_companion` and Marathi as `ishita_mr_conversational`. Bulbul v4 Flash lists no Marathi Roopa. The user approved both voices by ear on December 25.
 - `pnpm make-audio` records every line in `src/recipe/`, and skips lines that have not changed. The first ten lines were 636 characters, about ₹1.27. The goal line, spoken on **Start**, came after. Saaras heard the right words in all ten on December 25, apart from small differences in spelling and two Marathi word endings.
 - **Test by ear:** `roopa_hi_companion`, `ritu_hi_customer_warm`, `simran_enhi_customer`, and `shubh_hi_customer`. Choose one that a parent finds warm and clear.
@@ -157,7 +159,7 @@ For answers and explanations, use `sarvam-105b-conversations`. It has no reasoni
 
 `node --env-file=.env.local scripts/test-sarvam.mjs --voice-flow` ran one two-question synthetic conversation per language and transcribed each generated answer. Hindi, Marathi and English passed. Time for both answer calls together was 850 / 868 / 448 ms; time from requesting TTS to first received audio bytes was 241 / 331 / 211 ms respectively. These are single laptop calls, not a benchmark or device playback measurements. No real learner, hesitant speech, noise or interruption was tested.
 
-Live speech uses `/text-to-speech/stream`, MP3 at 24 kHz; prepared speech remains REST at 44.1 kHz. English now uses `aparna_en_companion`. Its first preparation sent 6,497 characters for 116 clips. Shorter teaching lines then sent another 3,319 characters across all languages; the current set is 327 clips, 109 per language. Unchanged Hindi and Marathi recordings were reused. The new wording and English voice still need human listening approval. See [voice plan](VOICE_PLAN.md).
+The first revision used live 24 kHz MP3 and prepared REST audio at 44.1 kHz; this mismatch has now been removed, with both at 24 kHz. English now uses `aparna_en_companion`. Its first preparation sent 6,497 characters for 116 clips. Shorter teaching lines then sent another 3,319 characters across all languages; that revision had 327 clips, 109 per language. Unchanged Hindi and Marathi recordings were reused. The new wording and English voice still need human listening approval. See [voice plan](VOICE_PLAN.md).
 
 | Product | Requests per minute, pay as you go | Price before GST |
 |---|---|---|
@@ -189,3 +191,7 @@ The 105B price is introductory until the end of 2026. The Saaras price is the ge
 - [Translate](https://docs.sarvam.ai/api-reference/text/translate-text)
 - [Text to speech](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/rest-api) and [voice guidance](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/best-practices)
 - [Rate limits](https://docs.sarvam.ai/api/getting-started/ratelimits) and [pricing](https://docs.sarvam.ai/api/getting-started/pricing)
+
+## Continuous delivery revision
+
+After the collaborator reported persistent robotic delivery and changing tone on a physical iPhone, replaced separate thought recordings with 210 whole-utterance recordings, 70 per language. Sent 23,729 characters to regenerate the complete set. Pace, sample rate, pitch and loudness now match between prepared and live speech. Two Hindi comparison samples use identical text/settings with Roopa and Aparna; the collaborator chose A, retaining Roopa for Hindi. Do not claim consistent human delivery until another listening review.

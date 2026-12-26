@@ -11,18 +11,19 @@ export const voices: Record<SpokenLanguage, { code: string; speaker: string }> =
   en: { code: 'en-IN', speaker: 'aparna_en_companion' },
 };
 
-export function speechSettings(text: string, language: SpokenLanguage) {
+export function speechSettings(_text: string, language: SpokenLanguage) {
   const { code, speaker } = voices[language];
   return {
     model: 'bulbul:v4-flash',
     language_code: code,
     speaker,
-    pace: text.includes('?') ? 0.94 : 0.97,
-    temperature: 0.75,
+    pace: 1.0,
+    pitch: 0,
+    loudness: 1.0,
     enable_preprocessing: true,
     output_audio_codec: 'mp3',
-    // The default, 22050, cuts the top off the voice and dulls it.
-    speech_sample_rate: 44_100,
+    // Match live speech: a handoff must not also change the audio profile.
+    speech_sample_rate: 24_000,
   };
 }
 
@@ -46,8 +47,8 @@ export const saysClip = (recipeId: string, stepId: string, choice: string) =>
 export type Beat = { text: string; clip: string };
 
 /**
- * Splits a line into the beats it is spoken in, each with its own recording and caption.
- * Only a beat that holds the name or the weekday needs a recording for each of them.
+ * One continuous utterance, so the model hears the whole explanation and keeps
+ * its intonation across thoughts. Recipe separators are editing boundaries only.
  */
 export function beatsOf(
   clip: string,
@@ -55,13 +56,11 @@ export function beatsOf(
   language: Language,
   { name, weekday }: { name?: Name; weekday?: number } = {},
 ): Beat[] {
-  return text.split(' | ').map((beat, index) => {
-    const parts = [index > 0 ? `${clip}-${index}` : clip];
-    if (beat.includes('{weekday}') && weekday !== undefined) parts.push(String(weekday));
-    if (beat.includes('{name}') && name) parts.push(name);
-    const words = weekday === undefined ? beat : beat.replace('{weekday}', weekdayName(weekday, language));
-    return { clip: parts.join('.'), text: address(words, name && names[name][language]) };
-  });
+  const parts = [clip];
+  if (text.includes('{weekday}') && weekday !== undefined) parts.push(String(weekday));
+  if (text.includes('{name}') && name) parts.push(name);
+  const words = weekday === undefined ? text : text.replaceAll('{weekday}', weekdayName(weekday, language));
+  return [{ clip: parts.join('.'), text: address(words.replaceAll(' | ', ' '), name && names[name][language]) }];
 }
 
 // 1 January 2023 was a Sunday.

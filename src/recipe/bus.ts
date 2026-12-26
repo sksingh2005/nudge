@@ -3,7 +3,7 @@ import type { DateRef, Recipe } from '@/recipe/types';
 const saturday: DateRef = { weekday: 6 };
 
 /**
- * The companion's lines are spoken in beats, split by " | ". {name} is what the
+ * The companion's lines have editing thoughts split by " | ", spoken as one utterance. {name} is what the
  * learner asked to be called, and only a first beat may hold it.
  *
  * Every bus here is invented, and every one meets the goal. Only the date can go wrong so far.

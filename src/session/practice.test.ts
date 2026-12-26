@@ -259,8 +259,10 @@ describe('the guide', () => {
   it('uses the name when there is one, and leaves no gap when there is not', () => {
     const first = onDate();
     const beats = (name?: 'maa') => captionBeats(first.caption!, first.attempt, 'en', name);
-    expect(beats('maa')[0]).toEqual({ clip: 'bus/date/today/0.maa', text: "Maa, let's book a ticket from Lucknow to Rampur for Saturday." });
-    expect(beats()[0]).toEqual({ clip: 'bus/date/today/0', text: "Let's book a ticket from Lucknow to Rampur for Saturday." });
-    expect(beats('maa')[1].clip).toBe('bus/date/today/0-1');
+    expect(beats('maa')).toHaveLength(1);
+    expect(beats('maa')[0].clip).toBe('bus/date/today/0.maa');
+    expect(beats('maa')[0].text).toBe("Maa, let's book a ticket from Lucknow to Rampur for Saturday. Today is selected here. Slide the dates to find Saturday, or open the calendar.");
+    expect(beats()[0].text).toBe("Let's book a ticket from Lucknow to Rampur for Saturday. Today is selected here. Slide the dates to find Saturday, or open the calendar.");
+    expect(beats()[0].clip).toBe('bus/date/today/0');
   });
 });

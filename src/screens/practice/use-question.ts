@@ -6,7 +6,7 @@ import { AppState } from 'react-native';
 import { closeMicrophone, dropRecording, openMicrophone, permission, questionRecording } from '@/audio/microphone';
 import { forgetRecording } from '@/audio/sound-file';
 import { setVoiceLevel } from '@/audio/speaking';
-import { goalClip, guidanceClip, hintClip, replyClip, voices } from '@/audio/spoken';
+import { beatsOf, goalClip, guidanceClip, hintClip, replyClip, voices } from '@/audio/spoken';
 import { afterReply, listenForSpeech } from '@/audio/turn';
 import { sourceOf, useVoice, type Said as VoiceSource } from '@/audio/use-voice';
 import { speak, stopSpeaking } from '@/audio/voice';
@@ -279,7 +279,7 @@ function hint({ recipe, ...attempt }: Attempt, { screen, calendar }: Session, la
   if (screen === 'what-if') return reply('whatIf', language);
   const step = recipe.steps.find(({ id }) => id === screen);
   if (calendar !== undefined && step?.guidance?.calendar) {
-    return { text: step.guidance.calendar[0][language], clip: guidanceClip(recipe.id, step.id, 'calendar', 0) };
+    return beatsOf(guidanceClip(recipe.id, step.id, 'calendar', 0), step.guidance.calendar[0][language], language)[0];
   }
   return {
     text: fillGoal(step ? step.hint : recipe.goal.line, { recipe, ...attempt }, language),
