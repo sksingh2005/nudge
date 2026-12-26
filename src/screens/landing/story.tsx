@@ -6,7 +6,7 @@ const tasks = [
   {
     picture: 'bus', title: 'बस का टिकट', goal: 'शनिवार, 26 दिसंबर की बस चुनिए', button: 'सीट चुनें',
     heading: 'She keeps the phone in her hands.',
-    story: 'She taps Sunday instead of Saturday. Like a son or daughter beside her, Nudge will point out the date and let her change it herself.',
+    story: 'She taps Sunday instead of Saturday. Nudge explains why the day matters and shows her where to change it.',
     hindi: 'आपने 27 तारीख चुनी है। हमें शनिवार को जाना है। कोई बात नहीं, 26 पर दबाइए।',
     english: 'You picked the 27th. We’re going on Saturday. That’s okay, tap 26.',
     result: 'Saturday, 26 December',
@@ -22,7 +22,7 @@ const tasks = [
   {
     picture: 'upi', title: 'यूपीआई भुगतान', goal: 'किराने के लिए ₹250 देने हैं', button: 'आगे बढ़ें',
     heading: 'One extra zero changes everything.',
-    story: 'Her bill is ₹250, but the amount says ₹2,500. She’ll get to catch that extra zero without losing a rupee.',
+    story: 'Her bill is ₹250, but the amount says ₹2,500. She can catch that extra zero without losing a rupee.',
     hindi: 'यहाँ 2,500 रुपये लिखे हैं। बिल 250 रुपये का है। रकम पर दबाकर आखिरी शून्य हटाइए।',
     english: 'The amount says ₹2,500. The bill is ₹250. Tap the amount and remove the last zero.',
     result: '₹250 for groceries',
@@ -30,7 +30,7 @@ const tasks = [
   {
     picture: 'food', title: 'खाना मँगवाना', goal: 'दो शाकाहारी थालियाँ मँगाइए', button: 'ऑर्डर देखें',
     heading: 'Dinner for two. A cart for three.',
-    story: 'There’s an extra thali in her order. A hint will show her how to take just one out without starting over.',
+    story: 'In this planned example, she spots an extra thali and takes it out without starting over.',
     hindi: 'यहाँ तीन थालियाँ हैं। हमें दो चाहिए। एक कम करने के लिए माइनस दबाइए।',
     english: 'There are three thalis here. We need two. Tap minus once to take one out.',
     result: 'Two veg thalis · ₹240',
@@ -133,13 +133,13 @@ function Phone({ task }: { task: Task }) {
 export function Story() {
   return (
     <>
-      <section className={s.deck} id="examples" aria-label="Design examples">
+      <section className={s.deck} id="examples" aria-label="Practice examples">
         {tasks.map(task => (
           <article key={task.picture} data-scene className={s.scene}>
             <div className={s.copy}>
               <div className={s.label}>
                 <Art picture={task.picture} size={40} />
-                <span>{task.picture === 'upi' ? 'UPI' : task.picture} practice · Design preview</span>
+                <span>{task.picture === 'upi' ? 'UPI' : task.picture} practice{task.picture === 'food' ? ' · Planned' : ''}</span>
               </div>
               <h2>{task.heading}</h2>
               <p>{task.story}</p>
@@ -163,15 +163,15 @@ export function Story() {
           <div className={s.safe}>
             <Art picture="bus" size={96} />
             <h2>Back to Saturday.</h2>
-            <p>She’ll go back to the date, keeping everything else she got right.</p>
+            <p>She changes the date and keeps the bus and seat she chose.</p>
             <div className={s.correct}><Dates /></div>
           </div>
       </section>
       <section className={s.chapter} data-chapter="practice">
         <div className={s.pin}>
           <div className={s.practice}>
-            <h2>A little less help each time.</h2>
-            <p>Each trip will change a little. As she grows more confident, the companion will step back.</p>
+            <h2>How practice could change.</h2>
+            <p>Imagine three trips. At first she needs the exact date. Later, a reminder to check the day might be enough.</p>
             <div className={s.attempts}>
               {['Travel on Saturday', 'Travel on Friday', 'Travel on Monday'].map((goal, index) => (
                 <div key={goal} className={s.attempt} data-attempt>

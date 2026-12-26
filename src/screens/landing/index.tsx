@@ -10,7 +10,7 @@ import { colors, fonts, layout } from '@/theme';
 import styles from './landing.module.css';
 
 const title = 'Nudge | A safe place to practise everyday apps';
-const description = 'See how Nudge plans to help parents practise tickets, UPI and food orders with a voice companion in their own language.';
+const description = 'Practise bus and train bookings and UPI payments with a voice companion that speaks Hindi, Marathi or English.';
 
 const theme: CSSProperties & Record<`--${string}`, string> = {
   '--indigo': colors.whatIf,
@@ -38,7 +38,7 @@ function OpenApp() {
   return (
     <Link href="/home" asChild>
       <Anchor className={styles.button}>
-        Open the app preview
+        Try Nudge
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
           <path d="M3 12h17m-7-7 7 7-7 7" />
         </svg>
@@ -66,9 +66,9 @@ export function Landing() {
           <section className={styles.hero}>
             <div>
               <h1>Let Maa take <span>the lead.</span></h1>
-              <p>We’re building a safe place for parents to practise everyday apps, with a voice companion to explain mistakes in their own language.</p>
+              <p>Maa can practise booking bus and train tickets or paying by UPI. If she picks the wrong date or adds an extra zero, Nudge talks her through it.</p>
               <OpenApp />
-              <p className={styles.status}>Practise booking a bus or train ticket with a companion who speaks Hindi, Marathi or English.</p>
+              <p className={styles.status}>Ask a question aloud in Hindi, Marathi or English. No real tickets or money are involved.</p>
             </div>
             <img
               src={require('./mum-1402.webp').uri}
