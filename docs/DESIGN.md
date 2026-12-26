@@ -2,6 +2,14 @@
 
 This doc defines how the app looks and behaves on screen. Use only the tokens listed here.
 
+## Service Desk
+
+Use a white canvas, clear headings, and straight dividers to group related choices. Home has a slim masthead with a green rule, a reassurance beside a short green line, and one list of large task rows with small pictograms and disclosure arrows. First launch, language settings, and the Bus or Train chooser use the same list treatment.
+
+Inside practice, separate the persistent goal, the practice controls, and the companion with rules and their existing colours. Keep the light inset for journey details, visible borders for selectable controls, and a single visual emphasis for the learner's next action. Receipts, the seat map, the calendar sheet, and the indigo preview keep their own recognizable forms.
+
+The introduction uses the same masthead, paper surfaces, and dividers while keeping its photo and scroll story.
+
 ## Main idea: two layers
 
 The learner must always know which part is the practice app and which part is the companion.
@@ -30,8 +38,8 @@ The learner must always know which part is the practice app and which part is th
 
 | Token | Value | Use |
 |---|---|---|
-| `page` | `#F1F5F3` | Background |
-| `card` | `#FFFFFF` | Practice app cards |
+| `page` | `#F1F5F3` | Inset fields and alternate paper surfaces |
+| `card` | `#FFFFFF` | Main canvas and white surfaces |
 | `ink` | `#17302B` | Main text |
 | `muted` | `#4A615B` | Secondary text |
 | `line` | `#75877F` | Control borders |
@@ -54,7 +62,7 @@ Use **Mukta** for Latin and Devanagari. Use **Mukta Malar** if Tamil is added. B
 
 | Use | Size and line height | Weight |
 |---|---|---|
-| Home heading | 32/44 px | 700 |
+| Home heading | 34/44 px | 700 |
 | Screen title | 26/34 px | 700 |
 | Row titles and bar titles | 21/30 px | 600 |
 | Companion caption | 21/31 px | 500 |
@@ -98,7 +106,7 @@ the text and screen cannot fit together, show the complete story in reading orde
 
 - Title: "Aaj kya seekhein?"
 - The chosen language is shown at the top beside a globe. Tapping it opens the list of languages.
-- One large row for each ready practice app. Each row has a drawn picture from `src/components/art.tsx`, a name, and a plain line, such as "Ghar ka khana mangwana".
+- One large row for each practice entry. Each row has a small drawn picture from `src/components/art.tsx`, a name, a plain line such as "Ghar ka khana mangwana", and a disclosure arrow.
 - The first row is "Ticket book karna". It opens a choice of two large buttons, **Bus** and **Train**. On Android and iOS the choice is a sheet over Home, with **Band kijiye** to close it. On the web it is a full page. Going back from the bus or train practice leads to Home on Android and iOS.
 - The companion strip stays at the bottom with **Kuch aur seekhna hai?** and a microphone. The Bus and Train page on the web shows it too. The sheet does not, because Home and its strip are right behind it.
 - Every row can be opened. Show "Pichli baar yahan the" on the latest one. Do not show percentages, stars, or locks.

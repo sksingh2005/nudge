@@ -25,7 +25,10 @@ export function Welcome() {
         <title>Nudge</title>
       </Head>
       <View style={styles.column}>
-        <Mark size={72} />
+        <View style={styles.masthead}>
+          <Mark size={layout.pictogram} />
+          <AppText variant="title">Nudge</AppText>
+        </View>
         {language ? (
           <>
             <View>
@@ -38,15 +41,15 @@ export function Welcome() {
           </>
         ) : (
           <>
-        {/* Nobody has chosen a language yet, so the question is asked in all of them. */}
-        <View>
-          <AppText variant="display" accessibilityRole="header">
-            अपनी भाषा चुनिए
-          </AppText>
-          <AppText variant="lead">तुमची भाषा निवडा</AppText>
-          <AppText variant="lead">Choose your language</AppText>
-        </View>
-        <LanguageList />
+            {/* Nobody has chosen a language yet, so the question is asked in all of them. */}
+            <View>
+              <AppText variant="display" accessibilityRole="header">
+                अपनी भाषा चुनिए
+              </AppText>
+              <AppText variant="lead">तुमची भाषा निवडा</AppText>
+              <AppText variant="lead">Choose your language</AppText>
+            </View>
+            <LanguageList />
           </>
         )}
       </View>
@@ -55,7 +58,15 @@ export function Welcome() {
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: colors.page },
+  page: { flex: 1, backgroundColor: colors.card },
   content: { alignItems: 'center', paddingHorizontal: spacing.lg },
   column: { width: '100%', maxWidth: layout.maxWidth, gap: spacing.xl },
+  masthead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingBottom: spacing.sm,
+    borderBottomWidth: 2,
+    borderColor: colors.action,
+  },
 });

@@ -17,6 +17,7 @@
 | The user is registered for the hackathon | Confirmed on December 25 |
 | Movement in the practice apps should feel like real Indian train, bus, UPI, and food apps | The user asked on December 25. The learner should recognise the real app. See Motion and sound in [Design](DESIGN.md) |
 | Expo with pnpm, on the latest stable SDK | The user asked for it on December 25. One project covers Android, iOS, and the web link |
+| Refresh the whole interface in the Service Desk direction | The user selected the Service Desk preview. Use its white canvas, ruled lists, and clear form hierarchy for the existing journeys and companion controls. |
 
 ## Proposed, waiting for the user
 

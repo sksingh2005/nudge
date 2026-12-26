@@ -19,16 +19,17 @@ export function CompanionStrip() {
       haptic
       href="/practice/new"
       label={`${t.askTitle} ${t.askDetail}`}
-      style={[styles.strip, { paddingBottom: insets.bottom + spacing.lg }]}>
+      style={[styles.strip, { paddingBottom: insets.bottom + spacing.sm }]}>
       <View style={styles.row}>
         <View style={styles.words}>
           <AppText variant="lead">{t.askTitle}</AppText>
-          <AppText>{t.askDetail}</AppText>
+          <AppText variant="small">{t.askDetail}</AppText>
         </View>
         <View style={styles.mic}>
           <SymbolView
-            name={{ ios: 'mic.fill', android: 'mic', web: 'mic' }}
-            size={32}
+            aria-hidden
+            name={{ ios: 'mic', android: 'mic', web: 'mic' }}
+            size={layout.icon}
             tintColor={colors.ink}
           />
         </View>
@@ -40,9 +41,11 @@ export function CompanionStrip() {
 const styles = StyleSheet.create({
   strip: {
     alignItems: 'center',
-    paddingTop: spacing.lg,
+    paddingTop: spacing.sm,
     paddingHorizontal: spacing.lg,
     backgroundColor: colors.companionSoft,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.line,
   },
   row: {
     width: '100%',
@@ -59,5 +62,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: radius.full,
     backgroundColor: colors.companion,
+    borderWidth: 1,
+    borderColor: colors.ink,
   },
 });

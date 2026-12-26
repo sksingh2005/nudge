@@ -65,8 +65,8 @@ export default function RootLayout() {
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
-          contentStyle: { backgroundColor: colors.page },
-          headerStyle: { backgroundColor: colors.page },
+          contentStyle: { backgroundColor: colors.card },
+          headerStyle: { backgroundColor: colors.card },
           headerShadowVisible: false,
           headerTintColor: colors.ink,
           headerTitleStyle: { fontFamily: fonts.semiBold, fontSize: type.lead.fontSize },

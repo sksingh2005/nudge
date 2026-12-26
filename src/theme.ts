@@ -23,7 +23,15 @@ export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as cons
 
 export const radius = { control: 10, card: 12, sheet: 28, full: 9999 } as const;
 
-export const layout = { maxWidth: 430, wideMaxWidth: 1040, touch: 52, mic: 64 } as const;
+export const layout = {
+  maxWidth: 430,
+  wideMaxWidth: 1040,
+  touch: 52,
+  rowTouch: 72,
+  mic: 64,
+  icon: 24,
+  pictogram: 32,
+} as const;
 
 // Each weight is its own font file, so set fontFamily and never fontWeight.
 export const fonts = {
@@ -34,7 +42,7 @@ export const fonts = {
 } as const;
 
 export const type = {
-  display: { fontFamily: fonts.bold, fontSize: 32, lineHeight: 44, color: colors.ink },
+  display: { fontFamily: fonts.bold, fontSize: 34, lineHeight: 44, color: colors.ink },
   title: { fontFamily: fonts.bold, fontSize: 26, lineHeight: 34, color: colors.ink },
   caption: { fontFamily: fonts.medium, fontSize: 21, lineHeight: 31, color: colors.ink },
   control: { fontFamily: fonts.semiBold, fontSize: 18, lineHeight: 27, color: colors.ink },

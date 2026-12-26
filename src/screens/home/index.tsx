@@ -7,10 +7,11 @@ import { AppText } from '@/components/app-text';
 import { CompanionStrip } from '@/components/companion-strip';
 import { Mark } from '@/components/mark';
 import { PressLink } from '@/components/press-link';
+import { serviceList } from '@/components/service-list';
+import { TaskRow } from '@/components/task-row';
 import { useLanguage, useStrings } from '@/i18n/language';
 import { languages } from '@/i18n/strings';
 import { useSavedName } from '@/learner';
-import { TaskRow } from '@/screens/home/task-row';
 import { Welcome } from '@/screens/welcome';
 import { colors, layout, radius, spacing } from '@/theme';
 
@@ -29,37 +30,37 @@ export function Home() {
       <Head>
         <title>Nudge</title>
       </Head>
+      <View style={[styles.masthead, { paddingTop: insets.top }]}>
+        <View style={styles.top}>
+          <View style={styles.brand}>
+            <Mark size={layout.pictogram} />
+            <AppText variant="title">Nudge</AppText>
+          </View>
+          <PressLink href="/language" label={t.changeLanguage} style={styles.language}>
+            <SymbolView
+              aria-hidden
+              name={{ ios: 'globe', android: 'language', web: 'language' }}
+              size={layout.icon}
+              tintColor={colors.action}
+            />
+            <AppText variant="control" style={styles.languageName}>
+              {languages.find(({ code }) => code === language)?.name}
+            </AppText>
+          </PressLink>
+        </View>
+      </View>
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={[styles.content, { paddingTop: insets.top + spacing.lg }]}>
-        {/* The two halves wrap, so a phone stacks them and a laptop puts them side by side. */}
+        contentContainerStyle={styles.content}>
         <View style={styles.halves}>
           <View style={styles.intro}>
-            <View style={styles.top}>
-              <View style={styles.brand}>
-                <Mark />
-                <AppText variant="lead">Nudge</AppText>
-              </View>
-              <PressLink href="/language" label={t.changeLanguage} style={styles.language}>
-                <SymbolView
-                  name={{ ios: 'globe', android: 'language', web: 'language' }}
-                  size={24}
-                  tintColor={colors.action}
-                />
-                <AppText variant="control" style={styles.languageName}>
-                  {languages.find(({ code }) => code === language)?.name}
-                </AppText>
-              </PressLink>
-            </View>
-            <View>
-              <AppText variant="display" accessibilityRole="header">
-                {t.homeTitle}
-              </AppText>
-              <AppText style={styles.promise}>{t.promise}</AppText>
-            </View>
+            <AppText variant="display" accessibilityRole="header">
+              {t.homeTitle}
+            </AppText>
+            <AppText variant="small" style={styles.promise}>{t.promise}</AppText>
           </View>
 
-          <View style={styles.tasks}>
+          <View style={[styles.tasks, serviceList.group]}>
             <TaskRow
               href="/ticket"
               picture="ticket"
@@ -87,39 +88,46 @@ export function Home() {
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: colors.page },
+  page: { flex: 1, backgroundColor: colors.card },
   scroll: { flex: 1 },
-  content: { alignItems: 'center', paddingHorizontal: spacing.lg, paddingBottom: spacing.xl },
+  masthead: {
+    alignItems: 'center',
+    paddingHorizontal: spacing.lg,
+    borderBottomWidth: 2,
+    borderColor: colors.action,
+  },
+  content: { alignItems: 'center', paddingHorizontal: spacing.lg, paddingVertical: spacing.xl },
   halves: {
     width: '100%',
     maxWidth: layout.wideMaxWidth,
     flexDirection: 'row',
     flexWrap: 'wrap',
-    alignItems: 'center',
-    // A share of the width: a small gap on a phone, a larger one on a laptop.
-    marginTop: '6%',
+    alignItems: 'flex-start',
     columnGap: spacing.xxl,
     rowGap: spacing.xl,
   },
-  intro: { flexGrow: 1, flexShrink: 1, flexBasis: 300, maxWidth: '100%', gap: spacing.lg },
-  tasks: { flexGrow: 1, flexShrink: 1, flexBasis: 380, maxWidth: '100%', gap: spacing.md },
+  intro: { flexGrow: 1, flexShrink: 1, flexBasis: 300, maxWidth: '100%', gap: spacing.sm },
+  tasks: { flexGrow: 1, flexShrink: 1, flexBasis: 380, maxWidth: '100%' },
   top: {
+    width: '100%',
+    maxWidth: layout.wideMaxWidth,
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing.sm,
+    paddingVertical: spacing.xs,
   },
   language: {
     minHeight: layout.touch,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.sm,
     borderRadius: radius.control,
     borderCurve: 'continuous',
   },
   languageName: { color: colors.action },
   brand: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  promise: { color: colors.muted },
+  promise: { borderLeftWidth: 3, borderColor: colors.action, paddingLeft: spacing.sm },
 });
