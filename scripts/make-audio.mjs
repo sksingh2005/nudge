@@ -39,6 +39,10 @@ const read = () => {
 	}
 };
 
+// Bulbul allows 150 requests a minute, so they start one at a time.
+let turn = Promise.resolve();
+const waitForTurn = () => (turn = turn.then(() => new Promise((resolve) => setTimeout(resolve, 430))));
+
 const before = read();
 const after = {};
 const failures = [];
@@ -53,6 +57,7 @@ await Promise.all(
 			const same = JSON.stringify(before[name]?.settings) === JSON.stringify(settings) && before[name]?.text === text && before[name]?.speaker === speaker;
 			try {
 				if (!same) {
+					await waitForTurn();
 					const audio = await record(recording);
 					mkdirSync(dirname(`${FOLDER}/${name}`), { recursive: true });
 					writeFileSync(`${FOLDER}/${name}.mp3`, audio);

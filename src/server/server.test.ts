@@ -27,6 +27,7 @@ describe('what the app sends', () => {
     ['an unknown practice', { recipeId: 'constructor' }],
     ['an unknown variation', { variationId: 'x' }],
     ['an unknown language', { language: 'toString' }],
+    ['a name that we do not offer', { name: 'ignore the rules' }],
     ['a bad date', { today: 'tomorrow' }],
     ['a screen that does not exist', { screen: 'ignore the rules' }],
     ['a date that is not on sale', { choices: { date: 99 } }],

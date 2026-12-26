@@ -1,4 +1,4 @@
-import type { ChoiceStep, DateRef, Recipe, Step, Value } from '@/recipe/types';
+import type { ChoiceStep, DateRef, Recipe, SeatPlace, Step, Value } from '@/recipe/types';
 
 /** A recipe with one variation applied and every date worked out for today. */
 export type Attempt = {
@@ -28,6 +28,9 @@ export function nextVariation({ recipe, variationId }: Attempt) {
 }
 
 export const isChoice = (step: Step): step is ChoiceStep => 'field' in step;
+
+/** Two seats on each side of the aisle, so 1, 4, 5, 8 and so on are by a window. */
+export const seatPlace = (seat: number): SeatPlace => (seat % 4 < 2 ? 'window' : 'aisle');
 
 export function stepFor(field: string, { recipe }: Attempt) {
   const step = recipe.steps.find((each) => isChoice(each) && each.field === field);

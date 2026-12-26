@@ -53,7 +53,9 @@ export function TripScreen({ step }: { step: TripStep }) {
               <TripCard
                 trip={trip}
                 selected={trip === chosen}
-                onPress={() => dispatch({ type: 'choose', field: step.field, value: trip.id })}
+                onPress={() => dispatch(trip.available
+                  ? { type: 'choose', field: step.field, value: trip.id }
+                  : { type: 'unavailable' })}
               />
             </Highlight>
           ))}
@@ -73,7 +75,6 @@ function TripCard({ trip, selected, onPress }: { trip: Trip; selected: boolean; 
     <Press
       label={[name, times, trip.duration[language], trip.detail[language], price].join(', ')}
       selected={selected}
-      disabled={!trip.available}
       onPress={onPress}
       style={[styles.card, selected && styles.chosen, !trip.available && styles.soldOut]}>
       <View style={styles.line}>

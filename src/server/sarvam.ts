@@ -1,11 +1,12 @@
 import type { Turn } from '@/companion/ask';
+import { names, type Name } from '@/companion/address';
 import { mentionsFraud } from '@/companion/fraud';
 import type { Language } from '@/i18n/strings';
 import { speechSettings } from '@/audio/spoken';
 import type { SpokenLanguage } from '@/recipe/types';
 
 const codes: Record<Language, string> = { hi: 'hi-IN', mr: 'mr-IN', en: 'en-IN' };
-const names: Record<Language, string> = { hi: 'Hindi', mr: 'Marathi', en: 'English' };
+const languageNames: Record<Language, string> = { hi: 'Hindi', mr: 'Marathi', en: 'English' };
 
 async function call(path: string, body: FormData | object, timeoutMs: number) {
   const key = process.env.SARVAM_API_KEY;
@@ -87,7 +88,7 @@ export function topics(history: Turn[]) {
 }
 
 /** Sarvam-105B: answers from the facts in the brief. Throws if the answer is not fit to give. */
-export async function answer(heard: string, facts: string, language: Language, history: Turn[] = []): Promise<string> {
+export async function answer(heard: string, facts: string, language: Language, history: Turn[] = [], name?: Name): Promise<string> {
   const { choices } = await call(
     '/v2/chat/completions',
     {
@@ -97,11 +98,14 @@ export async function answer(heard: string, facts: string, language: Language, h
       messages: [
         {
           role: 'system',
-          content: `You sit beside an older person who is practising with a pretend app, like a patient grown-up child. Answer their question in ${names[language]}.
+          content: `You sit beside an older person who is practising with a pretend app, the way a grown-up son or daughter sits beside a parent at home. Answer their question in ${languageNames[language]}.
 
 Rules:
 - Answer exactly what was asked, in one or two short sentences, under 20 words in all. Plain spoken words.
 - ${script(language)}
+- Talk, do not write. Use the easy, everyday words of a family at home, and react to what they said before you explain, such as "हाँ, हाँ", "अरे नहीं" or "अच्छा, यह?" in their language.
+- Teach, so that they can do it alone next time. Say why in a few words when it helps.
+- ${name ? `You may call them ${names[name][language]} once, at the start.` : 'Do not call them by a name or a family word.'}
 - Sound like a relative beside them. Acknowledge fear only when expressed. Never call a task easy. Avoid formal words like ध्येय, स्क्रीनवर, चुना गया. No generic invitations or repetitive reassurance.
 - Answer how-to questions with a concrete tap. For a worry, explain what is safe or reversible and gently offer to help. If they ask what follows choosing the date, name the exact search button from the facts and what it opens. Never imply the learner has acted unless the facts say so.
 - Examples of tone only: "हाँ, तारीख फिर बदल सकते हैं। चलिए, साथ में देख लें?" or "हो, तारीख बदलता येते. चला, एकत्र बघूया का?"

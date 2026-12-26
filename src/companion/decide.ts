@@ -1,10 +1,10 @@
-import { goalClip, guidanceClip, ruleClip } from '@/audio/spoken';
-import type { Attempt } from '@/recipe/attempt';
-import type { LineId, Rule, Step, Text, Value } from '@/recipe/types';
-import { shouldSpeakUp, timesMade, type Session, type SessionAction } from '@/session/session';
+import { goalClip, guidanceClip, ruleClip, saysClip } from '@/audio/spoken';
+import { addDays, seatPlace, type Attempt } from '@/recipe/attempt';
+import type { Cue, Line, LineId, Rule, Value } from '@/recipe/types';
+import { findMistakes, needsHint, shouldSpeakUp, timesMade, type Session, type SessionAction } from '@/session/session';
 
 export type Caption = {
-  line: Text;
+  line: Line;
   rotation?: string;
   /** The recording of this line. */
   clip: string;
@@ -28,22 +28,24 @@ export function decide(
 ): Caption | null {
   const { id: recipeId, goal, rules, steps } = attempt.recipe;
   const step = steps.find(({ id }) => id === session.screen);
-  function guidance(cue: keyof NonNullable<Step['guidance']>) {
+  function guidance(cue: Cue) {
     const lines = step?.guidance?.[cue];
     if (!step || !lines) return null;
     const rotation = step.id + '/' + cue;
-    const index = (counts[rotation] ?? 0) % lines.length;
+    const seen = counts[rotation] ?? 0;
+    // The full tour is for the first visit. After that a short line is enough.
+    const index = cue === 'welcome' ? Math.min(seen, lines.length - 1) : seen % lines.length;
     return { line: lines[index], clip: guidanceClip(recipeId, step.id, cue, index), rotation };
   }
   if (action.type === 'nudge') {
-    if (!step || !('field' in step)) return current;
-    const { field } = step;
-    const value = attempt.wants[field];
-    if (value === undefined || value === session.choices[field]) return current;
+    if (!step || !needsHint(session, attempt)) return current;
     const line = guidance(action.stage === 1 ? 'stuck' : 'show');
     if (!line) return current;
-    return { ...line, highlight: action.stage === 2 ? { field, value } : current?.highlight };
+    const value = 'field' in step ? attempt.wants[step.field] : undefined;
+    const ring = 'field' in step && value !== undefined && { field: step.field, value };
+    return { ...line, highlight: action.stage === 2 && ring ? ring : current?.highlight };
   }
+  if (action.type === 'unavailable') return guidance('unavailable') ?? current;
   if (session === previous) return current;
   const say = (rule: Rule, line: LineId): Caption => ({
     line: rule.lines[line],
@@ -64,8 +66,7 @@ export function decide(
           session.explained.includes(mistakeId) && !previous.explained.includes(mistakeId),
       );
       if (!rule) return current;
-      const line = timesMade(rule.mistakeId, session) % 2 === 0 ? 'again' : 'first';
-      return { ...say(rule, line), highlight: { field: rule.field, value: attempt.wants[rule.field] } };
+      return { ...say(rule, wrongLine(rule, session, attempt)), highlight: { field: rule.field, value: attempt.wants[rule.field] } };
     }
 
     case 'choose': {
@@ -78,6 +79,14 @@ export function decide(
         );
         if (noticed.length % 2 || !step?.guidance?.right) return say(rule, 'selfCorrected');
       }
+      if (step?.kind === 'trip') {
+        const line = step.trips.find(({ id }) => id === action.value)?.says;
+        return line ? { line, clip: saysClip(recipeId, step.id, String(action.value)) } : null;
+      }
+      if (step?.kind === 'seat') {
+        const place = seatPlace(Number(action.value));
+        return { line: step.says[place], clip: saysClip(recipeId, step.id, place) };
+      }
       return step && 'field' in step && action.field === step.field &&
         (attempt.wants[action.field] === undefined || action.value === attempt.wants[action.field])
         ? guidance('right') : null;
@@ -85,11 +94,17 @@ export function decide(
 
     case 'arrive': {
       if (shouldSpeakUp(session, attempt)) return null;
+      const [wrong] = findMistakes(session, attempt);
+      if (wrong && action.screen === 'what-if') return say(wrong, 'consequence');
+      if (wrong && step?.kind === 'review') {
+        return { ...say(wrong, 'review'), highlight: { field: wrong.field, value: attempt.wants[wrong.field] } };
+      }
       if (step?.guidance) {
         if ('field' in step && session.choices[step.field] !== undefined &&
             session.choices[step.field] === attempt.wants[step.field]) return guidance('right');
         if ('field' in step && session.choices[step.field] === 0 &&
             !counts[step.id + '/today'] && !session.events.length) return guidance('today');
+        if ('field' in step && !(step.field in attempt.wants) && step.field in session.choices) return guidance('kept');
         return guidance('welcome');
       }
       // The learner has just tapped Start.
@@ -108,4 +123,14 @@ export function decide(
     case 'rewind':
       return null;
   }
+}
+
+/** Names what is wrong with this very choice, so that the learner learns more than "not that one". */
+function wrongLine({ field, mistakeId }: Rule, session: Session, { recipe, today, wants }: Attempt): LineId {
+  const [chosen, wanted] = [session.choices[field], wants[field]];
+  if (recipe.steps.some((step) => step.kind === 'date' && step.field === field)) {
+    if (chosen === 0) return 'today';
+    if (addDays(today, Number(chosen)).getDay() === addDays(today, Number(wanted)).getDay()) return 'later';
+  }
+  return timesMade(mistakeId, session) % 2 === 0 ? 'again' : 'first';
 }

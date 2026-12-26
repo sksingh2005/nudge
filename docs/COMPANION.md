@@ -6,7 +6,7 @@ This doc defines when the companion speaks, what it says, and how it steps back.
 
 The companion is a patient grown-up child sitting beside the learner. It has time, and it does not take the phone away.
 
-- It calls the learner by the name they choose, such as Maa, Papa, or Aunty.
+- It calls the learner Maa or Papa if they chose that at first launch. Otherwise it only says "aap".
 - It says "aap", never "tum" or "tu".
 - It does not claim to be the learner's real child, and it says it is an AI if asked.
 - Its Hindi avoids first-person verbs that show gender. Write "Chaliye, saath mein dekhte hain", not "Main samjhaati hoon".
@@ -16,7 +16,11 @@ The companion is a patient grown-up child sitting beside the learner. It has tim
 
 | Event | How code detects it | What the companion does |
 |---|---|---|
-| Start | The learner taps **Start** | Invites the learner to find the Saturday bus together |
+| Start | The learner taps **Start** | Begins the booking together, shows where to look, and says what the goal is |
+| A new screen | The learner arrives for the first time | Gives a short tour: what this page is for, what each part shows, what to tap |
+| Back on a screen | The learner returns, or practises again | One short line. If a choice is still there, it says so |
+| A choice with no wrong answer | The learner taps a bus or a seat | Says something true about that very choice, then names the next button |
+| Something taken | The learner taps a full bus or seat | Says why it cannot be chosen, and that they did nothing wrong |
 | Variation note | The learner enters or leaves a step that has a note | Says the note at every level |
 | Mistake | A choice breaks the goal | Follows the support level below |
 | Right date | A date matches the goal, including after an explanation | Confirms Saturday and names **बसें खोजिए** or **बस शोधा** |
@@ -24,11 +28,18 @@ The companion is a patient grown-up child sitting beside the learner. It has tim
 | Stuck | 20 seconds with no tap, scroll, or typing, and no audio playing | Gives a hint about where to look |
 | Still stuck | 20 more seconds of the same | Highlights the correct control and says why |
 | Question | The learner speaks while the strip says it is listening | Answers about the current screen |
-| Finish | The goal is met | Names one specific thing the learner did well |
+| Review with a mistake | The learner reaches the review with a wrong date | Asks for one more look and rings **बदलिए** beside the date |
+| Finish | The goal is met | Names one specific thing the learner did well, and what to check on a real ticket |
 
 The first plain opening explains that today is already selected. Replacing that default is a normal choice. A self-correction requires an earlier learner tap. On the first calendar opening, suggest checking the month and using the arrow. For later openings stay quiet. The ring follows the target from the date row to the day grid, or to the month arrow when the day is off the current page.
 
-The date step also has two return invitations and two confirmations. Alternate them in order, including on return visits. Other intermediate steps have no automatic lines yet. Give at most two quiet hints per date visit, only until the right date is selected. Listening is quiet time. Speech, taps and scrolling restart the wait. Close the mic before either hint and resume after playback.
+The date step also has two return invitations and two confirmations. Alternate them in order, including on return visits. Give at most two quiet hints per visit, only while the screen still waits for a choice. Listening is quiet time. Speech, taps and scrolling restart the wait. Close the mic before either hint and resume after playback.
+
+### Beats
+
+The aim is to teach, not to get the booking finished. A line is spoken in beats, split by ` | ` in the recipe. Each beat is one thought with its own recording and caption, and a short breath follows it. A tap stops the line at once, and the companion moves on to what was tapped. After the last beat it listens.
+
+A wrong date is named by its weekday, because "yeh Ravivaar hai" teaches more than "yeh doosri tareekh hai". Today and a later Saturday have their own words. The explanation also says why it matters: a ticket works only on its own day.
 
 ## Support levels
 
@@ -85,8 +96,8 @@ For repeated wrong dates, alternate two recorded explanations. Both work offline
 - The learner chooses Hindi, Marathi or English. Captions use only that language, in its own script. Everyday loanwords such as टिकट and ट्रेन are fine, written in Devanagari. The examples in this doc are romanised for the reader.
 - Name a control exactly as it appears on the screen: "नीचे **आगे बढ़िए** दबाइए".
 - Many real apps show English buttons. The first time a learner meets an important button, add the English word once: "असली ऐप में यहाँ **Continue** लिखा हो सकता है।" In captions, this is the only place English appears. Do not repeat it on later attempts, and skip it when the app is in English.
-- Keep each sentence under 12 words, and a full line under 30.
-- Prepared audio cannot contain the learner's chosen name or a calendar date. It says "Maa" only in live speech, and "Shanivaar" instead of "26". The caption may add both.
+- Keep each beat under 30 words, and use two to four beats. Prefer short sentences, as people speak at home.
+- Prepared audio cannot contain a calendar date. It says "Shanivaar" instead of "26". A few first beats start with the name, and are recorded for Maa, for Papa and without one.
 - Always show the caption of what is spoken.
 
 | Do not say | Say |

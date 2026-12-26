@@ -21,6 +21,8 @@ export type SessionAction =
   | { type: 'calendar'; month?: number }
   | { type: 'arrive'; screen: string }
   | { type: 'choose'; field: string; value: Value }
+  /** A tap on something taken. It chooses nothing, and the companion says why. */
+  | { type: 'unavailable' }
   /** The companion points out the mistake on this screen. */
   | { type: 'explain' }
   /** Back from "what would have happened", to try the wrong step again. */
@@ -67,6 +69,9 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
       };
     }
 
+    case 'unavailable':
+      return session;
+
     case 'rewind':
       return { ...session, explained: session.explained.filter((id) => id !== action.mistakeId) };
   }
@@ -96,6 +101,15 @@ export function shouldSpeakUp(session: Session, attempt: Attempt): boolean {
     (event) => event.type === 'chose' && event.field === rule.field,
   );
   return chosenByLearner || timesMade(rule.mistakeId, session) > 0;
+}
+
+/** Whether this screen is waiting for something that a quiet hint could help with. */
+export function needsHint(session: Session, attempt: Attempt): boolean {
+  const step = attempt.recipe.steps.find(({ id }) => id === session.screen);
+  if (!step?.guidance?.stuck) return false;
+  if (!('field' in step)) return findMistakes(session, attempt).length === 0;
+  const wanted = attempt.wants[step.field];
+  return wanted === undefined ? !(step.field in session.choices) : session.choices[step.field] !== wanted;
 }
 
 export function timesMade(mistakeId: string, { events }: Session) {

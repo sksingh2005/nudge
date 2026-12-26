@@ -148,7 +148,7 @@ The companion has no face. A cartoon child would feel childish, and a realistic 
 ## Motion and sound
 
 - Android slides a new screen in from the right and slides it back out, in about 200 ms. iOS uses its own push and swipe back. Sheets use each platform's own movement.
-- The strip opens in 180 ms.
+- The strip opens in 180 ms. While a line is spoken in beats, it keeps the height of the longest one, so no button moves.
 - The highlight ring pulses twice, then stays still.
 - The web slides practice screens too, in 260 ms, through `slide.web.ts`. Older browsers swap them at once.
 - **Wapas chalein** plays one 500 ms backward slide on the web, and the platform's own on a phone. Apart from changing screens and the practice app movements below, it is the only large movement in the app. Nothing bounces.

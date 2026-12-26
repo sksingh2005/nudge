@@ -106,7 +106,7 @@ Differences from the plan below:
 
 ### Hands-free practice
 
-Optional step guidance holds ordered welcome, right, stuck and show lines. The practice reducer rotates them and counts hints per visit. The provider times the one-second explanation and the two twenty-second waits. The date step uses both hints. Other intermediate screens only answer questions.
+Optional step guidance holds ordered welcome, right, stuck and show lines. The practice reducer rotates them and counts hints per visit. The provider times the one-second explanation and the two twenty-second waits. `welcome` is the tour of a screen, `kept` is for coming back to a choice, and `unavailable` answers a tap on something taken. `says` on a trip or seat step answers each choice. `beatsOf` in `src/audio/spoken.ts` splits a line into beats and picks the recording for the name and weekday, for both the captions and `make-audio`. `src/learner.ts` keeps the name on the device.
 
 The question hook serializes recorder opens and closes. A new choice, navigation, mute, background or payment cancels the current turn. Playback completion starts listening again. A 100 ms meter sample drives both the bars and local speech detection. Discard quiet clips, rest after 60 seconds and resume on activity. Keep at most three signed replies and their questions in memory. Validate shape, lengths, language and answer signature server-side, then pass only fixed topic labels to the model.
 

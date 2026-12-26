@@ -6,6 +6,7 @@ import { Button } from '@/components/button';
 import { Press } from '@/components/press';
 import { useStrings } from '@/i18n/language';
 import { formatInr } from '@/recipe/describe';
+import { seatPlace } from '@/recipe/attempt';
 import type { SeatStep } from '@/recipe/types';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { Highlight, StepScreen } from '@/screens/practice/step-screen';
@@ -15,16 +16,13 @@ import { colors, layout, radius, spacing } from '@/theme';
 
 type SeatState = 'free' | 'taken' | 'chosen';
 
-/** Two seats on each side of the aisle, so 1, 4, 5, 8 and so on are by a window. */
-const isWindow = (seat: number) => seat % 4 < 2;
-
 export function SeatScreen({ step }: { step: SeatStep }) {
   const t = useStrings();
   const { attempt, session, caption, dispatch, language } = usePractice();
   const { goOn } = usePracticeNav();
   const subtitle = useDateLine();
   const chosen = session.choices[step.field] as number | undefined;
-  const place = (seat: number) => (isWindow(seat) ? t.window : t.aisle);
+  const place = (seat: number) => t[seatPlace(seat)];
 
   function renderSeat(seat: number) {
     const taken = step.taken.includes(seat);
@@ -36,8 +34,7 @@ export function SeatScreen({ step }: { step: SeatStep }) {
         <Press
           label={`${t.seat} ${seat}, ${place(seat)}, ${t[state]}`}
           selected={state === 'chosen'}
-          disabled={taken}
-          onPress={() => dispatch({ type: 'choose', field: step.field, value: seat })}
+          onPress={() => dispatch(taken ? { type: 'unavailable' } : { type: 'choose', field: step.field, value: seat })}
           style={[styles.seat, styles[state]]}>
           <AppText variant="control" maxFontSizeMultiplier={1.4} style={styles[`${state}Text`]}>
             {seat}

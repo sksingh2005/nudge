@@ -15,6 +15,7 @@ import { strings } from '@/i18n/strings';
 
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { loadLanguage, useLanguage } from '@/i18n/language';
+import { loadName } from '@/learner';
 import { colors, fonts, radius, type } from '@/theme';
 
 const isWeb = process.env.EXPO_OS === 'web';
@@ -38,6 +39,7 @@ export default function RootLayout() {
 
   useEffect(() => {
     loadLanguage();
+    loadName();
   }, []);
 
   useEffect(() => {

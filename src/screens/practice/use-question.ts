@@ -12,9 +12,10 @@ import { sourceOf, useVoice } from '@/audio/use-voice';
 import { speak, stopSpeaking } from '@/audio/voice';
 import type { AskContext, AskResult, Turn } from '@/companion/ask';
 import { fetchAnswerVoice, sendQuestion } from '@/companion/ask-companion';
-import { captionText } from '@/companion/caption-text';
+import { captionBeats } from '@/companion/caption-text';
 import { replies, type ReplyId } from '@/companion/replies';
 import { tapHaptic } from '@/haptics';
+import { useName } from '@/learner';
 import type { Language } from '@/i18n/strings';
 import type { Attempt } from '@/recipe/attempt';
 import { fillGoal } from '@/recipe/describe';
@@ -22,13 +23,26 @@ import type { Practice } from '@/session/practice';
 import { shouldSpeakUp, type Session } from '@/session/session';
 
 type Answer = { text: string; heard?: string; clip?: string; sound?: string };
+/** What the companion is saying, and which beat of it. */
+type Said = { beats: Answer[]; at: number };
+
+/** A breath between two beats, and a moment for a tap to land or a screen to settle before the first. */
+const breath = 180;
+const settle = 350;
+/** How long a beat stays up when there is no sound to follow. */
+const readingTime = (text: string) => Math.max(2_200, text.length * 60);
 type Phase = 'idle' | 'opening' | 'listening' | 'thinking' | 'preparing' | 'speaking' | 'rest';
 type Mode = 'off' | 'on' | 'blocked' | 'muted';
 
 export function useQuestion({ attempt, session, caption }: Practice, language: Language, paying: boolean) {
   const recorder = useAudioRecorder(questionRecording);
-  useVoice(language, attempt.recipe.id);
-  const [answer, setAnswer] = useState<Answer | null>(null);
+  const name = useName();
+  const { id: recipeId, steps, rules } = attempt.recipe;
+  const place = steps.findIndex(({ id }) => id === session.screen);
+  const near = steps.slice(Math.max(0, place), place + 2);
+  const corrects = near.some((step) => step.kind === 'review' || rules.some((rule) => 'field' in step && step.field === rule.field));
+  useVoice(language, recipeId, [...near.map(({ id }) => id), ...(corrects ? rules.map(({ mistakeId }) => mistakeId) : [])], name);
+  const [said, setSaid] = useState<Said | null>(null);
   const [phase, setPhase] = useState<Phase>('idle');
   const [stopped, setStopped] = useState(false);
   const [mode, setMode] = useState<Mode>('off');
@@ -39,7 +53,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     setFocused(true);
     return () => setFocused(false);
   }, []));
-  const [request, setRequest] = useState<{ replay?: Answer }>({});
+  const [request, setRequest] = useState<{ replay?: Answer[] }>({});
   const history = useRef<Turn[]>([]);
   const access = useRef<Promise<boolean> | null>(null);
   const enabled = useRef(false);
@@ -80,7 +94,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
   useEffect(() => {
     history.current = [];
     setStopped(false);
-    setAnswer(null);
+    setSaid(null);
   }, [session, language]);
 
   useEffect(() => {
@@ -91,13 +105,14 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     const controller = new AbortController();
     const { signal } = controller;
     let timer: ReturnType<typeof setInterval>;
+    let pause: ReturnType<typeof setTimeout>;
     let recording = false;
-    let last: Answer | null = null;
+    let last: Answer[] | null = null;
     const changed = previous.current?.caption !== caption;
     const replay = previous.current?.request !== request && request.replay;
     previous.current = { caption, request };
-    const prepared = caption ? { text: captionText(caption, attempt, language), clip: caption.clip } : null;
-    if (changed) setAnswer(null);
+    const prepared = caption && captionBeats(caption, attempt, language, name);
+    if (changed) setSaid(null);
     setPhase('idle');
     activity();
 
@@ -145,17 +160,26 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       });
     }
 
-    function play(line: Answer | null) {
+    /** Says one beat after another, with its caption, and then listens. */
+    function play(beats: Answer[] | null, at = 0) {
       if (signal.aborted) return;
-      last = line;
-      const source = sourceOf(line, language);
-      if (source === undefined) return listen();
-      setPhase('speaking');
-      speak(source, () => {
+      if (!beats) return listen();
+      last = beats;
+      const beat = beats[at];
+      setSaid({ beats, at });
+      const isLast = at === beats.length - 1;
+      const next = (wait: number) => {
         if (signal.aborted) return;
         activity();
-        listen();
-      });
+        if (isLast) return listen();
+        pause = setTimeout(() => play(beats, at + 1), wait);
+      };
+      const source = sourceOf(beat, language);
+      if (source === undefined) return next(readingTime(beat.text));
+      setPhase('speaking');
+      const began = Date.now();
+      // Sound that ends at once did not play, so leave time to read instead.
+      speak(source, () => next(Date.now() - began < 300 ? readingTime(beat.text) : breath));
     }
 
     async function finish(send: boolean) {
@@ -171,7 +195,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
         return listen();
       }
       setPhase('thinking');
-      const context = { ...askContext(attempt, session, language), history: history.current };
+      const context = { ...askContext(attempt, session, language), name, history: history.current };
       const result = await sendQuestion(file, context, signal).catch(() => null).finally(() => forgetRecording(file));
       if (signal.aborted) return;
       failures.current = result ? 0 : failures.current + 1;
@@ -188,9 +212,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     }
 
     function playHint() {
-      const line = hint(attempt, session, language);
-      setAnswer(line);
-      play(line);
+      play([hint(attempt, session, language)]);
     }
 
     async function respond(result: AskResult) {
@@ -205,20 +227,16 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
           history.current = [];
           setMode('muted');
         }
-        const line = { ...reply(result.reply, language), heard: result.heard };
-        setAnswer(line);
-        return play(line);
+        return play([{ ...reply(result.reply, language), heard: result.heard }]);
       }
       const { text, heard, signature } = result;
       history.current = [...history.current, { text, heard, signature }].slice(-3);
-      setAnswer({ text, heard });
+      setSaid({ beats: [{ text, heard }], at: 0 });
       setPhase('preparing');
       const sound = Object.hasOwn(voices, language)
         ? await fetchAnswerVoice(result, language, signal).catch(() => undefined) : undefined;
       if (signal.aborted) return;
-      const line = { text, heard, sound };
-      setAnswer(line);
-      play(line);
+      play([{ text, heard, sound }]);
     }
 
     void pending.current.then(async () => {
@@ -226,21 +244,26 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       if (enabled.current && !(await access.current) && !signal.aborted) block();
       if (signal.aborted) return;
       if (replay) play(replay);
-      else if (changed && prepared) play(prepared);
+      else if (changed && prepared) pause = setTimeout(() => play(prepared), settle);
       else listen();
     });
     return () => {
       controller.abort();
       clearInterval(timer);
+      clearTimeout(pause);
       stopSpeaking();
       if (recording) pending.current = dropRecording(recorder);
     };
-  }, [active, paying, request, recorder, session, attempt, language, caption, activity]);
+  }, [active, paying, request, recorder, session, attempt, language, caption, activity, name]);
 
-  const line = answer ?? (caption ? { text: captionText(caption, attempt, language), clip: caption.clip } : null);
-  const sayAgain = line && sourceOf(line, language) !== undefined ? () => setRequest({ replay: line }) : undefined;
+  const beats = said?.beats ?? (caption && captionBeats(caption, attempt, language, name));
+  const line: Answer | null = beats?.[said?.at ?? 0] ?? null;
+  // The strip keeps room for this one, so that no button moves between two beats.
+  const longest = beats?.reduce((most, { text }) => (text.length > most.length ? text : most), '') ?? '';
+  const sayAgain = beats && beats.some((beat) => sourceOf(beat, language) !== undefined)
+    ? () => setRequest({ replay: beats }) : undefined;
   return {
-    phase, mode, line, active, stopped, start, toggle, sayAgain, activity, lastActivity,
+    phase, mode, line, longest, active, stopped, start, toggle, sayAgain, activity, lastActivity,
     finish: () => finishNow.current(),
     wake: () => { activity(); if (phase === 'rest') setRequest({}); },
   };

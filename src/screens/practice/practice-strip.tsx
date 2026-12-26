@@ -19,7 +19,7 @@ export function PracticeStrip() {
   const { height, fontScale } = useWindowDimensions();
   const reducedMotion = useReducedMotion();
   const t = useStrings();
-  const { attempt, session, paying, phase, mode, line, sayAgain, toggle, finish, activity } = usePractice();
+  const { attempt, session, paying, phase, mode, line, longest, sayAgain, toggle, finish, activity } = usePractice();
   const listening = phase === 'listening' || phase === 'opening';
   const step = attempt.recipe.steps.find(({ id }) => id === session.screen);
   const field = step && 'field' in step ? step.field : undefined;
@@ -51,16 +51,21 @@ export function PracticeStrip() {
           onScroll={activity}
           style={[styles.scroll, { maxHeight: height * 0.22 }]}
           alwaysBounceVertical={false}>
+          {line && text === line.text && longest !== text && (
+            <AppText variant="caption" style={styles.room} aria-hidden importantForAccessibility="no-hide-descendants">
+              {longest}
+            </AppText>
+          )}
           <Animated.View
             key={text}
-            style={{
+            style={[line && text === line.text && longest !== text && styles.over, {
               animationName: { from: { opacity: 0, transform: [{ translateY: reducedMotion ? 0 : 8 }] } },
               animationDuration: motion.strip,
               animationTimingFunction: motion.easeOut,
               // A quick answer comes without a flash of "one moment" first.
               animationDelay: phase === 'thinking' ? motion.thinkingDelay : 0,
               animationFillMode: 'backwards',
-            }}>
+            }]}>
             {line?.heard && phase !== 'thinking' && (
               <AppText variant="small">
                 {t.youAsked} {line.heard}
@@ -115,6 +120,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   scroll: { flex: 1, flexGrow: 1 },
   words: { flex: 1 },
+  room: { opacity: 0 },
+  over: { position: 'absolute', top: 0, left: 0, right: 0 },
   controls: { justifyContent: 'space-between' },
   status: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   control: { minHeight: layout.touch, minWidth: layout.touch, alignItems: 'center', justifyContent: 'center' },

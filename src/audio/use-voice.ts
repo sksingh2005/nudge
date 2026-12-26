@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 
 import { clips } from '@/audio/clips';
 import { prepareVoice } from '@/audio/voice';
+import { names } from '@/companion/address';
 import type { Language } from '@/i18n/strings';
 
 /** Something the companion says: a recording in the app, or a live answer. */
@@ -11,13 +12,17 @@ export function sourceOf(said: Said | null, language: Language) {
   return said?.sound ?? (said?.clip ? clips[`${said.clip}.${language}`] : undefined);
 }
 
-export function useVoice(language: Language, recipeId: string) {
+/** Fetches what the companion is likely to say on these screens. The rest loads when it is needed. */
+export function useVoice(language: Language, recipeId: string, screens: string[], name?: string) {
+  const wanted = screens.join();
   useEffect(() => {
-    // Hints are rare, so they are not worth the learner's data until one is needed.
-    const needed = Object.keys(clips).filter(
-      (name) =>
-        name.startsWith(`${recipeId}/`) && !name.startsWith(`${recipeId}/hint/`) && name.endsWith(`.${language}`),
-    );
-    prepareVoice(needed.map((name) => clips[name]!));
-  }, [recipeId, language]);
+    const folders = wanted.split(',').map((screen) => `${recipeId}/${screen}/`);
+    const needed = Object.keys(clips).filter((clip) => {
+      // Hints and repeated mistakes are rare, so they are not worth the learner's data yet.
+      if (!clip.endsWith(`.${language}`) || /\/(stuck|show|again|later|hint)\b/.test(clip)) return false;
+      const other = Object.keys(names).some((each) => each !== name && clip.includes(`.${each}.`));
+      return !other && folders.some((folder) => clip.startsWith(folder));
+    });
+    prepareVoice(needed.map((clip) => clips[clip]!));
+  }, [recipeId, language, wanted, name]);
 }

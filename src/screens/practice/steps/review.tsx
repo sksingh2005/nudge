@@ -10,13 +10,13 @@ import { isChoice } from '@/recipe/attempt';
 import { describe, formatInr } from '@/recipe/describe';
 import type { ChoiceStep, ReviewStep } from '@/recipe/types';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
-import { StepScreen } from '@/screens/practice/step-screen';
+import { Highlight, StepScreen } from '@/screens/practice/step-screen';
 import { findMistakes, totalInr } from '@/session/session';
 import { colors, layout, radius, spacing } from '@/theme';
 
 export function ReviewScreen({ step }: { step: ReviewStep }) {
   const t = useStrings();
-  const { attempt, session, language, paying, setPaying } = usePractice();
+  const { attempt, session, language, paying, setPaying, caption } = usePractice();
   const { goOn, open, returnTo } = usePracticeNav();
   const { route, steps } = attempt.recipe;
   const total = formatInr(totalInr(session, attempt));
@@ -64,6 +64,7 @@ export function ReviewScreen({ step }: { step: ReviewStep }) {
                 {describe(choice.field, session.choices[choice.field], attempt, language)}
               </AppText>
             </View>
+            <Highlight on={!paying && caption?.highlight?.field === choice.field}>
             <Press
               label={`${labels[choice.kind]}, ${t.change}`}
               disabled={paying}
@@ -73,6 +74,7 @@ export function ReviewScreen({ step }: { step: ReviewStep }) {
                 {t.change}
               </AppText>
             </Press>
+            </Highlight>
           </View>
         ))}
         <View style={[styles.row, styles.total]}>

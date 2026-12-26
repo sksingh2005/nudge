@@ -1,3 +1,4 @@
+import type { Name } from '@/companion/address';
 import type { ReplyId } from '@/companion/replies';
 import type { Language } from '@/i18n/strings';
 import type { Value } from '@/recipe/types';
@@ -10,6 +11,8 @@ export type AskContext = {
   recipeId: string;
   variationId: string;
   language: Language;
+  /** What the learner asked to be called. */
+  name?: Name;
   /** The learner's own date, as YYYY-MM-DD. */
   today: string;
   screen: string;

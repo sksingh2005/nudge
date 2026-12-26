@@ -1,5 +1,6 @@
 import type { Language } from '@/i18n/strings';
 import { buildAttempt } from '@/recipe/attempt';
+import { captionBeats } from '@/companion/caption-text';
 import { bus } from '@/recipe/bus';
 import { describe as read, fill, fillGoal, formatDate } from '@/recipe/describe';
 import { practiceReducer, startPractice, type Practice, type PracticeAction } from '@/session/practice';
@@ -46,7 +47,7 @@ describe('Start', () => {
     const chosen = run(back, choose('date', SATURDAY));
     expect(chosen.caption?.clip).toBe('bus/date/right/0');
     const busList = run(chosen, { type: 'arrive', screen: 'bus' });
-    expect(busList.caption).toBeNull();
+    expect(busList.caption?.clip).toBe('bus/bus/welcome/0');
     expect(run(busList, { type: 'arrive', screen: 'date' }).caption?.clip).toBe('bus/date/right/1');
   });
 
@@ -172,7 +173,9 @@ it.each<Language>(['hi', 'mr', 'en'])('leaves no placeholder unfilled in %s', (l
   const goal = [bus.goal.short, bus.goal.line, ...bus.goal.facts.map(({ value }) => value)];
   const all = [
     ...goal.map((text) => fillGoal(text, attempt, language)),
-    ...[...Object.values(lines), whatIf].map((text) => fill(text, language, values)),
+    fill(whatIf, language, values),
+    ...Object.values(lines).flatMap((line) =>
+      captionBeats({ line, clip: 'x', about: { field: 'date', chosen: SUNDAY } }, attempt, language).map(({ text }) => text)),
   ];
   all.forEach((text) => expect(text).not.toMatch(/[{}]/));
 });
@@ -195,4 +198,69 @@ it('does not count replacing the initial date as correcting a learner mistake', 
   const right = run(onDate(), choose('date', SATURDAY));
   expect(right.session.events.map(event => event.type)).toEqual(['chose']);
   expect(right.caption?.clip).toBe('bus/date/right/0');
+});
+
+describe('the guide', () => {
+  const arrive = (screen: string): PracticeAction => ({ type: 'arrive', screen });
+  const clip = (state: Practice) => state.caption?.clip;
+  const booked = () => run(onDate(), choose('date', SATURDAY), arrive('bus'), choose('bus', 'neela'), arrive('seat'), choose('seat', 4));
+
+  it('shows the learner around every screen, and says something about every choice', () => {
+    const buses = run(onDate(), choose('date', SATURDAY), arrive('bus'));
+    expect(clip(buses)).toBe('bus/bus/welcome/0');
+    expect(clip(run(buses, choose('bus', 'sooraj')))).toBe('bus/bus/says/sooraj');
+    const seats = run(buses, choose('bus', 'neela'), arrive('seat'));
+    expect(clip(seats)).toBe('bus/seat/welcome/0');
+    expect(clip(run(seats, choose('seat', 4)))).toBe('bus/seat/says/window');
+    expect(clip(run(seats, choose('seat', 3)))).toBe('bus/seat/says/aisle');
+    expect(clip(run(booked(), arrive('review')))).toBe('bus/review/welcome/0');
+  });
+
+  it('says why something taken cannot be chosen, each time, and chooses nothing', () => {
+    const seats = run(onDate(), choose('date', SATURDAY), arrive('bus'), choose('bus', 'neela'), arrive('seat'));
+    const told = run(seats, { type: 'unavailable' });
+    expect(clip(told)).toBe('bus/seat/unavailable/0');
+    expect(told.session).toBe(seats.session);
+    expect(run(told, { type: 'unavailable' }).caption).not.toBe(told.caption);
+  });
+
+  it('does not repeat the tour when the learner comes back', () => {
+    expect(clip(run(booked(), arrive('bus')))).toBe('bus/bus/kept/0');
+    const again = run(booked(), { type: 'startNext' }, arrive('date'), choose('date', SATURDAY), arrive('bus'));
+    expect(clip(again)).toBe('bus/bus/welcome/1');
+  });
+
+  it('names what is wrong with this date', () => {
+    const told = (value: number) => run(onDate(), choose('date', value), explain);
+    const text = (state: Practice) => captionBeats(state.caption!, state.attempt, 'hi').map((beat) => beat.text).join(' ');
+    expect(text(told(SUNDAY))).toContain('यह रविवार है');
+    expect(text(told(3))).toContain('यह सोमवार है');
+    expect(clip(told(0))).toBe('bus/wrong-date/today');
+    expect(clip(told(SATURDAY + 7))).toBe('bus/wrong-date/later');
+  });
+
+  it('asks for one more look at a wrong date before paying, and never says that all is well', () => {
+    const review = run(onDate(), choose('date', SUNDAY), explain, choose('bus', 'neela'), choose('seat', 4), arrive('review'));
+    expect(clip(review)).toBe('bus/wrong-date/review');
+    expect(review.caption?.highlight?.field).toBe('date');
+    expect(clip(run(review, { type: 'nudge', stage: 1 }))).toBe('bus/wrong-date/review');
+    expect(clip(run(review, arrive('what-if')))).toBe('bus/wrong-date/consequence');
+  });
+
+  it('offers one quiet hint where any choice is fine', () => {
+    const buses = run(onDate(), choose('date', SATURDAY), arrive('bus'));
+    const first = run(buses, { type: 'nudge', stage: 1 });
+    expect(clip(first)).toBe('bus/bus/stuck/0');
+    expect(run(first, { type: 'nudge', stage: 2 }).caption).toBe(first.caption);
+    const chosen = run(buses, choose('bus', 'neela'));
+    expect(run(chosen, { type: 'nudge', stage: 1 }).caption).toBe(chosen.caption);
+  });
+
+  it('uses the name when there is one, and leaves no gap when there is not', () => {
+    const first = onDate();
+    const beats = (name?: 'maa') => captionBeats(first.caption!, first.attempt, 'en', name);
+    expect(beats('maa')[0]).toEqual({ clip: 'bus/date/today/0.maa', text: "Maa, let's book a bus ticket together today." });
+    expect(beats()[0]).toEqual({ clip: 'bus/date/today/0', text: "Let's book a bus ticket together today." });
+    expect(beats('maa')[1].clip).toBe('bus/date/today/0-1');
+  });
 });

@@ -57,6 +57,8 @@ These are written into the docs as the working plan. The user has not confirmed 
 | On December 26 the user asked for the date step to match the search card and calendar sheet of a real booking app | Start with today selected, teach both ways to change it and keep the goal and companion usable outside the sheet. Use our own branding and omit promotions, history and route swapping. |
 | On December 26 the user requested hands-free conversation from Start. Phones ask once after language selection and web asks on Start. | A parent can talk without first tapping a mic. Mute persists within practice. Controls only cancel the current turn. Quiet stays local and listening rests after a minute. |
 | On December 26 the date step became the first conversational step | Confirm the chosen Saturday, name the next button and offer two quiet hints. Recorded alternatives keep it usable offline. |
+| On December 26 the user asked for a companion that teaches like the learner's own son or daughter, before any other practice app | Every screen gets a tour, every tap gets an answer, and a wrong tap gets its reason. The learner can choose to be called Maa or Papa |
+| Recordings use 44.1 kHz | Bulbul's default of 22 kHz removes the top of the voice, which made it dull |
 | Give the model only fixed topic names from recent exchanges | Follow-ups need context. Previous text must never supply instructions or screen facts. |
 | The companion waits to explain a mistake while the learner is asking something | It must never talk over them. **Continue** still explains it |
 | Vercel runs our routes in Mumbai | Sarvam and the learners are in India |

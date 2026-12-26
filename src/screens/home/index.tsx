@@ -9,6 +9,7 @@ import { Mark } from '@/components/mark';
 import { PressLink } from '@/components/press-link';
 import { useLanguage, useStrings } from '@/i18n/language';
 import { languages } from '@/i18n/strings';
+import { useSavedName } from '@/learner';
 import { TaskRow } from '@/screens/home/task-row';
 import { Welcome } from '@/screens/welcome';
 import { colors, layout, radius, spacing } from '@/theme';
@@ -17,10 +18,11 @@ export function Home() {
   const insets = useSafeAreaInsets();
   const language = useLanguage();
   const t = useStrings();
+  const name = useSavedName();
 
   // The web draws this before it can read the saved choice.
-  if (language === undefined) return <View style={styles.page} />;
-  if (language === null) return <Welcome />;
+  if (language === undefined || name === undefined) return <View style={styles.page} />;
+  if (language === null || name === null) return <Welcome />;
 
   return (
     <View style={styles.page}>

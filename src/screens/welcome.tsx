@@ -5,11 +5,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/app-text';
 import { LanguageList } from '@/components/language-list';
 import { Mark } from '@/components/mark';
+import { NameList } from '@/components/name-list';
+import { useLanguage, useStrings } from '@/i18n/language';
 import { colors, layout, spacing } from '@/theme';
 
-/** First launch. Nobody has chosen a language yet, so the question is asked in all of them. */
+/** First launch: the language, and then what the companion should call the learner. */
 export function Welcome() {
   const insets = useSafeAreaInsets();
+  const language = useLanguage();
+  const t = useStrings();
   return (
     <ScrollView
       style={styles.page}
@@ -22,6 +26,19 @@ export function Welcome() {
       </Head>
       <View style={styles.column}>
         <Mark size={72} />
+        {language ? (
+          <>
+            <View>
+              <AppText variant="display" accessibilityRole="header">
+                {t.nameTitle}
+              </AppText>
+              <AppText>{t.nameDetail}</AppText>
+            </View>
+            <NameList />
+          </>
+        ) : (
+          <>
+        {/* Nobody has chosen a language yet, so the question is asked in all of them. */}
         <View>
           <AppText variant="display" accessibilityRole="header">
             अपनी भाषा चुनिए
@@ -30,6 +47,8 @@ export function Welcome() {
           <AppText variant="lead">Choose your language</AppText>
         </View>
         <LanguageList />
+          </>
+        )}
       </View>
     </ScrollView>
   );

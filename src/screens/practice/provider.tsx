@@ -17,7 +17,7 @@ import { noticeDelay } from '@/motion';
 import { slide, slideArrived } from '@/screens/practice/slide';
 import { useQuestion } from '@/screens/practice/use-question';
 import { practiceReducer, startPractice, type Practice, type PracticeAction } from '@/session/practice';
-import { shouldSpeakUp, unexplainedMistake } from '@/session/session';
+import { needsHint, shouldSpeakUp, unexplainedMistake } from '@/session/session';
 
 type PracticeValue = Practice &
   ReturnType<typeof useQuestion> & {
@@ -41,10 +41,8 @@ export function PracticeProvider({ recipe, children }: PropsWithChildren<{ recip
   const { phase, active, lastActivity } = asking;
   const quiet = active && (phase === 'idle' || phase === 'listening' || phase === 'rest');
   const speakUp = quiet && shouldSpeakUp(session, attempt);
-  const step = recipe.steps.find(({ id }) => id === session.screen);
   const canNudge =
-    quiet && !asking.stopped && practice.nudges < 2 &&
-    step?.guidance && 'field' in step && session.choices[step.field] !== attempt.wants[step.field];
+    quiet && !paying && !asking.stopped && practice.nudges < 2 && needsHint(session, attempt);
 
   useEffect(() => {
     if (!canNudge) return;
