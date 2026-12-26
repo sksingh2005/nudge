@@ -95,14 +95,20 @@ export function DateSheet({ close, month, days, chosen, target, choose, show }: 
         exiting={(reduced ? FadeOut : SlideOutDown).duration(motion.sheet)}
         style={styles.sheet}>
         <View style={styles.heading}>
-          <AppText variant="lead" accessibilityRole="header" style={styles.title}>{t.chooseDate}</AppText>
+          <AppText
+            variant="lead"
+            accessibilityRole="header"
+            maxFontSizeMultiplier={layout.pinnedTextScale}
+            style={styles.title}>
+            {t.chooseDate}
+          </AppText>
           <Press ref={close} label={t.close} onPress={() => show()} style={styles.icon}>
             <SymbolView name={{ ios: 'xmark', android: 'close', web: 'close' }} size={24} tintColor={colors.ink} />
           </Press>
         </View>
         <View style={styles.navigation}>
           {arrow(false)}
-          <AppText variant="lead" aria-live="polite" style={styles.month}>
+          <AppText variant="lead" aria-live="polite" maxFontSizeMultiplier={layout.pinnedTextScale} style={styles.month}>
             {datePart(first, language, { month: 'long', year: 'numeric' })}
           </AppText>
           {arrow(true)}
@@ -131,8 +137,12 @@ export function DateSheet({ close, month, days, chosen, target, choose, show }: 
                 <Highlight on={target === offset}>
                   <Press label={formatDate(date, language)} selected={selected} disabled={disabled}
                     onPress={() => choose(offset)} style={[styles.day, selected && styles.selected]}>
-                    <AppText variant={disabled ? 'body' : 'control'}
-                      style={[disabled && styles.closed, selected && styles.onAction]}>{i + 1}</AppText>
+                    <AppText
+                      variant={disabled ? 'body' : 'control'}
+                      maxFontSizeMultiplier={layout.pinnedTextScale}
+                      style={[disabled && styles.closed, selected && styles.onAction]}>
+                      {i + 1}
+                    </AppText>
                   </Press>
                 </Highlight>
               </View>

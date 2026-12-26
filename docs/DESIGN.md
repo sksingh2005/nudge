@@ -184,6 +184,7 @@ Practice apps move the way Indian bus, train, UPI, and food apps move, so that t
 
 - Everything spoken has a caption, and everything shown as an icon has a label.
 - Text can grow to 200% without hiding a control.
+- At large accessibility sizes, the pinned goal, screen title, action footer, and companion have bounded scroll areas so the practice screen still has room. Text in these areas and shared action buttons scales up to 200%. Scrollable practice content can follow larger system sizes.
 - Never use colour alone to show meaning.
 - Announce companion captions to screen readers with a polite live region.
 - Stop companion audio when the learner taps the microphone.

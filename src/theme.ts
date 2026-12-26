@@ -31,6 +31,7 @@ export const layout = {
   mic: 64,
   icon: 24,
   pictogram: 32,
+  pinnedTextScale: 2,
 } as const;
 
 // Each weight is its own font file, so set fontFamily and never fontWeight.
