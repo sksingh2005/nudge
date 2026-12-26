@@ -36,7 +36,7 @@ export function readContext(
   }
   const { history = [], name } = sent;
   if (name !== undefined && !isName(name)) return null;
-  if (!Array.isArray(history) || history.length > 3) return null;
+  if (!Array.isArray(history) || history.length > 6) return null;
   for (const turn of history) {
     if (!turn || typeof turn !== 'object' || Object.keys(turn).length !== 3 ||
       typeof turn.heard !== 'string' || !turn.heard.trim() || turn.heard.length > 500 ||
@@ -63,6 +63,9 @@ export function readContext(
     variationId as string,
     new Date(Number(date[1]), Number(date[2]) - 1, Number(date[3])),
   );
+  const learnerChoices = sent.learnerChoices ?? [];
+  if (!Array.isArray(learnerChoices) || learnerChoices.length > recipe.steps.length ||
+    learnerChoices.some(field => typeof field !== 'string' || !Object.hasOwn(fits, field))) return null;
   const { calendar } = sent;
   const step = recipe.steps.find(item => item.id === screen);
   if (calendar !== undefined && (step?.kind !== 'date' || typeof calendar !== 'number' ||
@@ -72,7 +75,8 @@ export function readContext(
     history,
     lastSaid,
     name,
-    session: { ...startSession(attempt), screen, calendar, choices: fits },
+    session: { ...startSession(attempt), screen, calendar, choices: fits,
+      events: learnerChoices.map(field => ({ type: 'chose' as const, field, value: fits[field] })) },
     language: language as AskContext['language'],
   };
 }

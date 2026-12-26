@@ -61,7 +61,7 @@ These are written into the docs as the working plan. The user has not confirmed 
 | Prepared and live speech share a 24 kHz profile, fixed pace 1.0, pitch 0 and loudness 1 | After another physical iPhone test, the collaborator reported voice/tone changes. Remove delivery differences instead of changing speed for questions. The docs conflict about v4 temperature, so omit it rather than claiming it controls consistency. |
 | Keep Hindi Roopa after the second listening comparison | The collaborator listened to identical continuous samples from Roopa and Aparna and chose A, Roopa. This approves the speaker preference, not the whole app’s naturalness. |
 | Synthesize each complete short explanation once | Separate recordings reset prosody between thoughts. Keep recipe separators for editing, show the complete caption in its bounded scroll area and keep tap-to-interrupt. Provide Hindi speaker comparisons before replacing the selected voice. |
-| Keep three exchanges within an attempt and provide them as user/assistant context | Topic labels lost the meaning of follow-ups and taps reset history. Current server-rebuilt facts and system instructions take precedence; prior exchanges never supply authoritative screen facts. Clear memory on a new attempt, language/name change, mute or stop. |
+| Keep six exchanges within an attempt and provide them as user/assistant context | Topic labels lost the meaning of follow-ups and taps reset history. Current server-rebuilt facts and system instructions take precedence; prior exchanges never supply authoritative screen facts. Clear memory on a new attempt, language/name change or spoken stop. |
 | Stream signed live speech through the server, with text in request headers | Native players need not wait for a complete downloaded file. No API key or spoken text is placed in an audio URL. Browsers that cannot progressively play MP3 retain complete-file playback. Older clients retain POST support. |
 | Retain conservative silence detection and half-duplex listening until physically tested | The collaborator approved a more natural companion; cutting off hesitant speech or answering the speaker's own echo would undermine that goal. Realtime input and spoken interruption need a separate verified prototype. |
 | The companion waits to explain a mistake while the learner is asking something | It must never talk over them. **Continue** still explains it |
@@ -74,6 +74,8 @@ These are written into the docs as the working plan. The user has not confirmed 
 | Android's predictive back stays off | In SDK 58 only Expo Router's experimental stack documents support for it. The standard stack we use does not animate it |
 
 | Ordinary tap reactions can use live Sarvam wording, with prepared fallback | The collaborator said the voice improved but dialogue still felt scripted. Send current choices and the last issued companion line; treat completed choices as completed. Use a 900 ms deadline, keep corrections deterministic, and keep the chosen voice unchanged. |
+
+| Add explicit interruption and recover to listening | Physical iPhone feedback exposed missed replies and repeated completed instructions. Let me speak cancels the active turn without erasing memory. Failed answers no longer restart hints or silently mute; completed selections remain quiet on repeats. Automatic simultaneous listening/playback is still unimplemented. |
 
 ## Left out of this version
 

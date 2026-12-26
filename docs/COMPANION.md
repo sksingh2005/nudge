@@ -128,7 +128,7 @@ Ask before leaving the current practice. Do not switch apps on a guess.
 - If the learner says that they lost real money to fraud, it stops practice and tells them to call 1930, India's cybercrime helpline, and their bank. This line is prewritten. Both a keyword check in code and Prism can trigger it.
 - Start begins hands-free practice. After speaking, listen again. An action interrupts the current turn and brings the companion along to the new screen. Mute or a spoken stop keeps listening off until the learner chooses to unmute.
 - Leave silence and unclear speech unanswered. Rest after about a minute of quiet. A tap or another companion line wakes listening. Never listen during playback, a request, pretend payment or in the background.
-- Keep the last three answered exchanges only in memory during the current attempt, including across taps and screens. Clear them on a new attempt, language/name change, mute or stop. Send them as separate user and assistant messages to resolve follow-ups; current screen facts always override earlier advice. Acknowledge worries in everyday words. Replay the last spoken line rather than falling back to the screen's opening tour.
+- Keep the last six answered exchanges only in memory during the current attempt, including across taps and screens. Clear them on a new attempt, language/name change or spoken stop. Send them as separate user and assistant messages to resolve follow-ups; current screen facts always override earlier advice. Acknowledge worries in everyday words. Replay the last spoken line rather than falling back to the screen's opening tour.
 
 ### Speech delivery
 
@@ -143,3 +143,7 @@ The app remembers each practice app's level and the mistakes from recent attempt
 ### Responses to actions
 
 For ordinary screen guidance and choices, try a short live reaction through `/api/guide` using current server-rebuilt facts, genuine question history and the last issued companion line. That line is verified against a prepared recording ID or an answer signature. Acknowledge choices as completed, not hypothetical, and avoid reciting prices/times without a question. A response taking more than 900 ms falls back to the complete prepared recording. Wrong choices and unavailable options keep their code-selected recordings; the model never judges taps. Do not label generated action reactions as learner speech. Failed speech playback returns to the prepared line. Audio identity/settings stay unchanged.
+
+### Turn recovery
+
+Do not narrate a completed selection again on an identical correct tap or when returning to its completed screen. Silence is preferable to another instruction. A labelled Let me speak control stops playback/pending replies and opens the microphone. Show Opening until recording actually begins. Ordinary mute preserves conversational memory. Failed questions show a retry caption and keep listening; they must not replay a now-completed instruction or silently mute after two failures. Done submits short replies explicitly. This does not add automatic listening during speech.

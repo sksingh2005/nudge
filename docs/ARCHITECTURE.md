@@ -108,7 +108,7 @@ Differences from the plan below:
 
 Optional step guidance holds ordered welcome, right, stuck and show lines. The practice reducer rotates them and counts hints per visit. The provider times the one-second explanation and the two twenty-second waits. `welcome` is the tour of a screen, `kept` is for coming back to a choice, and `unavailable` answers a tap on something taken. `says` on a trip or seat step answers each choice. `beatsOf` in `src/audio/spoken.ts` resolves the name and weekday and joins the entire short explanation into one recording, for both the captions and `make-audio`. `src/learner.ts` keeps the name on the device.
 
-The question hook serializes recorder opens and closes. A new choice, navigation, mute, background or payment cancels the current turn. Playback completion starts listening again. A 100 ms meter sample drives both the bars and local speech detection. Discard quiet clips, rest after 60 seconds and resume on activity. Keep at most three signed replies and their questions in memory within the attempt, across taps and screen changes. Clear them on new attempt, language/name change, mute or stop. Validate shape, lengths, language and answer signature server-side; pass bounded user/assistant messages as conversational context. Current server-rebuilt screen facts take precedence. Preserve the last spoken line for repeat.
+The question hook serializes recorder opens and closes. A new choice, navigation, mute, background or payment cancels the current turn. Playback completion starts listening again. A 100 ms meter sample drives both the bars and local speech detection. Discard quiet clips, rest after 60 seconds and resume on activity. Keep at most six signed replies and their questions in memory within the attempt, across taps and screen changes. Clear them on new attempt, language/name change or spoken stop. Validate shape, lengths, language and answer signature server-side; pass bounded user/assistant messages as conversational context. Current server-rebuilt screen facts take precedence. Preserve the last spoken line for repeat.
 
 `/api/ask` advertises streaming support on an answer. The client resolves `/api/speak` against the actual response URL, so Metro, previews and production use their own API server. A signed header on GET carries the text and language. The server validates it before forwarding Bulbul's 24 kHz MP3 stream. Native `expo-audio` plays the remote source with headers and a small forward buffer. Web uses MP3 MediaSource where supported and falls back to a complete Blob otherwise. New speech, mute and navigation cancel remote playback. The existing POST route remains compatible with older deployments/clients. Prepared audio uses the same 24 kHz profile and fixed pace as live replies in all three languages. Recipe thought separators no longer create separate synthesis requests; the existing bounded caption scroll area shows the complete utterance.
 
@@ -281,7 +281,7 @@ function nextVariation(memory: Memory, recipe: Recipe): string;
 
 | Route | Input | Output |
 |---|---|---|
-| `POST /api/ask` | Audio file, up to 25 seconds, and the recipe id, variation, date, screen, choices, language and up to three recent exchanges | `AskResult` in `src/companion/ask.ts` |
+| `POST /api/ask` | Audio file, up to 25 seconds, and the recipe id, variation, date, screen, choices, language and up to six recent exchanges | `AskResult` in `src/companion/ask.ts` |
 | `POST /api/explain` | Rule, current value, earlier explanations | `{ text }` |
 | `POST /api/recipe` | Confirmed task text | `{ recipe }` or `{ unsupported: true, reason }` |
 | `POST /api/speak` | An answer from `/api/ask`, its language and its signature | MP3 audio |
@@ -298,8 +298,8 @@ The routes validate input, call Sarvam, validate output, and return. They never 
 | No speech audio | The caption, with no error |
 | `/api/explain` takes over 2.5 seconds or fails | The prewritten line |
 | Prism fails | The intent is `question`, unless the fraud keyword check matches |
-| Sarvam-105B fails or its answer is refused | The current step's hint line |
-| `/api/ask` fails or hears nothing | No speech or unclear speech gets silence. After a failed request the companion gives a prepared hint and keeps listening. After two in a row it mutes itself until the learner unmutes. |
+| Sarvam-105B fails or its answer is refused | A retry caption and listening; do not restart the completed instruction |
+| `/api/ask` fails or hears nothing | No speech or unclear speech gets silence. After a failed request the companion shows a retry caption and keeps listening. Network failures do not mute the learner. |
 | The microphone is blocked | How to turn it on, and that practice works without it |
 | `/api/recipe` fails validation twice | An honest message and the ready practice apps |
 
@@ -325,4 +325,4 @@ Ready recipes ship with prepared audio, so a whole ready session works without S
 
 ### Responsive guidance
 
-`POST /api/guide` accepts a bounded AskContext and known current-screen recording ID. `readContext` validates an optional lastSaid as either a known prepared clip or signed live text. The guide route refuses unknown cues, uses code to keep mistakes on deterministic recordings, and calls Sarvam with a code-defined action description. Generated text uses the existing validation and signing path. The client waits at most 900 ms for optional guidance, then plays prepared speech; navigation/mute abort stale requests. The last issued line also accompanies real spoken questions, separate from the last three actual answered exchanges. It may have been interrupted, so it is context rather than proof of what the learner heard.
+`POST /api/guide` accepts a bounded AskContext and known current-screen recording ID. `readContext` validates an optional lastSaid as either a known prepared clip or signed live text. The guide route refuses unknown cues, uses code to keep mistakes on deterministic recordings, and calls Sarvam with a code-defined action description. Generated text uses the existing validation and signing path. The client waits at most 900 ms for optional guidance, then plays prepared speech; navigation/mute abort stale requests. The last issued line also accompanies real spoken questions, separate from the last six actual answered exchanges. It may have been interrupted, so it is context rather than proof of what the learner heard.

@@ -39,7 +39,7 @@ describe('dates', () => {
 });
 
 describe('Start', () => {
-  it('alternates invitations on return and confirmations on another visit', () => {
+  it('guides an unfinished return but stays quiet on a completed return', () => {
     const first = onDate();
     const back = run(first, { type: 'arrive', screen: 'goal' }, { type: 'arrive', screen: 'date' });
     expect(first.caption?.clip).toBe('bus/date/today/0');
@@ -48,12 +48,12 @@ describe('Start', () => {
     expect(chosen.caption?.clip).toBe('bus/date/right/0');
     const busList = run(chosen, { type: 'arrive', screen: 'bus' });
     expect(busList.caption?.clip).toBe('bus/bus/welcome/0');
-    expect(run(busList, { type: 'arrive', screen: 'date' }).caption?.clip).toBe('bus/date/right/1');
+    expect(run(busList, { type: 'arrive', screen: 'date' }).caption).toBeNull();
   });
 
-  it('switches wording when a date is tapped again', () => {
+  it('stays quiet on a repeated correct tap but still explains repeated mistakes', () => {
     const chosen = run(onDate(), choose('date', SATURDAY));
-    expect(run(chosen, choose('date', SATURDAY)).caption?.clip).toBe('bus/date/right/1');
+    expect(run(chosen, choose('date', SATURDAY)).caption).toBeNull();
     const wrong = run(chosen, choose('date', SUNDAY), explain);
     expect(run(wrong, choose('date', SUNDAY), explain).caption?.line).toBe(lines.again);
   });
@@ -225,7 +225,7 @@ describe('the guide', () => {
   });
 
   it('does not repeat the tour when the learner comes back', () => {
-    expect(clip(run(booked(), arrive('bus')))).toBe('bus/bus/kept/0');
+    expect(run(booked(), arrive('bus')).caption).toBeNull();
     const again = run(booked(), { type: 'startNext' }, arrive('date'), choose('date', SATURDAY), arrive('bus'));
     expect(clip(again)).toBe('bus/bus/welcome/1');
   });

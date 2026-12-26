@@ -2,8 +2,8 @@ import { keepAnswer, readRecording } from '@/audio/sound-file';
 import type { StreamVoice } from '@/audio/source';
 import type { AskContext, AskResult } from '@/companion/ask';
 
-/** Longer than the server's own limits added together. */
-const patience = 17_000;
+/** A bounded wait; recover to listening instead of keeping the microphone closed indefinitely. */
+const patience = 12_000;
 type AnswerResult = AskResult & { speechUrl?: string };
 
 async function post(path: string, body: FormData | string, signal: AbortSignal, timeout = patience) {

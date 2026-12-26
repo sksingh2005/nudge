@@ -10,6 +10,7 @@ export type LastSaid = { clip: string } | { text: string; signature: string };
 export type AskContext = {
   history?: Turn[];
   lastSaid?: LastSaid;
+  learnerChoices?: string[];
   recipeId: string;
   variationId: string;
   language: Language;

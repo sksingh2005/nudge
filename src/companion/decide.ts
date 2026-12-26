@@ -70,6 +70,9 @@ export function decide(
     }
 
     case 'choose': {
+      if (previous.choices[action.field] === action.value &&
+        previous.events.some(event => event.type === 'chose' && event.field === action.field) &&
+        !findMistakes(session, attempt).some(rule => rule.field === action.field)) return null;
       const event = session.events.at(-1);
       const rule =
         event?.type === 'selfCorrected' && rules.find(({ mistakeId }) => mistakeId === event.mistakeId);
@@ -100,6 +103,9 @@ export function decide(
         return { ...say(wrong, 'review'), highlight: { field: wrong.field, value: attempt.wants[wrong.field] } };
       }
       if (step?.guidance) {
+        const visited = ['welcome', 'right', 'today', 'kept'].some(cue => counts[`${step.id}/${cue}`]);
+        if (visited && 'field' in step && session.choices[step.field] !== undefined &&
+          !findMistakes(session, attempt).some(rule => rule.field === step.field)) return null;
         if ('field' in step && session.choices[step.field] !== undefined &&
             session.choices[step.field] === attempt.wants[step.field]) return guidance('right');
         if ('field' in step && session.choices[step.field] === 0 &&

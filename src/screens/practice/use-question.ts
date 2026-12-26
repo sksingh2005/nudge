@@ -6,7 +6,7 @@ import { AppState } from 'react-native';
 import { closeMicrophone, dropRecording, openMicrophone, permission, questionRecording } from '@/audio/microphone';
 import { forgetRecording } from '@/audio/sound-file';
 import { setVoiceLevel } from '@/audio/speaking';
-import { beatsOf, goalClip, guidanceClip, hintClip, replyClip, voices } from '@/audio/spoken';
+import { replyClip, voices } from '@/audio/spoken';
 import { afterReply, listenForSpeech } from '@/audio/turn';
 import { sourceOf, useVoice, type Said as VoiceSource } from '@/audio/use-voice';
 import { speak, stopSpeaking } from '@/audio/voice';
@@ -16,9 +16,8 @@ import { captionBeats } from '@/companion/caption-text';
 import { replies, type ReplyId } from '@/companion/replies';
 import { tapHaptic } from '@/haptics';
 import { useName } from '@/learner';
-import type { Language } from '@/i18n/strings';
+import { strings, type Language } from '@/i18n/strings';
 import type { Attempt } from '@/recipe/attempt';
-import { fillGoal } from '@/recipe/describe';
 import type { Practice } from '@/session/practice';
 import { shouldSpeakUp, type Session } from '@/session/session';
 
@@ -47,13 +46,13 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
   const [stopped, setStopped] = useState(false);
   const [mode, setMode] = useState<Mode>('off');
   const [focused, setFocused] = useState(false);
-  const [foreground, setForeground] = useState(AppState.currentState !== 'background');
+  const [foreground, setForeground] = useState(AppState.currentState === 'active');
   const active = focused && foreground;
   useFocusEffect(useCallback(() => {
     setFocused(true);
     return () => setFocused(false);
   }, []));
-  const [request, setRequest] = useState<{ replay?: Answer[] }>({});
+  const [request, setRequest] = useState<{ replay?: Answer[]; listen?: boolean }>({});
   const history = useRef<Turn[]>([]);
   const lastSpoken = useRef<Answer[] | null>(null);
   const access = useRef<Promise<boolean> | null>(null);
@@ -82,9 +81,20 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     stopSpeaking();
     failures.current = 0;
     if (enabled.current) access.current = permission(true);
-    else { history.current = []; lastSpoken.current = null; }
     setMode(enabled.current ? 'on' : 'muted');
     setRequest({});
+  }
+
+  function interrupt() {
+    tapHaptic();
+    stopSpeaking();
+    setStopped(false);
+    enabled.current = true;
+    failures.current = 0;
+    access.current = permission(true);
+    setMode('on');
+    activity();
+    setRequest({ listen: true });
   }
 
   useEffect(() => {
@@ -111,6 +121,8 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     let recording = false;
     const changed = previous.current?.caption !== caption;
     const replay = previous.current?.request !== request && request.replay;
+    const listenRequested = previous.current?.request !== request && request.listen;
+    let learnerHasFloor = Boolean(listenRequested);
     previous.current = { caption, request };
     const prepared = caption && captionBeats(caption, attempt, language, name);
     if (changed) setSaid(null);
@@ -146,12 +158,15 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     }
 
     // The queue holds only recorder operations, never a network request.
-    function listen() {
+    function listen(force = learnerHasFloor) {
       if (signal.aborted) return;
-      if (!enabled.current || session.screen === 'goal' || shouldSpeakUp(session, attempt)) {
+      if (!enabled.current || session.screen === 'goal' || (!force && shouldSpeakUp(session, attempt))) {
         return setPhase('idle');
       }
-      if (Date.now() - lastActivity.current >= 60_000) return setPhase('rest');
+      if (Date.now() - lastActivity.current >= 60_000) {
+        setSaid(null);
+        return setPhase('rest');
+      }
       setPhase('opening');
       setVoiceLevel(undefined);
       pending.current = pending.current.then(async () => {
@@ -164,14 +179,13 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
           setPhase('listening');
           const sample = listenForSpeech();
           const start = Date.now();
-          let heardSpeech = false;
-          finishNow.current = () => void finish(heardSpeech);
+          // An explicit Done tap must not discard a short reply the meter missed.
+          finishNow.current = () => void finish(true);
           timer = setInterval(() => {
             const db = recorder.getStatus().metering;
             setVoiceLevel(db);
             const result = sample(db, Date.now() - start);
             if (result === 'speech') {
-              heardSpeech = true;
               activity();
             }
             if (result === 'send') void finish(true);
@@ -187,6 +201,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     function play(beats: Answer[] | null, at = 0) {
       if (signal.aborted) return;
       if (!beats) return listen();
+      learnerHasFloor = false;
       lastSpoken.current = beats;
       const beat = beats[at];
       setSaid({ beats, at });
@@ -225,24 +240,19 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       if (signal.aborted) return;
       failures.current = result ? 0 : failures.current + 1;
       if (!result) {
-        // One slow moment must not end the conversation. A second in a row would
-        // only repeat the hint, so rest until she turns the microphone on again.
-        if (failures.current > 1) {
-          enabled.current = false;
-          setMode('muted');
-        }
-        return playHint();
+        // A network failure is not a request to restart the lesson or mute the learner.
+        setSaid({ beats: [{ text: strings[language].answerRetry }], at: 0 });
+        return listen();
       }
       await respond(result);
     }
 
-    function playHint() {
-      play([hint(attempt, session, language)]);
-    }
-
     async function respond(result: Awaited<ReturnType<typeof sendQuestion>>) {
       if (result.kind === 'repeat') return play(lastSpoken.current ?? prepared);
-      if (result.kind === 'hint') return playHint();
+      if (result.kind === 'hint') {
+        setSaid({ beats: [{ text: strings[language].answerRetry, heard: result.heard }], at: 0 });
+        return listen();
+      }
       if (result.kind === 'reply') {
         const action = afterReply(result.reply);
         if (action === 'listen') return listen();
@@ -256,7 +266,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
         return play([{ ...reply(result.reply, language), heard: result.heard }]);
       }
       const { text, heard, signature } = result;
-      history.current = [...history.current, { text, heard, signature }].slice(-3);
+      history.current = [...history.current, { text, heard, signature }].slice(-6);
       setSaid({ beats: [{ text, heard }], at: 0 });
       setPhase('preparing');
       const sound = Object.hasOwn(voices, language)
@@ -269,7 +279,8 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       if (signal.aborted) return;
       if (enabled.current && !(await access.current) && !signal.aborted) block();
       if (signal.aborted) return;
-      if (replay) play(replay);
+      if (listenRequested) listen(true);
+      else if (replay) play(replay);
       else if (changed && prepared) pause = setTimeout(() => void reactToScreen(), settle);
       else listen();
     });
@@ -289,7 +300,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
   const sayAgain = beats && beats.some((beat) => sourceOf(beat, language) !== undefined)
     ? () => setRequest({ replay: beats }) : undefined;
   return {
-    phase, mode, line, longest, active, stopped, start, toggle, sayAgain, activity, lastActivity,
+    phase, mode, line, longest, active, stopped, start, toggle, interrupt, sayAgain, activity, lastActivity,
     finish: () => finishNow.current(),
     wake: () => { activity(); if (phase === 'rest') setRequest({}); },
   };
@@ -299,19 +310,6 @@ const reply = (id: ReplyId, language: Language): Answer => ({
   text: replies[id][language],
   clip: replyClip(id),
 });
-
-/** Where to look on this screen. It is recorded, so it needs no connection. */
-function hint({ recipe, ...attempt }: Attempt, { screen, calendar }: Session, language: Language): Answer {
-  if (screen === 'what-if') return reply('whatIf', language);
-  const step = recipe.steps.find(({ id }) => id === screen);
-  if (calendar !== undefined && step?.guidance?.calendar) {
-    return beatsOf(guidanceClip(recipe.id, step.id, 'calendar', 0), step.guidance.calendar[0][language], language)[0];
-  }
-  return {
-    text: fillGoal(step ? step.hint : recipe.goal.line, { recipe, ...attempt }, language),
-    clip: step ? hintClip(recipe.id, step.id) : goalClip(recipe.id),
-  };
-}
 
 function askContext({ recipe, variationId, today }: Attempt, session: Session, language: Language): AskContext {
   const two = (part: number) => String(part).padStart(2, '0');
@@ -323,5 +321,6 @@ function askContext({ recipe, variationId, today }: Attempt, session: Session, l
     screen: session.screen,
     calendar: session.calendar,
     choices: session.choices,
+    learnerChoices: [...new Set(session.events.filter(event => event.type === 'chose').map(event => event.field))],
   };
 }

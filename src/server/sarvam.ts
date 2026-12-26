@@ -116,7 +116,7 @@ ${context.guidance ? `- This is a response to an app action, not a spoken questi
 Facts about this screen:
 ${facts}`,
         },
-        ...history.slice(-3).flatMap(({ heard: question, text }) => [
+        ...history.slice(-6).flatMap(({ heard: question, text }) => [
           { role: 'user', content: question },
           { role: 'assistant', content: text },
         ]),
