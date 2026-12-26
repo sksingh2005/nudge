@@ -37,9 +37,11 @@ export function ReviewScreen({ step }: { step: ReviewStep }) {
       footer={separatePayment
         ? <Button label={rail.toPayment} onPress={() => goOn(step.id)} />
         : <PaymentButton />}>
-      <View style={styles.card}>
-        <AppText variant="title">{route.from} → {route.to}</AppText>
-        {route.fromCode && <AppText variant="small">{route.fromCode} → {route.toCode}</AppText>}
+      <View>
+        <View style={styles.route}>
+          <AppText variant="title">{route.from} → {route.to}</AppText>
+          {route.fromCode && <AppText variant="small">{route.fromCode} → {route.toCode}</AppText>}
+        </View>
         {steps.filter(isChoice).map(choice => {
           const label = choice.kind === 'choose' ? choice.label[language] : labels[choice.kind];
           return (
@@ -70,10 +72,10 @@ export function ReviewScreen({ step }: { step: ReviewStep }) {
 }
 
 const styles = StyleSheet.create({
-  card: { padding: spacing.lg, borderRadius: radius.card, borderCurve: 'continuous', backgroundColor: colors.card },
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.md, borderBottomWidth: 1, borderColor: colors.actionSoft },
+  route: { padding: spacing.md, borderRadius: radius.control, borderCurve: 'continuous', backgroundColor: colors.page },
+  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
   total: { borderBottomWidth: 0, paddingBottom: 0 },
   words: { flex: 1 },
-  change: { minHeight: layout.touch, justifyContent: 'center', paddingHorizontal: spacing.md, borderRadius: radius.control },
+  change: { minHeight: layout.touch, justifyContent: 'center', paddingHorizontal: spacing.sm, borderRadius: radius.control, borderCurve: 'continuous' },
   changeLabel: { color: colors.action, textDecorationLine: 'underline' },
 });

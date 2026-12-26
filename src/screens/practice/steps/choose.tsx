@@ -82,13 +82,16 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
 }
 
 const styles = StyleSheet.create({
-  search: { flexDirection: 'row', backgroundColor: colors.card, borderColor: colors.line, borderWidth: 1, borderRadius: radius.control },
+  search: {
+    flexDirection: 'row', backgroundColor: colors.page, borderColor: colors.line,
+    borderWidth: 1, borderRadius: radius.control, borderCurve: 'continuous',
+  },
   input: { ...type.body, minHeight: layout.touch, flex: 1, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, minWidth: 0 },
   clear: { minWidth: layout.touch, minHeight: layout.touch, justifyContent: 'center', alignItems: 'center' },
   option: {
     flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md, minHeight: layout.touch,
-    paddingHorizontal: spacing.lg, paddingVertical: spacing.md, backgroundColor: colors.card,
-    borderWidth: 1, borderColor: colors.line, borderRadius: radius.card, borderCurve: 'continuous',
+    paddingHorizontal: spacing.sm, paddingVertical: spacing.md, backgroundColor: colors.card,
+    borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line,
   },
   selected: { borderColor: colors.action, backgroundColor: colors.actionSoft },
   words: { flexGrow: 1, flexBasis: 100 },

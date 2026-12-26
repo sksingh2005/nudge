@@ -54,8 +54,8 @@ export function PayScreen({ step }: { step: PayStep }) {
   return (
     <StepScreen id={step.id} title={step.title[language]} canGoBack={!paying} footer={<PaymentButton />}>
       <Stack.Screen options={{ gestureEnabled: !paying }} />
-      <View style={styles.card}><FareBreakdown /></View>
-      <View style={styles.card}>
+      <FareBreakdown />
+      <View style={styles.method}>
         <AppText variant="small">{rail.practicePayment}</AppText>
         <AppText variant="lead">{rail.simulatedWallet}</AppText>
         <AppText variant="small">{rail.payNote}</AppText>
@@ -90,9 +90,9 @@ export function FareBreakdown() {
 
 const styles = StyleSheet.create({
   paying: { minHeight: layout.touch, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.md },
-  card: { padding: spacing.lg, gap: spacing.sm, borderRadius: radius.card, borderCurve: 'continuous', backgroundColor: colors.card },
+  method: { padding: spacing.md, gap: spacing.xs, borderRadius: radius.control, borderCurve: 'continuous', backgroundColor: colors.page },
   breakdown: { gap: spacing.sm, paddingTop: spacing.sm },
   line: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', columnGap: spacing.md, flexWrap: 'wrap' },
   amount: { fontVariant: ['tabular-nums'] },
-  total: { paddingTop: spacing.sm, borderTopWidth: 1, borderColor: colors.actionSoft },
+  total: { paddingVertical: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
 });

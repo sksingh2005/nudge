@@ -1,12 +1,14 @@
-import { StyleSheet, View } from 'react-native';
+import { SymbolView } from 'expo-symbols';
+import { View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { Press } from '@/components/press';
+import { serviceList } from '@/components/service-list';
 import { names, type Name } from '@/companion/address';
 import { tapHaptic } from '@/haptics';
 import { useLanguage, useStrings } from '@/i18n/language';
 import { setName, useSavedName } from '@/learner';
-import { colors, layout, radius, spacing } from '@/theme';
+import { colors, layout } from '@/theme';
 
 /** What the companion should call the learner. */
 export function NameList() {
@@ -18,7 +20,7 @@ export function NameList() {
     ['none', t.noName],
   ];
   return (
-    <View style={styles.list}>
+    <View style={serviceList.group}>
       {choices.map(([name, label]) => (
         <Press
           key={name}
@@ -28,24 +30,18 @@ export function NameList() {
             tapHaptic();
             setName(name);
           }}
-          style={[styles.row, name === saved && styles.chosen]}>
-          <AppText variant="title">{label}</AppText>
+          style={[serviceList.row, name === saved && serviceList.selected]}>
+          <AppText variant="lead" style={serviceList.words}>{label}</AppText>
+          {name === saved && (
+            <SymbolView
+              aria-hidden
+              name={{ ios: 'checkmark', android: 'check', web: 'check' }}
+              size={layout.icon}
+              tintColor={colors.action}
+            />
+          )}
         </Press>
       ))}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  list: { gap: spacing.md },
-  row: {
-    minHeight: layout.touch,
-    padding: spacing.xl,
-    borderWidth: 2,
-    borderColor: colors.card,
-    borderRadius: radius.card,
-    borderCurve: 'continuous',
-    backgroundColor: colors.card,
-  },
-  chosen: { borderColor: colors.action },
-});

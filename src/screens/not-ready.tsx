@@ -12,7 +12,7 @@ export function NotReady() {
   const t = useStrings();
   return (
     <Screen title={t.practice}>
-      <AppText variant="caption">{t.notReady}</AppText>
+      <AppText variant="caption" style={styles.notice}>{t.notReady}</AppText>
       <PressLink href={homeRoute} dismissTo label={t.chooseAnother} style={styles.button}>
         <AppText variant="control" style={styles.label}>
           {t.chooseAnother}
@@ -23,6 +23,11 @@ export function NotReady() {
 }
 
 const styles = StyleSheet.create({
+  notice: {
+    paddingLeft: spacing.md,
+    borderLeftWidth: 3,
+    borderColor: colors.action,
+  },
   button: {
     minHeight: layout.touch,
     alignItems: 'center',

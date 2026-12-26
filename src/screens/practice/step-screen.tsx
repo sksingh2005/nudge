@@ -9,7 +9,7 @@ import {
   type PropsWithChildren,
   type ReactNode,
 } from 'react';
-import { ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { AppText } from '@/components/app-text';
@@ -49,6 +49,8 @@ export function StepScreen({
   const t = useStrings();
   const { activity, wake } = usePractice();
   const { back } = usePracticeNav();
+  const { height, fontScale } = useWindowDimensions();
+  const largeText = fontScale >= 1.5;
   const reducedMotion = useReducedMotion();
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const content = useRef<ViewRef>(null);
@@ -62,12 +64,26 @@ export function StepScreen({
     });
   }
 
+  const titleText = (
+    <>
+      <AppText
+        variant="lead"
+        accessibilityRole="header"
+        maxFontSizeMultiplier={layout.pinnedTextScale}
+        style={whatIf && styles.onWhatIf}>
+        {title}
+      </AppText>
+      {subtitle && <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>{subtitle}</AppText>}
+    </>
+  );
+  const titlePadding = [styles.titlePadding, !canGoBack && styles.titlesAlone];
+
   return (
     <View onPointerDown={wake} onTouchStart={wake} style={[styles.screen, whatIf && styles.whatIf]}>
       <Head>
         <title>{`${title} - Nudge`}</title>
       </Head>
-      <View style={styles.header}>
+      <View style={[styles.header, whatIf && styles.whatIfRule]}>
         {canGoBack && (
           <Press label={t.back} onPress={back} style={styles.back}>
             <SymbolView
@@ -77,12 +93,16 @@ export function StepScreen({
             />
           </Press>
         )}
-        <View style={[styles.titles, !canGoBack && styles.titlesAlone]}>
-          <AppText variant="lead" accessibilityRole="header" style={whatIf && styles.onWhatIf}>
-            {title}
-          </AppText>
-          {subtitle && <AppText variant="small">{subtitle}</AppText>}
-        </View>
+        {largeText ? (
+          <ScrollView
+            alwaysBounceVertical={false}
+            style={[styles.titles, { maxHeight: height * 0.14 }]}
+            contentContainerStyle={titlePadding}>
+            {titleText}
+          </ScrollView>
+        ) : (
+          <View style={[styles.titles, titlePadding]}>{titleText}</View>
+        )}
       </View>
 
       <ScrollView
@@ -116,7 +136,16 @@ export function StepScreen({
               },
             ]}>
             {/* Hidden as well as moved away, so that a keyboard cannot reach it. */}
-            <View style={!footerShown && styles.unreachable}>{footer}</View>
+            <View style={!footerShown && styles.unreachable}>
+              {largeText ? (
+                <ScrollView
+                  alwaysBounceVertical={false}
+                  keyboardShouldPersistTaps="handled"
+                  style={{ maxHeight: Math.max(layout.touch, height * 0.25 - 2 * spacing.md) }}>
+                  {footer}
+                </ScrollView>
+              ) : footer}
+            </View>
           </Animated.View>
         </View>
       )}
@@ -167,7 +196,7 @@ export function Highlight({
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.page },
+  screen: { flex: 1, backgroundColor: colors.card },
   whatIf: { backgroundColor: colors.whatIf },
   onWhatIf: { color: colors.onWhatIf },
   header: {
@@ -175,7 +204,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingRight: spacing.lg,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.actionSoft,
   },
+  whatIfRule: { borderColor: colors.whatIfSoft },
   back: {
     width: layout.touch,
     height: layout.touch,
@@ -183,17 +215,18 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: radius.full,
   },
-  titles: { flex: 1, paddingVertical: spacing.xs },
+  titles: { flex: 1 },
+  titlePadding: { paddingVertical: spacing.xs },
   titlesAlone: { paddingLeft: spacing.lg },
   scroll: { flex: 1 },
-  content: { flexGrow: 1, padding: spacing.lg, paddingTop: spacing.sm },
+  content: { flexGrow: 1, padding: spacing.lg },
   inner: { flexGrow: 1, gap: spacing.md },
   footerSpace: { overflow: 'hidden' },
   footer: {
     padding: spacing.md,
     paddingHorizontal: spacing.lg,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.line,
+    borderColor: colors.actionSoft,
     backgroundColor: colors.card,
   },
   unreachable: { visibility: 'hidden' } as ViewStyle,

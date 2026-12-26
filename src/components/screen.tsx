@@ -66,10 +66,16 @@ function WebHeader({ title }: { title: string }) {
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: colors.page },
+  page: { flex: 1, backgroundColor: colors.card },
   content: { alignItems: 'center', paddingTop: spacing.sm, paddingHorizontal: spacing.lg },
   column: { width: '100%', maxWidth: layout.maxWidth, gap: spacing.xl },
-  header: { flexDirection: 'row', alignItems: 'center', minHeight: layout.touch },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: layout.touch,
+    borderBottomWidth: 2,
+    borderColor: colors.action,
+  },
   // Pulls the arrow to the column edge while keeping a full-size touch target.
   back: {
     width: layout.touch,

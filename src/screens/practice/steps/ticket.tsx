@@ -15,7 +15,7 @@ import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { StepScreen } from '@/screens/practice/step-screen';
 import { TicketCard } from '@/screens/practice/ticket-card';
 import { findMistakes } from '@/session/session';
-import { colors, spacing } from '@/theme';
+import { colors, layout, spacing } from '@/theme';
 
 /** The end of a right booking. The companion names what went well, and practice can go on. */
 export function TicketScreen({ step }: { step: TicketStep }) {
@@ -67,7 +67,7 @@ export function TicketScreen({ step }: { step: TicketStep }) {
         ]}>
         <SymbolView
           name={{ ios: 'checkmark.circle.fill', android: 'check_circle', web: 'check_circle' }}
-          size={64}
+          size={layout.pictogram}
           tintColor={colors.action}
         />
       </Animated.View>
@@ -78,5 +78,5 @@ export function TicketScreen({ step }: { step: TicketStep }) {
 
 const styles = StyleSheet.create({
   footer: { gap: spacing.sm },
-  tick: { alignItems: 'center' },
+  tick: { alignItems: 'flex-start' },
 });
