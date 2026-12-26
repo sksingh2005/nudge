@@ -35,7 +35,7 @@ export function PracticeLayout() {
           <Stack
             screenOptions={{
               headerShown: false,
-              contentStyle: { backgroundColor: colors.page },
+              contentStyle: { backgroundColor: colors.card },
               animation: reducedMotion ? 'fade' : 'ios_from_right',
             }}
           />
@@ -47,7 +47,7 @@ export function PracticeLayout() {
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: colors.page },
+  page: { flex: 1, backgroundColor: colors.card },
   screens: {
     flex: 1,
     width: '100%',

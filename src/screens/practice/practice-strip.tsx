@@ -11,7 +11,7 @@ import { motion } from '@/motion';
 import { VoiceLevel } from '@/screens/practice/ask-controls';
 import { usePractice } from '@/screens/practice/provider';
 import { SayAgain } from '@/screens/practice/say-again';
-import { colors, layout, spacing } from '@/theme';
+import { colors, layout, radius, spacing } from '@/theme';
 
 /** The companion, in writing and aloud, and the microphone to ask it something. */
 export function PracticeStrip() {
@@ -109,7 +109,7 @@ export function PracticeStrip() {
               </Press>
             )}
             <Press label={mode === 'on' ? t.stopMic : t.unmute} onPress={toggle} style={[styles.control, styles.mic]}>
-              <AppText variant="control">{mode === 'on' ? t.stopMic : t.unmute}</AppText>
+              <AppText variant="control" style={styles.micLabel}>{mode === 'on' ? t.stopMic : t.unmute}</AppText>
             </Press>
           </View>
         </View>
@@ -121,9 +121,11 @@ export function PracticeStrip() {
 const styles = StyleSheet.create({
   strip: {
     alignItems: 'center',
-    paddingTop: spacing.md,
+    paddingTop: spacing.sm,
     paddingHorizontal: spacing.lg,
     backgroundColor: colors.companionSoft,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.line,
   },
   column: { width: '100%', maxWidth: layout.maxWidth - 2 * spacing.lg },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
@@ -135,5 +137,14 @@ const styles = StyleSheet.create({
   status: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   control: { minHeight: layout.touch, minWidth: layout.touch, alignItems: 'center', justifyContent: 'center' },
   interrupt: { flex: 1 },
-  mic: { backgroundColor: colors.companion, borderRadius: 12, paddingHorizontal: spacing.sm, maxWidth: '42%' },
+  mic: {
+    backgroundColor: colors.companion,
+    borderRadius: radius.control,
+    borderCurve: 'continuous',
+    borderWidth: 1,
+    borderColor: colors.ink,
+    paddingHorizontal: spacing.sm,
+    maxWidth: '42%',
+  },
+  micLabel: { textAlign: 'center' },
 });

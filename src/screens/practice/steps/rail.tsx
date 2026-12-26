@@ -1,3 +1,4 @@
+import { SymbolView } from 'expo-symbols';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -89,7 +90,17 @@ export function RailScreen({ step }: { step: RailStep }) {
                         selected={selected}
                         onPress={() => dispatch({ type: 'choose', field: step.field, value: option.id })}
                         style={[styles.classOption, selected && styles.selected]}>
-                        <AppText variant="control">{option.label[language]} · {option.code}</AppText>
+                        <View style={styles.classTitle}>
+                          <AppText variant="control" style={styles.words}>{option.label[language]} · {option.code}</AppText>
+                          {selected && (
+                            <SymbolView
+                              aria-hidden
+                              name={{ ios: 'checkmark', android: 'check', web: 'check' }}
+                              size={layout.icon}
+                              tintColor={colors.action}
+                            />
+                          )}
+                        </View>
                         <AppText variant="control" style={[styles.numbers, position === undefined && styles.available]}>{availability}</AppText>
                         <AppText variant="small" style={styles.numbers}>{price}</AppText>
                       </Press>
@@ -106,9 +117,9 @@ export function RailScreen({ step }: { step: RailStep }) {
 }
 
 const styles = StyleSheet.create({
-  route: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: spacing.md, alignItems: 'center' },
+  route: { backgroundColor: colors.page, paddingVertical: spacing.sm, paddingHorizontal: spacing.md, borderRadius: radius.control, borderCurve: 'continuous' },
   list: { gap: spacing.md },
-  card: { padding: spacing.lg, gap: spacing.md, backgroundColor: colors.card, borderRadius: radius.card, borderCurve: 'continuous' },
+  card: { paddingVertical: spacing.md, gap: spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
   trainName: { flexDirection: 'row', columnGap: spacing.md, alignItems: 'center' },
   words: { flex: 1 },
   timetable: { flexDirection: 'row', alignItems: 'center', columnGap: spacing.md },
@@ -118,7 +129,8 @@ const styles = StyleSheet.create({
   arrival: { alignItems: 'flex-end' },
   classes: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
   classWrap: { flexBasis: 110, flexGrow: 1 },
-  classOption: { minHeight: layout.touch, height: '100%', borderRadius: radius.control, borderWidth: 1, borderColor: colors.line, padding: spacing.md },
+  classOption: { minHeight: layout.touch, height: '100%', borderRadius: radius.control, borderCurve: 'continuous', borderWidth: 1, borderColor: colors.line, padding: spacing.sm },
+  classTitle: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: spacing.xs },
   selected: { borderColor: colors.action, backgroundColor: colors.actionSoft },
   available: { color: colors.action },
   numbers: { fontVariant: ['tabular-nums'] },

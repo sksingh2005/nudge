@@ -148,17 +148,20 @@ const styles = StyleSheet.create({
   overlay: { ...StyleSheet.absoluteFill, justifyContent: 'flex-end', backgroundColor: colors.scrim, overflow: 'hidden' },
   sheet: {
     maxHeight: '100%', backgroundColor: colors.card, borderTopLeftRadius: radius.sheet,
-    borderTopRightRadius: radius.sheet, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs,
+    borderTopRightRadius: radius.sheet, borderCurve: 'continuous',
+    paddingHorizontal: spacing.sm, paddingVertical: spacing.xs,
   },
   heading: {
     flexDirection: 'row', alignItems: 'center', borderBottomWidth: StyleSheet.hairlineWidth,
     borderColor: colors.line, paddingLeft: spacing.sm,
   },
   title: { flex: 1 },
-  navigation: { flexDirection: 'row', alignItems: 'center', marginVertical: spacing.xs },
+  navigation: {
+    flexDirection: 'row', alignItems: 'center', marginVertical: spacing.xs, backgroundColor: colors.page,
+  },
   icon: { width: layout.touch, height: layout.touch, alignItems: 'center', justifyContent: 'center' },
   month: { flex: 1, textAlign: 'center' },
-  week: { flexDirection: 'row' },
+  week: { flexDirection: 'row', borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.actionSoft },
   weekday: { flex: 1, textAlign: 'center' },
   // The scroll area reaches the edges of the sheet, so that it does not cut the ring.
   dates: { marginHorizontal: -spacing.sm },

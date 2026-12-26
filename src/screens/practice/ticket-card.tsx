@@ -14,7 +14,7 @@ import { colors, radius, spacing } from '@/theme';
 export function TicketCard({
   session,
   attempt,
-  behind = colors.page,
+  behind = colors.card,
 }: {
   session: Session;
   attempt: Attempt;
@@ -30,12 +30,12 @@ export function TicketCard({
   const waitlist = waitlistPosition(attempt, booking?.travelClass.id);
   const passenger = steps.find(step => step.kind === 'choose' && step.field !== attempt.recipe.route.destinationField);
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, behind === colors.whatIf && styles.counterfactual]}>
       <View style={styles.top}>
-        <AppText variant="title" style={styles.onAction}>
+        <AppText variant="title">
           {route.from} → {route.to}
         </AppText>
-        {route.fromCode && <AppText variant="small" style={styles.onAction}>{route.fromCode} → {route.toCode}</AppText>}
+        {route.fromCode && <AppText variant="small">{route.fromCode} → {route.toCode}</AppText>}
       </View>
       <View style={styles.body}>
         {steps.map((step) => {
@@ -91,18 +91,23 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: radius.card,
     borderCurve: 'continuous',
-    backgroundColor: colors.card,
+    backgroundColor: colors.page,
     overflow: 'hidden',
   },
-  top: { paddingVertical: spacing.md, paddingHorizontal: spacing.lg, backgroundColor: colors.action },
-  onAction: { color: colors.onAction },
+  counterfactual: { backgroundColor: colors.whatIfSoft },
+  top: {
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.lg,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.line,
+  },
   body: { gap: spacing.sm, padding: spacing.lg, paddingBottom: spacing.sm },
   rows: { gap: spacing.sm },
   row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: spacing.lg },
   label: { color: colors.muted },
   value: { flexShrink: 1, textAlign: 'right', fontVariant: ['tabular-nums'] },
   tear: { height: 20, justifyContent: 'center' },
-  dashes: { marginHorizontal: spacing.lg, borderTopWidth: 2, borderStyle: 'dashed', borderColor: colors.line },
+  dashes: { marginHorizontal: spacing.lg, borderTopWidth: 1, borderStyle: 'dashed', borderColor: colors.line },
   notch: { position: 'absolute', width: 20, height: 20, borderRadius: 10 },
   left: { left: -10 },
   right: { right: -10 },

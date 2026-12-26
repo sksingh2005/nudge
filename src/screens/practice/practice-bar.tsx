@@ -21,12 +21,18 @@ export function PracticeBar() {
     <View style={[styles.bar, { paddingTop: insets.top }]}>
       <View style={styles.row}>
         <View style={styles.words}>
-          <AppText variant="small" style={styles.note}>
-            {t.noRealMoney}
-          </AppText>
+          <View style={styles.notice}>
+            <SymbolView
+              aria-hidden
+              name={{ ios: 'checkmark.shield', android: 'verified_user', web: 'verified_user' }}
+              size={layout.icon}
+              tintColor={colors.action}
+            />
+            <AppText variant="small" style={styles.note}>{t.noRealMoney}</AppText>
+          </View>
           {/* The goal screen already says all of this in large type. */}
           {session.screen !== 'goal' && (
-            <AppText variant="control">
+            <AppText variant="control" style={styles.goal}>
               {fillGoal(attempt.recipe.goal.short, attempt, language)}
             </AppText>
           )}
@@ -44,7 +50,12 @@ export function PracticeBar() {
 }
 
 const styles = StyleSheet.create({
-  bar: { alignItems: 'center', backgroundColor: colors.actionSoft },
+  bar: {
+    alignItems: 'center',
+    backgroundColor: colors.page,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.line,
+  },
   row: {
     width: '100%',
     maxWidth: layout.maxWidth,
@@ -54,8 +65,10 @@ const styles = StyleSheet.create({
     paddingLeft: spacing.lg,
     paddingRight: spacing.xs,
   },
-  words: { flex: 1, paddingVertical: spacing.xs },
-  note: { color: colors.ink },
+  words: { flex: 1, paddingVertical: spacing.sm },
+  notice: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  note: { flex: 1, color: colors.ink },
+  goal: { marginTop: spacing.xs },
   close: {
     width: layout.touch,
     height: layout.touch,

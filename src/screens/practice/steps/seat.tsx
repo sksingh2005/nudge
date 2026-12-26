@@ -94,16 +94,21 @@ export function SeatScreen({ step }: { step: SeatStep }) {
 const styles = StyleSheet.create({
   footer: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   summary: { flexGrow: 1 },
-  legend: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: spacing.lg },
+  legend: {
+    flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center',
+    columnGap: spacing.lg, rowGap: spacing.sm, paddingBottom: spacing.sm,
+    borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.actionSoft,
+  },
   key: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   swatch: { width: 22, height: 22, borderRadius: 6 },
   bus: {
     alignSelf: 'center',
     gap: spacing.sm,
-    padding: spacing.lg,
+    paddingVertical: spacing.lg,
+    paddingHorizontal: spacing.md,
     borderRadius: radius.sheet,
     borderCurve: 'continuous',
-    backgroundColor: colors.card,
+    backgroundColor: colors.page,
   },
   driver: {
     flexDirection: 'row',

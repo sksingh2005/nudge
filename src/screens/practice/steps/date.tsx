@@ -77,9 +77,9 @@ export function DateScreen({ step }: { step: DateStep }) {
                 </View>
               </View>
             </View>
-            <View>
+            <View style={styles.date}>
               <AppText variant="small">{t.journeyDate}</AppText>
-              <AppText variant="lead" aria-live="polite">{formatDate(addDays(attempt.today, chosen), language)}</AppText>
+              <AppText variant="title" aria-live="polite">{formatDate(addDays(attempt.today, chosen), language)}</AppText>
               <DateRow
                 trigger={trigger}
                 days={step.days}
@@ -108,17 +108,16 @@ export function DateScreen({ step }: { step: DateStep }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  card: {
-    backgroundColor: colors.card, borderRadius: radius.card, padding: spacing.lg, gap: spacing.lg,
-  },
+  card: { gap: spacing.md },
   route: {
     backgroundColor: colors.page, borderRadius: radius.control, flexDirection: 'row',
-    paddingHorizontal: spacing.lg, gap: spacing.md,
+    borderCurve: 'continuous', paddingHorizontal: spacing.md, gap: spacing.md,
   },
-  markers: { alignItems: 'center', paddingVertical: spacing.xl },
+  markers: { alignItems: 'center', paddingVertical: spacing.lg },
   dot: { width: 14, height: 14, borderWidth: 4, borderColor: colors.action, borderRadius: radius.full },
   line: { width: 2, flex: 1, backgroundColor: colors.action },
   square: { width: 14, height: 14, borderWidth: 4, borderColor: colors.action },
   place: { paddingVertical: spacing.sm },
   destination: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
+  date: { gap: spacing.xs },
 });

@@ -67,7 +67,7 @@ export function StepScreen({
       <Head>
         <title>{`${title} - Nudge`}</title>
       </Head>
-      <View style={styles.header}>
+      <View style={[styles.header, whatIf && styles.whatIfRule]}>
         {canGoBack && (
           <Press label={t.back} onPress={back} style={styles.back}>
             <SymbolView
@@ -167,7 +167,7 @@ export function Highlight({
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.page },
+  screen: { flex: 1, backgroundColor: colors.card },
   whatIf: { backgroundColor: colors.whatIf },
   onWhatIf: { color: colors.onWhatIf },
   header: {
@@ -175,7 +175,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingRight: spacing.lg,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderColor: colors.actionSoft,
   },
+  whatIfRule: { borderColor: colors.whatIfSoft },
   back: {
     width: layout.touch,
     height: layout.touch,
@@ -186,14 +189,14 @@ const styles = StyleSheet.create({
   titles: { flex: 1, paddingVertical: spacing.xs },
   titlesAlone: { paddingLeft: spacing.lg },
   scroll: { flex: 1 },
-  content: { flexGrow: 1, padding: spacing.lg, paddingTop: spacing.sm },
+  content: { flexGrow: 1, padding: spacing.lg },
   inner: { flexGrow: 1, gap: spacing.md },
   footerSpace: { overflow: 'hidden' },
   footer: {
     padding: spacing.md,
     paddingHorizontal: spacing.lg,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.line,
+    borderColor: colors.actionSoft,
     backgroundColor: colors.card,
   },
   unreachable: { visibility: 'hidden' } as ViewStyle,
