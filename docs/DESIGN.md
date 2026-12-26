@@ -103,7 +103,7 @@ Use sentence case. Do not use all capitals. Use tabular figures for prices.
 
 The website introduces Nudge in English with Hindi dialogue and short English meanings.
 The opening shows a mother using her phone with her daughter beside her. Green links
-open the app preview. Say which screens work today and label the planned examples.
+open the practice app. Say which screens work today and label the planned examples.
 
 Use the Service Desk masthead, white surfaces, and thin rules around the existing photo and story. The text scrolls normally. On wide screens a preview stays alongside the text and switches
 between a bus date, a train station, a UPI amount and a food order. Use Hindi inside the
