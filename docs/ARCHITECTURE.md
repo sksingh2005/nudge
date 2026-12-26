@@ -322,3 +322,7 @@ Ready recipes ship with prepared audio, so a whole ready session works without S
 - The policy speaks at the right time at each level.
 - `rewind` keeps earlier correct choices.
 - The validator rejects each bad case listed in [Practice apps](PRACTICE_APPS.md).
+
+### Responsive guidance
+
+`POST /api/guide` accepts a bounded AskContext and known current-screen recording ID. `readContext` validates an optional lastSaid as either a known prepared clip or signed live text. The guide route refuses unknown cues, uses code to keep mistakes on deterministic recordings, and calls Sarvam with a code-defined action description. Generated text uses the existing validation and signing path. The client waits at most 900 ms for optional guidance, then plays prepared speech; navigation/mute abort stale requests. The last issued line also accompanies real spoken questions, separate from the last three actual answered exchanges. It may have been interrupted, so it is context rather than proof of what the learner heard.

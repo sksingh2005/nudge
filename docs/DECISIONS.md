@@ -73,6 +73,8 @@ These are written into the docs as the working plan. The user has not confirmed 
 | Practice apps use the learner's language on every control, and the companion mentions the English word once | The user agreed on December 25. The screen stays in one language, and the learner still recognises the button in a real app |
 | Android's predictive back stays off | In SDK 58 only Expo Router's experimental stack documents support for it. The standard stack we use does not animate it |
 
+| Ordinary tap reactions can use live Sarvam wording, with prepared fallback | The collaborator said the voice improved but dialogue still felt scripted. Send current choices and the last issued companion line; treat completed choices as completed. Use a 900 ms deadline, keep corrections deterministic, and keep the chosen voice unchanged. |
+
 ## Left out of this version
 
 Real bookings or payments, copies of real apps, screen recording, accounts, a family dashboard, leaderboards, dark mode, and app store releases.

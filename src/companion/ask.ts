@@ -4,10 +4,12 @@ import type { Language } from '@/i18n/strings';
 import type { Value } from '@/recipe/types';
 
 export type Turn = { heard: string; text: string; signature: string };
+export type LastSaid = { clip: string } | { text: string; signature: string };
 
 /** Only the server rebuilds the screen facts. */
 export type AskContext = {
   history?: Turn[];
+  lastSaid?: LastSaid;
   recipeId: string;
   variationId: string;
   language: Language;

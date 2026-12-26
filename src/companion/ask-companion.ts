@@ -6,10 +6,10 @@ import type { AskContext, AskResult } from '@/companion/ask';
 const patience = 17_000;
 type AnswerResult = AskResult & { speechUrl?: string };
 
-async function post(path: string, body: FormData | string, signal: AbortSignal) {
+async function post(path: string, body: FormData | string, signal: AbortSignal, timeout = patience) {
   const request = new AbortController();
   const stop = () => request.abort();
-  const timer = setTimeout(stop, patience);
+  const timer = setTimeout(stop, timeout);
   signal.addEventListener('abort', stop);
   if (signal.aborted) stop();
   try {
@@ -26,6 +26,13 @@ async function post(path: string, body: FormData | string, signal: AbortSignal) 
     clearTimeout(timer);
     signal.removeEventListener('abort', stop);
   }
+}
+
+export async function fetchGuidance(context: AskContext, clip: string, signal: AbortSignal) {
+  const { body, url } = await post('/api/guide', JSON.stringify({ context, clip }), signal, 900);
+  if (!body.byteLength) return null;
+  const result = JSON.parse(new TextDecoder().decode(body));
+  return { ...result, kind: 'answer' as const, heard: '', speechUrl: url ? new URL('/api/speak', url).href : undefined };
 }
 
 export async function sendQuestion(recording: string, context: AskContext, signal: AbortSignal): Promise<AnswerResult> {

@@ -195,3 +195,7 @@ The 105B price is introductory until the end of 2026. The Saaras price is the ge
 ## Continuous delivery revision
 
 After the collaborator reported persistent robotic delivery and changing tone on a physical iPhone, replaced separate thought recordings with 210 whole-utterance recordings, 70 per language. Sent 23,729 characters to regenerate the complete set. Pace, sample rate, pitch and loudness now match between prepared and live speech. Two Hindi comparison samples use identical text/settings with Roopa and Aparna; the collaborator chose A, retaining Roopa for Hindi. Do not claim consistent human delivery until another listening review.
+
+## Responsive-action check
+
+`node --env-file=.env.local scripts/test-sarvam.mjs --responsive` checked a synthetic completed bus choice and a follow-up button question in Hindi, Marathi and English. The latest guide responses took 757 / 206 / 209 ms in one laptop run. The real Metro `/api/guide` route also returned a signed Hindi action response. These are model/route checks, not physical iPhone conversation tests. No user question was fabricated in the response.

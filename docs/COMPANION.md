@@ -139,3 +139,7 @@ This is streaming speech output, not simultaneous listening and speaking. Spoken
 ## Memory
 
 The app remembers each practice app's level and the mistakes from recent attempts, on the device only. It uses them to choose the next situation. **Start fresh** deletes them.
+
+### Responses to actions
+
+For ordinary screen guidance and choices, try a short live reaction through `/api/guide` using current server-rebuilt facts, genuine question history and the last issued companion line. That line is verified against a prepared recording ID or an answer signature. Acknowledge choices as completed, not hypothetical, and avoid reciting prices/times without a question. A response taking more than 900 ms falls back to the complete prepared recording. Wrong choices and unavailable options keep their code-selected recordings; the model never judges taps. Do not label generated action reactions as learner speech. Failed speech playback returns to the prepared line. Audio identity/settings stay unchanged.

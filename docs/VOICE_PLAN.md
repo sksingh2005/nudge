@@ -1,5 +1,9 @@
 # Natural companion voice
 
+## Responsive conversation revision
+
+After the next physical-iPhone test, the collaborator said the voice is better but the conversation still sounds scripted. Add optional brief live reactions to ordinary code-selected screen guidance and choices, with a 900 ms deadline before falling back to prepared speech. Corrections and unavailable choices stay on their code-selected recordings. The server accepts only known recording identifiers for the current screen, rebuilds the screen facts and checks generated answers. It never decides whether a tap is a mistake. Pass the last issued companion line (known clip or signed answer) alongside real question history so follow-ups refer to what was just said. Do not invent user speech for action responses or display “you asked” for them. Voice identity and audio settings stay unchanged. Physical-device conversational review remains required.
+
 ## Second iPhone listening review
 
 The collaborator reported that the first revision still sounds robotic and changes tone/person between lines. This report supersedes any implication that passing synthetic checks establishes naturalness. The next revision synthesizes each prepared explanation as one continuous utterance, using the same 24 kHz, pace 1.0, pitch 0 and loudness 1 profile as live replies. Recipe separators remain editing boundaries, not separate audio requests. Show the complete caption in the existing bounded scroll area; do not invent word timings. Regenerate all recordings together and do not leave a mixed old/new set running. Keep one speaker per language. Provide Roopa and Aparna Hindi samples for the collaborator's listening preference before replacing the selected speaker.
@@ -41,3 +45,5 @@ Baseline: 314 tests passed in four suites before implementation. The local key i
 Still open: listening review of the new wording/English voice, physical-device microphone and background/noise tests, browser progressive-playback testing, realtime transcription and spoken interruption. No parent study or claim of human-level naturalness has been made.
 
 Continuous-delivery validation: 311 tests passed across six suites (fewer asset cases because 327 separate clips became 210 whole utterances); typecheck and iOS smoke passed. No behavioural tests were removed. The new profile is shared by all languages. The collaborator chose A, Roopa, in the listening comparison. The revised app still needs a physical-phone naturalness review.
+
+Responsive revision checks: 318 tests across seven suites and typecheck passed; web export passed; iOS smoke reported success but its screenshot still showed loading under the existing microphone explanation, so it does not establish a completed conversational flow. Synthetic action/follow-up checks passed in all three languages. The collaborator must test the reactive dialogue on the physical iPhone.

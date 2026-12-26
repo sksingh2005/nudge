@@ -25,7 +25,7 @@ export async function POST(request: Request) {
 
 async function reply(
   audio: Blob,
-  { attempt, session, language, history, name }: NonNullable<ReturnType<typeof readContext>>,
+  { attempt, session, language, history, name, lastSaid }: NonNullable<ReturnType<typeof readContext>>,
   signal: AbortSignal,
 ): Promise<AskResult> {
   const heard = await hear(audio, language, signal);
@@ -35,7 +35,7 @@ async function reply(
   const facts = brief(attempt, session, language);
   const [meaning, text] = await Promise.all([
     understand(heard, history.length > 0, signal),
-    answer(heard, facts, language, history, name, signal).catch(report),
+    answer(heard, facts, language, history, name, signal, { lastSaid }).catch(report),
   ]);
   if (meaning === 'repeat') return { kind: 'repeat', heard };
   if (meaning !== 'question') return { kind: 'reply', heard, reply: meaning };

@@ -10,8 +10,8 @@ import { beatsOf, goalClip, guidanceClip, hintClip, replyClip, voices } from '@/
 import { afterReply, listenForSpeech } from '@/audio/turn';
 import { sourceOf, useVoice, type Said as VoiceSource } from '@/audio/use-voice';
 import { speak, stopSpeaking } from '@/audio/voice';
-import type { AskContext, Turn } from '@/companion/ask';
-import { fetchAnswerVoice, sendQuestion } from '@/companion/ask-companion';
+import type { AskContext, LastSaid, Turn } from '@/companion/ask';
+import { fetchAnswerVoice, fetchGuidance, sendQuestion } from '@/companion/ask-companion';
 import { captionBeats } from '@/companion/caption-text';
 import { replies, type ReplyId } from '@/companion/replies';
 import { tapHaptic } from '@/haptics';
@@ -22,7 +22,7 @@ import { fillGoal } from '@/recipe/describe';
 import type { Practice } from '@/session/practice';
 import { shouldSpeakUp, type Session } from '@/session/session';
 
-type Answer = VoiceSource & { text: string; heard?: string };
+type Answer = VoiceSource & { text: string; heard?: string; signature?: string; fallback?: Answer };
 /** What the companion is saying, and which beat of it. */
 type Said = { beats: Answer[]; at: number };
 
@@ -82,7 +82,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     stopSpeaking();
     failures.current = 0;
     if (enabled.current) access.current = permission(true);
-    else history.current = [];
+    else { history.current = []; lastSpoken.current = null; }
     setMode(enabled.current ? 'on' : 'muted');
     setRequest({});
   }
@@ -121,6 +121,28 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       enabled.current = false;
       setMode('blocked');
       setPhase('idle');
+    }
+
+    function contextForTurn(): AskContext {
+      const last = lastSpoken.current?.[0];
+      const lastSaid: LastSaid | undefined = last?.clip ? { clip: last.clip } :
+        last?.signature ? { text: last.text, signature: last.signature } : undefined;
+      return { ...askContext(attempt, session, language), name, history: history.current, lastSaid };
+    }
+
+    async function reactToScreen() {
+      if (!prepared || signal.aborted) return;
+      // Keep corrections and unavailable choices on their code-selected recordings.
+      const adaptable = caption?.rotation && !caption.clip.includes('/unavailable/') || caption?.clip.includes('/says/');
+      if (!adaptable) return play(prepared);
+      setPhase('preparing');
+      const result = await fetchGuidance(contextForTurn(), prepared[0].clip, signal).catch(() => null);
+      if (signal.aborted) return;
+      if (!result) return play(prepared);
+      const sound = await fetchAnswerVoice(result, language, signal).catch(() => undefined);
+      if (signal.aborted) return;
+      if (!sound) return play(prepared);
+      play([{ text: result.text, signature: result.signature, sound, fallback: prepared[0] }]);
     }
 
     // The queue holds only recorder operations, never a network request.
@@ -179,7 +201,10 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       setPhase('speaking');
       const began = Date.now();
       // Sound that ends at once did not play, so leave time to read instead.
-      speak(source, played => next(!played || Date.now() - began < 300 ? readingTime(beat.text) : breath));
+      speak(source, played => {
+        if (!played && beat.fallback && !signal.aborted) return play([beat.fallback]);
+        next(!played || Date.now() - began < 300 ? readingTime(beat.text) : breath);
+      });
     }
 
     async function finish(send: boolean) {
@@ -195,7 +220,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
         return listen();
       }
       setPhase('thinking');
-      const context = { ...askContext(attempt, session, language), name, history: history.current };
+      const context = contextForTurn();
       const result = await sendQuestion(file, context, signal).catch(() => null).finally(() => forgetRecording(file));
       if (signal.aborted) return;
       failures.current = result ? 0 : failures.current + 1;
@@ -225,6 +250,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
           enabled.current = false;
           setStopped(true);
           history.current = [];
+          lastSpoken.current = null;
           setMode('muted');
         }
         return play([{ ...reply(result.reply, language), heard: result.heard }]);
@@ -236,7 +262,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       const sound = Object.hasOwn(voices, language)
         ? await fetchAnswerVoice(result, language, signal).catch(() => undefined) : undefined;
       if (signal.aborted) return;
-      play([{ text, heard, sound }]);
+      play([{ text, heard, sound, signature }]);
     }
 
     void pending.current.then(async () => {
@@ -244,7 +270,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       if (enabled.current && !(await access.current) && !signal.aborted) block();
       if (signal.aborted) return;
       if (replay) play(replay);
-      else if (changed && prepared) pause = setTimeout(() => play(prepared), settle);
+      else if (changed && prepared) pause = setTimeout(() => void reactToScreen(), settle);
       else listen();
     });
     return () => {

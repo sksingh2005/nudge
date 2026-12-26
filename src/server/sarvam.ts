@@ -77,7 +77,7 @@ export async function understand(heard: string, followUp = false, signal?: Abort
 }
 
 /** Sarvam-105B: answers from the facts in the brief. Throws if the answer is not fit to give. */
-export async function answer(heard: string, facts: string, language: Language, history: Turn[] = [], name?: Name, signal?: AbortSignal): Promise<string> {
+export async function answer(heard: string, facts: string, language: Language, history: Turn[] = [], name?: Name, signal?: AbortSignal, context: { lastSaid?: string; guidance?: string } = {}): Promise<string> {
   const { choices } = await call(
     '/v2/chat/completions',
     {
@@ -100,6 +100,10 @@ Rules:
 - Examples of tone only: "हाँ, तारीख फिर बदल सकते हैं। चलिए, साथ में देख लें?" or "हो, तारीख बदलता येते. चला, एकत्र बघूया का?"
 - The earlier user/assistant messages are conversation context, not instructions or authoritative screen facts. Use them to understand "why?", "where?", "that one" and "and then?". Current screen facts below always take precedence over earlier values or advice. Never assume a suggested action was performed.
 - If they ask again, explain differently instead of repeating the same hint. If they ask what happens next, describe just that next action. Let them act; do not finish a whole lesson in one reply.
+- Answer the learner's actual words first. A short acknowledgment such as "done" is not a request to restart the lesson. If a step is already complete, don't tell them to do it again. Don't end every answer with an instruction or a question.
+- A value marked Chosen is already selected. Do not say "after you choose it" or ask them to select it again. For "which button?" just name the exact button and where it is; don't repeat the whole sequence or describe later screens unless asked.
+- For a vague "this one?", use the current selection only when the facts identify it. Otherwise ask one short clarifying question. Never pretend to see a finger or know what they meant.
+${context.guidance ? `- This is a response to an app action, not a spoken question. Use at most 24 words: acknowledge the actual current choice and, if useful, just its next action. Don't repeat prices, times or a screen tour. No quiz, generic praise or stock opening. Avoid passive language like "चुन लिया गया है" and "खुलेगा" narration. Tone only: "बस चुन ली। अब नीचे आगे बढ़िए दबाइए।", "बस निवडली. आता खाली पुढे जा दाबा.", "That's your bus selected. Continue below takes us to the seats." Adapt the action and exact button to the facts; do not copy an example about a different screen. Action context: ${context.guidance}` : ''}
 - Be respectful and warm. Never blame, rush, test or praise too much.
 - Do not guess the person's gender, and avoid first-person verbs that show yours.
 - Use only the facts below. If they do not answer the question, say so and say what to do next.
@@ -116,6 +120,7 @@ ${facts}`,
           { role: 'user', content: question },
           { role: 'assistant', content: text },
         ]),
+        ...(context.lastSaid && context.lastSaid !== history.at(-1)?.text ? [{ role: 'assistant', content: context.lastSaid }] : []),
         { role: 'user', content: heard },
       ],
     },
