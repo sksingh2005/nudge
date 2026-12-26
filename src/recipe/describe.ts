@@ -1,5 +1,6 @@
 import type { Language } from '@/i18n/strings';
 import { addDays, stepFor, type Attempt } from '@/recipe/attempt';
+import { railChoice } from '@/recipe/rail';
 import type { Text, Value } from '@/recipe/types';
 
 const locales: Record<Language, string> = { hi: 'hi-IN', mr: 'mr-IN', en: 'en-IN' };
@@ -21,6 +22,17 @@ export function formatDate(date: Date, language: Language) {
 
 export const formatInr = (amount: number) => `₹${amount.toLocaleString('en-IN')}`;
 
+/** Station changes carry over to search, review and the resulting ticket. */
+export function describeRoute(attempt: Attempt, choices: Record<string, Value>, language: Language) {
+  const { from, to, fromCode, destinationField } = attempt.recipe.route;
+  const step = destinationField ? stepFor(destinationField, attempt) : undefined;
+  const station = step?.kind === 'choose' ? step.options.find(({ id }) => id === choices[step.field]) : undefined;
+  return {
+    from: from[language], fromCode,
+    to: station?.label[language] ?? to[language], toCode: station?.code,
+  };
+}
+
 /** How a choice reads on screen, such as a bus name or a full date. */
 export function describe(field: string, value: Value, attempt: Attempt, language: Language) {
   const step = stepFor(field, attempt);
@@ -29,6 +41,12 @@ export function describe(field: string, value: Value, attempt: Attempt, language
       return formatDate(addDays(attempt.today, Number(value)), language);
     case 'trip':
       return step.trips.find(({ id }) => id === value)?.name[language] ?? '';
+    case 'choose':
+      return step.options.find(({ id }) => id === value)?.label[language] ?? '';
+    case 'rail': {
+      const picked = railChoice(step, value);
+      return picked ? `${picked.train.name[language]} · ${picked.travelClass.label[language]}` : '';
+    }
     case 'seat':
       return String(value);
   }

@@ -14,7 +14,7 @@ const tasks = [
   {
     picture: 'train', title: 'ट्रेन का टिकट', goal: 'उत्तर प्रदेश वाला रामपुर चुनिए', button: 'ट्रेन देखें',
     heading: 'Two stations sound almost the same.',
-    story: 'Rampur Hat comes up first. A reminder to check the state will help her spot the difference before she books.',
+    story: 'Rampur Hat appears alongside Rampur. When she taps it, Nudge reminds her to check the state before she books.',
     hindi: 'रामपुर हाट पश्चिम बंगाल में है। हमें उत्तर प्रदेश जाना है। नीचे रामपुर चुनिए।',
     english: 'Rampur Hat is in West Bengal. We need Uttar Pradesh. Choose Rampur below.',
     result: 'Rampur, Uttar Pradesh',
@@ -76,7 +76,6 @@ function Choices({ picture }: Pick<Task, 'picture'>) {
         <b>मिलते-जुलते स्टेशन</b>
         <div className={`${s.row} ${s.wrong}`}>रामपुर हाट <span>पश्चिम बंगाल</span></div>
         <div className={`${s.row} ${s.right}`}>रामपुर <span>उत्तर प्रदेश</span></div>
-        <div className={s.row}>रामपुर घाट <span>असम</span></div>
       </>
     );
     case 'upi': return (

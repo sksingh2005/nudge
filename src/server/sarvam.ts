@@ -60,7 +60,7 @@ export async function understand(heard: string, followUp = false, signal?: Abort
       '/v2/systemone',
       {
         model: 'sarvam-prism',
-        state: `An older learner is using a pretend bus booking app for practice. They said: ${heard}`,
+        state: `An older learner is practising how to book a travel ticket in an app. They said: ${heard}`,
         questions: {
           intent: { type: 'choice', instructions: 'What does the learner mean?', criteria: meanings },
         },

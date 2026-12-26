@@ -3,7 +3,7 @@ import { brief, isFalseComfort } from '@/companion/brief';
 import { readContext } from '@/server/read-context';
 import { answer } from '@/server/sarvam';
 import { isTooOften, sign } from '@/server/guard';
-import { findMistakes } from '@/session/session';
+import { visibleMistakes } from '@/session/session';
 
 /** Optional short reactions to code-selected guidance. Offline recordings remain the fallback. */
 export async function POST(request: Request) {
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   if (!context || typeof input?.clip !== 'string' || input.clip.length > 180) return new Response(null, { status: 400 });
   const { attempt, session, language, history, name, lastSaid } = context;
   // Restrict live narration to this screen's guidance. Corrections stay deterministic/prepared.
-  if (!input.clip.startsWith(`${attempt.recipe.id}/${session.screen}/`) || findMistakes(session, attempt).length) return new Response(null, { status: 204 });
+  if (!input.clip.startsWith(`${attempt.recipe.id}/${session.screen}/`) || visibleMistakes(session, attempt).length) return new Response(null, { status: 204 });
   const prepared = allRecordings([attempt.recipe]).find(line => line.clip === input.clip && line.language === language);
   if (!prepared) return new Response(null, { status: 400 });
   if (isTooOften(request, Date.now(), 'guide')) return new Response(null, { status: 429 });

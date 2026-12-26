@@ -1,4 +1,4 @@
-import type { ChoiceStep, DateRef, Recipe, SeatPlace, Step, Value } from '@/recipe/types';
+import type { ChoiceStep, DateRef, Recipe, SeatPlace, Step, Value, Variation } from '@/recipe/types';
 
 /** A recipe with one variation applied and every date worked out for today. */
 export type Attempt = {
@@ -7,6 +7,7 @@ export type Attempt = {
   today: Date;
   wants: Record<string, Value>;
   initial: Record<string, Value>;
+  railWaitlist?: Variation['railWaitlist'];
 };
 
 export function buildAttempt(recipe: Recipe, variationId: string, today: Date): Attempt {
@@ -18,6 +19,7 @@ export function buildAttempt(recipe: Recipe, variationId: string, today: Date): 
     today,
     wants: resolveAll(recipe.goal.wants, today),
     initial: resolveAll(variation.initial, today),
+    railWaitlist: variation.railWaitlist,
   };
 }
 

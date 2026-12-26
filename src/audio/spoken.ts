@@ -89,8 +89,8 @@ export function allRecordings(recipes: Recipe[]): Recording[] {
         return says.map(([choice, line]): [string, Line] => [saysClip(id, step.id, choice), line]);
       }),
       ...rules.flatMap((rule) =>
-        (Object.keys(rule.lines) as LineId[]).map(
-          (line): [string, Line] => [ruleClip(id, rule.mistakeId, line), rule.lines[line]],
+        (Object.entries(rule.lines) as [LineId, Line][]).map(
+          ([line, words]): [string, Line] => [ruleClip(id, rule.mistakeId, line), words],
         ),
       ),
     ]),
