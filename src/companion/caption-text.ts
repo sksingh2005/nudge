@@ -5,7 +5,7 @@ import type { Language } from '@/i18n/strings';
 import { addDays, stepFor, type Attempt } from '@/recipe/attempt';
 import { fillGoal } from '@/recipe/describe';
 
-/** The caption as the learner reads it, one beat at a time, with today's dates in place. */
+/** The full spoken thought, with today's dates in the caption. No guessed timing. */
 export function captionBeats(
   { line, clip, about }: Pick<Caption, 'line' | 'clip' | 'about'>,
   attempt: Attempt,

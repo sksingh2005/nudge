@@ -15,7 +15,7 @@ export function SayAgain({ onPress }: { onPress: () => void }) {
   const t = useStrings();
   const speaking = useSpeaking();
   return (
-    <Press label={t.sayAgain} onPress={onPress} style={styles.button}>
+    <Press testID="companion-repeat" label={t.sayAgain} onPress={onPress} style={styles.button}>
       <View style={styles.picture}>
         {speaking ? (
           <SoundBars />

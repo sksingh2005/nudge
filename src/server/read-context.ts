@@ -1,4 +1,5 @@
 import { isSigned } from '@/server/guard';
+import { allRecordings } from '@/audio/spoken';
 import type { AskContext, Turn } from '@/companion/ask';
 import { isName, type Name } from '@/companion/address';
 import { strings } from '@/i18n/strings';
@@ -10,8 +11,8 @@ import { startSession, type Session } from '@/session/session';
 /** Rebuilds the learner's screen from what the app sent. null when any part does not fit the recipe. */
 export function readContext(
   raw: unknown,
-): { attempt: Attempt; session: Session; history: Turn[]; language: AskContext['language']; name?: Name } | null {
-  if (typeof raw !== 'string' || raw.length > 4_000) return null;
+): { attempt: Attempt; session: Session; history: Turn[]; lastSaid?: string; language: AskContext['language']; name?: Name } | null {
+  if (typeof raw !== 'string' || raw.length > 6_000) return null;
   let sent: Partial<Record<keyof AskContext, unknown>>;
   try {
     sent = JSON.parse(raw) ?? {};
@@ -22,9 +23,20 @@ export function readContext(
   const recipe = typeof recipeId === 'string' ? findRecipe(recipeId) : undefined;
   if (!recipe || !recipe.variations.some(({ id }) => id === variationId)) return null;
   if (typeof language !== 'string' || !Object.hasOwn(strings, language)) return null;
+  let lastSaid: string | undefined;
+  if (sent.lastSaid !== undefined) {
+    const value = sent.lastSaid as Record<string, unknown> | null;
+    if (!value || typeof value !== 'object') return null;
+    if (typeof value.clip === 'string' && Object.keys(value).length === 1) {
+      lastSaid = allRecordings([recipe]).find(line => line.clip === value.clip && line.language === language)?.text;
+      if (!lastSaid) return null;
+    } else if (Object.keys(value).length === 2 && typeof value.text === 'string' && value.text.length > 0 && value.text.length <= 300 &&
+      typeof value.signature === 'string' && isSigned(value.text, language, value.signature)) lastSaid = value.text;
+    else return null;
+  }
   const { history = [], name } = sent;
   if (name !== undefined && !isName(name)) return null;
-  if (!Array.isArray(history) || history.length > 3) return null;
+  if (!Array.isArray(history) || history.length > 6) return null;
   for (const turn of history) {
     if (!turn || typeof turn !== 'object' || Object.keys(turn).length !== 3 ||
       typeof turn.heard !== 'string' || !turn.heard.trim() || turn.heard.length > 500 ||
@@ -51,6 +63,9 @@ export function readContext(
     variationId as string,
     new Date(Number(date[1]), Number(date[2]) - 1, Number(date[3])),
   );
+  const learnerChoices = sent.learnerChoices ?? [];
+  if (!Array.isArray(learnerChoices) || learnerChoices.length > recipe.steps.length ||
+    learnerChoices.some(field => typeof field !== 'string' || !Object.hasOwn(fits, field))) return null;
   const { calendar } = sent;
   const step = recipe.steps.find(item => item.id === screen);
   if (calendar !== undefined && (step?.kind !== 'date' || typeof calendar !== 'number' ||
@@ -58,8 +73,10 @@ export function readContext(
   return {
     attempt,
     history,
+    lastSaid,
     name,
-    session: { ...startSession(attempt), screen, calendar, choices: fits },
+    session: { ...startSession(attempt), screen, calendar, choices: fits,
+      events: learnerChoices.map(field => ({ type: 'chose' as const, field, value: fits[field] })) },
     language: language as AskContext['language'],
   };
 }

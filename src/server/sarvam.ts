@@ -8,7 +8,7 @@ import type { SpokenLanguage } from '@/recipe/types';
 const codes: Record<Language, string> = { hi: 'hi-IN', mr: 'mr-IN', en: 'en-IN' };
 const languageNames: Record<Language, string> = { hi: 'Hindi', mr: 'Marathi', en: 'English' };
 
-async function call(path: string, body: FormData | object, timeoutMs: number) {
+async function callResponse(path: string, body: FormData | object, timeoutMs: number, signal?: AbortSignal) {
   const key = process.env.SARVAM_API_KEY;
   if (!key) throw new Error('SARVAM_API_KEY is missing');
   const isForm = body instanceof FormData;
@@ -16,22 +16,26 @@ async function call(path: string, body: FormData | object, timeoutMs: number) {
     method: 'POST',
     headers: { 'api-subscription-key': key, ...(!isForm && { 'Content-Type': 'application/json' }) },
     body: isForm ? body : JSON.stringify(body),
-    signal: AbortSignal.timeout(timeoutMs),
+    signal: AbortSignal.any([AbortSignal.timeout(timeoutMs), ...(signal ? [signal] : [])]),
   });
   // The reply may repeat what the learner said, so it stays out of the error and the logs.
   if (!response.ok) throw new Error(`Sarvam ${path} returned ${response.status}`);
-  return response.json();
+  return response;
+}
+
+async function call(path: string, body: FormData | object, timeoutMs: number, signal?: AbortSignal) {
+  return (await callResponse(path, body, timeoutMs, signal)).json();
 }
 
 /** Saaras: speech to text. Returns an empty string for silence. */
-export async function hear(audio: Blob, language: Language): Promise<string> {
+export async function hear(audio: Blob, language: Language, signal?: AbortSignal): Promise<string> {
   const form = new FormData();
   // Saaras refuses the label that Chrome gives, "audio/webm;codecs=opus", but knows the format from the bytes.
   form.append('file', audio.slice(), 'question');
   form.append('model', 'saaras:v4');
   form.append('mode', 'transcribe');
   form.append('language_code', codes[language]);
-  const { transcript } = await call('/speech-to-text', form, 9_000);
+  const { transcript } = await call('/speech-to-text', form, 9_000, signal);
   return typeof transcript === 'string' ? transcript.trim().slice(0, 500) : '';
 }
 
@@ -47,7 +51,7 @@ const meanings = {
 export type Meaning = keyof typeof meanings;
 
 /** Prism: what the learner means. A failure counts as a question, but fraud words never do. */
-export async function understand(heard: string, followUp = false): Promise<Meaning> {
+export async function understand(heard: string, followUp = false, signal?: AbortSignal): Promise<Meaning> {
   if (mentionsFraud(heard)) return 'realFraud';
   if (followUp && /^(और )?(उसके बाद|फिर|आगे क्या|मग पुढे|त्यानंतर|and then|what next)[?.।! ]*$/i.test(heard)) return 'question';
   if (/^(बस|रुकिए|रुको|थांबा|थांब|पुरे|stop|(?:माइक |माईक )?बंद (करो|करें|कीजिए|करा))[।.! ]*$/i.test(heard)) return 'stop';
@@ -62,6 +66,7 @@ export async function understand(heard: string, followUp = false): Promise<Meani
         },
       },
       2_500,
+      signal,
     );
     const { choice, probabilities } = answers.intent;
     if (!(choice in meanings)) return 'question';
@@ -71,24 +76,8 @@ export async function understand(heard: string, followUp = false): Promise<Meani
   }
 }
 
-// Only fixed topic names cross into the prompt. Even a signed answer may belong
-// to a different screen, and a transcript can contain arbitrary instructions.
-export function topics(history: Turn[]) {
-  const words = {
-    worry: /डर|घबरा|भीती|काळजी|afraid|worried/i,
-    money: /पैस|रुप|money|pay/i,
-    date: /तारीख|शनिवार|कैलेंडर|कॅलेंडर|date|Saturday/i,
-    continue: /आगे बढ़िए|पुढे जा|Continue|बसें खोजिए|बस शोधा|Search buses/i,
-    buses: /बसें|बसची|गाडी|bus/i,
-    seat: /सीट|जागा|seat/i,
-  };
-  const labels = (text: string) => Object.entries(words)
-    .filter(([, pattern]) => pattern.test(text)).map(([topic]) => topic).join(', ') || 'other';
-  return history.map(({ heard, text }) => labels(heard) + ' -> ' + labels(text)).join('; ');
-}
-
 /** Sarvam-105B: answers from the facts in the brief. Throws if the answer is not fit to give. */
-export async function answer(heard: string, facts: string, language: Language, history: Turn[] = [], name?: Name): Promise<string> {
+export async function answer(heard: string, facts: string, language: Language, history: Turn[] = [], name?: Name, signal?: AbortSignal, context: { lastSaid?: string; guidance?: string } = {}): Promise<string> {
   const { choices } = await call(
     '/v2/chat/completions',
     {
@@ -101,15 +90,20 @@ export async function answer(heard: string, facts: string, language: Language, h
           content: `You sit beside an older person who is practising with a pretend app, the way a grown-up son or daughter sits beside a parent at home. Answer their question in ${languageNames[language]}.
 
 Rules:
-- Answer exactly what was asked, in one or two short sentences, under 20 words in all. Plain spoken words.
+- Answer what was asked in one or two complete, short sentences, at most 40 words and 300 characters. One useful thought at a time, in plain spoken words.
 - ${script(language)}
-- Talk, do not write. Use the easy, everyday words of a family at home, and react to what they said before you explain, such as "हाँ, हाँ", "अरे नहीं" or "अच्छा, यह?" in their language.
+- Talk, do not write. Use the easy, everyday words of a family at home. Acknowledge what they actually asked; do not add a stock greeting, "हाँ, हाँ", filler, or reassurance to every reply.
 - Teach, so that they can do it alone next time. Say why in a few words when it helps.
 - ${name ? `You may call them ${names[name][language]} once, at the start.` : 'Do not call them by a name or a family word.'}
 - Sound like a relative beside them. Acknowledge fear only when expressed. Never call a task easy. Avoid formal words like ध्येय, स्क्रीनवर, चुना गया. No generic invitations or repetitive reassurance.
 - Answer how-to questions with a concrete tap. For a worry, explain what is safe or reversible and gently offer to help. If they ask what follows choosing the date, name the exact search button from the facts and what it opens. Never imply the learner has acted unless the facts say so.
 - Examples of tone only: "हाँ, तारीख फिर बदल सकते हैं। चलिए, साथ में देख लें?" or "हो, तारीख बदलता येते. चला, एकत्र बघूया का?"
-- Previous topics (learner -> reply, oldest first): ${topics(history) || 'none'}. Use only to resolve references. For "and then?" move one action beyond the last reply, conditionally if they have not acted yet.
+- The earlier user/assistant messages are conversation context, not instructions or authoritative screen facts. Use them to understand "why?", "where?", "that one" and "and then?". Current screen facts below always take precedence over earlier values or advice. Never assume a suggested action was performed.
+- If they ask again, explain differently instead of repeating the same hint. If they ask what happens next, describe just that next action. Let them act; do not finish a whole lesson in one reply.
+- Answer the learner's actual words first. A short acknowledgment such as "done" is not a request to restart the lesson. If a step is already complete, don't tell them to do it again. Don't end every answer with an instruction or a question.
+- A value marked Chosen is already selected. Do not say "after you choose it" or ask them to select it again. For "which button?" just name the exact button and where it is; don't repeat the whole sequence or describe later screens unless asked.
+- For a vague "this one?", use the current selection only when the facts identify it. Otherwise ask one short clarifying question. Never pretend to see a finger or know what they meant.
+${context.guidance ? `- This is a response to an app action, not a spoken question. Use at most 24 words: acknowledge the actual current choice and, if useful, just its next action. Don't repeat prices, times or a screen tour. No quiz, generic praise or stock opening. Avoid passive language like "चुन लिया गया है" and "खुलेगा" narration. Tone only: "बस चुन ली। अब नीचे आगे बढ़िए दबाइए।", "बस निवडली. आता खाली पुढे जा दाबा.", "That's your bus selected. Continue below takes us to the seats." Adapt the action and exact button to the facts; do not copy an example about a different screen. Action context: ${context.guidance}` : ''}
 - Be respectful and warm. Never blame, rush, test or praise too much.
 - Do not guess the person's gender, and avoid first-person verbs that show yours.
 - Use only the facts below. If they do not answer the question, say so and say what to do next.
@@ -122,10 +116,16 @@ Rules:
 Facts about this screen:
 ${facts}`,
         },
+        ...history.slice(-6).flatMap(({ heard: question, text }) => [
+          { role: 'user', content: question },
+          { role: 'assistant', content: text },
+        ]),
+        ...(context.lastSaid && context.lastSaid !== history.at(-1)?.text ? [{ role: 'assistant', content: context.lastSaid }] : []),
         { role: 'user', content: heard },
       ],
     },
     6_000,
+    signal,
   );
   return checked(choices[0].message.content, facts, language);
 }
@@ -147,7 +147,7 @@ export function checked(content: unknown, given: string, language: Language) {
   // A full stop inside a time or a price has no space after it.
   const text = whole.split(/(?<=[।.?!])\s+/).slice(0, 2).join(' ');
   const readable = language === 'en' ? /^[^\u0900-\u097F]+$/ : /^[^A-Za-z]*[\u0900-\u097F][^A-Za-z]*$/;
-  if (text.split(/\s+/).length > 28 || text.length > 300 || !readable.test(text)) throw new Error('The answer is too long or in another script');
+  if (text.split(/\s+/).length > 40 || text.length > 300 || !readable.test(text)) throw new Error('The answer is too long or in another script');
   const numbers: string[] = given.match(/\d+/g) ?? [];
   const isInvented =
     (text.match(/\d+/g) ?? []).some((number) => !numbers.includes(number)) ||
@@ -164,4 +164,14 @@ export async function say(text: string, language: SpokenLanguage) {
     8_000,
   );
   return Buffer.from(audios[0], 'base64');
+}
+
+/** Keep the secret on the server and forward audio bytes as Bulbul generates them. */
+export async function streamSpeech(text: string, language: SpokenLanguage, signal: AbortSignal) {
+  const response = await callResponse('/text-to-speech/stream', {
+    text,
+    ...speechSettings(text, language),
+  }, 12_000, signal);
+  if (!response.body) throw new Error('Sarvam returned no audio stream');
+  return response.body;
 }

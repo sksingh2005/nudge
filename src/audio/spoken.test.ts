@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 
-import { allRecordings, speechSettings } from '@/audio/spoken';
+import { allRecordings, beatsOf, speechSettings } from '@/audio/spoken';
 import { recipes } from '@/recipe';
 import type { Line } from '@/recipe/types';
 
@@ -20,6 +20,18 @@ it.each(needed.map((each) => [`${each.clip}.${each.language}`, each] as const))(
 
 it('never records a placeholder or a date, which a recording cannot know', () => {
   needed.forEach(({ text }) => expect(text).not.toMatch(/[{}|0-9]/));
+});
+
+it('keeps an entire explanation in one synthesis request, including its personalised name', () => {
+  const [line] = beatsOf('test', '{name}, पहले तारीख देखिए। | फिर नीचे दबाइए।', 'hi', { name: 'maa' });
+  expect(line.text).toBe('माँ, पहले तारीख देखिए। फिर नीचे दबाइए।');
+  expect(line.clip).toBe('test.maa');
+  expect(beatsOf('test', 'पहले देखिए। | फिर दबाइए।', 'hi')).toHaveLength(1);
+});
+
+it.each(['hi', 'mr', 'en'] as const)('uses the same audio profile for a question and an instruction in %s', language => {
+  expect(speechSettings('A question?', language)).toEqual(speechSettings('An instruction.', language));
+  expect(speechSettings('', language)).toMatchObject({ pace: 1, pitch: 0, loudness: 1, speech_sample_rate: 24_000 });
 });
 
 it('splits a line into the same beats in every language, with the name only at the start', () => {

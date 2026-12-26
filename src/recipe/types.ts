@@ -4,7 +4,7 @@ import type { Language } from '@/i18n/strings';
 /** One line in every language the learner can choose. It may hold {placeholders}. */
 export type Text = Record<Language, string>;
 
-export type SpokenLanguage = 'hi' | 'mr';
+export type SpokenLanguage = Language;
 
 /** What the companion says, in beats split by " | ". A recording cannot know today's date, so a line with one needs `spoken`. */
 export type Line = Text & { spoken?: Record<SpokenLanguage, string> };

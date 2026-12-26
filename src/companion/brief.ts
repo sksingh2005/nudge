@@ -38,7 +38,8 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
   const wrong = session.screen === 'what-if' || session.screen === 'goal' ? [] : findMistakes(session, attempt);
   const fixes = wrong.map(({ field }) => {
     const wanted = describe(field, attempt.wants[field], attempt, language);
-    if (step?.kind === 'date' && session.choices[field] === attempt.initial[field]) {
+    if (step?.kind === 'date' && session.choices[field] === attempt.initial[field] &&
+      !session.events.some(event => event.type === 'chose' && event.field === field)) {
       const target = monthIndex(attempt.today, Number(attempt.wants[field]));
       const shown = session.calendar;
       const change = shown === undefined ? 'Slide the dates or open the calendar.' :
@@ -60,6 +61,9 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
     `Goal: ${fillGoal(goal.short, attempt, language)}.`,
     ...goal.facts.map(({ label, value }) => `${label[language]}: ${fillGoal(value, attempt, language)}.`),
     `Screen title: "${title[language]}".`,
+    `Completed earlier selections: ${steps.slice(0, steps.findIndex(item => item.id === session.screen))
+      .filter(item => 'field' in item && item.field in session.choices)
+      .map(item => 'field' in item ? `${item.field}: ${describe(item.field, session.choices[item.field], attempt, language)}` : '').join('; ') || 'none'}. Do not ask to redo completed choices unless code identifies a mistake.`,
     shown,
     `What to do next: ${fixes.length > 0 ? fixes.join(' ') : fillGoal(next, attempt, language)}`,
     session.calendar === undefined

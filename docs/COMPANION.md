@@ -37,7 +37,7 @@ The date step also has two return invitations and two confirmations. Alternate t
 
 ### Beats
 
-The aim is to teach, not to get the booking finished. A line is spoken in beats, split by ` | ` in the recipe. Each beat is one thought with its own recording and caption, and a short breath follows it. A tap stops the line at once, and the companion moves on to what was tapped. After the last beat it listens.
+The aim is to teach, not to get the booking finished. A line is spoken in beats, split by ` | ` in the recipe. The separators divide thoughts for editing only. Synthesize the whole short explanation in one request and display its full caption in the bounded scroll area. Do not stitch separate voices or invent caption timestamps. A short 90 ms breath follows the complete explanation; a new screen settles for 180 ms before its line starts. Punctuation already supplies the sentence pauses. A tap stops the line at once, and the companion moves on to what was tapped. After the last beat it listens. If speech fails, leave the caption up long enough to read, including the final beat.
 
 A wrong date is named by its weekday, because "yeh Ravivaar hai" teaches more than "yeh doosri tareekh hai". Today and a later Saturday have their own words. The explanation also says why it matters: a ticket works only on its own day.
 
@@ -122,14 +122,30 @@ Ask before leaving the current practice. Do not switch apps on a guess.
 
 ### Questions
 
-- The companion answers about the current screen and goal in at most two sentences.
-- It gives a hint first. It gives the direct answer when the learner asks again.
+- The companion answers about the current screen and goal in at most two complete, short sentences, 40 words and 300 characters. One useful thought at a time; do not pad an answer with stock greetings or reassurance.
+- It answers the question with a concrete next action when appropriate. When asked again, explain differently instead of looping the same hint.
 - It returns to practice after an unrelated question.
 - If the learner says that they lost real money to fraud, it stops practice and tells them to call 1930, India's cybercrime helpline, and their bank. This line is prewritten. Both a keyword check in code and Prism can trigger it.
 - Start begins hands-free practice. After speaking, listen again. An action interrupts the current turn and brings the companion along to the new screen. Mute or a spoken stop keeps listening off until the learner chooses to unmute.
 - Leave silence and unclear speech unanswered. Rest after about a minute of quiet. A tap or another companion line wakes listening. Never listen during playback, a request, pretend payment or in the background.
-- Keep the last three answered exchanges only in memory on the current screen. Use their topics to understand a follow-up. Acknowledge worries in everyday words and invite another question where it fits.
+- Keep the last six answered exchanges only in memory during the current attempt, including across taps and screens. Clear them on a new attempt, language/name change or spoken stop. Send them as separate user and assistant messages to resolve follow-ups; current screen facts always override earlier advice. Acknowledge worries in everyday words. Replay the last spoken line rather than falling back to the screen's opening tour.
+
+### Speech delivery
+
+Hindi, Marathi and English have prepared Bulbul recordings. Live replies use the same speaker and exact audio profile as prepared speech in that language: 24 kHz MP3, pace 1.0, pitch 0, loudness 1 and preprocessing enabled. Do not change pace based on punctuation. Temperature is omitted because the official docs disagree about whether v4 Flash uses it. New clients play a signed GET request to `/api/speak`; the server streams Bulbul MP3 at 24 kHz. The signing text travels in a header, never the URL. The Sarvam key stays on the server. Native playback and browsers with MP3 MediaSource support can begin before synthesis completes. Browsers without that capability download the clip first. The existing POST response remains for older clients.
+
+This is streaming speech output, not simultaneous listening and speaking. Spoken interruption and realtime transcription still require a separate, proven microphone/echo prototype. Silence detection stays at 1.3 seconds until tested with real hesitant speech.
+
+Keep Say again visible whenever a replayable line exists, including while speaking, preparing, thinking or listening. Replay has its own row above the interruption/listening and microphone controls. Goal and pretend-payment screens retain their existing quiet controls.
 
 ## Memory
 
 The app remembers each practice app's level and the mistakes from recent attempts, on the device only. It uses them to choose the next situation. **Start fresh** deletes them.
+
+### Responses to actions
+
+For ordinary screen guidance and choices, try a short live reaction through `/api/guide` using current server-rebuilt facts, genuine question history and the last issued companion line. That line is verified against a prepared recording ID or an answer signature. Acknowledge choices as completed, not hypothetical, and avoid reciting prices/times without a question. A response taking more than 900 ms falls back to the complete prepared recording. Wrong choices and unavailable options keep their code-selected recordings; the model never judges taps. Do not label generated action reactions as learner speech. Failed speech playback returns to the prepared line. Audio identity/settings stay unchanged.
+
+### Turn recovery
+
+Do not narrate a completed selection again on an identical correct tap or when returning to its completed screen. Silence is preferable to another instruction. A labelled Let me speak control stops playback/pending replies and opens the microphone. Show Opening until recording actually begins. Ordinary mute preserves conversational memory. Failed questions show a retry caption and keep listening; they must not replay a now-completed instruction or silently mute after two failures. Done submits short replies explicitly. This does not add automatic listening during speech.

@@ -1,6 +1,7 @@
 import { Asset } from 'expo-asset';
 
 import { setSpeaking } from '@/audio/speaking';
+import type { StreamVoice, VoiceSource } from '@/audio/source';
 
 // Two samples of silence.
 const SILENCE = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQQAAAAAAAAA';
@@ -11,6 +12,9 @@ const SILENCE = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+A
  */
 let audio: HTMLAudioElement | undefined;
 const fetched = new Set<string>();
+let transfer: AbortController | undefined;
+let streamUrl: string | undefined;
+let cached: { source: StreamVoice; url: string } | undefined;
 
 function getAudio() {
   if (audio) return audio;
@@ -21,20 +25,22 @@ function getAudio() {
   audio.onended = () => {
     update();
     if (audio?.ended) {
-      complete();
+      complete(true);
     }
   };
   audio.onerror = () => {
     setSpeaking(false);
-    complete();
+    complete(false);
   };
   return audio;
 }
 
-function complete() {
+function complete(played: boolean) {
+  transfer?.abort();
+  transfer = undefined;
   const callback = finished;
   finished = undefined;
-  callback?.();
+  callback?.(played);
 }
 
 function play(source: string) {
@@ -43,20 +49,115 @@ function play(source: string) {
   // Blocked, offline, or replaced by the next line. The caption is still there.
   const callback = finished;
   voice.play().catch(() => {
-    if (finished === callback) complete();
+    if (finished === callback) complete(false);
   });
 }
 
-export function speak(clip: number | string, onEnd?: () => void) {
+export function speak(clip: VoiceSource, onEnd?: (played: boolean) => void) {
+  stopSpeaking();
   finished = onEnd;
-  play(typeof clip === 'string' ? clip : Asset.fromModule(clip).uri);
+  if (typeof clip === 'object') {
+    if (cached?.source === clip) play(cached.url);
+    else void playStream(clip);
+  } else play(typeof clip === 'string' ? clip : Asset.fromModule(clip).uri);
 }
 
-let finished: (() => void) | undefined;
+async function playStream(source: StreamVoice) {
+  const controller = new AbortController();
+  transfer = controller;
+  const { signal } = controller;
+  const timeout = setTimeout(() => controller.abort(), 20_000);
+  try {
+    const response = await fetch(source.uri, { headers: source.headers, signal });
+    if (!response.ok) throw new Error('Speech unavailable');
+    const progressive = typeof MediaSource !== 'undefined' && MediaSource.isTypeSupported('audio/mpeg');
+    // Safari versions without MP3 MediaSource support retain complete-file playback.
+    if (!progressive || !response.body) {
+      const blob = await response.blob();
+      if (signal.aborted) return;
+      remember(source, blob);
+      play(cached!.url);
+      return;
+    }
+    const media = new MediaSource();
+    streamUrl = URL.createObjectURL(media);
+    const opened = new Promise<void>((resolve, reject) => {
+      media.addEventListener('sourceopen', () => resolve(), { once: true });
+      signal.addEventListener('abort', () => reject(new Error('Cancelled')), { once: true });
+    });
+    play(streamUrl);
+    await opened;
+    signal.throwIfAborted();
+    const buffer = media.addSourceBuffer('audio/mpeg');
+    const reader = response.body.getReader();
+    const chunks: Uint8Array<ArrayBuffer>[] = [];
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        signal.throwIfAborted();
+        if (done) break;
+        const bytes = new Uint8Array(value);
+        chunks.push(bytes);
+        await appendAudio(buffer, bytes, signal);
+      }
+      if (media.readyState === 'open') media.endOfStream();
+      remember(source, new Blob(chunks, { type: 'audio/mpeg' }));
+    } finally {
+      await reader.cancel().catch(() => {});
+      reader.releaseLock();
+    }
+  } catch {
+    if (transfer === controller) {
+      audio?.pause();
+      setSpeaking(false);
+      complete(false);
+    }
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function remember(source: StreamVoice, blob: Blob) {
+  if (cached) URL.revokeObjectURL(cached.url);
+  cached = { source, url: URL.createObjectURL(blob) };
+}
+
+function appendAudio(buffer: SourceBuffer, bytes: Uint8Array<ArrayBuffer>, signal: AbortSignal) {
+  return new Promise<void>((resolve, reject) => {
+    const clean = () => {
+      buffer.removeEventListener('updateend', done);
+      buffer.removeEventListener('error', failed);
+      signal.removeEventListener('abort', failed);
+    };
+    const done = () => { clean(); resolve(); };
+    const failed = () => { clean(); reject(new Error('Speech interrupted')); };
+    buffer.addEventListener('updateend', done, { once: true });
+    buffer.addEventListener('error', failed, { once: true });
+    signal.addEventListener('abort', failed, { once: true });
+    try {
+      signal.throwIfAborted();
+      buffer.appendBuffer(bytes);
+    } catch {
+      failed();
+    }
+  });
+}
+
+let finished: ((played: boolean) => void) | undefined;
 
 export function stopSpeaking() {
   finished = undefined;
+  transfer?.abort();
+  transfer = undefined;
   if (audio && audio.src !== SILENCE) audio.pause();
+  if (streamUrl) {
+    if (audio?.src === streamUrl) {
+      audio.removeAttribute('src');
+      audio.load();
+    }
+    URL.revokeObjectURL(streamUrl);
+    streamUrl = undefined;
+  }
   setSpeaking(false);
 }
 

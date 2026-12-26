@@ -50,7 +50,7 @@ These are written into the docs as the working plan. The user has not confirmed 
 | The goal holds the right values, and rules compare against it | A rule can never disagree with the goal the learner reads. UPI amounts and food counts fit the same shape |
 | Navigation decides which screen is open, and tells the session | The back gesture, the browser and our own buttons then all behave the same |
 | Recordings name the weekday, and the caption adds the full date | A recording cannot know the date. `spoken` in the recipe holds the words to record |
-| Marathi has its own speaker, and English has captions only | Bulbul v4 Flash has no Marathi Roopa. The user asked for Hindi and Marathi voices on December 25 |
+| Every offered language has prepared and live speech: Hindi Roopa, Marathi Ishita, English Aparna | The collaborator requested improvements in all languages after testing Hindi in iPhone Expo Go. Marathi still has its own speaker because there is no Marathi Roopa. English voice choice awaits a listening review. |
 | The web plays every recording through one sound element | An iPhone blocks sound that starts after a tap, unless a tap already started that same element. `expo-audio` makes a new one for each recording |
 | `/api/ask` replaces `/api/listen` and `/api/answer` | One request is quicker, and the server can start the answer while Prism is still deciding |
 | The learner sees what the companion heard | They can tell a misheard question from a wrong answer |
@@ -58,8 +58,12 @@ These are written into the docs as the working plan. The user has not confirmed 
 | On December 26 the user requested hands-free conversation from Start. Phones ask once after language selection and web asks on Start. | A parent can talk without first tapping a mic. Mute persists within practice. Controls only cancel the current turn. Quiet stays local and listening rests after a minute. |
 | On December 26 the date step became the first conversational step | Confirm the chosen Saturday, name the next button and offer two quiet hints. Recorded alternatives keep it usable offline. |
 | On December 26 the user asked for a companion that teaches like the learner's own son or daughter, before any other practice app | Every screen gets a tour, every tap gets an answer, and a wrong tap gets its reason. The learner can choose to be called Maa or Papa |
-| Recordings use 44.1 kHz | Bulbul's default of 22 kHz removes the top of the voice, which made it dull |
-| Give the model only fixed topic names from recent exchanges | Follow-ups need context. Previous text must never supply instructions or screen facts. |
+| Prepared and live speech share a 24 kHz profile, fixed pace 1.0, pitch 0 and loudness 1 | After another physical iPhone test, the collaborator reported voice/tone changes. Remove delivery differences instead of changing speed for questions. The docs conflict about v4 temperature, so omit it rather than claiming it controls consistency. |
+| Keep Hindi Roopa after the second listening comparison | The collaborator listened to identical continuous samples from Roopa and Aparna and chose A, Roopa. This approves the speaker preference, not the whole app’s naturalness. |
+| Synthesize each complete short explanation once | Separate recordings reset prosody between thoughts. Keep recipe separators for editing, show the complete caption in its bounded scroll area and keep tap-to-interrupt. Provide Hindi speaker comparisons before replacing the selected voice. |
+| Keep six exchanges within an attempt and provide them as user/assistant context | Topic labels lost the meaning of follow-ups and taps reset history. Current server-rebuilt facts and system instructions take precedence; prior exchanges never supply authoritative screen facts. Clear memory on a new attempt, language/name change or spoken stop. |
+| Stream signed live speech through the server, with text in request headers | Native players need not wait for a complete downloaded file. No API key or spoken text is placed in an audio URL. Browsers that cannot progressively play MP3 retain complete-file playback. Older clients retain POST support. |
+| Retain conservative silence detection and half-duplex listening until physically tested | The collaborator approved a more natural companion; cutting off hesitant speech or answering the speaker's own echo would undermine that goal. Realtime input and spoken interruption need a separate verified prototype. |
 | The companion waits to explain a mistake while the learner is asking something | It must never talk over them. **Continue** still explains it |
 | Vercel runs our routes in Mumbai | Sarvam and the learners are in India |
 | No database or sign-in | A parent should start with one tap |
@@ -68,6 +72,14 @@ These are written into the docs as the working plan. The user has not confirmed 
 | Android and iOS use native screen changes, and a native sheet for Bus or Train | The user asked on December 25 for movement like Telegram and Twitter, using the platform's own parts |
 | Practice apps use the learner's language on every control, and the companion mentions the English word once | The user agreed on December 25. The screen stays in one language, and the learner still recognises the button in a real app |
 | Android's predictive back stays off | In SDK 58 only Expo Router's experimental stack documents support for it. The standard stack we use does not animate it |
+
+| Ordinary tap reactions can use live Sarvam wording, with prepared fallback | The collaborator said the voice improved but dialogue still felt scripted. Send current choices and the last issued companion line; treat completed choices as completed. Use a 900 ms deadline, keep corrections deterministic, and keep the chosen voice unchanged. |
+
+| Add explicit interruption and recover to listening | Physical iPhone feedback exposed missed replies and repeated completed instructions. Let me speak cancels the active turn without erasing memory. Failed answers no longer restart hints or silently mute; completed selections remain quiet on repeats. Automatic simultaneous listening/playback is still unimplemented. |
+
+Review follow-up: keep Say again visible whenever replay is available, including during speech, thinking and listening. Put replay on its own row so interruption and microphone controls remain reachable on narrow screens.
+
+Review follow-up: automatic guidance and its speech use a separate allowance (12 requests/minute, 120/hour); learner questions and their speech retain 24/minute, 360/hour. Bind the allowance to the server-signed speech purpose, preserving existing question signatures, so clients cannot choose which budget pays for speech. Failed automatic reactions count only against guidance.
 
 ## Left out of this version
 
