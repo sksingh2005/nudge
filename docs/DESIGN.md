@@ -16,7 +16,7 @@ Use a light inset for information the learner needs to refer to while making a c
 | A review or receipt | [Booking review](../src/screens/practice/steps/review.tsx) and [practice ticket](../src/screens/practice/ticket-card.tsx) |
 | A button or text treatment | [Shared button](../src/components/button.tsx) and [app text](../src/components/app-text.tsx) |
 
-Keep food in the same visual system as bus and train. UPI is the one exception: inside Seekho Pay the screens look like a real payment app, with blue buttons, a grey page, white cards and one still banner. See [Seekho Pay home](#seekho-pay-home). Use payment controls, menus, carts, and receipts that look familiar to the learner. The practice, companion, and consequence areas keep their own colour roles across all tasks.
+Keep food in the same visual system as bus and train. Seekho Pay uses blue buttons, a grey page, white cards and one still banner. Apni Dukaan uses plum actions, warm paper and its own fabric photography. The practice, companion, and consequence areas keep their own colour roles across all tasks.
 
 ## Main idea: two layers
 
@@ -156,7 +156,9 @@ On `/upi`, **Recharge & bills** has its own card below the balance row. Keep the
 
 ### Apni Dukaan
 
-Pin the Apni Dukaan search header above the scrolling catalog. Use a two-column grid with photos, names, current and previous prices, and ratings. Switch to one column at large text sizes. On the product page, put the name and rating above the large photo. Use photo tiles for colour choices, a large current price, and ruled sections for delivery, cash eligibility, returns and fabric details. Each cotton saree detail row can replay its explanation. Keep the cart total below the selections, and place the address and payment choices in the order flow. Use Service Desk greens for shopping and the Seekho Pay colours once UPI opens.
+Use a fabric-led storefront with a pinned search and cart header. The collection opens into searchable, sortable results, with a two-column photo grid showing prices and rating counts. Reflow to one column at large text sizes. Open the product on tap. Lead with the photo and selectable fabric close-up, and follow it with price, ratings, colours and the store’s policy. Detail rows on both sarees can replay their explanations. An empty search offers spoken help and a clear-search action.
+
+Keep the practice cart when the learner returns to browsing. Use a quantity stepper, a remove action, and labelled saved-address cards. The merchant flow names Cart, Delivery, and Payment. Separate the item subtotal, delivery and order total. Keep the total beside the main action at standard text sizes. At large text sizes the total is in the scrollable content and the footer has room for the action label. Editing on review should return to the relevant control. Keep plum inside the shop and switch to Seekho Pay colours for UPI. See [Shopping UI research](SHOPPING_RESEARCH.md).
 
 ### Journey date sheet
 
