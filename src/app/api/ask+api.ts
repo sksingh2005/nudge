@@ -1,5 +1,5 @@
 import type { AskResult } from '@/companion/ask';
-import { brief, isFalseComfort } from '@/companion/brief';
+import { brief, travelAnswer, isFalseComfort } from '@/companion/brief';
 import { withoutEcho } from '@/companion/echo';
 import { voiceCommand } from '@/companion/voice-command';
 import { isTooOften, sign } from '@/server/guard';
@@ -44,10 +44,15 @@ async function reply(
   if (!heard) return { kind: 'reply', reply: 'notHeard' };
   // A familiar control should never wait for a generated answer.
   const command = voiceCommand(heard);
+  if (command === 'acknowledge') return { kind: command };
+  if (command === 'identity' || command === 'thanks') return { kind: 'reply', reply: command, heard };
   if (command === 'slow' || command === 'normal') return { kind: 'pace', pace: command };
   if (command === 'independent') return { kind: command };
   if (command === 'repeat' && lastSaid) return { kind: command, heard };
   if (command === 'stop') return { kind: 'reply', reply: command, heard };
+
+  const direct = travelAnswer(heard, attempt, session, language);
+  if (direct) return { kind: 'answer', heard, text: direct, signature: sign(direct, language), stream: true };
 
   // Both at once, because most of what learners say is a question.
   const scamLesson = attempt.recipe.steps.some(({ kind }) => kind === 'request' || kind === 'caller');

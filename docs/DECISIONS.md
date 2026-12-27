@@ -133,3 +133,7 @@ Ghar Ka Khana uses the shopping lesson’s prepared speech and live question pat
 Speak like a grown child sitting beside a parent. If something can still be changed, say so and offer one small next step. Leave the choice to the learner. Never pretend to be a relative.
 
 The electricity lesson uses one fictional bill prepared offline. No personal uploads. Delivery notes are optional. Dictation starts only from the note button and returns one of two practice choices for confirmation. A spoken question stays a question. The note lasts only for this attempt.
+
+## December 28 — Conversational guidance
+
+The learner asked for the warmth of a son or daughter across the voice flow. Keep the existing speakers and playback profile. Use shorter prepared speech and screen-specific follow-ups, let acknowledgments pass without another lecture, and answer honestly when asked who is speaking. Live cross-app guidance remains outside this change.

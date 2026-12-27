@@ -137,7 +137,8 @@ const details = choice('colour', shop.name, shop.colour, [
   option('blue', t('नीला', 'निळा', 'Blue')), option('rose', t('गुलाबी', 'गुलाबी', 'Rose')),
 ], tour(...shopDetails.map(([point, , line]): [Point, Text] => [point, line]),
   ['choices', t('अब नीला रंग चुनिए।', 'आता निळा रंग निवडा.', 'Now choose blue.')],
-  ['done', t('कार्ट में रखने से पैसे नहीं कटते।', 'कार्टमध्ये ठेवल्याने पैसे जात नाहीत.', 'Add to cart saves it for review. You haven’t paid yet.')]), shop.add);
+  ['done', t('कार्ट में रखने से पैसे नहीं कटते।', 'कार्टमध्ये ठेवल्याने पैसे जात नाहीत.', 'Add to cart saves it for review. You haven’t paid yet.')]), shop.add,
+    t('ठीक है, नीला ही रखते हैं। कार्ट में रख सकते हैं, अभी पेमेंट नहीं होगा।', 'निळा रंग निवडला. कार्टमध्ये ठेवल्याने पैसे जात नाहीत.', 'Blue it is. Adding it to the cart won’t charge you.'));
 
 const cashLine = at(t('साड़ी मिलने पर नकद देना होगा। ऑर्डर करने के लिए नीचे दबाइए।', 'साडी आल्यावर रोख द्यायचे. ऑर्डर देण्यासाठी खाली दाबा.', 'You would pay in cash at delivery. Tap Place order when you are happy with the details.'), 'done');
 const upiLine = at(t('सीखो पे खोलकर दुकान का नाम और रकम जाँचेंगे।', 'शिका पे उघडून दुकानाचं नाव आणि रक्कम तपासूया.', 'Continue to Seekho Pay to check the shop name and total before paying.'), 'done');
@@ -156,11 +157,13 @@ const picks: ChooseStep[] = [
   choice('quantity', shop.cart, shop.quantity, [option('1', t('1 साड़ी', '1 साडी', '1 saree')), option('2', t('2 साड़ियाँ', '2 साड्या', '2 sarees'))], tour(
     ['details', t('कार्ट में रंग और सामान जाँचिए।', 'कार्टमध्ये रंग आणि वस्तू तपासा.', 'Check the item and colour in your cart.')],
     ['choices', t('हमें एक साड़ी चाहिए। गिनती चुनते ही कुल दाम बदलेगा।', 'आपल्याला एक साडी हवी आहे. संख्या निवडताच एकूण किंमत बदलेल.', 'We need one saree. The total changes when you select the quantity.')],
-    ['price', t('यहाँ डिलीवरी मुफ़्त है। नीचे कुल रकम देखिए।', 'इथे घरपोच मोफत आहे. खाली एकूण रक्कम पाहा.', 'Delivery is free. The order total is shown below.')]), shop.addressNext),
+    ['price', t('यहाँ डिलीवरी मुफ़्त है। नीचे कुल रकम देखिए।', 'इथे घरपोच मोफत आहे. खाली एकूण रक्कम पाहा.', 'Delivery is free. The order total is shown below.')]), shop.addressNext,
+    t('अब एक साड़ी है। चलिए, पता देख लें।', 'आता एक साडी आहे. पत्ता बघूया.', 'One saree in the cart. Let’s check the address.')),
   choice('delivery', shop.address, shop.address, [
     option('office', t('दफ़्तर', 'ऑफिस', 'Office'), t('कक्ष 8 · बाज़ार रोड', 'खोली 8 · बाजार मार्ग', 'Room 8 · Market Road')),
     option('home', t('घर', 'घर', 'Home'), t('मकान 12 · गुलाब नगर', 'घर 12 · गुलाब नगर', 'House 12 · Gulab Nagar')),
-  ], at(t('पता पहले से लिखा हो तब भी देख लीजिए। घर का अभ्यास पता चुनिए।', 'पत्ता आधीच दिसत असला तरी तपासा. घरचा सराव पत्ता निवडा.', 'Check the address even when it’s saved. Select the practice Home address so the parcel goes there.'), 'choices'), shop.review),
+  ], at(t('पता पहले से लिखा हो तब भी देख लीजिए। घर का अभ्यास पता चुनिए।', 'पत्ता आधीच दिसत असला तरी तपासा. घरचा सराव पत्ता निवडा.', 'Check the address even when it’s saved. Select the practice Home address so the parcel goes there.'), 'choices'), shop.review,
+    t('हाँ, घर का ही पता है। ऑर्डर से पहले एक बार सब चेक कर लें।', 'घरचा पत्ता आहे. ऑर्डर देण्याआधी सगळं बघूया.', 'That’s the home address. We can still check everything before ordering.')),
   { ...method, says: { cod: cashLine, upi: upiLine } },
 ];
 const confirm = tour(

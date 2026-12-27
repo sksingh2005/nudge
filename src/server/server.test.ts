@@ -1,4 +1,4 @@
-import { brief, isFalseComfort } from '@/companion/brief';
+import { brief, travelAnswer, isFalseComfort } from '@/companion/brief';
 import { mentionsFraud } from '@/companion/fraud';
 import { isSigned, isTooOften, sign } from '@/server/guard';
 import { readContext } from '@/server/read-context';
@@ -45,6 +45,14 @@ describe('the facts for the model', () => {
     expect(facts).toContain('top-left back arrow returns to the date picker');
     expect(briefFor({ screen: 'bus' })).not.toContain('already matches the goal');
   });
+  it('guides a selected trip straight to the visible button without reading a screen title as a sentence', () => {
+    const facts = briefFor({ screen: 'bus', choices: { date: 1, bus: 'neela' } });
+    expect(facts).toContain('The button at the bottom is "Continue"');
+    expect(facts).toContain('to see the available seats');
+    expect(facts).not.toContain('After choosing');
+    expect(briefFor({ screen: 'bus', choices: { date: 1 } })).not.toContain('The selection is complete');
+  });
+
   it('say what is wrong, as code decided it', () => {
     expect(briefFor()).toContain('Sunday, 27 December. That is not right for the goal, which needs Saturday, 26 December');
     expect(briefFor({ choices: { date: 1 } })).not.toContain('not right');
@@ -113,6 +121,16 @@ describe('answers', () => {
 
   it('may name PIN and QR, which are then written in the script the learner reads', () =>
     expect(checked('QR वाला बटन दबाइए। PIN किसी को न बताइए।', given, 'hi')).toBe('क्यूआर वाला बटन दबाइए। पिन किसी को न बताइए।'));
+
+  it('keeps common Hindi-English phone terms readable and rejects unknown words and invented amounts', () => {
+    expect(checked('अच्छा, QR code scan करके नाम check कर लें।', given, 'hi'))
+      .toBe('अच्छा, क्यूआर कोड स्कैन करके नाम चेक कर लें।');
+    expect(checked('UPI ID पर एक बार tap कीजिए।', given, 'hi')).toBe('यूपीआई आईडी पर एक बार टैप कीजिए।');
+    expect(checked('Cash on delivery का मतलब है खाना आए तब पैसे देना।', given, 'hi'))
+      .toBe('कैश ऑन डिलीवरी का मतलब है खाना आए तब पैसे देना।');
+    expect(() => checked('AppStore खोलिए।', given, 'hi')).toThrow();
+    expect(() => checked('Bill ₹999 चेक करें।', given, 'hi')).toThrow();
+  });
 
   it('are cut to two sentences', () =>
     expect(checked('एक है। दो है। तीन है।', given, 'hi')).toBe('एक है। दो है।'));
@@ -236,4 +254,29 @@ describe('the UPI practice', () => {
     expect(briefFor(upi({ screen: 'amount', ...wrong }))).toContain('Erase it and type ₹250');
     expect(briefFor(upi({ screen: 'review', ...wrong }))).toContain('Tap "Change" beside the amount');
   });
+});
+
+it.each([
+  ['hi', 'अब कौन सा बटन दबाऊँ?', 'नीचे आगे बढ़िए वाला बटन दबा दीजिए।'],
+  ['mr', 'आता कोणतं बटन दाबू?', 'खाली पुढे जा वर टॅप करा.'],
+  ['mr', 'आता कोणतं बटण दाबू?', 'खाली पुढे जा वर टॅप करा.'],
+  ['en', 'Which button do I tap now?', 'Tap Continue at the bottom.'],
+])('points to the actual travel button in %s only when ready', (language, question, expected) => {
+  const reply = (change: object) => {
+    const current = read({ language, ...change })!;
+    return travelAnswer(question, current.attempt, current.session, current.language);
+  };
+  expect(reply({ screen: 'bus', choices: { date: 1, bus: 'neela' } })).toBe(expected);
+  expect(reply({ screen: 'bus', choices: { date: 1 } })).toBeUndefined();
+  expect(reply({ screen: 'date', choices: { date: 2 } })).toBeUndefined();
+  expect(reply({ screen: 'date', calendar: 0, choices: { date: 1 } })).toBeUndefined();
+});
+
+it.each([
+  [undefined, 'Tap the little calendar just before the dates.'],
+  [0, 'Tap the arrow to the right of the month.'],
+  [1, 'We’re in the right month. Tap the day you want to travel.'],
+])('answers a date follow-up for the open control, month %s', (calendar, expected) => {
+  const { attempt, session } = read({ today: '2026-12-26', choices: { date: 0 }, calendar })!;
+  expect(travelAnswer('Where do I change it then?', attempt, session, 'en')).toBe(expected);
 });

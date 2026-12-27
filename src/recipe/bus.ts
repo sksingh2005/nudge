@@ -64,32 +64,32 @@ export const bus: Recipe = {
       search: { hi: 'बसें खोजिए', mr: 'बस शोधा', en: 'Search buses' },
       guidance: {
         today: [{
-          hi: '{name}, चलिए, लखनऊ से रामपुर का टिकट लेते हैं। हमें शनिवार को जाना है। | यहाँ अभी आज की तारीख लगी है। शनिवार ढूँढने के लिए तारीखें खिसकाइए, या कैलेंडर खोलिए।',
-          mr: '{name}, चला, लखनऊ ते रामपूरचं तिकीट काढूया. आपल्याला शनिवारी जायचं आहे. | इथे आत्ता आजची तारीख आहे. शनिवार शोधण्यासाठी तारखा सरकवा, किंवा कॅलेंडर उघडा.',
-          en: "{name}, let's book a ticket from Lucknow to Rampur for Saturday. | Today is selected here. Slide the dates to find Saturday, or open the calendar.",
+          hi: '{name}, शनिवार को लखनऊ से रामपुर चलना है ना? | यहाँ अभी आज की तारीख है। ज़रा तारीखें खिसकाकर शनिवार ढूँढ लेते हैं। चाहें तो कैलेंडर भी खोल सकते हैं।',
+          mr: '{name}, आपल्याला शनिवारी लखनऊहून रामपूरला जायचंय ना? | इथे आजची तारीख आहे. तारखा सरकवून शनिवार शोधूया. हवं तर कॅलेंडर उघडा.',
+          en: "{name}, we’re going from Lucknow to Rampur on Saturday. | See how it’s picked today? Slide along to Saturday, or open the calendar.",
         }],
         welcome: [{
           hi: 'ऊपर जो तारीख लिखी है, वह हमारी है या बदलनी है, एक बार देखिए। | हमें आने वाले शनिवार को जाना है।',
           mr: 'वर जी तारीख लिहिली आहे, ती आपली आहे की बदलायची आहे, एकदा बघा. | आपल्याला येत्या शनिवारी जायचं आहे.',
           en: 'Look at the date at the top. Is it ours, or should we change it? | We need to go this coming Saturday.',
         }, {
-          hi: 'तारीख यहीं से बदलती है। | खिसकाकर ढूँढिए, या बाईं तरफ़ वाला कैलेंडर खोल लीजिए। हमें शनिवार चाहिए।',
+          hi: 'अच्छा, एक और तरीका है। | बाईं तरफ़ कैलेंडर पर टैप कीजिए, यानी हल्के से दबाइए। उसमें शनिवार ढूँढ लेते हैं।',
           mr: 'तारीख इथूनच बदलते. | सरकवून शोधा, किंवा डावीकडचं कॅलेंडर उघडा. आपल्याला शनिवार हवा आहे.',
           en: 'This is where we change the date. | Slide to find it, or open the calendar on the left. We want Saturday.',
         }],
         calendar: [{
-          hi: 'ऊपर महीने का नाम देखिए। महीना बदलना हो, तो बगल का तीर दबाइए। | हमारा शनिवार मिल जाए, तो उस तारीख पर दबाइए।',
+          hi: 'पहले ऊपर महीना चेक कर लें। बदलना हो तो बगल का तीर दबाइए। | फिर शनिवार की तारीख पर टैप कर दीजिए।',
           mr: 'वर महिन्याचं नाव बघा. महिना बदलायचा असेल, तर बाजूचा बाण दाबा. | आपला शनिवार सापडला, की त्या तारखेवर दाबा.',
           en: 'Check the month at the top. Use the arrow beside it to change months. | When you find our Saturday, tap that date.',
         }],
         right: [{
-          hi: 'हाँ, यही शनिवार चाहिए था। | अब बसें खोजिए दबाइए। उस दिन की बसें दिख जाएँगी।',
-          mr: 'हो, हाच शनिवार हवा होता. | आता बस शोधा दाबा. त्या दिवसाच्या बस दिसतील.',
-          en: "Yes, that's our Saturday. | Now tap Search buses to see the buses for that day.",
+          hi: 'हाँ, यही शनिवार है। | नीचे बसें खोजिए पर दबाएँ? देखते हैं कौन सी बसें हैं।',
+          mr: 'हो, हाच शनिवार. | खाली बस शोधा वर टॅप करा. कोणत्या बस आहेत ते बघूया.',
+          en: "That’s our Saturday. | Tap Search buses and we’ll see what’s running.",
         }, {
-          hi: 'बस, शनिवार हो गया। | अब बसें खोजिए दबाइए, तो उस दिन की बसें दिख जाएँगी।',
-          mr: 'झालं, शनिवार निवडला. | आता बस शोधा दाबा, म्हणजे त्या दिवसाच्या बस दिसतील.',
-          en: "There, Saturday is set. | Now tap Search buses to see that day's buses.",
+          hi: 'बस, तारीख लग गई। | अब नीचे बसें खोजिए पर दबा दीजिए।',
+          mr: 'झालं, शनिवार निवडला. | आता खाली बस शोधा वर टॅप करा.',
+          en: "Saturday it is. | Search buses is just below.",
         }],
         stuck: [{
           hi: 'आराम से, कोई जल्दी नहीं है। | हर तारीख के नीचे उसका दिन लिखा है। जहाँ शनि लिखा हो, वही देखना है।',
@@ -103,7 +103,7 @@ export const bus: Recipe = {
         }],
       },
       hint: {
-        hi: 'शनिवार की तारीख चुनने के लिए तारीखें खिसकाइए या कैलेंडर खोलिए।',
+        hi: 'तारीखों पर उँगली रखकर बाईं तरफ़ खिसकाइए। इसी को स्वाइप कहते हैं। शनिवार दिखे तो उस पर दबाइए।',
         mr: 'शनिवारची तारीख निवडण्यासाठी तारखा सरकवा किंवा कॅलेंडर उघडा.',
         en: 'Slide the dates or open the calendar to choose our Saturday.',
       },
@@ -194,9 +194,9 @@ export const bus: Recipe = {
       rows: 7,
       says: {
         window: {
-          hi: 'यह खिड़की वाली सीट है। | बदलनी हो तो दूसरी सीट दबाइए, नहीं तो आगे बढ़िए दबाइए।',
+          hi: 'ये रही आपकी विंडो सीट, यानी खिड़की वाली। | यही रखनी है तो आगे बढ़िए पर दबा दीजिए।',
           mr: 'ही खिडकीजवळची सीट आहे. | बदलायची असेल तर दुसरी सीट दाबा, नाहीतर पुढे जा दाबा.',
-          en: 'This seat is by the window. | Tap another seat to change it, or tap Continue if you like this one.',
+          en: 'You’ve got a window seat. | If you’re happy with this one, tap Continue.',
         },
         aisle: {
           hi: 'यह बीच के रास्ते वाली सीट है। उठना-बैठना आसान रहेगा। | खिड़की चाहिए तो किनारे वाली दबाइए, नहीं तो आगे बढ़िए दबाइए।',
@@ -282,14 +282,14 @@ export const bus: Recipe = {
       field: 'date',
       lines: {
         first: {
-          hi: 'देखिए, यह {weekday} है। हमें तो शनिवार को जाना है। | टिकट सिर्फ़ उसी दिन चलता है, जो उस पर लिखा हो। | बदलना आसान है। पीले घेरे वाली तारीख दबाइए।',
-          mr: 'बघा, हा {weekday} आहे. आपल्याला तर शनिवारी जायचं आहे. | तिकीट फक्त त्यावर लिहिलेल्या दिवशीच चालतं. | बदलता येतं. पिवळ्या चौकटीतली तारीख दाबा.',
-          en: 'Look, this is {weekday}. We need to go on Saturday. | A ticket works only on the day printed on it. | We can change it. Tap the date in the yellow ring.',
+          hi: 'अभी {weekday} दिख रहा है। | उस दिन का टिकट शनिवार को नहीं चलेगा। | अभी बदल सकते हैं, पीले घेरे में शनिवार पर दबा दीजिए।',
+          mr: 'इथे {weekday} दिसतोय. | त्या दिवसाचं तिकीट शनिवारी चालणार नाही. | अजून बदलता येईल. पिवळ्या चौकटीतला शनिवार निवडा.',
+          en: 'It says {weekday} here. | That ticket wouldn’t work on Saturday. | We can still change it. Tap Saturday in the yellow ring.',
         },
         again: {
-          hi: 'अभी {weekday} चुना हुआ है। कोई बात नहीं, बटन पास-पास हैं, ऐसा हो जाता है। | पीला घेरा देखिए। हमारा शनिवार वहीं है।',
-          mr: 'आत्ता {weekday} निवडलेला आहे. काही हरकत नाही, बटणं जवळजवळ आहेत, असं होतं. | पिवळी चौकट बघा. आपला शनिवार तिथेच आहे.',
-          en: "{weekday} is chosen now. That's all right, the buttons are close together and it happens. | See the yellow ring? Our Saturday is there.",
+          hi: 'ये {weekday} है। | इस बार दिन के नाम से ढूँढें? पीले घेरे में शनिवार है।',
+          mr: 'हा {weekday} आहे. | वार बघून शोधूया का? पिवळ्या चौकटीत शनिवार आहे.',
+          en: "That one’s {weekday}. | Let’s look at the day names. Saturday’s in the yellow ring.",
         },
         today: {
           hi: 'अभी आज की ही तारीख चुनी हुई है। हमें आने वाले शनिवार को जाना है। | पहले पीले घेरे वाली तारीख दबाइए, फिर बसें खोजेंगे।',

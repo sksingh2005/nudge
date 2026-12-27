@@ -161,3 +161,21 @@ For ordinary screen guidance and choices, try a short live reaction through `/ap
 ### Turn recovery
 
 Do not narrate a completed selection again on an identical correct tap or when returning to its completed screen. Silence is preferable to another instruction. A labelled Let me speak control stops playback/pending replies and opens the microphone. Show Opening until recording actually begins. Ordinary mute preserves conversational memory. Failed questions show a retry caption and keep listening; they must not replay a now-completed instruction or silently mute after two failures. Done submits short replies explicitly. This does not add automatic listening during speech.
+
+## Everyday conversation, December 28
+
+- A complete “हाँ”, “ठीक आहे” or “got it” needs no extra explanation. During a multi-part tour, move to the next thought after a short pause. Never advance the practice itself. “Okay, what next?” is still a question.
+- Keep the last useful instruction available for spoken repeat after a thank-you or a retry. A failed answer gets one gentle recorded response, then captions on consecutive failures. A second false interruption of the same thought gives the learner the floor.
+- Use the current controls for direct travel questions. Point to one thing at a time. When the date picker opens, its month arrows replace the date row as the way to reach another month.
+- Say what changed when it helps. In shopping, meals, recharge and bills, replace generic button reminders with the selected detail or a reason for the next check. Respect the chosen form of address without repeating it on each turn.
+
+## Everyday Hindi and Indian English
+
+Use familiar phone words inside short sentences, in the learner’s chosen script. For example, “एक बार डिलीवरी का पता चेक कर लें।” Pair an unfamiliar word with the action, as in “उँगली से खिसकाना” for swipe. A question about what cash on delivery means only needs to explain when to pay. Keep the exact on-screen button name when directing a tap. Match the learner’s register without adding a filler on every turn.
+
+The Hindi pronunciation list in [hindi.ts](../src/companion/hindi.ts) is shared by prepared lines and live responses. Keep it small. Listen to the whole sentence after changing it. These are examples of usage, not a frequency ranking.
+
+- [Cambridge Dictionary on accha](https://dictionary.cambridge.org/dictionary/english/accha)
+- [Hindi Android help on touch gestures](https://support.google.com/android/answer/9440648?hl=hi)
+- [Hindi payment vocabulary](https://support.google.com/pay/india/answer/7296412?hl=hi)
+- [Sarvam on mixed-language speech](https://docs.sarvam.ai/api/getting-started/building-for-india)

@@ -142,6 +142,9 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     setDraft(undefined);
     history.current = [];
     lastSpoken.current = null;
+    unclear.current = failures.current = 0;
+    margin.current = 8;
+    pace.current = 1;
     setSaid(null);
   }, [attempt, language, name]);
 
@@ -165,6 +168,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     let turn = 0;
     /** Set when the learner talks over the companion, to go on from there if it was only noise. */
     let cut: Said | null = null;
+    let resumedAfterNoise: Answer | undefined;
     /** What this recording may have caught of the companion's voice. */
     let spoken: string[] = [];
     let voiced = 0;
@@ -350,7 +354,10 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       if (signal.aborted) return;
       if (!beats) return listen();
       learnerHasFloor = false;
-      lastSpoken.current = { beats, at, session };
+      // A courtesy or a retry prompt must not displace the instruction they may want repeated.
+      if (!beats[at].clip?.startsWith('companion/') || beats[at].clip === replyClip('realFraud')) {
+        lastSpoken.current = { beats, at, session };
+      }
       cut = null;
       saying = { beats, at };
       const beat = beats[at];
@@ -412,24 +419,37 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       }
       const result = await sendQuestion(file, context, signal).catch(() => null).finally(forget);
       if (signal.aborted) return;
-      failures.current = result ? 0 : failures.current + 1;
-      if (!result) {
-        // A network failure is not a request to restart the lesson or mute the learner.
-        setSaid({ beats: [{ text: strings[language].answerRetry }], at: 0 });
+      if (!result || result.kind === 'hint') {
+        const retry = { ...reply('retry', language), heard: result?.heard };
+        if (++failures.current === 1) return play([retry]);
+        setSaid({ beats: [retry], at: 0 });
         return listen();
       }
+      failures.current = 0;
       await respond(result);
     }
 
-    async function respond(result: Awaited<ReturnType<typeof sendQuestion>>) {
+    async function respond(result: Exclude<Awaited<ReturnType<typeof sendQuestion>>, { kind: 'hint' }>) {
       const isUnclear = result.kind === 'reply' && afterReply(result.reply) === 'askAgain';
       if (cut && result.kind === 'reply' && result.reply === 'notHeard') {
         // It was a noise, or the companion's own voice, so go on from the same place.
         margin.current = Math.min(26, margin.current + 6);
+        const interrupted = cut.beats[cut.at];
+        if (resumedAfterNoise === interrupted) return listen();
+        resumedAfterNoise = interrupted;
         return play(cut.beats, cut.at);
       }
       unclear.current = isUnclear ? unclear.current + 1 : 0;
       if (unclear.current > 1) return listen();
+      if (result.kind === 'acknowledge') {
+        // A nod can move a tour forward, but never changes a choice or takes a step.
+        if (cut && cut.at + 1 < cut.beats.length) {
+          const { beats, at } = cut;
+          pause = setTimeout(() => play(beats, at + 1), breath);
+          return;
+        }
+        return listen();
+      }
       if (result.kind === 'pace') {
         pace.current = result.pace === 'slow' ? 0.8 : 1;
         // A manual interruption creates a new turn. Resume the highlighted
@@ -446,12 +466,8 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
         return;
       }
       if (result.kind === 'repeat') {
-        const last = lastBeat();
-        return play(last ? [last] : prepared);
-      }
-      if (result.kind === 'hint') {
-        setSaid({ beats: [{ text: strings[language].answerRetry, heard: result.heard }], at: 0 });
-        return listen();
+        const last = lastSpoken.current;
+        return play(last?.session.screen === session.screen ? [last.beats[last.at]] : prepared ?? [reply('unclear', language)]);
       }
       if (result.kind === 'reply') {
         const action = afterReply(result.reply);

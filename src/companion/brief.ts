@@ -10,6 +10,47 @@ import { currentProduct, products, shop } from '@/recipe/shopping';
 import type { ChooseStep, Step } from '@/recipe/types';
 import { visibleMistakes, totalInr, type Session } from '@/session/session';
 
+function travelButton(step: Step | undefined, session: Session, language: Language) {
+  if (!step || (step.kind !== 'date' && step.kind !== 'trip' && step.kind !== 'seat') ||
+      session.choices[step.field] === undefined || session.calendar !== undefined) return;
+  return step.kind === 'date' ? step.search[language] : strings[language].goOn;
+}
+
+/** Answer narrow navigation questions from the controls currently visible. */
+export function travelAnswer(heard: string, attempt: Attempt, session: Session, language: Language) {
+  const question = heard.trim().replace(/[?.!।]+$/, '').toLowerCase();
+  const step = attempt.recipe.steps.find(item => item.id === session.screen);
+  if (step?.kind === 'date' && /^(?:(?:फिर |अब )?तारीख कहा[ँं] से बदलू[ँं]|(?:मग )?तारीख कुठून बदलू|where (?:do|can) i change (?:it|the date)(?: then)?)$/.test(question)) {
+    if (session.calendar === undefined) {
+      return {
+        hi: 'तारीखों के पास बाईं तरफ़ कैलेंडर है। उसी पर दबा दीजिए।',
+        mr: 'तारखांच्या डावीकडे कॅलेंडर आहे. त्यावर टॅप करा.',
+        en: 'Tap the little calendar just before the dates.',
+      }[language];
+    }
+    const target = monthIndex(attempt.today, Number(attempt.wants[step.field]));
+    if (target !== session.calendar) {
+      const next = target > session.calendar;
+      return {
+        hi: next ? 'महीने के दाईं तरफ़ वाला तीर दबाइए।' : 'महीने के बाईं तरफ़ वाला तीर दबाइए।',
+        mr: next ? 'महिन्याच्या उजवीकडचा बाण दाबा.' : 'महिन्याच्या डावीकडचा बाण दाबा.',
+        en: next ? 'Tap the arrow to the right of the month.' : 'Tap the arrow to the left of the month.',
+      }[language];
+    }
+    return {
+      hi: 'महीना सही है। अब कैलेंडर में जिस दिन जाना है, उस पर दबाइए।',
+      mr: 'महिना बरोबर आहे. ज्या दिवशी जायचंय त्या तारखेवर टॅप करा.',
+      en: 'We’re in the right month. Tap the day you want to travel.',
+    }[language];
+  }
+  if (!/^(?:(?:अब )?कौन ?सा बटन (?:दबाऊँ|दबाऊं|दबाना है)|(?:आता )?कोणतं बट[णन] दाबू|(?:which|what) button (?:do|should) i (?:tap|press)(?: now)?)$/.test(question)) return;
+  const label = travelButton(step, session, language);
+  if (!label || visibleMistakes(session, attempt).length) return;
+  if (language === 'hi') return `नीचे ${label} वाला बटन दबा दीजिए।`;
+  if (language === 'mr') return `खाली ${label} वर टॅप करा.`;
+  return `Tap ${label} at the bottom.`;
+}
+
 /** What the brief says while a choice is wrong. */
 const alarm = 'SOMETHING IS WRONG NOW.';
 
@@ -62,7 +103,7 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
       !session.events.some(event => event.type === 'chose' && event.field === field)) {
       const target = monthIndex(attempt.today, Number(attempt.wants[field]));
       const shown = session.calendar;
-      const change = shown === undefined ? 'Slide the dates or open the calendar.' :
+      const change = shown === undefined ? 'Tap the calendar icon. Inside the calendar only the arrows beside the month change months.' :
         shown === target ? 'The month is already visible.' :
           'First tap "' + (target > shown ? t.nextMonth : t.previousMonth) + '".';
       return 'The APP preselected ' + describe(field, session.choices[field], attempt, language) +
@@ -92,6 +133,11 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
           : `Go back with the arrow, then choose ${wanted}`;
     return `The chosen ${field} is ${describe(field, session.choices[field], attempt, language)}. That is not right for the goal, which needs ${wanted}. ${how}.`;
   });
+  // A screen's opening hint often asks for the very choice they just made.
+  const button = travelButton(step, session, language);
+  const instruction = button
+    ? `The selection is complete. The button at the bottom is "${button}". If asked which button, say only its name and location.`
+    : fillGoal(next, attempt, language);
   return [
     ...(fixes.length > 0 ? [`${alarm} If they ask whether it is right, the answer is no. ${fixes.join(' ')}`] : []),
     `Goal: ${fillGoal(goal.short, attempt, language)}.`,
@@ -105,7 +151,7 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
       .filter(item => 'field' in item && item.field in session.choices)
       .map(item => 'field' in item ? `${item.field}: ${describe(item.field, session.choices[item.field], attempt, language)}` : '').join('; ') || 'none'}. Do not ask to redo completed choices unless code identifies a mistake.`,
     shown,
-    `What to do next: ${fixes.length > 0 ? fixes.join(' ') : fillGoal(next, attempt, language)}`,
+    `What to do next: ${fixes.length > 0 ? fixes.join(' ') : instruction}`,
     session.calendar === undefined
       ? 'The arrow at the top left goes back. The cross at the top right closes the practice.'
       : 'The cross beside the calendar title closes the calendar. The practice bar stays above it.',
@@ -136,6 +182,7 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
         step.id === 'dish' ? (bill.items
           ? `Replace changes the dish. Plus and minus change quantity. View cart shows food subtotal ₹${bill.items} before fees. If two veg thalis are selected, open the cart.`
           : 'No dish has been added yet. Tap Add below Veg thali. The Veg only filter hides chicken.') :
+        step.id === 'method' ? 'Cash on delivery means paying in cash when the food arrives, with no payment now. UPI means paying now. For a question about the meaning or timing, just explain this difference without suggesting a tap.' :
         step.id === 'delivery' ? `Check the delivery address first. The note is optional. Tap either line or dictate one and confirm it: ${deliveryNotes.door[language]} / ${deliveryNotes.bell[language]} No personal details. Nothing is sent to a driver.` :
         'Choose an option then continue.';
       return `${help} Options: ${options.map(o => o.label[language] + (o.priceInr ? ' ₹' + o.priceInr : '')).join(', ')}. ${summary}. ${amounts} Next: ${step.next?.[language]}.`;
@@ -169,7 +216,7 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
     if (step.kind === 'date' && session.calendar !== undefined) {
       const target = monthIndex(attempt.today, Number(attempt.wants[step.field]));
       const direction = target > session.calendar ? t.nextMonth : t.previousMonth;
-      return 'The calendar is OPEN. ' + (target === session.calendar ? 'The goal month is visible.' :
+      return 'The calendar is OPEN. Only arrows change the month. ' + (target === session.calendar ? 'The goal month is visible.' :
         'Tap "' + direction + '" first.') + ' Picking the date closes the calendar.';
     }
     const chosen =
@@ -177,8 +224,9 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
         ? 'Nothing is chosen yet. The button to go on appears after a choice.'
         : `Chosen: ${describe(step.field, value, attempt, language)}. Button: "${button}".`;
     const next = attempt.recipe.steps[attempt.recipe.steps.indexOf(step) + 1];
-    const destination = next?.kind === 'trip' ? 'the list of available buses' : next?.title[language];
-    const after = destination ? ' After choosing correctly, tap "' + button + '" to see ' + destination + '.' : '';
+    const destination = next?.kind === 'trip' ? 'the list of available buses' :
+      next?.kind === 'seat' ? 'the available seats' : next?.kind === 'review' ? 'the booking details' : next?.title[language];
+    const after = destination ? (value === undefined ? ' After choosing, tap "' : ' Tap "') + button + '" to see ' + destination + '.' : '';
     return `${options(step, attempt, language)} ${chosen}${after}`;
   }
   if (step.kind === 'review') {
@@ -250,7 +298,7 @@ function options(step: Exclude<Extract<Step, { field: string }>, { kind: 'amount
   const t = strings[language];
   switch (step.kind) {
     case 'date':
-      return 'Slide the date row left to see later dates or tap the calendar on its left to open a month. Tapping a day selects it.';
+      return 'The calendar is CLOSED. The first item in the date row is a calendar icon. Tap this icon to open the month. Inside the calendar use the month arrows and tap a date. Swiping works only on the closed date row.';
     case 'choose':
       if (attempt.recipe.purchase) {
         const sample = step.sample ? ` ${step.sample.label[language]}: ${step.sample.value[language]}.` : '';

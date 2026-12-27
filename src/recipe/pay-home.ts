@@ -36,7 +36,7 @@ const says = {
     'Here you type a mobile number. | You can check the name linked to it before sending money.',
   ),
   address: words(
-    'यूपीआई आईडी खाते का पता है। | इससे पैसे भेजने के लिए खाता नंबर नहीं चाहिए।',
+    'यूपीआई आईडी को खाते का पता समझ लीजिए। | ये हो तो पैसे भेजने के लिए बैंक का खाता नंबर नहीं चाहिए।',
     'यूपीआय आयडी म्हणजे खात्याचा पत्ता. | यावर पैसे पाठवायला खाते क्रमांक लागत नाही.',
     'A UPI ID is an address for an account. | You can use it without knowing the account number.',
   ),

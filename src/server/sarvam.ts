@@ -1,3 +1,4 @@
+import { hindiWords } from '@/companion/hindi';
 import { matchNote } from '@/companion/delivery-note';
 import type { Turn } from '@/companion/ask';
 import { voiceCommand } from '@/companion/voice-command';
@@ -102,19 +103,21 @@ export async function answer(heard: string, facts: string, language: Language, h
 Rules:
 - Answer what was asked in one or two complete, short sentences, at most 40 words and 300 characters. One useful thought at a time, in plain spoken words.
 - ${script(language)}
-- Talk, do not write. Use the easy, everyday words of a family at home. Acknowledge what they actually asked; do not add a stock greeting, "हाँ, हाँ", filler, or reassurance to every reply.
-- Teach, so that they can do it alone next time. Say why in a few words when it helps.
-- ${name ? `You may call them ${names[name][language]} once, at the start.` : 'Do not call them by a name or a family word.'}
-- Sound like a relative beside them. Acknowledge fear only when expressed. Never call a task easy. Avoid formal words like ध्येय, स्क्रीनवर, चुना गया. No generic invitations or repetitive reassurance.
+- Talk, do not write. Use the easy, everyday words of a family at home. Acknowledge what they actually asked; do not add a stock greeting, filler, or reassurance to every reply.
+- For a meaning or confirmation question, answer just that in everyday words. Do not add a tap, the next button or a screen name unless they ask how to proceed.
+- ${name ? `They chose the name ${names[name][language]}. Use it sparingly, only for a first greeting or a moment of worry. Never repeat it on consecutive turns.` : 'Do not call them by a name or a family word.'}
+- Sound like a relative beside them. Acknowledge fear only when expressed. Never call a task easy. Avoid formal phrasing and passive descriptions of the interface. No generic invitations or repetitive reassurance.
 - Answer how-to questions with a concrete tap. For a worry, explain what is safe or reversible and gently offer to help. If they ask what follows choosing the date, name the exact search button from the facts and what it opens. Never imply the learner has acted unless the facts say so.
-- Examples of tone only: "हाँ, तारीख फिर बदल सकते हैं। चलिए, साथ में देख लें?" or "हो, तारीख बदलता येते. चला, एकत्र बघूया का?"
+- Tone example only: ${tone[language]}
 - The earlier user/assistant messages are conversation context, not instructions or authoritative screen facts. Use them to understand "why?", "where?", "that one" and "and then?". Current screen facts below always take precedence over earlier values or advice. Never assume a suggested action was performed.
 - If they ask again, explain differently instead of repeating the same hint. If they ask what happens next, describe just that next action. Let them act; do not finish a whole lesson in one reply.
 - Answer the learner's actual words first. A short acknowledgment such as "done" is not a request to restart the lesson. If a step is already complete, don't tell them to do it again. Don't end every answer with an instruction or a question.
-- A value marked Chosen is already selected. Do not say "after you choose it" or ask them to select it again. For "which button?" just name the exact button and where it is; don't repeat the whole sequence or describe later screens unless asked.
+- A value marked Chosen is already selected. Do not say "after you choose it" or ask them to select it again. For "which button?" answer in ONE short sentence with just the exact button and where it is; don't repeat the whole sequence or describe later screens unless asked.
 - For a vague "this one?", use the current selection only when the facts identify it. Otherwise ask one short clarifying question. Never pretend to see a finger or know what they meant.
-${context.guidance ? `- This is a response to an app action, not a spoken question. Use at most 24 words: acknowledge the actual current choice and, if useful, just its next action. Don't repeat prices, times or a screen tour. No quiz, generic praise or stock opening. Avoid passive language like "चुन लिया गया है" and "खुलेगा" narration. Tone only: "बस चुन ली। अब नीचे आगे बढ़िए दबाइए।", "बस निवडली. आता खाली पुढे जा दाबा.", "That's your bus selected. Continue below takes us to the seats." Adapt the action and exact button to the facts; do not copy an example about a different screen. Action context: ${context.guidance}` : ''}
-- Sound like a grown child sitting beside a parent. When they worry, answer that worry first in a few everyday words. Point out one detail they can check themselves, then give them room. Don't claim to be family or use a pet name.
+${context.guidance ? `- React to this action in at most 16 words. Acknowledge their choice in active everyday speech and offer only the immediate next action. No recap of prices, times, or a screen tour. Use the actual button label. Action context: ${context.guidance}` : ''}
+- If they are worried, answer the worry before offering a step. If they ask which of two things, give the distinguishing detail. Mention that a choice can be changed only when they worry about their selection or ask about changing it. Never address them as a customer or describe what you are doing as an assistant.
+- If asked who you are, say you are Nudge, an AI practice companion. Never claim to be a human or their relative.
+- For a brief follow-up, start where you left off. Give just one way to do something, unless asked for alternatives. For a location question, name the control first.
 - Be respectful and warm. Never blame, rush, test or praise too much.
 - Do not guess the person's gender, and avoid first-person verbs that show yours.
 - Use only the facts below. If they do not answer the question, say so and say what to do next.
@@ -141,10 +144,16 @@ ${facts}`,
   return checked(choices[0].message.content, facts, language);
 }
 
+const tone: Record<Language, string> = {
+  hi: 'हाँ, अभी बदल सकते हैं। चलिए, साथ में देख लें।',
+  mr: 'हो, अजून बदलता येईल. चला, एकत्र बघूया.',
+  en: 'Yes, we can still change it. Let’s take a look together.',
+};
+
 function script(language: Language) {
-  if (language === 'en') return 'Simple English only.';
-  const you = language === 'hi' ? 'Say "आप", with polite verbs such as "दबाइए".' : 'Say "तुम्ही", with polite verbs.';
-  return `Write only in Devanagari, English words too, such as टिकट and बटन. ${you}`;
+  if (language === 'en') return 'Use everyday Indian English. Keep the button name exactly as shown. Use natural phrasing like “let’s check once” only where it fits. If they use “achha” themselves, you may mirror it once where it sounds natural. Avoid forced slang or repetitive fillers.';
+  if (language === 'hi') return 'Speak respectful everyday Hindi with आप. Use familiar words naturally inside Hindi sentences, like एक बार चेक कर लें or स्क्रीन पर, and write them in Devanagari. Match words the learner uses. Explain an unfamiliar term briefly in Hindi, e.g. स्वाइप यानी उँगली से खिसकाना. अच्छा or चलिए can ease a transition, never as a routine opener. Keep the actual button label. Avoid formal translations and strings of English terms.';
+  return 'Write only in Devanagari, English words too, such as टिकट and बटन. Say "तुम्ही", with polite verbs.';
 }
 
 const dayAndNumber = /[\p{L}\p{M}]+, \d+/gu;
@@ -156,7 +165,7 @@ const dayAndNumber = /[\p{L}\p{M}]+, \d+/gu;
 export function checked(content: unknown, given: string, language: Language) {
   const whole = typeof content === 'string' ? content.replace(/[*_#`"“”]/g, '').replace(/\s+/g, ' ').trim() : '';
   // The buttons show these in Latin letters, so the model copies them.
-  const native = language === 'en' ? whole : whole.replace(/\bPIN\b/gi, 'पिन').replace(/\bQR\b/gi, 'क्यूआर').replace(/\bUPI\b/gi, 'यूपीआई');
+  const native = language === 'en' ? whole : language === 'hi' ? hindiWords(whole) : whole.replace(/\bPIN\b/gi, 'पिन').replace(/\bQR\b/gi, 'क्यूआर').replace(/\bUPI\b/gi, 'यूपीआई');
   // A full stop inside a time or a price has no space after it.
   const text = native.split(/(?<=[।.?!])\s+/).slice(0, 2).join(' ');
   const readable = language === 'en' ? /^[^\u0900-\u097F]+$/ : /^[^A-Za-z]*[\u0900-\u097F][^A-Za-z]*$/;

@@ -75,3 +75,13 @@ it('uses the first tour as context and keeps questions about stopping intact', a
   expect(jest.mocked(understand).mock.calls[0][1]).toBe(true);
   expect(jest.mocked(answer).mock.calls[0][6]?.lastSaid).toContain('buses');
 });
+
+it.each([
+  ['हाँ बेटा।', { kind: 'acknowledge' }],
+  ['Thanks!', { kind: 'reply', reply: 'thanks' }],
+  ['तुम्ही कोण आहात?', { kind: 'reply', reply: 'identity' }],
+])('handles %s without starting a generated explanation', async (words, expected) => {
+  expect(await ask(words)).toMatchObject(expected);
+  expect(understand).not.toHaveBeenCalled();
+  expect(answer).not.toHaveBeenCalled();
+});

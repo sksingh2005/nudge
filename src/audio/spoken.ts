@@ -1,4 +1,5 @@
 import { address, names, type Name } from '@/companion/address';
+import { hindiWords } from '@/companion/hindi';
 import { replies, type ReplyId } from '@/companion/replies';
 import { welcomes, type WelcomeId } from '@/companion/welcomes';
 import type { Language } from '@/i18n/strings';
@@ -139,7 +140,8 @@ export function allRecordings(recipes: Recipe[]): Recording[] {
   for (const [clip, line] of lines) {
     for (const language of Object.keys(voices) as SpokenLanguage[]) {
       // Bulbul sometimes spells out the Latin letters, as "P, I, N".
-      const text = (line.spoken?.[language] ?? line[language]).replace(/\bPIN\b/g, 'पिन');
+      const original = line.spoken?.[language] ?? line[language];
+      const text = language === 'hi' ? hindiWords(original) : original.replace(/\bPIN\b/g, 'पिन');
       const days = text.includes('{weekday}') ? [0, 1, 2, 3, 4, 5, 6] : [undefined];
       for (const name of [undefined, ...(Object.keys(names) as Name[])]) {
         for (const weekday of days) {

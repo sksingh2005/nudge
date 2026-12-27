@@ -167,18 +167,18 @@ export const upi: Recipe = {
       point: { hi: 'कैमरा QR पर लाइए', mr: 'कॅमेरा QR वर आणा', en: 'Point at the QR' },
       guidance: {
         welcome: [{
-          hi: 'अब कैमरा खुल गया है। सामने दुकान का QR लगा है। | असली दुकान में फ़ोन को उसके सामने पकड़ना होता है, बस। फ़ोटो नहीं खींचनी पड़ती। | यहाँ नीचे वाला बटन दबाइए, कैमरा अपने आप QR पढ़ लेगा।',
+          hi: 'सामने दुकान का क्यूआर कोड है। | स्कैन करने के लिए फ़ोन उसके सामने रखिए, फ़ोटो नहीं खींचनी पड़ती। | यहाँ अभ्यास के लिए नीचे वाला बटन दबाइए।',
           mr: 'आता कॅमेरा उघडला आहे. समोर दुकानाचा QR लावला आहे. | खऱ्या दुकानात फोन फक्त त्याच्यासमोर धरायचा असतो. फोटो काढावा लागत नाही. | इथे खालचं बटण दाबा, कॅमेरा आपोआप QR वाचेल.',
           en: "The camera is open now. The shop's QR is in front of us. | In a real shop you just hold the phone in front of it. You don't take a photo. | Here, tap the button below, and the camera will read it by itself.",
           points: ['camera', 'camera', 'done'],
         }, {
-          hi: 'कैमरा फिर खुल गया। | नीचे वाला बटन दबाइए, QR पढ़ लिया जाएगा।',
+          hi: 'कैमरा फिर खुल गया। | नीचे वाला बटन दबाएँ तो कोड स्कैन हो जाएगा।',
           mr: 'कॅमेरा पुन्हा उघडला. | खालचं बटण दाबा, QR वाचला जाईल.',
           en: 'The camera is open again. | Tap the button below and it will read the QR.',
           points: ['camera', 'done'],
         }],
         stuck: [{
-          hi: 'QR पढ़ने से पैसे नहीं जाते, सिर्फ़ दुकान का नाम आता है। | बेफ़िक्र होकर नीचे वाला बटन दबाइए।',
+          hi: 'अभी सिर्फ़ स्कैन करेंगे, पैसे नहीं जाएँगे। | फिर दुकान का नाम चेक कर लेंगे।',
           mr: 'QR वाचल्याने पैसे जात नाहीत, फक्त दुकानाचं नाव येतं. | निर्धास्तपणे खालचं बटण दाबा.',
           en: 'Reading a QR does not send money. It only brings up the shop’s name. | You can safely tap the button below.',
           points: ['camera', 'done'],

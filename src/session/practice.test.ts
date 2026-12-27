@@ -275,8 +275,8 @@ describe('the guide', () => {
   it('names what is wrong with this date', () => {
     const told = (value: number) => run(onDate(), choose('date', value), explain);
     const text = (state: Practice) => captionBeats(state.caption!, state.attempt, 'hi').map((beat) => beat.text).join(' ');
-    expect(text(told(SUNDAY))).toContain('यह रविवार है');
-    expect(text(told(3))).toContain('यह सोमवार है');
+    expect(text(told(SUNDAY))).toContain('अभी रविवार दिख रहा है');
+    expect(text(told(3))).toContain('अभी सोमवार दिख रहा है');
     expect(clip(told(0))).toBe('bus/wrong-date/today');
     expect(clip(told(SATURDAY + 7))).toBe('bus/wrong-date/later');
   });
@@ -303,8 +303,9 @@ describe('the guide', () => {
     const beats = (name?: 'maa') => captionBeats(first.caption!, first.attempt, 'en', name);
     expect(beats('maa')).toHaveLength(1);
     expect(beats('maa')[0].clip).toBe('bus/date/today/0.maa');
-    expect(beats('maa')[0].text).toBe("Maa, let's book a ticket from Lucknow to Rampur for Saturday. Today is selected here. Slide the dates to find Saturday, or open the calendar.");
-    expect(beats()[0].text).toBe("Let's book a ticket from Lucknow to Rampur for Saturday. Today is selected here. Slide the dates to find Saturday, or open the calendar.");
+    const plain = beats()[0].text;
+    expect(plain).toMatch(/^We’re going from Lucknow to Rampur on Saturday/);
+    expect(beats('maa')[0].text).toBe('Maa, ' + plain[0].toLowerCase() + plain.slice(1));
     expect(beats()[0].clip).toBe('bus/date/today/0');
   });
 });

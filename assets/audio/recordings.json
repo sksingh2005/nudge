@@ -331,7 +331,7 @@
   },
   "bus/date/calendar/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "ऊपर महीने का नाम देखिए। महीना बदलना हो, तो बगल का तीर दबाइए। हमारा शनिवार मिल जाए, तो उस तारीख पर दबाइए।",
+    "text": "पहले ऊपर महीना चेक कर लें। बदलना हो तो बगल का तीर दबाइए। फिर शनिवार की तारीख पर टैप कर दीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -361,7 +361,7 @@
   },
   "bus/date/right/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Yes, that's our Saturday. Now tap Search buses to see the buses for that day.",
+    "text": "That’s our Saturday. Tap Search buses and we’ll see what’s running.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -376,7 +376,7 @@
   },
   "bus/date/right/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "हाँ, यही शनिवार चाहिए था। अब बसें खोजिए दबाइए। उस दिन की बसें दिख जाएँगी।",
+    "text": "हाँ, यही शनिवार है। नीचे बसें खोजिए पर दबाएँ? देखते हैं कौन सी बसें हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -391,7 +391,7 @@
   },
   "bus/date/right/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "हो, हाच शनिवार हवा होता. आता बस शोधा दाबा. त्या दिवसाच्या बस दिसतील.",
+    "text": "हो, हाच शनिवार. खाली बस शोधा वर टॅप करा. कोणत्या बस आहेत ते बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -406,7 +406,7 @@
   },
   "bus/date/right/1.en": {
     "speaker": "aparna_en_companion",
-    "text": "There, Saturday is set. Now tap Search buses to see that day's buses.",
+    "text": "Saturday it is. Search buses is just below.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -421,7 +421,7 @@
   },
   "bus/date/right/1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "बस, शनिवार हो गया। अब बसें खोजिए दबाइए, तो उस दिन की बसें दिख जाएँगी।",
+    "text": "बस, तारीख लग गई। अब नीचे बसें खोजिए पर दबा दीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -436,7 +436,7 @@
   },
   "bus/date/right/1.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "झालं, शनिवार निवडला. आता बस शोधा दाबा, म्हणजे त्या दिवसाच्या बस दिसतील.",
+    "text": "झालं, शनिवार निवडला. आता खाली बस शोधा वर टॅप करा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -541,7 +541,7 @@
   },
   "bus/date/today/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Let's book a ticket from Lucknow to Rampur for Saturday. Today is selected here. Slide the dates to find Saturday, or open the calendar.",
+    "text": "We’re going from Lucknow to Rampur on Saturday. See how it’s picked today? Slide along to Saturday, or open the calendar.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -556,7 +556,7 @@
   },
   "bus/date/today/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "चलिए, लखनऊ से रामपुर का टिकट लेते हैं। हमें शनिवार को जाना है। यहाँ अभी आज की तारीख लगी है। शनिवार ढूँढने के लिए तारीखें खिसकाइए, या कैलेंडर खोलिए।",
+    "text": "शनिवार को लखनऊ से रामपुर चलना है ना? यहाँ अभी आज की तारीख है। ज़रा तारीखें खिसकाकर शनिवार ढूँढ लेते हैं। चाहें तो कैलेंडर भी खोल सकते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -571,7 +571,7 @@
   },
   "bus/date/today/0.maa.en": {
     "speaker": "aparna_en_companion",
-    "text": "Maa, let's book a ticket from Lucknow to Rampur for Saturday. Today is selected here. Slide the dates to find Saturday, or open the calendar.",
+    "text": "Maa, we’re going from Lucknow to Rampur on Saturday. See how it’s picked today? Slide along to Saturday, or open the calendar.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -586,7 +586,7 @@
   },
   "bus/date/today/0.maa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "माँ, चलिए, लखनऊ से रामपुर का टिकट लेते हैं। हमें शनिवार को जाना है। यहाँ अभी आज की तारीख लगी है। शनिवार ढूँढने के लिए तारीखें खिसकाइए, या कैलेंडर खोलिए।",
+    "text": "माँ, शनिवार को लखनऊ से रामपुर चलना है ना? यहाँ अभी आज की तारीख है। ज़रा तारीखें खिसकाकर शनिवार ढूँढ लेते हैं। चाहें तो कैलेंडर भी खोल सकते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -601,7 +601,7 @@
   },
   "bus/date/today/0.maa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आई, चला, लखनऊ ते रामपूरचं तिकीट काढूया. आपल्याला शनिवारी जायचं आहे. इथे आत्ता आजची तारीख आहे. शनिवार शोधण्यासाठी तारखा सरकवा, किंवा कॅलेंडर उघडा.",
+    "text": "आई, आपल्याला शनिवारी लखनऊहून रामपूरला जायचंय ना? इथे आजची तारीख आहे. तारखा सरकवून शनिवार शोधूया. हवं तर कॅलेंडर उघडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -616,7 +616,7 @@
   },
   "bus/date/today/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "चला, लखनऊ ते रामपूरचं तिकीट काढूया. आपल्याला शनिवारी जायचं आहे. इथे आत्ता आजची तारीख आहे. शनिवार शोधण्यासाठी तारखा सरकवा, किंवा कॅलेंडर उघडा.",
+    "text": "आपल्याला शनिवारी लखनऊहून रामपूरला जायचंय ना? इथे आजची तारीख आहे. तारखा सरकवून शनिवार शोधूया. हवं तर कॅलेंडर उघडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -631,7 +631,7 @@
   },
   "bus/date/today/0.papa.en": {
     "speaker": "aparna_en_companion",
-    "text": "Papa, let's book a ticket from Lucknow to Rampur for Saturday. Today is selected here. Slide the dates to find Saturday, or open the calendar.",
+    "text": "Papa, we’re going from Lucknow to Rampur on Saturday. See how it’s picked today? Slide along to Saturday, or open the calendar.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -646,7 +646,7 @@
   },
   "bus/date/today/0.papa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पापा, चलिए, लखनऊ से रामपुर का टिकट लेते हैं। हमें शनिवार को जाना है। यहाँ अभी आज की तारीख लगी है। शनिवार ढूँढने के लिए तारीखें खिसकाइए, या कैलेंडर खोलिए।",
+    "text": "पापा, शनिवार को लखनऊ से रामपुर चलना है ना? यहाँ अभी आज की तारीख है। ज़रा तारीखें खिसकाकर शनिवार ढूँढ लेते हैं। चाहें तो कैलेंडर भी खोल सकते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -661,7 +661,7 @@
   },
   "bus/date/today/0.papa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "बाबा, चला, लखनऊ ते रामपूरचं तिकीट काढूया. आपल्याला शनिवारी जायचं आहे. इथे आत्ता आजची तारीख आहे. शनिवार शोधण्यासाठी तारखा सरकवा, किंवा कॅलेंडर उघडा.",
+    "text": "बाबा, आपल्याला शनिवारी लखनऊहून रामपूरला जायचंय ना? इथे आजची तारीख आहे. तारखा सरकवून शनिवार शोधूया. हवं तर कॅलेंडर उघडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -736,7 +736,7 @@
   },
   "bus/date/welcome/1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "तारीख यहीं से बदलती है। खिसकाकर ढूँढिए, या बाईं तरफ़ वाला कैलेंडर खोल लीजिए। हमें शनिवार चाहिए।",
+    "text": "अच्छा, एक और तरीका है। बाईं तरफ़ कैलेंडर पर टैप कीजिए, यानी हल्के से दबाइए। उसमें शनिवार ढूँढ लेते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -871,7 +871,7 @@
   },
   "bus/hint/date.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "शनिवार की तारीख चुनने के लिए तारीखें खिसकाइए या कैलेंडर खोलिए।",
+    "text": "तारीखों पर उँगली रखकर बाईं तरफ़ खिसकाइए। इसी को स्वाइप कहते हैं। शनिवार दिखे तो उस पर दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1351,7 +1351,7 @@
   },
   "bus/seat/says/window.en": {
     "speaker": "aparna_en_companion",
-    "text": "This seat is by the window. Tap another seat to change it, or tap Continue if you like this one.",
+    "text": "You’ve got a window seat. If you’re happy with this one, tap Continue.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -1366,7 +1366,7 @@
   },
   "bus/seat/says/window.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यह खिड़की वाली सीट है। बदलनी हो तो दूसरी सीट दबाइए, नहीं तो आगे बढ़िए दबाइए।",
+    "text": "ये रही आपकी विंडो सीट, यानी खिड़की वाली। यही रखनी है तो आगे बढ़िए पर दबा दीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1576,7 +1576,7 @@
   },
   "bus/wrong-date/again.0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Sunday is chosen now. That's all right, the buttons are close together and it happens. See the yellow ring? Our Saturday is there.",
+    "text": "That one’s Sunday. Let’s look at the day names. Saturday’s in the yellow ring.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -1591,7 +1591,7 @@
   },
   "bus/wrong-date/again.0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अभी रविवार चुना हुआ है। कोई बात नहीं, बटन पास-पास हैं, ऐसा हो जाता है। पीला घेरा देखिए। हमारा शनिवार वहीं है।",
+    "text": "ये रविवार है। इस बार दिन के नाम से ढूँढें? पीले घेरे में शनिवार है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1606,7 +1606,7 @@
   },
   "bus/wrong-date/again.0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आत्ता रविवार निवडलेला आहे. काही हरकत नाही, बटणं जवळजवळ आहेत, असं होतं. पिवळी चौकट बघा. आपला शनिवार तिथेच आहे.",
+    "text": "हा रविवार आहे. वार बघून शोधूया का? पिवळ्या चौकटीत शनिवार आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1621,7 +1621,7 @@
   },
   "bus/wrong-date/again.1.en": {
     "speaker": "aparna_en_companion",
-    "text": "Monday is chosen now. That's all right, the buttons are close together and it happens. See the yellow ring? Our Saturday is there.",
+    "text": "That one’s Monday. Let’s look at the day names. Saturday’s in the yellow ring.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -1636,7 +1636,7 @@
   },
   "bus/wrong-date/again.1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अभी सोमवार चुना हुआ है। कोई बात नहीं, बटन पास-पास हैं, ऐसा हो जाता है। पीला घेरा देखिए। हमारा शनिवार वहीं है।",
+    "text": "ये सोमवार है। इस बार दिन के नाम से ढूँढें? पीले घेरे में शनिवार है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1651,7 +1651,7 @@
   },
   "bus/wrong-date/again.1.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आत्ता सोमवार निवडलेला आहे. काही हरकत नाही, बटणं जवळजवळ आहेत, असं होतं. पिवळी चौकट बघा. आपला शनिवार तिथेच आहे.",
+    "text": "हा सोमवार आहे. वार बघून शोधूया का? पिवळ्या चौकटीत शनिवार आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1666,7 +1666,7 @@
   },
   "bus/wrong-date/again.2.en": {
     "speaker": "aparna_en_companion",
-    "text": "Tuesday is chosen now. That's all right, the buttons are close together and it happens. See the yellow ring? Our Saturday is there.",
+    "text": "That one’s Tuesday. Let’s look at the day names. Saturday’s in the yellow ring.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -1681,7 +1681,7 @@
   },
   "bus/wrong-date/again.2.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अभी मंगलवार चुना हुआ है। कोई बात नहीं, बटन पास-पास हैं, ऐसा हो जाता है। पीला घेरा देखिए। हमारा शनिवार वहीं है।",
+    "text": "ये मंगलवार है। इस बार दिन के नाम से ढूँढें? पीले घेरे में शनिवार है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1696,7 +1696,7 @@
   },
   "bus/wrong-date/again.2.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आत्ता मंगळवार निवडलेला आहे. काही हरकत नाही, बटणं जवळजवळ आहेत, असं होतं. पिवळी चौकट बघा. आपला शनिवार तिथेच आहे.",
+    "text": "हा मंगळवार आहे. वार बघून शोधूया का? पिवळ्या चौकटीत शनिवार आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1711,7 +1711,7 @@
   },
   "bus/wrong-date/again.3.en": {
     "speaker": "aparna_en_companion",
-    "text": "Wednesday is chosen now. That's all right, the buttons are close together and it happens. See the yellow ring? Our Saturday is there.",
+    "text": "That one’s Wednesday. Let’s look at the day names. Saturday’s in the yellow ring.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -1726,7 +1726,7 @@
   },
   "bus/wrong-date/again.3.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अभी बुधवार चुना हुआ है। कोई बात नहीं, बटन पास-पास हैं, ऐसा हो जाता है। पीला घेरा देखिए। हमारा शनिवार वहीं है।",
+    "text": "ये बुधवार है। इस बार दिन के नाम से ढूँढें? पीले घेरे में शनिवार है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1741,7 +1741,7 @@
   },
   "bus/wrong-date/again.3.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आत्ता बुधवार निवडलेला आहे. काही हरकत नाही, बटणं जवळजवळ आहेत, असं होतं. पिवळी चौकट बघा. आपला शनिवार तिथेच आहे.",
+    "text": "हा बुधवार आहे. वार बघून शोधूया का? पिवळ्या चौकटीत शनिवार आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1756,7 +1756,7 @@
   },
   "bus/wrong-date/again.4.en": {
     "speaker": "aparna_en_companion",
-    "text": "Thursday is chosen now. That's all right, the buttons are close together and it happens. See the yellow ring? Our Saturday is there.",
+    "text": "That one’s Thursday. Let’s look at the day names. Saturday’s in the yellow ring.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -1771,7 +1771,7 @@
   },
   "bus/wrong-date/again.4.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अभी गुरुवार चुना हुआ है। कोई बात नहीं, बटन पास-पास हैं, ऐसा हो जाता है। पीला घेरा देखिए। हमारा शनिवार वहीं है।",
+    "text": "ये गुरुवार है। इस बार दिन के नाम से ढूँढें? पीले घेरे में शनिवार है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1786,7 +1786,7 @@
   },
   "bus/wrong-date/again.4.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आत्ता गुरुवार निवडलेला आहे. काही हरकत नाही, बटणं जवळजवळ आहेत, असं होतं. पिवळी चौकट बघा. आपला शनिवार तिथेच आहे.",
+    "text": "हा गुरुवार आहे. वार बघून शोधूया का? पिवळ्या चौकटीत शनिवार आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1801,7 +1801,7 @@
   },
   "bus/wrong-date/again.5.en": {
     "speaker": "aparna_en_companion",
-    "text": "Friday is chosen now. That's all right, the buttons are close together and it happens. See the yellow ring? Our Saturday is there.",
+    "text": "That one’s Friday. Let’s look at the day names. Saturday’s in the yellow ring.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -1816,7 +1816,7 @@
   },
   "bus/wrong-date/again.5.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अभी शुक्रवार चुना हुआ है। कोई बात नहीं, बटन पास-पास हैं, ऐसा हो जाता है। पीला घेरा देखिए। हमारा शनिवार वहीं है।",
+    "text": "ये शुक्रवार है। इस बार दिन के नाम से ढूँढें? पीले घेरे में शनिवार है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1831,7 +1831,7 @@
   },
   "bus/wrong-date/again.5.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आत्ता शुक्रवार निवडलेला आहे. काही हरकत नाही, बटणं जवळजवळ आहेत, असं होतं. पिवळी चौकट बघा. आपला शनिवार तिथेच आहे.",
+    "text": "हा शुक्रवार आहे. वार बघून शोधूया का? पिवळ्या चौकटीत शनिवार आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1846,7 +1846,7 @@
   },
   "bus/wrong-date/again.6.en": {
     "speaker": "aparna_en_companion",
-    "text": "Saturday is chosen now. That's all right, the buttons are close together and it happens. See the yellow ring? Our Saturday is there.",
+    "text": "That one’s Saturday. Let’s look at the day names. Saturday’s in the yellow ring.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -1861,7 +1861,7 @@
   },
   "bus/wrong-date/again.6.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अभी शनिवार चुना हुआ है। कोई बात नहीं, बटन पास-पास हैं, ऐसा हो जाता है। पीला घेरा देखिए। हमारा शनिवार वहीं है।",
+    "text": "ये शनिवार है। इस बार दिन के नाम से ढूँढें? पीले घेरे में शनिवार है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1876,7 +1876,7 @@
   },
   "bus/wrong-date/again.6.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आत्ता शनिवार निवडलेला आहे. काही हरकत नाही, बटणं जवळजवळ आहेत, असं होतं. पिवळी चौकट बघा. आपला शनिवार तिथेच आहे.",
+    "text": "हा शनिवार आहे. वार बघून शोधूया का? पिवळ्या चौकटीत शनिवार आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -2296,7 +2296,7 @@
   },
   "bus/wrong-date/first.0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Look, this is Sunday. We need to go on Saturday. A ticket works only on the day printed on it. We can change it. Tap the date in the yellow ring.",
+    "text": "It says Sunday here. That ticket wouldn’t work on Saturday. We can still change it. Tap Saturday in the yellow ring.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -2311,7 +2311,7 @@
   },
   "bus/wrong-date/first.0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "देखिए, यह रविवार है। हमें तो शनिवार को जाना है। टिकट सिर्फ़ उसी दिन चलता है, जो उस पर लिखा हो। बदलना आसान है। पीले घेरे वाली तारीख दबाइए।",
+    "text": "अभी रविवार दिख रहा है। उस दिन का टिकट शनिवार को नहीं चलेगा। अभी बदल सकते हैं, पीले घेरे में शनिवार पर दबा दीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -2326,7 +2326,7 @@
   },
   "bus/wrong-date/first.0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "बघा, हा रविवार आहे. आपल्याला तर शनिवारी जायचं आहे. तिकीट फक्त त्यावर लिहिलेल्या दिवशीच चालतं. बदलता येतं. पिवळ्या चौकटीतली तारीख दाबा.",
+    "text": "इथे रविवार दिसतोय. त्या दिवसाचं तिकीट शनिवारी चालणार नाही. अजून बदलता येईल. पिवळ्या चौकटीतला शनिवार निवडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -2341,7 +2341,7 @@
   },
   "bus/wrong-date/first.1.en": {
     "speaker": "aparna_en_companion",
-    "text": "Look, this is Monday. We need to go on Saturday. A ticket works only on the day printed on it. We can change it. Tap the date in the yellow ring.",
+    "text": "It says Monday here. That ticket wouldn’t work on Saturday. We can still change it. Tap Saturday in the yellow ring.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -2356,7 +2356,7 @@
   },
   "bus/wrong-date/first.1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "देखिए, यह सोमवार है। हमें तो शनिवार को जाना है। टिकट सिर्फ़ उसी दिन चलता है, जो उस पर लिखा हो। बदलना आसान है। पीले घेरे वाली तारीख दबाइए।",
+    "text": "अभी सोमवार दिख रहा है। उस दिन का टिकट शनिवार को नहीं चलेगा। अभी बदल सकते हैं, पीले घेरे में शनिवार पर दबा दीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -2371,7 +2371,7 @@
   },
   "bus/wrong-date/first.1.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "बघा, हा सोमवार आहे. आपल्याला तर शनिवारी जायचं आहे. तिकीट फक्त त्यावर लिहिलेल्या दिवशीच चालतं. बदलता येतं. पिवळ्या चौकटीतली तारीख दाबा.",
+    "text": "इथे सोमवार दिसतोय. त्या दिवसाचं तिकीट शनिवारी चालणार नाही. अजून बदलता येईल. पिवळ्या चौकटीतला शनिवार निवडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -2386,7 +2386,7 @@
   },
   "bus/wrong-date/first.2.en": {
     "speaker": "aparna_en_companion",
-    "text": "Look, this is Tuesday. We need to go on Saturday. A ticket works only on the day printed on it. We can change it. Tap the date in the yellow ring.",
+    "text": "It says Tuesday here. That ticket wouldn’t work on Saturday. We can still change it. Tap Saturday in the yellow ring.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -2401,7 +2401,7 @@
   },
   "bus/wrong-date/first.2.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "देखिए, यह मंगलवार है। हमें तो शनिवार को जाना है। टिकट सिर्फ़ उसी दिन चलता है, जो उस पर लिखा हो। बदलना आसान है। पीले घेरे वाली तारीख दबाइए।",
+    "text": "अभी मंगलवार दिख रहा है। उस दिन का टिकट शनिवार को नहीं चलेगा। अभी बदल सकते हैं, पीले घेरे में शनिवार पर दबा दीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -2416,7 +2416,7 @@
   },
   "bus/wrong-date/first.2.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "बघा, हा मंगळवार आहे. आपल्याला तर शनिवारी जायचं आहे. तिकीट फक्त त्यावर लिहिलेल्या दिवशीच चालतं. बदलता येतं. पिवळ्या चौकटीतली तारीख दाबा.",
+    "text": "इथे मंगळवार दिसतोय. त्या दिवसाचं तिकीट शनिवारी चालणार नाही. अजून बदलता येईल. पिवळ्या चौकटीतला शनिवार निवडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -2431,7 +2431,7 @@
   },
   "bus/wrong-date/first.3.en": {
     "speaker": "aparna_en_companion",
-    "text": "Look, this is Wednesday. We need to go on Saturday. A ticket works only on the day printed on it. We can change it. Tap the date in the yellow ring.",
+    "text": "It says Wednesday here. That ticket wouldn’t work on Saturday. We can still change it. Tap Saturday in the yellow ring.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -2446,7 +2446,7 @@
   },
   "bus/wrong-date/first.3.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "देखिए, यह बुधवार है। हमें तो शनिवार को जाना है। टिकट सिर्फ़ उसी दिन चलता है, जो उस पर लिखा हो। बदलना आसान है। पीले घेरे वाली तारीख दबाइए।",
+    "text": "अभी बुधवार दिख रहा है। उस दिन का टिकट शनिवार को नहीं चलेगा। अभी बदल सकते हैं, पीले घेरे में शनिवार पर दबा दीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -2461,7 +2461,7 @@
   },
   "bus/wrong-date/first.3.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "बघा, हा बुधवार आहे. आपल्याला तर शनिवारी जायचं आहे. तिकीट फक्त त्यावर लिहिलेल्या दिवशीच चालतं. बदलता येतं. पिवळ्या चौकटीतली तारीख दाबा.",
+    "text": "इथे बुधवार दिसतोय. त्या दिवसाचं तिकीट शनिवारी चालणार नाही. अजून बदलता येईल. पिवळ्या चौकटीतला शनिवार निवडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -2476,7 +2476,7 @@
   },
   "bus/wrong-date/first.4.en": {
     "speaker": "aparna_en_companion",
-    "text": "Look, this is Thursday. We need to go on Saturday. A ticket works only on the day printed on it. We can change it. Tap the date in the yellow ring.",
+    "text": "It says Thursday here. That ticket wouldn’t work on Saturday. We can still change it. Tap Saturday in the yellow ring.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -2491,7 +2491,7 @@
   },
   "bus/wrong-date/first.4.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "देखिए, यह गुरुवार है। हमें तो शनिवार को जाना है। टिकट सिर्फ़ उसी दिन चलता है, जो उस पर लिखा हो। बदलना आसान है। पीले घेरे वाली तारीख दबाइए।",
+    "text": "अभी गुरुवार दिख रहा है। उस दिन का टिकट शनिवार को नहीं चलेगा। अभी बदल सकते हैं, पीले घेरे में शनिवार पर दबा दीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -2506,7 +2506,7 @@
   },
   "bus/wrong-date/first.4.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "बघा, हा गुरुवार आहे. आपल्याला तर शनिवारी जायचं आहे. तिकीट फक्त त्यावर लिहिलेल्या दिवशीच चालतं. बदलता येतं. पिवळ्या चौकटीतली तारीख दाबा.",
+    "text": "इथे गुरुवार दिसतोय. त्या दिवसाचं तिकीट शनिवारी चालणार नाही. अजून बदलता येईल. पिवळ्या चौकटीतला शनिवार निवडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -2521,7 +2521,7 @@
   },
   "bus/wrong-date/first.5.en": {
     "speaker": "aparna_en_companion",
-    "text": "Look, this is Friday. We need to go on Saturday. A ticket works only on the day printed on it. We can change it. Tap the date in the yellow ring.",
+    "text": "It says Friday here. That ticket wouldn’t work on Saturday. We can still change it. Tap Saturday in the yellow ring.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -2536,7 +2536,7 @@
   },
   "bus/wrong-date/first.5.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "देखिए, यह शुक्रवार है। हमें तो शनिवार को जाना है। टिकट सिर्फ़ उसी दिन चलता है, जो उस पर लिखा हो। बदलना आसान है। पीले घेरे वाली तारीख दबाइए।",
+    "text": "अभी शुक्रवार दिख रहा है। उस दिन का टिकट शनिवार को नहीं चलेगा। अभी बदल सकते हैं, पीले घेरे में शनिवार पर दबा दीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -2551,7 +2551,7 @@
   },
   "bus/wrong-date/first.5.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "बघा, हा शुक्रवार आहे. आपल्याला तर शनिवारी जायचं आहे. तिकीट फक्त त्यावर लिहिलेल्या दिवशीच चालतं. बदलता येतं. पिवळ्या चौकटीतली तारीख दाबा.",
+    "text": "इथे शुक्रवार दिसतोय. त्या दिवसाचं तिकीट शनिवारी चालणार नाही. अजून बदलता येईल. पिवळ्या चौकटीतला शनिवार निवडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -2566,7 +2566,7 @@
   },
   "bus/wrong-date/first.6.en": {
     "speaker": "aparna_en_companion",
-    "text": "Look, this is Saturday. We need to go on Saturday. A ticket works only on the day printed on it. We can change it. Tap the date in the yellow ring.",
+    "text": "It says Saturday here. That ticket wouldn’t work on Saturday. We can still change it. Tap Saturday in the yellow ring.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -2581,7 +2581,7 @@
   },
   "bus/wrong-date/first.6.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "देखिए, यह शनिवार है। हमें तो शनिवार को जाना है। टिकट सिर्फ़ उसी दिन चलता है, जो उस पर लिखा हो। बदलना आसान है। पीले घेरे वाली तारीख दबाइए।",
+    "text": "अभी शनिवार दिख रहा है। उस दिन का टिकट शनिवार को नहीं चलेगा। अभी बदल सकते हैं, पीले घेरे में शनिवार पर दबा दीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -2596,7 +2596,7 @@
   },
   "bus/wrong-date/first.6.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "बघा, हा शनिवार आहे. आपल्याला तर शनिवारी जायचं आहे. तिकीट फक्त त्यावर लिहिलेल्या दिवशीच चालतं. बदलता येतं. पिवळ्या चौकटीतली तारीख दाबा.",
+    "text": "इथे शनिवार दिसतोय. त्या दिवसाचं तिकीट शनिवारी चालणार नाही. अजून बदलता येईल. पिवळ्या चौकटीतला शनिवार निवडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -3059,9 +3059,54 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/identity.en": {
+    "speaker": "aparna_en_companion",
+    "text": "I’m Nudge, an AI you can practise with.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/identity.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "मैं नज हूँ, एक एआई। यहाँ आप मेरे साथ अभ्यास कर सकते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/identity.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "मी नज, एक एआय आहे. इथे आपण एकत्र सराव करू शकतो.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/newTask.en": {
     "speaker": "aparna_en_companion",
-    "text": "That practice is not ready here yet. Let us finish this one first.",
+    "text": "We can switch. Close this practice at the top to see what else we can try.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -3076,7 +3121,7 @@
   },
   "companion/newTask.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "वह सीखना यहाँ अभी नहीं बना है। चलिए, पहले यह अभ्यास पूरा करते हैं।",
+    "text": "कुछ और सीखना है? ऊपर से बाहर चलें, फिर जो मन हो चुन लीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -3091,7 +3136,7 @@
   },
   "companion/newTask.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "ते शिकणं इथे अजून तयार नाही. चला, आधी हा सराव पूर्ण करूया.",
+    "text": "दुसरं काही शिकायचंय? वरून बाहेर पडून तुम्हाला हवं ते निवडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -3106,7 +3151,7 @@
   },
   "companion/notHeard.en": {
     "speaker": "aparna_en_companion",
-    "text": "I could not hear that clearly. Please say it once more.",
+    "text": "I missed that. Could you say it again?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -3121,7 +3166,7 @@
   },
   "companion/notHeard.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "ठीक से सुनाई नहीं दिया। एक बार और बोलिए।",
+    "text": "पूरा सुनाई नहीं दिया। एक बार फिर कहेंगे?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -3136,7 +3181,7 @@
   },
   "companion/notHeard.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "नीट ऐकू आलं नाही. पुन्हा एकदा बोला.",
+    "text": "नीट ऐकू आलं नाही. पुन्हा एकदा सांगाल का?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -3194,9 +3239,54 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/retry.en": {
+    "speaker": "aparna_en_companion",
+    "text": "I couldn’t answer just then. Ask me again whenever you’re ready.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/retry.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभी बात नहीं हो पाई। जब मन हो, फिर पूछ लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/retry.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आत्ता बोलता आलं नाही. हवं तेव्हा पुन्हा विचारा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/stop.en": {
     "speaker": "aparna_en_companion",
-    "text": "All right, that is enough for today. To close, tap the corner at the top.",
+    "text": "Of course. We can leave it here for today.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -3211,7 +3301,7 @@
   },
   "companion/stop.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "ठीक है, आज के लिए इतना ही। बंद करने के लिए ऊपर कोने में दबाइए।",
+    "text": "ठीक है, यहीं रुकते हैं। बाकी फिर कभी।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -3226,7 +3316,52 @@
   },
   "companion/stop.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "ठीक आहे, आजसाठी एवढंच. बंद करण्यासाठी वर कोपऱ्यात दाबा.",
+    "text": "ठीक आहे, इथेच थांबूया. बाकी पुन्हा कधीतरी.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/thanks.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You’re welcome.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/thanks.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अच्छा लगा कि मदद हुई।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/thanks.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आपलं स्वागत आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -3241,7 +3376,7 @@
   },
   "companion/unclear.en": {
     "speaker": "aparna_en_companion",
-    "text": "I did not quite follow. Tell me once more, what would you like to ask?",
+    "text": "I’m not sure I followed. Which part did you mean?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -3256,7 +3391,7 @@
   },
   "companion/unclear.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यह बात पूरी समझ नहीं आई। एक बार और बताइए, क्या पूछना है?",
+    "text": "कौन सी बात, ज़रा फिर से बताइएगा?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -3271,7 +3406,7 @@
   },
   "companion/unclear.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "हे नीट समजलं नाही. पुन्हा एकदा सांगा, काय विचारायचं आहे?",
+    "text": "कोणती गोष्ट म्हणताय? जरा पुन्हा सांगाल का?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -3286,7 +3421,7 @@
   },
   "companion/welcome/upi-1.en": {
     "speaker": "aparna_en_companion",
-    "text": "With these blue buttons we’ll learn to send money.",
+    "text": "These blue buttons are for sending money.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -3301,7 +3436,7 @@
   },
   "companion/welcome/upi-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "इन नीले बटनों से पैसे भेजना सीखेंगे।",
+    "text": "पैसे भेजने के लिए ये नीले बटन हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -3316,7 +3451,7 @@
   },
   "companion/welcome/upi-1.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "या निळ्या बटणांनी पैसे पाठवायला शिकूया.",
+    "text": "पैसे पाठवायला ही निळी बटणं आहेत.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -3331,7 +3466,7 @@
   },
   "companion/welcome/upi-2.en": {
     "speaker": "aparna_en_companion",
-    "text": "Here we’ll learn to see how much is in the account.",
+    "text": "Here’s where you check your balance.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -3346,7 +3481,7 @@
   },
   "companion/welcome/upi-2.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यहाँ से सीखेंगे कि खाते में कितने पैसे हैं।",
+    "text": "खाते में कितने पैसे हैं, वो यहाँ दिखेगा।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -3361,7 +3496,7 @@
   },
   "companion/welcome/upi-2.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "खात्यात किती पैसे आहेत ते इथून बघायला शिकूया.",
+    "text": "खात्यात किती पैसे आहेत ते इथे पाहता येतं.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -3376,7 +3511,7 @@
   },
   "companion/welcome/upi-3.en": {
     "speaker": "aparna_en_companion",
-    "text": "Recharge and bills is where you can practise topping up a phone or paying an electricity bill.",
+    "text": "And here you can top up a phone or pay a bill.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -3391,7 +3526,7 @@
   },
   "companion/welcome/upi-3.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "रिचार्ज और बिल में मोबाइल रिचार्ज या बिजली का बिल भरने का अभ्यास कर सकते हैं।",
+    "text": "और यहाँ से रिचार्ज या बिजली का बिल भर सकते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -3406,7 +3541,7 @@
   },
   "companion/welcome/upi-3.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "रिचार्ज आणि बिल इथे मोबाइल रिचार्ज किंवा वीज बिल भरण्याचा सराव करता येईल.",
+    "text": "इथून रिचार्ज करता येतो किंवा वीज बिल भरता येतं.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -3421,7 +3556,7 @@
   },
   "companion/welcome/upi-4.en": {
     "speaker": "aparna_en_companion",
-    "text": "This is all practice, so there’s nothing to fear. Tap what you’d like to learn.",
+    "text": "Pick whichever you’d like to try.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -3436,7 +3571,7 @@
   },
   "companion/welcome/upi-4.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यहाँ सब अभ्यास है, तो डरना नहीं है। जो सीखना हो, उसे दबाइए।",
+    "text": "आज जो मन हो, वही करके देखते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -3451,7 +3586,7 @@
   },
   "companion/welcome/upi-4.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "इथे सगळा सराव आहे, म्हणून घाबरायचं नाही. जे शिकायचं असेल ते दाबा.",
+    "text": "आज तुम्हाला हवं ते करून बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -3466,7 +3601,7 @@
   },
   "companion/welcome/upi.en": {
     "speaker": "aparna_en_companion",
-    "text": "This is Seekho Pay. A yellow ring shows what we are talking about.",
+    "text": "Let’s have a look around. No real money moves here.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -3481,7 +3616,7 @@
   },
   "companion/welcome/upi.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यह सीखो पे है। जिसकी बात होगी, उस पर पीला घेरा दिखेगा।",
+    "text": "चलिए, पहले देख लेते हैं। यहाँ असली पैसे नहीं जाएँगे।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -3496,7 +3631,7 @@
   },
   "companion/welcome/upi.maa.en": {
     "speaker": "aparna_en_companion",
-    "text": "Maa, this is Seekho Pay. A yellow ring shows what we are talking about.",
+    "text": "Maa, let’s have a look around. No real money moves here.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -3511,7 +3646,7 @@
   },
   "companion/welcome/upi.maa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "माँ, यह सीखो पे है। जिसकी बात होगी, उस पर पीला घेरा दिखेगा।",
+    "text": "माँ, चलिए, पहले देख लेते हैं। यहाँ असली पैसे नहीं जाएँगे।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -3526,7 +3661,7 @@
   },
   "companion/welcome/upi.maa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आई, हे शिका पे आहे. ज्याबद्दल बोलू, त्यावर पिवळी चौकट दिसेल.",
+    "text": "आई, आधी बघूया. इथे खरे पैसे जात नाहीत.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -3541,7 +3676,7 @@
   },
   "companion/welcome/upi.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "हे शिका पे आहे. ज्याबद्दल बोलू, त्यावर पिवळी चौकट दिसेल.",
+    "text": "आधी बघूया. इथे खरे पैसे जात नाहीत.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -3556,7 +3691,7 @@
   },
   "companion/welcome/upi.papa.en": {
     "speaker": "aparna_en_companion",
-    "text": "Papa, this is Seekho Pay. A yellow ring shows what we are talking about.",
+    "text": "Papa, let’s have a look around. No real money moves here.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -3571,7 +3706,7 @@
   },
   "companion/welcome/upi.papa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पापा, यह सीखो पे है। जिसकी बात होगी, उस पर पीला घेरा दिखेगा।",
+    "text": "पापा, चलिए, पहले देख लेते हैं। यहाँ असली पैसे नहीं जाएँगे।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -3586,7 +3721,7 @@
   },
   "companion/welcome/upi.papa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "बाबा, हे शिका पे आहे. ज्याबद्दल बोलू, त्यावर पिवळी चौकट दिसेल.",
+    "text": "बाबा, आधी बघूया. इथे खरे पैसे जात नाहीत.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -3646,7 +3781,7 @@
   },
   "companion/whatIf.en": {
     "speaker": "aparna_en_companion",
-    "text": "Do not worry, this did not really happen. Tap the button at the bottom, and we will put it right.",
+    "text": "That was just practice. We can go back and change it.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -3661,7 +3796,7 @@
   },
   "companion/whatIf.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "घबराइए मत, यह सच में नहीं हुआ। नीचे वाला बटन दबाइए, फिर इसे ठीक करेंगे।",
+    "text": "ये तो बस अभ्यास था। नीचे से वापस चलें? अभी बदल सकते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -3676,7 +3811,7 @@
   },
   "companion/whatIf.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "काळजी करू नका, हे खरंच झालं नाही. खालचं बटण दाबा, मग हे नीट करूया.",
+    "text": "हा फक्त सराव होता. खाली टॅप करून परत जाऊया? अजून बदलता येईल.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -4321,7 +4456,7 @@
   },
   "electricity/consumer/right/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Now tap the button below.",
+    "text": "Yes, that’s our home connection. Let’s pull up the bill.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -4336,7 +4471,7 @@
   },
   "electricity/consumer/right/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अब नीचे वाला बटन दबाइए।",
+    "text": "इक्यासी, यही तो घर का नंबर है। अब बिल देख लें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -4351,7 +4486,7 @@
   },
   "electricity/consumer/right/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आता खालचं बटण दाबा.",
+    "text": "एक्याऐंशी, हाच घरचा क्रमांक आहे. आता बिल बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -4996,7 +5131,7 @@
   },
   "electricity/period/right/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Now tap the button below.",
+    "text": "That’s December. Let’s check the amount before we go on.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -5011,7 +5146,7 @@
   },
   "electricity/period/right/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अब नीचे वाला बटन दबाइए।",
+    "text": "दिसंबर का बिल है। अब रकम मिला लें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -5026,7 +5161,7 @@
   },
   "electricity/period/right/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आता खालचं बटण दाबा.",
+    "text": "डिसेंबरचं बिल आहे. आता रक्कम बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -5716,7 +5851,7 @@
   },
   "electricity/provider/right/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Now tap the button below.",
+    "text": "Kiran Power matches the bill. Now let’s check the consumer number.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -5731,7 +5866,7 @@
   },
   "electricity/provider/right/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अब नीचे वाला बटन दबाइए।",
+    "text": "बिल पर भी किरण बिजली है। अब ग्राहक नंबर मिलाते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -5746,7 +5881,7 @@
   },
   "electricity/provider/right/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आता खालचं बटण दाबा.",
+    "text": "बिलावरही किरण वीज आहे. आता ग्राहक क्रमांक बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -6886,7 +7021,7 @@
   },
   "food/delivery/right/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Now tap the button below.",
+    "text": "We’ve got the home address. Let’s see when to pay.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -6901,7 +7036,7 @@
   },
   "food/delivery/right/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अब नीचे वाला बटन दबाइए।",
+    "text": "हाँ, घर का पता है। अब देख लें कि पैसे कब देने हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -6916,7 +7051,7 @@
   },
   "food/delivery/right/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आता खालचं बटण दाबा.",
+    "text": "हो, घरचा पत्ता आहे. आता पैसे कधी द्यायचे ते बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -6931,7 +7066,7 @@
   },
   "food/delivery/stuck/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "We’re eating at home today. Let’s check which address is picked.",
+    "text": "We’re having lunch at home, right? Let’s check the delivery address once.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -6946,7 +7081,7 @@
   },
   "food/delivery/stuck/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "आज खाना घर पर मँगाना है। एक बार देख लें, पता घर का ही है ना?",
+    "text": "आज खाना घर पर मँगाना है ना? एक बार डिलीवरी का पता चेक कर लें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -6976,7 +7111,7 @@
   },
   "food/delivery/welcome/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "We’re eating at home today. Let’s check which address is picked.",
+    "text": "We’re having lunch at home, right? Let’s check the delivery address once.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -6991,7 +7126,7 @@
   },
   "food/delivery/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "आज खाना घर पर मँगाना है। एक बार देख लें, पता घर का ही है ना?",
+    "text": "आज खाना घर पर मँगाना है ना? एक बार डिलीवरी का पता चेक कर लें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -7007,51 +7142,6 @@
   "food/delivery/welcome/0.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "आज जेवण घरी मागवायचंय. एकदा बघूया, पत्ता घरचाच आहे ना?",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "mr-IN",
-      "speaker": "ishita_mr_conversational",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "food/dish/right/0.en": {
-    "speaker": "aparna_en_companion",
-    "text": "Now tap the button below.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "en-IN",
-      "speaker": "aparna_en_companion",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "food/dish/right/0.hi": {
-    "speaker": "roopa_hi_companion",
-    "text": "अब नीचे वाला बटन दबाइए।",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "hi-IN",
-      "speaker": "roopa_hi_companion",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "food/dish/right/0.mr": {
-    "speaker": "ishita_mr_conversational",
-    "text": "आता खालचं बटण दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -7396,7 +7486,7 @@
   },
   "food/goal-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "तारे और समय देखिए। मेन्यू खोलने के लिए रेस्तराँ पर दबाइए।",
+    "text": "ये तारे रेटिंग बताते हैं। मेन्यू देखने के लिए रेस्तराँ पर टैप कीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -7471,7 +7561,7 @@
   },
   "food/hint/delivery.en": {
     "speaker": "aparna_en_companion",
-    "text": "We’re eating at home today. Let’s check which address is picked.",
+    "text": "We’re having lunch at home, right? Let’s check the delivery address once.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -7486,7 +7576,7 @@
   },
   "food/hint/delivery.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "आज खाना घर पर मँगाना है। एक बार देख लें, पता घर का ही है ना?",
+    "text": "आज खाना घर पर मँगाना है ना? एक बार डिलीवरी का पता चेक कर लें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -7606,7 +7696,7 @@
   },
   "food/hint/method.en": {
     "speaker": "aparna_en_companion",
-    "text": "Cash on delivery means paying when the food arrives. Choose that for today.",
+    "text": "With cash on delivery, we pay when the food comes. Let’s go with that today.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -7621,7 +7711,7 @@
   },
   "food/hint/method.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "नकद में खाना मिलने पर पैसे देते हैं। आज यही चुनिए।",
+    "text": "अच्छा, कैश ऑन डिलीवरी का मतलब है खाना आए तब पैसे देना। यहाँ नकद वाला बटन चुनिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -7756,7 +7846,7 @@
   },
   "food/hint/restaurant-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "तारे और समय देखिए। मेन्यू खोलने के लिए रेस्तराँ पर दबाइए।",
+    "text": "ये तारे रेटिंग बताते हैं। मेन्यू देखने के लिए रेस्तराँ पर टैप कीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -8011,7 +8101,7 @@
   },
   "food/method/right/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Now tap the button below.",
+    "text": "We’ll pay when lunch arrives. Let’s check the order.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -8026,7 +8116,7 @@
   },
   "food/method/right/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अब नीचे वाला बटन दबाइए।",
+    "text": "पैसे खाना आने पर देंगे। पहले ऑर्डर देख लेते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -8041,7 +8131,7 @@
   },
   "food/method/right/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आता खालचं बटण दाबा.",
+    "text": "जेवण आल्यावर पैसे देऊ. आधी ऑर्डर बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -8056,7 +8146,7 @@
   },
   "food/method/stuck/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Cash on delivery means paying when the food arrives. Choose that for today.",
+    "text": "With cash on delivery, we pay when the food comes. Let’s go with that today.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -8071,7 +8161,7 @@
   },
   "food/method/stuck/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "नकद में खाना मिलने पर पैसे देते हैं। आज यही चुनिए।",
+    "text": "अच्छा, कैश ऑन डिलीवरी का मतलब है खाना आए तब पैसे देना। यहाँ नकद वाला बटन चुनिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -8101,7 +8191,7 @@
   },
   "food/method/welcome/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Cash on delivery means paying when the food arrives. Choose that for today.",
+    "text": "With cash on delivery, we pay when the food comes. Let’s go with that today.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -8116,7 +8206,7 @@
   },
   "food/method/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "नकद में खाना मिलने पर पैसे देते हैं। आज यही चुनिए।",
+    "text": "अच्छा, कैश ऑन डिलीवरी का मतलब है खाना आए तब पैसे देना। यहाँ नकद वाला बटन चुनिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -8146,7 +8236,7 @@
   },
   "food/quantity/right/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Now tap the button below.",
+    "text": "That’s two meals. Let’s see what they come to.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -8161,7 +8251,7 @@
   },
   "food/quantity/right/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अब नीचे वाला बटन दबाइए।",
+    "text": "बस, दो थालियाँ हो गईं। अब बिल में टोटल देख लें, यानी कुल कितने रुपये हुए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -8176,7 +8266,7 @@
   },
   "food/quantity/right/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आता खालचं बटण दाबा.",
+    "text": "दोन थाळ्या झाल्या. आता एकूण किती झालं ते बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -8326,7 +8416,7 @@
   },
   "food/restaurant/right/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Now tap the button below.",
+    "text": "Let’s see what they have on the menu.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -8341,7 +8431,7 @@
   },
   "food/restaurant/right/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अब नीचे वाला बटन दबाइए।",
+    "text": "चलिए, इनका मेन्यू देखते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -8356,7 +8446,7 @@
   },
   "food/restaurant/right/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आता खालचं बटण दाबा.",
+    "text": "चला, यांचा मेनू बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -8386,7 +8476,7 @@
   },
   "food/restaurant/stuck/0-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "तारे और समय देखिए। मेन्यू खोलने के लिए रेस्तराँ पर दबाइए।",
+    "text": "ये तारे रेटिंग बताते हैं। मेन्यू देखने के लिए रेस्तराँ पर टैप कीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -8476,7 +8566,7 @@
   },
   "food/restaurant/welcome/0-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "तारे और समय देखिए। मेन्यू खोलने के लिए रेस्तराँ पर दबाइए।",
+    "text": "ये तारे रेटिंग बताते हैं। मेन्यू देखने के लिए रेस्तराँ पर टैप कीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -8641,7 +8731,7 @@
   },
   "food/tip/right/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Now tap the button below.",
+    "text": "We’ll skip the tip. Let’s check the address.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -8656,7 +8746,7 @@
   },
   "food/tip/right/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अब नीचे वाला बटन दबाइए।",
+    "text": "बिना टिप के ही रहने देते हैं। अब पता देख लें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -8671,7 +8761,7 @@
   },
   "food/tip/right/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आता खालचं बटण दाबा.",
+    "text": "टीप नको. आता पत्ता बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -9811,7 +9901,7 @@
   },
   "recharge/number/right/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Now tap the button below.",
+    "text": "That’s the one ending in four two. Let’s look at the plans.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -9826,7 +9916,7 @@
   },
   "recharge/number/right/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अब नीचे वाला बटन दबाइए।",
+    "text": "हाँ, आखिर में चार दो हैं। अब प्लान देख लेते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -9841,7 +9931,7 @@
   },
   "recharge/number/right/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आता खालचं बटण दाबा.",
+    "text": "हो, शेवटी चार दोन आहेत. आता प्लान बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -10441,7 +10531,7 @@
   },
   "recharge/plan/right/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Now tap the button below.",
+    "text": "That covers four weeks. Let’s check the price.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -10456,7 +10546,7 @@
   },
   "recharge/plan/right/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अब नीचे वाला बटन दबाइए।",
+    "text": "ये अट्ठाईस दिन चलेगा। एक बार दाम भी देख लें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -10471,7 +10561,7 @@
   },
   "recharge/plan/right/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आता खालचं बटण दाबा.",
+    "text": "हा अठ्ठावीस दिवस चालेल. किंमतही बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -11521,7 +11611,7 @@
   },
   "shopping/colour/right/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Now tap the button below.",
+    "text": "Blue it is. Adding it to the cart won’t charge you.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -11536,7 +11626,7 @@
   },
   "shopping/colour/right/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अब नीचे वाला बटन दबाइए।",
+    "text": "ठीक है, नीला ही रखते हैं। कार्ट में रख सकते हैं, अभी पेमेंट नहीं होगा।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -11551,7 +11641,7 @@
   },
   "shopping/colour/right/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आता खालचं बटण दाबा.",
+    "text": "निळा रंग निवडला. कार्टमध्ये ठेवल्याने पैसे जात नाहीत.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -12781,7 +12871,7 @@
   },
   "shopping/delivery/right/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Now tap the button below.",
+    "text": "That’s the home address. We can still check everything before ordering.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -12796,7 +12886,7 @@
   },
   "shopping/delivery/right/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अब नीचे वाला बटन दबाइए।",
+    "text": "हाँ, घर का ही पता है। ऑर्डर से पहले एक बार सब चेक कर लें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -12811,7 +12901,7 @@
   },
   "shopping/delivery/right/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आता खालचं बटण दाबा.",
+    "text": "घरचा पत्ता आहे. ऑर्डर देण्याआधी सगळं बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -13904,51 +13994,6 @@
       "speech_sample_rate": 24000
     }
   },
-  "shopping/method/right/0.en": {
-    "speaker": "aparna_en_companion",
-    "text": "Now tap the button below.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "en-IN",
-      "speaker": "aparna_en_companion",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "shopping/method/right/0.hi": {
-    "speaker": "roopa_hi_companion",
-    "text": "अब नीचे वाला बटन दबाइए।",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "hi-IN",
-      "speaker": "roopa_hi_companion",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "shopping/method/right/0.mr": {
-    "speaker": "ishita_mr_conversational",
-    "text": "आता खालचं बटण दाबा.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "mr-IN",
-      "speaker": "ishita_mr_conversational",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
   "shopping/method/says/cod.en": {
     "speaker": "aparna_en_companion",
     "text": "You would pay in cash at delivery. Tap Place order when you are happy with the details.",
@@ -14986,7 +15031,7 @@
   },
   "shopping/quantity/right/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Now tap the button below.",
+    "text": "One saree in the cart. Let’s check the address.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -15001,7 +15046,7 @@
   },
   "shopping/quantity/right/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अब नीचे वाला बटन दबाइए।",
+    "text": "अब एक साड़ी है। चलिए, पता देख लें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -15016,7 +15061,7 @@
   },
   "shopping/quantity/right/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आता खालचं बटण दाबा.",
+    "text": "आता एक साडी आहे. पत्ता बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -18376,7 +18421,7 @@
   },
   "upi-address/home/says/address-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "इससे पैसे भेजने के लिए खाता नंबर नहीं चाहिए।",
+    "text": "ये हो तो पैसे भेजने के लिए बैंक का खाता नंबर नहीं चाहिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -18421,7 +18466,7 @@
   },
   "upi-address/home/says/address.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यूपीआई आईडी खाते का पता है।",
+    "text": "यूपीआई आईडी को खाते का पता समझ लीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -22336,7 +22381,7 @@
   },
   "upi-balance/call-home/says/address-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "इससे पैसे भेजने के लिए खाता नंबर नहीं चाहिए।",
+    "text": "ये हो तो पैसे भेजने के लिए बैंक का खाता नंबर नहीं चाहिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -22381,7 +22426,7 @@
   },
   "upi-balance/call-home/says/address.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यूपीआई आईडी खाते का पता है।",
+    "text": "यूपीआई आईडी को खाते का पता समझ लीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -25216,7 +25261,7 @@
   },
   "upi-balance/home/says/address-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "इससे पैसे भेजने के लिए खाता नंबर नहीं चाहिए।",
+    "text": "ये हो तो पैसे भेजने के लिए बैंक का खाता नंबर नहीं चाहिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -25261,7 +25306,7 @@
   },
   "upi-balance/home/says/address.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यूपीआई आईडी खाते का पता है।",
+    "text": "यूपीआई आईडी को खाते का पता समझ लीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -27421,7 +27466,7 @@
   },
   "upi-bank/home/says/address-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "इससे पैसे भेजने के लिए खाता नंबर नहीं चाहिए।",
+    "text": "ये हो तो पैसे भेजने के लिए बैंक का खाता नंबर नहीं चाहिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -27466,7 +27511,7 @@
   },
   "upi-bank/home/says/address.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यूपीआई आईडी खाते का पता है।",
+    "text": "यूपीआई आईडी को खाते का पता समझ लीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -31876,7 +31921,7 @@
   },
   "upi-mobile/home/says/address-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "इससे पैसे भेजने के लिए खाता नंबर नहीं चाहिए।",
+    "text": "ये हो तो पैसे भेजने के लिए बैंक का खाता नंबर नहीं चाहिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -31921,7 +31966,7 @@
   },
   "upi-mobile/home/says/address.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यूपीआई आईडी खाते का पता है।",
+    "text": "यूपीआई आईडी को खाते का पता समझ लीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -36241,7 +36286,7 @@
   },
   "upi/hint/home.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यहाँ QR स्कैन करें पर दबाइए।",
+    "text": "यहाँ क्यूआर स्कैन करें पर दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -36511,7 +36556,7 @@
   },
   "upi/hint/scan.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "नीचे वाला बटन दबाइए, कैमरा दुकान का QR पढ़ लेगा।",
+    "text": "नीचे वाला बटन दबाइए, कैमरा दुकान का क्यूआर पढ़ लेगा।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -36556,7 +36601,7 @@
   },
   "upi/home/says/address-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "इससे पैसे भेजने के लिए खाता नंबर नहीं चाहिए।",
+    "text": "ये हो तो पैसे भेजने के लिए बैंक का खाता नंबर नहीं चाहिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -36601,7 +36646,7 @@
   },
   "upi/home/says/address.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यूपीआई आईडी खाते का पता है।",
+    "text": "यूपीआई आईडी को खाते का पता समझ लीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -37321,7 +37366,7 @@
   },
   "upi/home/stuck/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यहाँ QR स्कैन करें पर दबाइए।",
+    "text": "यहाँ क्यूआर स्कैन करें पर दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -37501,7 +37546,7 @@
   },
   "upi/home/welcome/0-4.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "दुकान पर ढाई सौ रुपये देने हैं। चौकोर निशान को QR कहते हैं।",
+    "text": "दुकान पर ढाई सौ रुपये देने हैं। चौकोर निशान को क्यूआर कहते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -37546,7 +37591,7 @@
   },
   "upi/home/welcome/0-5.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यहाँ QR स्कैन करें पर दबाइए।",
+    "text": "यहाँ क्यूआर स्कैन करें पर दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -37726,7 +37771,7 @@
   },
   "upi/home/welcome/1-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यहाँ QR स्कैन करें पर दबाइए।",
+    "text": "यहाँ क्यूआर स्कैन करें पर दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -37771,7 +37816,7 @@
   },
   "upi/home/welcome/1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "दुकान पर ढाई सौ रुपये देने हैं। चौकोर निशान को QR कहते हैं।",
+    "text": "दुकान पर ढाई सौ रुपये देने हैं। चौकोर निशान को क्यूआर कहते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -37801,7 +37846,7 @@
   },
   "upi/home/welcome/1.maa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "माँ, दुकान पर ढाई सौ रुपये देने हैं। चौकोर निशान को QR कहते हैं।",
+    "text": "माँ, दुकान पर ढाई सौ रुपये देने हैं। चौकोर निशान को क्यूआर कहते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -37861,7 +37906,7 @@
   },
   "upi/home/welcome/1.papa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पापा, दुकान पर ढाई सौ रुपये देने हैं। चौकोर निशान को QR कहते हैं।",
+    "text": "पापा, दुकान पर ढाई सौ रुपये देने हैं। चौकोर निशान को क्यूआर कहते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -39976,7 +40021,7 @@
   },
   "upi/scan/stuck/0-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "बेफ़िक्र होकर नीचे वाला बटन दबाइए।",
+    "text": "फिर दुकान का नाम चेक कर लेंगे।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -40021,7 +40066,7 @@
   },
   "upi/scan/stuck/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "QR पढ़ने से पैसे नहीं जाते, सिर्फ़ दुकान का नाम आता है।",
+    "text": "अभी सिर्फ़ स्कैन करेंगे, पैसे नहीं जाएँगे।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -40066,7 +40111,7 @@
   },
   "upi/scan/welcome/0-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "असली दुकान में फ़ोन को उसके सामने पकड़ना होता है, बस। फ़ोटो नहीं खींचनी पड़ती।",
+    "text": "स्कैन करने के लिए फ़ोन उसके सामने रखिए, फ़ोटो नहीं खींचनी पड़ती।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -40111,7 +40156,7 @@
   },
   "upi/scan/welcome/0-2.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "यहाँ नीचे वाला बटन दबाइए, कैमरा अपने आप QR पढ़ लेगा।",
+    "text": "यहाँ अभ्यास के लिए नीचे वाला बटन दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -40156,7 +40201,7 @@
   },
   "upi/scan/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "अब कैमरा खुल गया है। सामने दुकान का QR लगा है।",
+    "text": "सामने दुकान का क्यूआर कोड है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -40201,7 +40246,7 @@
   },
   "upi/scan/welcome/1-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "नीचे वाला बटन दबाइए, QR पढ़ लिया जाएगा।",
+    "text": "नीचे वाला बटन दबाएँ तो कोड स्कैन हो जाएगा।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",

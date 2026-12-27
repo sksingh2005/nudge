@@ -46,7 +46,7 @@ export function foodBill(c: Record<string, Value>) {
 const goal = t('घर पर दो शाकाहारी थालियाँ। ₹300 तक, मिलने पर नकद।', 'घरी दोन शाकाहारी थाळ्या. ₹300 पर्यंत, आल्यावर रोख.', 'Two veg thalis to Home · ₹300 or less · Cash on delivery');
 const browse = tour(
   ['search', t('थाली खोज सकते हैं या नीचे देख सकते हैं।', 'थाळी शोधा किंवा खाली पाहा.', 'Search for thali, or browse below.')],
-  ['choices', t('तारे और समय देखिए। मेन्यू खोलने के लिए रेस्तराँ पर दबाइए।', 'तारे आणि वेळ पाहा. मेनूसाठी हॉटेलवर दाबा.', 'Compare ratings and delivery times. Tap a restaurant to open its menu.')]);
+  ['choices', t('ये तारे रेटिंग बताते हैं। मेन्यू देखने के लिए रेस्तराँ पर टैप कीजिए।', 'तारे आणि वेळ पाहा. मेनूसाठी हॉटेलवर दाबा.', 'Compare ratings and delivery times. Tap a restaurant to open its menu.')]);
 const menu = tour(
   ['choices', t('हरे बिंदु के साथ शाकाहारी थाली पढ़िए।', 'हिरव्या ठिपक्याजवळ शाकाहारी थाळी वाचा.', 'Look for the green dot and read the name, Veg thali.')],
   ['entry', t('थाली की तस्वीर के नीचे बटन दबाइए।', 'थाळीच्या चित्राखालचं बटण दाबा.', 'Tap the button below the veg thali photo.')]);
@@ -57,8 +57,8 @@ const count = at(t('गिनती देखिए। प्लस से ब�
 const bill = tour(
   ['choices', t('टिप देना ज़रूरी नहीं है। चाहें तो बिना टिप चुनिए।', 'टीप देणं गरजेचं नाही. टीप नको निवडू शकता.', 'A tip is optional. You can choose No tip.')],
   ['price', t('डिलीवरी और पैकिंग जोड़कर कुल तीन सौ रुपये तक होना चाहिए।', 'डिलिव्हरी आणि पॅकिंगसह एकूण तीनशे रुपयांच्या आत पाहिजे.', 'Check the total including delivery and packaging. Our limit is three hundred rupees.')]);
-const address = at(t('आज खाना घर पर मँगाना है। एक बार देख लें, पता घर का ही है ना?', 'आज जेवण घरी मागवायचंय. एकदा बघूया, पत्ता घरचाच आहे ना?', 'We’re eating at home today. Let’s check which address is picked.'), 'choices');
-const payment = at(t('नकद में खाना मिलने पर पैसे देते हैं। आज यही चुनिए।', 'रोख निवडल्यास जेवण आल्यावर पैसे द्यायचे. आज ते निवडा.', 'Cash on delivery means paying when the food arrives. Choose that for today.'), 'choices');
+const address = at(t('आज खाना घर पर मँगाना है ना? एक बार डिलीवरी का पता चेक कर लें।', 'आज जेवण घरी मागवायचंय. एकदा बघूया, पत्ता घरचाच आहे ना?', 'We’re having lunch at home, right? Let’s check the delivery address once.'), 'choices');
+const payment = at(t('अच्छा, कैश ऑन डिलीवरी का मतलब है खाना आए तब पैसे देना। यहाँ नकद वाला बटन चुनिए।', 'रोख निवडल्यास जेवण आल्यावर पैसे द्यायचे. आज ते निवडा.', 'With cash on delivery, we pay when the food comes. Let’s go with that today.'), 'choices');
 const review = tour(
   ['details', t('थाली, गिनती, पता और भुगतान फिर देखिए। बदलने के लिए साथ वाला बटन दबाइए।', 'थाळी, संख्या, पत्ता आणि पैसे कसे द्यायचे ते तपासा. शेजारी बदलता येईल.', 'Check the meals, address and payment. Tap Change beside anything you want to fix.')],
   ['done', t('कुल सही हो तो अभ्यास का ऑर्डर कीजिए।', 'एकूण बरोबर असल्यास सरावाची ऑर्डर द्या.', 'If the total looks right, tap Place order for practice.')]);
@@ -70,16 +70,21 @@ export const food: Recipe = {
   goal: { short: goal, facts: [{ label: meal.order, value: goal }], line: browse,
     wants: { dish: 'veg', quantity: '2', tip: '0', delivery: 'home', method: 'cod' } },
   steps: [
-    choice('restaurant', meal.nearby, meal.restaurant, places, browse, meal.menu),
+    choice('restaurant', meal.nearby, meal.restaurant, places, browse, meal.menu,
+      t('चलिए, इनका मेन्यू देखते हैं।', 'चला, यांचा मेनू बघूया.', 'Let’s see what they have on the menu.')),
     { ...choice('dish', meal.menu, meal.dish, dishes, menu, meal.cart),
       says: { one: addOne, two, extra: reduceCount } },
-    choice('quantity', shop.cart, shop.quantity, ['1','2','3','4'].map(n => option(n, t(n,n,n))), count, meal.bill),
-    choice('tip', shop.total, meal.tip, [option('0', meal.none), option('30', t('₹30','₹30','₹30'))], bill, shop.addressNext),
+    choice('quantity', shop.cart, shop.quantity, ['1','2','3','4'].map(n => option(n, t(n,n,n))), count, meal.bill,
+      t('बस, दो थालियाँ हो गईं। अब बिल में टोटल देख लें, यानी कुल कितने रुपये हुए।', 'दोन थाळ्या झाल्या. आता एकूण किती झालं ते बघूया.', 'That’s two meals. Let’s see what they come to.')),
+    choice('tip', shop.total, meal.tip, [option('0', meal.none), option('30', t('₹30','₹30','₹30'))], bill, shop.addressNext,
+      t('बिना टिप के ही रहने देते हैं। अब पता देख लें।', 'टीप नको. आता पत्ता बघूया.', 'We’ll skip the tip. Let’s check the address.')),
     choice('delivery', shop.address, shop.address, [
       option('home', t('घर','घर','Home'), t('मकान 12 · गुलाब नगर','घर 12 · गुलाब नगर','House 12 · Gulab Nagar')),
       option('office', t('दफ़्तर','ऑफिस','Office'), t('कक्ष 8 · बाज़ार रोड','खोली 8 · बाजार मार्ग','Room 8 · Market Road')),
-    ], address, meal.payment),
-    choice('method', shop.paymentStep, shop.method, [option('cod', shop.cash), option('upi', shop.online)], payment, shop.review),
+    ], address, meal.payment,
+      t('हाँ, घर का पता है। अब देख लें कि पैसे कब देने हैं।', 'हो, घरचा पत्ता आहे. आता पैसे कधी द्यायचे ते बघूया.', 'We’ve got the home address. Let’s see when to pay.')),
+    choice('method', shop.paymentStep, shop.method, [option('cod', shop.cash), option('upi', shop.online)], payment, shop.review,
+      t('पैसे खाना आने पर देंगे। पहले ऑर्डर देख लेते हैं।', 'जेवण आल्यावर पैसे देऊ. आधी ऑर्डर बघूया.', 'We’ll pay when lunch arrives. Let’s check the order.')),
     { id: 'review', kind: 'review', title: shop.review, hint: review, guidance: { welcome: [review] } },
     { id: 'receipt', kind: 'receipt', title: shop.done, hint: receipt, guidance: { welcome: [receipt] } },
   ],
