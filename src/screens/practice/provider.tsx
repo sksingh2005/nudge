@@ -1,3 +1,4 @@
+import { usePayment } from './use-payment';
 import { useFocusEffect, useRouter } from 'expo-router';
 import {
   createContext,
@@ -18,13 +19,14 @@ import { noticeDelay } from '@/motion';
 import { slide, slideArrived } from '@/screens/practice/slide';
 import { useQuestion } from '@/screens/practice/use-question';
 import { hintWait, practiceReducer, startPractice, type Practice, type PracticeAction } from '@/session/practice';
-import { foodOrderResult, needsHint, shoppingOrderResult, shouldSpeakUp, unexplainedMistake } from '@/session/session';
+import { findMistakes, foodOrderResult, needsHint, shoppingOrderResult, shouldSpeakUp, unexplainedMistake } from '@/session/session';
 
 type PracticeValue = Practice &
   ReturnType<typeof useQuestion> & {
     language: Language;
     dispatch: Dispatch<PracticeAction>;
     /** True while the pretend payment runs. Nothing else can be tapped then. */
+    checkout: ReturnType<typeof usePayment>;
     paying: boolean;
     inPayApp: boolean;
     setPaying: (paying: boolean) => void;
@@ -46,7 +48,8 @@ export function PracticeProvider({ recipe, children }: PropsWithChildren<{ recip
   }, [counts]);
   const language = useLanguage() ?? 'hi';
   const [paying, setPaying] = useState(false);
-  const current = recipe.steps.find(step => step.id === session.screen);
+  const checkout = usePayment(practice, dispatch);
+  const current = attempt.recipe.steps.find(step => step.id === session.screen);
   const inPayApp = recipe.picture === 'upi' || current?.kind === 'confirm' || current?.kind === 'pin';
   const asking = useQuestion(practice, language, paying);
   const { phase, active, lastActivity } = asking;
@@ -74,7 +77,7 @@ export function PracticeProvider({ recipe, children }: PropsWithChildren<{ recip
   }, [speakUp, session.choices]);
 
   return (
-    <PracticeContext value={{ ...practice, ...asking, language, dispatch, inPayApp, paying, setPaying }}>
+    <PracticeContext value={{ ...practice, ...asking, checkout, language, dispatch, inPayApp, paying, setPaying }}>
       {children}
     </PracticeContext>
   );
@@ -88,19 +91,34 @@ export function usePractice() {
 
 /** Reports the screen on view, however the learner reached it, including a back gesture. */
 export function useArrive(screen: string) {
-  const { dispatch } = usePractice();
+  const { dispatch, attempt, checkout, setPaying } = usePractice();
+  const router = useRouter();
+  const { id, steps } = attempt.recipe;
+  const end = steps[steps.length - 1].id;
+  const pending = !!checkout.payment;
+  const complete = !!checkout.completed;
   useFocusEffect(
     useCallback(() => {
+      if (pending && screen !== 'pin' && screen !== 'goal') {
+        setPaying(true);
+        router.replace(`/practice/${id}/pin`);
+        return;
+      }
+      if (complete && screen !== end && screen !== 'pin') {
+        router.replace(`/practice/${id}/${end}`);
+        return;
+      }
+      if (complete && screen === end) setPaying(false);
       dispatch({ type: 'arrive', screen });
       slideArrived();
-    }, [dispatch, screen]),
+    }, [dispatch, screen, complete, pending, end, id, router, setPaying]),
   );
 }
 
 /** Moves between the screens of this practice app. */
 export function usePracticeNav() {
   const router = useRouter();
-  const { attempt, session, dispatch } = usePractice();
+  const { attempt, session, dispatch, checkout } = usePractice();
   const { id, steps } = attempt.recipe;
   const base = `/practice/${id}` as const;
 
@@ -111,18 +129,24 @@ export function usePracticeNav() {
     goOn: (from: string) => {
       if (session.screen !== from) return;
       if (unexplainedMistake(session, attempt)) return dispatch({ type: 'explain' });
+      if (attempt.recipe.picture === 'cab' && (from === 'method' || from === 'car') && findMistakes(session, attempt).length) {
+        slide('forward', () => router.navigate(`${base}/what-if`));
+        return;
+      }
       const order = foodOrderResult(session, attempt) ?? shoppingOrderResult(session, attempt);
       if (order) {
         slide('forward', () => {
           if (order === 'receipt') dispatch({ type: 'placeOrder' });
-          router.navigate(`${base}/${order}`);
+          if (from === 'pin') router.replace(`${base}/${order}`);
+          else router.navigate(`${base}/${order}`);
         });
         return;
       }
       const next = steps[steps.findIndex((step) => step.id === from) + 1];
       slide(next.kind === 'pin' || next.kind === 'pay' ? 'sheet' : 'forward', () => {
         if (id === 'shopping' && from === 'colour') dispatch({ type: 'addShoppingItem' });
-        router.navigate(`${base}/${next.id}`);
+        if (from === 'pin') router.replace(`${base}/${next.id}`);
+        else router.navigate(`${base}/${next.id}`);
       });
     },
     back: () =>
@@ -134,6 +158,7 @@ export function usePracticeNav() {
       slide('rewind', () => router.dismissTo(`${base}/${stepId}`));
     },
     onceMore: () => {
+      checkout.reset();
       dispatch({ type: 'startNext' });
       slide('back', () => router.dismissTo(base));
     },

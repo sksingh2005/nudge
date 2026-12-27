@@ -1,0 +1,32 @@
+import { isTooOften } from '@/server/guard';
+import { hear, planLesson } from '@/server/sarvam';
+
+const response = (result: object, status = 200) =>
+  Response.json(result, { status, headers: { 'Cache-Control': 'no-store' } });
+
+export async function POST(request: Request) {
+  if (Number(request.headers.get('content-length')) > 1_010_000) return response({}, 413);
+  if (isTooOften(request)) return response({}, 429);
+  const form = await request.formData().catch(() => null) as { get(name: string): unknown } | null;
+  const language = form?.get('language');
+  if (language !== 'hi' && language !== 'mr' && language !== 'en') return response({}, 400);
+  const file = form?.get('audio');
+  const confirmed = form?.get('confirmed');
+  try {
+    if (file instanceof Blob && file.size > 0 && file.size <= 1_000_000) {
+      const heard = await hear(file, language, request.signal);
+      return response({ heard: safeRequest(heard) ? heard : null });
+    }
+    if (typeof confirmed === 'string' && safeRequest(confirmed)) {
+      return response({ id: await planLesson(confirmed, request.signal) });
+    }
+    return response({}, 400);
+  } catch {
+    return response({}, 502);
+  }
+}
+
+function safeRequest(text: string) {
+  return text.trim().length > 1 && text.length <= 180 &&
+    !/[@:/]|(?:\p{N}[\s-]*){4}|\b(?:pin|otp|password)\b|पिन|ओटीपी|पासवर्ड/iu.test(text);
+}

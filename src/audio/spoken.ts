@@ -32,6 +32,7 @@ export function speechSettings(_text: string, language: SpokenLanguage) {
 
 // Both ticket recipes use the same checkout and the existing Seekho Pay keypad.
 export function voiceOwner(recipe: string, step: string) {
+  if (recipe.startsWith('cab-')) return 'cab';
   if (recipe === 'bus' || recipe === 'train') {
     if (step === 'pin') return 'upi';
     if (step === 'pay' || step === 'confirm') return 'checkout';
@@ -47,10 +48,10 @@ export function guidanceClip(recipe: string, step: string, cue: string, index: n
 
 export type Recording = { clip: string; language: SpokenLanguage; speaker: string; text: string };
 
-export const goalClip = (recipeId: string) => `${recipeId}/goal`;
+export const goalClip = (recipeId: string) => `${voiceOwner(recipeId, 'goal')}/goal`;
 
 export const ruleClip = (recipeId: string, mistakeId: string, line: LineId) =>
-  `${recipeId}/${mistakeId}/${line}`;
+  `${voiceOwner(recipeId, 'rule')}/${mistakeId}/${line}`;
 
 export function hintClip(recipeId: string, stepId: string) {
   const owner = voiceOwner(recipeId, stepId);

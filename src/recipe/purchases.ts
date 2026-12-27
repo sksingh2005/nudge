@@ -33,7 +33,7 @@ const confirm = tour(
   ['details', t('कंपनी का नाम, रकम और चुनी हुई जानकारी मिलाइए। यहीं से उन्हें बदल भी सकते हैं।', 'कंपनीचं नाव, रक्कम आणि निवडलेली माहिती तपासा. इथून ती बदलताही येते.', 'Check the provider, the amount and the details you selected. You can change them here before paying.')],
   ['done', t('सही है तो नीचे दबाइए। आगे सिर्फ़ दिखाया हुआ अभ्यास पिन डालिए।', 'बरोबर असेल तर खाली दाबा. पुढे फक्त दाखवलेला सराव पिन वापरा.', 'If both match, tap below. On the next screen use only the practice PIN shown there.')],
 );
-const checkout: Step[] = [
+export const checkout: Step[] = [
   { id: 'confirm', kind: 'confirm', title: payName, hint: confirm, guidance: { welcome: [confirm] } },
   ...upi.steps.filter(step => step.kind === 'pin'),
 ];

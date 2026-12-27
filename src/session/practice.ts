@@ -22,7 +22,7 @@ export type Practice = {
   hesitation: Hesitation;
 };
 
-export type PracticeAction = SessionAction | { type: 'startNext' } | { type: 'nudge'; stage: 1 | 2 };
+export type PracticeAction = SessionAction | { type: 'restorePayment'; practice: Practice } | { type: 'startNext' } | { type: 'nudge'; stage: 1 | 2 };
 
 export function startPractice(recipe: Recipe, variationId: string, today: Date): Practice {
   const attempt = buildAttempt(recipe, variationId, today);
@@ -54,6 +54,7 @@ export function hintWait({ hesitation: seen, nudges }: Practice) {
 }
 
 export function practiceReducer(practice: Practice, action: PracticeAction): Practice {
+  if (action.type === 'restorePayment') return action.practice;
   const { attempt, session, caption } = practice;
   if (action.type === 'startNext') {
     return { ...startPractice(attempt.base, nextVariation(attempt), attempt.today), counts: practice.counts };

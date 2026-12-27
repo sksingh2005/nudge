@@ -57,7 +57,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
   const [request, setRequest] = useState<{ replay?: Answer[]; listen?: boolean; noteFor?: Session }>({});
   const [deliveryNote, setDeliveryNote] = useState<DeliveryNote | null>(null);
   const [draft, setDraft] = useState<DeliveryNote | null>();
-  const dictating = request.noteFor === session && recipeId === 'food' && session.screen === 'delivery';
+  const dictating = request.noteFor === session && (recipeId === 'food' || recipeId === 'food-upi') && session.screen === 'delivery';
 
   function startNote() {
     activity();

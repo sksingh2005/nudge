@@ -1,3 +1,4 @@
+import { PaymentStatus } from './payment-status';
 import { useFocusEffect } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import { SymbolView } from 'expo-symbols';
@@ -26,7 +27,7 @@ import { colors, radius, spacing } from '@/theme';
 export function PinScreen({ step }: { step: PinStep }) {
   const t = useStrings();
   const reduced = useReducedMotion();
-  const { attempt, session, language, paying, setPaying, dispatch, activity } = usePractice();
+  const { attempt, session, language, checkout, paying, setPaying, dispatch, activity } = usePractice();
   const { goOn, open } = usePracticeNav();
   const [paid, setPaid] = useState(false);
   const [pin, setPin] = useState('');
@@ -40,11 +41,15 @@ export function PinScreen({ step }: { step: PinStep }) {
   function finish() {
     setPin('');
     if (pin !== PRACTICE_PIN) return dispatch({ type: 'say', about: 'wrongPin' });
+    if (!step.balance && !request && !findMistakes(session, attempt).length) {
+      if (!checkout.loaded) return;
+      checkout.begin();
+    }
     setPaying(true);
   }
 
   useFocusEffect(useCallback(() => {
-    if (!paying || session.screen !== step.id) return;
+    if (checkout.payment || !paying || session.screen !== step.id) return;
     const wrong = findMistakes(session, attempt).length > 0;
     const showTick = !wrong && attempt.recipe.picture !== 'upi';
     const tick = showTick ? setTimeout(() => setPaid(true), actedWait.payment / 2) : undefined;
@@ -62,9 +67,12 @@ export function PinScreen({ step }: { step: PinStep }) {
     };
     // Nothing can change while the payment is on screen.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [paying, session.screen, step.id]));
+  }, [checkout.payment, paying, session.screen, step.id]));
 
   useFocusEffect(useCallback(() => () => setPin(''), []));
+
+  if (checkout.completed) return <PaymentStatus payment={checkout.completed} id={step.id} />;
+  if (checkout.payment) return <PaymentStatus payment={checkout.payment} id={step.id} />;
 
   return (
     <StepScreen

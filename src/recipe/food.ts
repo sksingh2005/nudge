@@ -1,6 +1,6 @@
 import { at, words as t } from '@/recipe/pay-home';
-import { choice, option, rule, tour } from '@/recipe/purchases';
-import { shop } from '@/recipe/shopping';
+import { checkout, choice, option, rule, tour } from '@/recipe/purchases';
+import { merchantPay, shop } from '@/recipe/shopping';
 import type { Recipe, Value } from '@/recipe/types';
 
 export const meal = {
@@ -100,4 +100,20 @@ export const food: Recipe = {
     { id: 'food-type', initial }, { id: 'food-count', initial: { ...initial, quantity: '3' } },
     { id: 'food-tip', initial: { ...initial, tip: '30' } }, { id: 'food-pay', initial: { ...initial, method: 'upi' } },
   ],
+};
+
+const onlineGoal = t('घर पर दो शाकाहारी थालियाँ। ₹300 तक, यूपीआई से अभी भुगतान।', 'घरी दोन शाकाहारी थाळ्या. ₹300 पर्यंत, आत्ताच यूपीआयने पैसे द्या.', 'Two veg thalis to Home · ₹300 or less · Pay now by UPI');
+const onlineMethod = at(t('आज यूपीआई से अभी पैसे देने का अभ्यास करेंगे।', 'आज आत्ताच यूपीआयने पैसे द्यायचा सराव करूया.', 'This time, let’s practise paying now with UPI.'), 'choices');
+const onlineReview = at(t('पता और कुल रकम मिला लीजिए। | सही है तो भुगतान पर चलें।', 'पत्ता आणि रक्कम तपासा. | बरोबर असल्यास पेमेंट करूया.', 'Have a look at the address and total. | If those look right, let’s go to payment.'), 'details', 'done');
+export const foodUpi: Recipe = {
+  ...food, id: 'food-upi',
+  goal: { ...food.goal, short: onlineGoal, facts: [{ label: meal.order, value: onlineGoal }], wants: { ...food.goal.wants, method: 'upi' } },
+  steps: [
+    ...food.steps.slice(0, food.steps.findIndex(step => step.id === 'method')),
+    choice('method', shop.paymentStep, shop.method, [option('cod', shop.cash), option('upi', shop.online)], onlineMethod, shop.review),
+    { id: 'review', kind: 'review', title: shop.review, hint: onlineReview, guidance: { welcome: [onlineReview] } },
+    merchantPay, ...checkout, food.steps[food.steps.length - 1],
+  ],
+  rules: [...food.rules.filter(r => r.field !== 'method'), rule('method', t('नकद में खाना आने पर पैसे देंगे। अभी देने के लिए यूपीआई चुन लीजिए।', 'रोख पैसे जेवण आल्यावर द्यायचे. आत्ता देण्यासाठी यूपीआय निवडा.', 'Cash is for when the food arrives. Choose UPI to pay now.'))],
+  variations: [food.variations[0], ...food.variations.slice(1).filter(v => v.id !== 'food-pay')],
 };

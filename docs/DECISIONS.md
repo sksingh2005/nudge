@@ -137,3 +137,13 @@ The electricity lesson uses one fictional bill prepared offline. No personal upl
 ## December 28 — Conversational guidance
 
 The learner asked for the warmth of a son or daughter across the voice flow. Keep the existing speakers and playback profile. Use shorter prepared speech and screen-specific follow-ups, let acknowledgments pass without another lecture, and answer honestly when asked who is speaking. Live cross-app guidance remains outside this change.
+
+## December 28 — Full UPI practice
+
+The learner should experience the complete [UPI checkout](PRACTICE_APPS.md#full-upi-checkout-across-lessons) wherever UPI applies, including during booking. Model the actual point of payment, explain the app handoff and wait, recover interrupted attempts through history, and verify the merchant result. Keep cash and free journeys accurate. This applies to existing and generated lessons.
+
+## December 28 — Voice requests and practice payments
+
+Home asks for a short recording only after a tap. Saaras transcribes it and the learner confirms the words before Sarvam 105B proposes a lesson. The first generator varies fictional cab fares within a fixed route and budget. Code validates the proposal, allows one repair and builds the screens locally. Other supported requests open ready lessons. Keep the last generated cab ID locally so a learner can revisit it. Do not retain the voice request or transcript in app storage.
+
+Each lesson keeps its latest simulated transaction on the device, with a fictional reference, selected practice choices and status. A pending payment resumes in the same lesson. Practice PIN digits are never part of this record. The result selector on the confirmation page lets learners practise a delay, a refund or a failed payment without making the first attempt unexpectedly fail.

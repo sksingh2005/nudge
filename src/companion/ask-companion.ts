@@ -7,7 +7,7 @@ import type { AskContext, AskResult } from '@/companion/ask';
 const patience = 12_000;
 type AnswerResult = AskResult & { speechUrl?: string };
 
-async function post(path: string, body: FormData | string, signal: AbortSignal, timeout = patience) {
+export async function post(path: string, body: FormData | string, signal: AbortSignal, timeout = patience) {
   const request = new AbortController();
   const stop = () => request.abort();
   const timer = setTimeout(stop, timeout);

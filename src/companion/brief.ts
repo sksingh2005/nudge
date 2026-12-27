@@ -163,7 +163,7 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
   const rail = railStrings[language];
   const total = formatInr(totalInr(session, attempt));
   const name = payee(attempt, session.choices, language);
-  if (attempt.recipe.id === 'food') {
+  if (attempt.recipe.picture === 'food') {
     const bill = foodBill(session.choices);
     const summary = attempt.recipe.steps.flatMap(s => {
       if (s.kind !== 'choose' || !(s.field in session.choices)) return [];
@@ -174,6 +174,7 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
     }).join(', ');
     const amounts = bill.items ? `Food ₹${bill.items}, delivery ₹${bill.delivery}, packaging ₹${bill.packing}, optional tip ₹${bill.tip}. Total ${total}.` : 'Cart empty.';
     if (step.kind === 'receipt') return `Practice complete. No food or money changed hands. ${summary}. ${amounts}`;
+    if (step.kind === 'review' && session.choices.method === 'upi') return `${summary}. ${amounts} Review the order before opening practice UPI.`;
     if (step.kind === 'review') return `${summary}. ${amounts} Change any row or place a practice order. No PIN.`;
     if (step.kind === 'choose') {
       if (step.id === 'quantity') return `${summary}. ${amounts} Plus and minus adjust the count. When it is two, tap "${step.next?.[language]}".`;

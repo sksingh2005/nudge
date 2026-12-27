@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   if (isTooOften(request)) return refuse(429);
 
   if (form?.get('purpose') === 'delivery-note') {
-    if (context.attempt.recipe.id !== 'food' || context.session.screen !== 'delivery' || !(audio instanceof Blob)) return refuse(400);
+    if (context.attempt.recipe.picture !== 'food' || context.session.screen !== 'delivery' || !(audio instanceof Blob)) return refuse(400);
     const note = await dictateNote(audio, context.language, request.signal).catch(() => null);
     return Response.json({ note }, { headers: { 'Cache-Control': 'no-store' } });
   }

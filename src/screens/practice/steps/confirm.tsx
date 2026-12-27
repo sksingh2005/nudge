@@ -5,6 +5,8 @@ import { AppText } from '@/components/app-text';
 import { Pointed } from '@/components/highlight';
 import { Button } from '@/components/button';
 import { Press } from '@/components/press';
+import { words } from '@/recipe/pay-home';
+import { outcomes } from '@/session/payment';
 import { useStrings } from '@/i18n/language';
 import { formatInr, payee, purchaseDetails } from '@/recipe/describe';
 import type { ConfirmStep } from '@/recipe/types';
@@ -18,7 +20,7 @@ import { colors, layout, radius, spacing } from '@/theme';
 export function ConfirmScreen({ step }: { step: ConfirmStep }) {
   const t = useStrings();
   const accent = useAccent();
-  const { attempt, session, caption, language } = usePractice();
+  const { attempt, session, caption, language, checkout } = usePractice();
   const { goOn, returnTo } = usePracticeNav();
   const { steps, purchase } = attempt.recipe;
   const recipient = steps.find((each) => each.kind === 'recipient');
@@ -58,6 +60,7 @@ export function ConfirmScreen({ step }: { step: ConfirmStep }) {
             </Highlight>
           )}
         </View>
+        <AppText variant="small">{attempt.recipe.picture === 'cab' ? 'savaari' : attempt.recipe.id}.{session.choices.recipient ?? session.choices[payeeField ?? ''] ?? 'demo'}@practice</AppText>
         {details.map(({ id, label, value, detail }) => (
           <View key={id} style={styles.row}>
             <View style={styles.words}>
@@ -65,11 +68,11 @@ export function ConfirmScreen({ step }: { step: ConfirmStep }) {
               <AppText variant="control">{value}</AppText>
               {detail && <AppText variant="small">{detail}</AppText>}
             </View>
-            <Highlight on={caption?.highlight?.field === id}>
+            {attempt.recipe.picture !== 'cab' && <Highlight on={caption?.highlight?.field === id}>
               <Press label={`${label}, ${t.change}`} onPress={() => returnTo(id)} style={styles.change}>
                 <AppText variant="control" style={[styles.changeLabel, { color: accent }]}>{t.change}</AppText>
               </Press>
-            </Highlight>
+            </Highlight>}
           </View>
         ))}
         <View style={styles.row}>
@@ -92,7 +95,24 @@ export function ConfirmScreen({ step }: { step: ConfirmStep }) {
         <View style={styles.row}>
           <View style={styles.words}>
             <AppText variant="small">{t.account}</AppText>
-            <AppText variant="control">{t.practiceBank}</AppText>
+            <AppText variant="control">{t.practiceBank} •• {checkout.bank}</AppText>
+          </View>
+          <Press label={t.change} style={styles.change} onPress={() => checkout.setBank(checkout.bank === '4821' ? '7306' : '4821')}>
+            <AppText variant="control" style={{ color: accent }}>{t.change}</AppText>
+          </Press>
+        </View>
+        <View style={styles.row}>
+          <View style={styles.words}>
+            <AppText variant="small">{words('अभ्यास में', 'सरावात', 'Practice result')[language]}</AppText>
+            <Press label={t.change} style={styles.change} onPress={() => checkout.setOutcome(outcomes[(outcomes.indexOf(checkout.outcome) + 1) % outcomes.length])}>
+              <AppText variant="control" style={{ color: accent }}>{{
+                settled: words('सफल', 'यशस्वी', 'Success'),
+                pending: words('जवाब बाकी', 'उत्तर बाकी', 'Pending'),
+                failed: words('असफल', 'अयशस्वी', 'Failed'),
+                debited: words('पैसे वापस', 'पैसे परत', 'Refund'),
+                matching: words('रसीद में देरी', 'पावतीला उशीर', 'Delayed receipt'),
+              }[checkout.outcome][language]} · {t.change}</AppText>
+            </Press>
           </View>
         </View>
       </Pointed>

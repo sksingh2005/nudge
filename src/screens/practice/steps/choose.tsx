@@ -8,6 +8,7 @@ import { Pointed } from '@/components/highlight';
 import { Press } from '@/components/press';
 import { useStrings } from '@/i18n/language';
 import { railStrings } from '@/i18n/strings';
+import { describe } from '@/recipe/describe';
 import { selectedRail } from '@/recipe/rail';
 import type { ChooseStep } from '@/recipe/types';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
@@ -44,6 +45,18 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
           <Button label={step.next?.[language] ?? t.goOn} disabled={picked === undefined} onPress={() => goOn(step.id)} />
         </Pointed>
       }>
+      {attempt.recipe.picture === 'cab' && step.id !== 'destination' && (
+        <View style={styles.journey}>
+          {['pickup', 'destination', 'ride'].map(field => {
+            const value = session.choices[field];
+            if (field === step.field || value === undefined) return null;
+            return <View key={field} style={styles.stop}>
+              <View style={[styles.dot, { backgroundColor: field === 'pickup' ? colors.action : colors.ink }]} />
+              <AppText variant="control" style={styles.words}>{describe(field, value, attempt, language)}</AppText>
+            </View>;
+          })}
+        </View>
+      )}
       {search && (
         <View style={styles.search}>
           <TextInput
@@ -100,6 +113,9 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
 }
 
 const styles = StyleSheet.create({
+  journey: { gap: spacing.md, padding: spacing.lg, backgroundColor: colors.card, borderRadius: radius.card },
+  stop: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  dot: { width: 12, height: 12, borderRadius: radius.full },
   search: {
     flexDirection: 'row', backgroundColor: colors.page, borderColor: colors.line,
     borderWidth: 1, borderRadius: radius.control, borderCurve: 'continuous',

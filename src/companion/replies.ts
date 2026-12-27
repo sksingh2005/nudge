@@ -2,6 +2,41 @@ import type { Line } from '@/recipe/types';
 
 /** Prewritten answers. They are recorded in advance, so they work when Sarvam does not. */
 export const replies = {
+  processing: {
+    hi: 'थोड़ा वक़्त लग रहा है। ऐप खुला रहने दीजिए, साथ में देख लेते हैं।',
+    mr: 'थोडा वेळ लागतोय. अ‍ॅप उघडं राहू द्या, आपण सोबत पाहूया.',
+    en: 'Let’s leave the app open for a moment. We’ll wait together.',
+  },
+  pending: {
+    hi: 'अभी बैंक का जवाब आना बाकी है। दोबारा पैसे मत भेजिएगा। चलिए, स्टेटस देखते हैं।',
+    mr: 'बँकेचं उत्तर अजून यायचं आहे. पुन्हा पैसे पाठवू नका. चला, स्थिती पाहूया.',
+    en: 'We’re still waiting for the bank. Please don’t pay again. Let’s check the status together.',
+  },
+  debited: {
+    hi: 'पैसे कटे हैं, पर पहुँचे नहीं। फिर से नहीं भेजेंगे। पहले देख लेते हैं कि पैसे वापस आए या नहीं।',
+    mr: 'पैसे कापले गेले, पण पोहोचले नाहीत. पुन्हा पाठवू नका. आधी पैसे परत आले का ते पाहूया.',
+    en: 'The money left the account but didn’t arrive. Let’s check for a refund before doing anything else.',
+  },
+  reversed: {
+    hi: 'देखिए, पैसे वापस आ गए हैं। अब चाहें तो फिर से कोशिश कर सकते हैं।',
+    mr: 'पाहा, पैसे परत आले आहेत. आता हवं तर पुन्हा प्रयत्न करूया.',
+    en: 'There, the money is back in the account. We can try again when you’re ready.',
+  },
+  failed: {
+    hi: 'पेमेंट नहीं हुआ। पैसे भी नहीं कटे हैं। आराम से फिर कोशिश कर लीजिए।',
+    mr: 'पेमेंट झालं नाही. पैसेही कापले नाहीत. सावकाश पुन्हा प्रयत्न करूया.',
+    en: 'That didn’t go through. No money left the account. Take your time, we can try again.',
+  },
+  matching: {
+    hi: 'पेमेंट हो गया है। अब बस रसीद मिलाना बाकी है। दोबारा पैसे मत भेजिएगा।',
+    mr: 'पेमेंट झालं आहे. आता फक्त पावती तपासायची आहे. पुन्हा पैसे पाठवू नका.',
+    en: 'The payment went through. Let’s check the order before we move on. Please don’t pay again.',
+  },
+  settled: {
+    hi: 'हो गया। रसीद पर नाम और रकम एक बार देख लीजिए।',
+    mr: 'झालं. पावतीवर नाव आणि रक्कम एकदा पाहून घ्या.',
+    en: 'There we go. Have a look at the name and amount on the receipt.',
+  },
   notHeard: {
     hi: 'पूरा सुनाई नहीं दिया। एक बार फिर कहेंगे?',
     mr: 'नीट ऐकू आलं नाही. पुन्हा एकदा सांगाल का?',

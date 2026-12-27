@@ -112,7 +112,7 @@ export type Rule = {
   mistakeId: string;
   field: string;
   lines: Pick<Record<LineId, Line>, 'first' | 'selfCorrected' | 'review' | 'consequence'> & Partial<Record<LineId, Line>>;
-  check?: { kind: 'rail-availability' } | { kind: 'rail-class'; code: RailClass['code']; limitInr: number };
+  check?: { kind: 'allowed'; values: Value[] } | { kind: 'rail-availability' } | { kind: 'rail-class'; code: RailClass['code']; limitInr: number };
   /** Written on the "what would have happened" screen. */
   whatIf: Text;
 };

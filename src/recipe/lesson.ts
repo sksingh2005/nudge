@@ -1,0 +1,39 @@
+import { cab } from '@/recipe/cab';
+import type { Recipe } from '@/recipe/types';
+
+export const tasks = ['cab', 'bus', 'train', 'shopping', 'food', 'food-upi', 'upi', 'upi-mobile', 'upi-address', 'recharge', 'electricity', 'unsupported'] as const;
+
+// Guard obvious mismatches before launching a lesson. A destination isn't a ticket request.
+export function compatibleLesson(request: string, id: string) {
+  if (/\b(?:gas|lpg|cylinder|doctor|appointment|hospital booking|hotel|flight)\b|गैस|गॅस|सिलिंडर|सिलेंडर|डॉक्टर/iu.test(request)) return false;
+  const cabRequest = /\b(?:cab|taxi)\b|कैब|कॅब|टैक्सी|टॅक्सी/iu.test(request);
+  if (cabRequest) return id.startsWith('cab-');
+  if (id === 'recharge') return /recharge|top[- ]?up|रिचार्ज|रीचार्ज/iu.test(request);
+  return true;
+}
+
+// Only these three example prices vary. Never interpolate model text into screens or speech.
+export function lessonId(plan: unknown): string | null {
+  if (!plan || typeof plan !== 'object' || !('task' in plan) || !tasks.some(id => id === plan.task)) return null;
+  if (typeof plan.task !== 'string' || plan.task === 'unsupported') return null;
+  if (plan.task !== 'cab') return plan.task;
+  if (!('fares' in plan) || !Array.isArray(plan.fares) || plan.fares.length !== 3) return null;
+  const [mini, sedan, large] = plan.fares;
+  if (!plan.fares.every(Number.isInteger) || mini < 120 || mini >= sedan || sedan > 250 || large <= 250 || large > 450) return null;
+  return 'cab-' + plan.fares.join('-');
+}
+
+export function generatedCab(id: string): Recipe | undefined {
+  if (!/^cab-\d{3}-\d{3}-\d{3}$/.test(id)) return;
+  const fares = id.slice(4).split('-').map(Number);
+  if (lessonId({ task: 'cab', fares }) !== id) return;
+  return {
+    ...cab, id, purchase: { total: fares[0], priceField: 'ride' },
+    steps: cab.steps.map(step => step.kind !== 'choose' || step.field !== 'ride' ? step : {
+      ...step, options: step.options.map((option, i) => {
+        const fare = (text: string) => text.replace(/₹\d+/, '₹' + fares[i]);
+        return { ...option, priceInr: fares[i], label: { hi: fare(option.label.hi), mr: fare(option.label.mr), en: fare(option.label.en) } };
+      }),
+    }),
+  };
+}

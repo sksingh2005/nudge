@@ -5,6 +5,7 @@ import { useCallback, useState } from 'react';
 import { BackHandler, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { homeRoute } from '@/home-route';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
@@ -23,7 +24,7 @@ export function TicketScreen({ step }: { step: TicketStep }) {
   const router = useRouter();
   const reducedMotion = useReducedMotion();
   const { onceMore } = usePracticeNav();
-  const { attempt, session, language } = usePractice();
+  const { attempt, session, language, checkout } = usePractice();
   // A ticket is settled once it is booked. Starting over must not empty it as it slides away.
   const [booked] = useState({ session, attempt });
 
@@ -72,6 +73,7 @@ export function TicketScreen({ step }: { step: TicketStep }) {
         />
       </Animated.View>
       <TicketCard {...booked} />
+      {checkout.completed && <AppText variant="small">UPI · {checkout.completed.reference}</AppText>}
     </StepScreen>
   );
 }

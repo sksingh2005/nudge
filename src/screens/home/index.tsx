@@ -1,3 +1,4 @@
+import { VoiceLesson } from './voice-lesson';
 import Head from 'expo-router/head';
 import { SymbolView } from 'expo-symbols';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -13,6 +14,7 @@ import { TaskRow } from '@/components/task-row';
 import { useLanguage, useStrings } from '@/i18n/language';
 import { languages } from '@/i18n/strings';
 import { useName, useSavedName } from '@/learner';
+import { cab, cabTitle } from '@/recipe/cab';
 import { shop } from '@/recipe/shopping';
 import { Welcome } from '@/screens/welcome';
 import { colors, layout, radius, spacing } from '@/theme';
@@ -63,6 +65,7 @@ export function Home() {
             <AppText variant="small" style={styles.promise}>{t.promise}</AppText>
           </View>
 
+          <VoiceLesson language={language} />
           <View style={[styles.tasks, serviceList.group]}>
             <TaskRow
               href="/ticket"
@@ -88,6 +91,8 @@ export function Home() {
               title={t.food}
               detail={t.foodDetail}
             />
+            <TaskRow href="/practice/cab" picture="cab" title={cabTitle[language]} detail={cab.goal.short[language]} />
+            <TaskRow href="/practice/food-upi" picture="food" title={t.food + ' · UPI'} detail={shop.online[language]} />
           </View>
         </View>
       </ScrollView>

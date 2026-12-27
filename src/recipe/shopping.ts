@@ -173,6 +173,9 @@ const confirm = tour(
 const receipt = at(t('ऑर्डर का अभ्यास हो गया। असली ऐप में मेरे ऑर्डर में डिलीवरी और वापसी देख सकते हैं।', 'ऑर्डरचा सराव झाला. खऱ्या ॲपमध्ये माझ्या ऑर्डरमध्ये घरपोच आणि परतावा पाहता येतो.', 'Practice order placed. On a real app, look in My Orders to track delivery or start a return.'), 'tick');
 const goal = t('एक नीली सूती साड़ी घर पर मँगाइए। कुल ₹500 तक।', 'एक निळी सुती साडी घरी मागवा. एकूण ₹500 पर्यंत.', 'Order one blue cotton saree to Home for ₹500 or less.');
 
+const chooseApp = at(t('कुल रकम देख लीजिए। | सीखो पे दबाएँ, फिर नाम और रकम मिलाएँगे।', 'एकूण रक्कम पाहा. | शिका पे दाबा, मग नाव आणि रक्कम पाहूया.', 'Check the total. | Tap Seekho Pay. We’ll check the name and amount there.'), 'details', 'done');
+export const merchantPay: import('@/recipe/types').PayStep = { id: 'pay', kind: 'pay' as const, title: shop.pay, hint: chooseApp, guidance: { welcome: [chooseApp] } };
+
 export const shopping: Recipe = {
   id: 'shopping', appName: shop.name, picture: 'shopping',
   purchase: { total: products.cotton.price, priceField: 'product', quantityField: 'quantity' },
@@ -191,6 +194,7 @@ export const shopping: Recipe = {
   ],
   steps: [
     ...picks,
+    merchantPay,
     { id: 'confirm', kind: 'confirm', title: payName, hint: confirm, guidance: { welcome: [confirm] } },
     ...upi.steps.filter(step => step.kind === 'pin'),
     { id: 'receipt', kind: 'receipt', title: shop.done, hint: receipt, guidance: { welcome: [receipt] } },

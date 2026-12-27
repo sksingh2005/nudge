@@ -25,7 +25,7 @@ export function WhatIf() {
   const [ended] = useState(session);
   const [rule] = findMistakes(ended, attempt);
   const { steps, picture } = attempt.recipe;
-  const checkoutReady = picture === 'food' ? canOpen('review', ended, attempt) : picture === 'shopping'
+  const checkoutReady = picture === 'cab' ? canOpen('method', ended, attempt) : picture === 'food' ? canOpen('review', ended, attempt) : picture === 'shopping'
     ? !!ended.choices.method && canOpen('method', ended, attempt)
     : canOpen(steps[steps.length - 1].id, ended, attempt);
   if (!rule || !checkoutReady) {

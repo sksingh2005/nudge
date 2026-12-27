@@ -55,7 +55,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 - [ ] 4.0 Write the train recipe with its first two variations, reusing the bus screens. Add the bus or train choice. Needs 3.9. Done when tests finish every variation and a train ticket can be booked on a phone with the movement in [Design](DESIGN.md).
   - Built after the collaborator approved the train step. See [Train booking research](TRAIN_RESEARCH.md). The plain, wrong-date and waitlist scenarios finish in headless Chrome at 360 px. Hindi and Marathi plain bookings and the English bus checkout also passed there. The iOS bundle launched to Nudge onboarding. Phone booking and motion checks remain open.
-- [ ] 4.1 Write the UPI recipe with its first three variations and add the number and request steps. Done when tests finish every variation and the movement matches [Design](DESIGN.md) on a phone. `upi-zero` and `upi-collect` are built and tested in Chrome. Mobile, UPI ID, bank and balance lessons have a second round each. Checked in headless Chromium in Hindi, Marathi and English. `upi-pending` and the check on a phone remain.
+- [ ] 4.1 Write the UPI recipe with its first three variations and add the number and request steps. Done when tests finish every variation and the movement matches [Design](DESIGN.md) on a phone. `upi-zero` and `upi-collect` are built and tested in Chrome. The shared payment flow now supports pending status and resumption from the lesson. Mobile, UPI ID, bank and balance lessons have a second round each. Checked in headless Chromium in Hindi, Marathi and English. The pending scenario is selectable on the confirmation screen. Phone verification remains.
 - [ ] 4.1a Add mobile recharge and electricity bills inside Seekho Pay. Done when both lessons can be completed on a phone with their recorded guidance, including a wrong choice and a correction.
   - Both lessons and their Hindi, Marathi and English recordings are built. Automated checks cover correction, totals and checkout context. Phone testing is open.
 - [ ] 4.1b Add online shopping practice. Done when the learner can find the saree, inspect its details, fix a checkout mistake, and place a pretend order using either cash on delivery or Seekho Pay on a phone.
@@ -68,7 +68,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 ## Phase 5: "Kuch aur seekhna hai?" (December 28)
 
 - [ ] 5.1 Build `/api/recipe` with validation and one repair. Needs 1.2 and 1.4. Done when an invalid recipe is repaired once, then declined.
-- [ ] 5.2 Build the voice request, confirmation, and waiting screens. Needs 3.7. Done when a spoken task opens a practice app on a phone.
+- [ ] 5.2 Build the voice request, confirmation, and waiting screens. Needs 3.7. Done when a spoken task opens a practice app on a phone. Home now offers a voice request, transcription confirmation and generation. The phone check remains.
 - [ ] 5.3 Try gas booking, recharge, electricity bill, cab, and doctor appointment. Done when at least four of five can be finished, and the result is written down.
 - [ ] 5.4 Try an unsupported and a harmful request. Done when both are declined politely.
 

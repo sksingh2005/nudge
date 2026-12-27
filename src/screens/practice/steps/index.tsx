@@ -31,18 +31,21 @@ export function StepRoute() {
 }
 
 function RecipeStep({ stepId }: { stepId: string }) {
-  const { attempt, session } = usePractice();
+  const { attempt, session, checkout } = usePractice();
   // Checked once. Starting over clears the choices while this screen is still sliding away.
   const [allowed] = useState(() => canOpen(stepId, session, attempt));
   const step = attempt.recipe.steps.find(({ id }) => id === stepId);
-  if (!step || !allowed) return <Redirect href={`/practice/${attempt.recipe.id}`} />;
+  const needsPayment = (step?.kind === 'ticket' || step?.kind === 'receipt') &&
+    attempt.recipe.steps.some(s => s.kind === 'pin' && !s.balance && s.id === 'pin') && session.choices.method !== 'cod';
+  const [authorised] = useState(() => !needsPayment || !!checkout.completed);
+  if (!step || !allowed || !authorised) return <Redirect href={`/practice/${attempt.recipe.id}`} />;
   return <StepView step={step} />;
 }
 
 /** A new kind of step needs one case here. */
 function StepView({ step }: { step: Step }) {
   const { attempt } = usePractice();
-  if (attempt.recipe.id === 'food' && (step.kind === 'choose' || step.kind === 'review')) return <FoodScreen step={step} />;
+  if (attempt.recipe.picture === 'food' && (step.kind === 'choose' || step.kind === 'review')) return <FoodScreen step={step} />;
   switch (step.kind) {
     case 'choose':
       return attempt.recipe.picture === 'shopping' ? <ShoppingChooseScreen step={step} /> : <ChooseScreen step={step} />;

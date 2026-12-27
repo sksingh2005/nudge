@@ -48,7 +48,7 @@ export function StepScreen({
   const { attempt, activity, wake, session, line } = usePractice();
   const kind = attempt.recipe.steps.find(step => step.id === id)?.kind;
   const upi = attempt.recipe.picture === 'upi' || kind === 'confirm' || kind === 'pin';
-  const food = attempt.recipe.id === 'food' && !whatIf;
+  const food = attempt.recipe.picture === 'food' && !upi && !whatIf;
   const shopping = attempt.recipe.picture === 'shopping' && !upi && !whatIf;
   const { back } = usePracticeNav();
   const { height, fontScale } = useWindowDimensions();

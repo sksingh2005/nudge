@@ -283,7 +283,7 @@ function nextVariation(memory: Memory, recipe: Recipe): string;
 |---|---|---|
 | `POST /api/ask` | Audio file, up to 25 seconds, and the recipe id, variation, date, screen, choices, language and up to six recent exchanges | `AskResult` in `src/companion/ask.ts` |
 | `POST /api/explain` | Rule, current value, earlier explanations | `{ text }` |
-| `POST /api/recipe` | Confirmed task text | `{ recipe }` or `{ unsupported: true, reason }` |
+| `POST /api/recipe` | Spoken request, then confirmed task text | `{ heard }` then `{ id }`. A null ID leaves the ready lessons available. Only validated cab fares can vary in the generated ID. |
 | `POST /api/speak` | An answer from `/api/ask`, its language and its signature | MP3 audio |
 | `GET /api/speak` | URL-encoded JSON in `x-nudge-speech` containing the signed answer and language | Streaming MP3; no text or key in its URL |
 

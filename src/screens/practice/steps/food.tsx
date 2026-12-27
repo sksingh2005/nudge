@@ -176,7 +176,7 @@ export function FoodSummary({ session, edit = false }: { session: Session; edit?
   const fields = attempt.recipe.steps.filter((step): step is ChooseStep => step.kind === 'choose');
   return <>
     {!edit && session.orderPlaced && <View style={s.card}>
-      <AppText variant="lead">{formatInr(foodBill(session.choices).total)} · {shop.cash[l]}</AppText>
+      <AppText variant="lead">{formatInr(foodBill(session.choices).total)} · {session.choices.method === 'upi' ? 'UPI · ' + t.paid : shop.cash[l]}</AppText>
       <AppText>{meal.done[l]}</AppText>
     </View>}
     <Pointed at="details" style={s.card}>
@@ -296,7 +296,7 @@ export function FoodScreen({ step }: { step: ChooseStep | ReviewStep }) {
   const menu = step.id === 'dish';
   const ready = step.kind === 'review' || c[step.field] !== undefined;
   const bill = foodBill(c);
-  const action = step.kind === 'review' ? shop.place[l] : step.next![l];
+  const action = step.kind === 'review' ? (c.method === 'upi' ? shop.pay : shop.place)[l] : step.next![l];
   const title = menu ? describe('restaurant', c.restaurant, attempt, l) : step.title[l];
   return <StepScreen id={step.id} title={title} footerShown={ready} footer={browsing ? undefined : (
     <Pointed at="done" room={4}>

@@ -5,7 +5,7 @@ import type { Rule, Value } from '@/recipe/types';
 
 type ShoppingBag = { colour: 'blue' | 'rose'; quantity: '1' | '2' };
 
-const shoppingCheckoutScreens = new Set(['quantity', 'delivery', 'method', 'confirm', 'pin', 'receipt', 'what-if']);
+const shoppingCheckoutScreens = new Set(['quantity', 'delivery', 'method', 'pay', 'confirm', 'pin', 'receipt', 'what-if']);
 
 export type Session = {
   /** The screen the learner is on. Navigation owns it, and `arrive` reports it here. */
@@ -68,13 +68,13 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
     }
 
     case 'removeMeal': {
-      if (attempt.recipe.id !== 'food') return session;
+      if (attempt.recipe.picture !== 'food') return session;
       const choices = { ...session.choices };
       delete choices.dish;
       return { ...session, choices: { ...choices, quantity: '1' }, orderPlaced: false, explained: [] };
     }
     case 'placeOrder':
-      if (attempt.recipe.id === 'food') return foodOrderResult(session, attempt) === 'receipt' ? { ...session, orderPlaced: true } : session;
+      if (attempt.recipe.picture === 'food') return foodOrderResult(session, attempt) === 'receipt' ? { ...session, orderPlaced: true } : session;
       return shoppingOrderResult(session, attempt) === 'receipt' ? { ...session, orderPlaced: true } : session;
 
     case 'addShoppingItem': {
@@ -105,15 +105,15 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
     case 'choose': {
       const { field, value } = action;
       // Only the lookup outcome may leave the recipient screen. PINs have no choice field.
-      if (attempt.recipe.id === 'food' || attempt.recipe.steps.some(step => step.kind === 'pin')) {
+      if (attempt.recipe.picture === 'food' || attempt.recipe.steps.some(step => step.kind === 'pin')) {
         const step = attempt.recipe.steps.filter(isChoice).find(item => item.field === field);
         if (!step || !isPossible(step, value)) return session;
       }
       // A second tap is a fresh turn, even on the same day.
       const events: SessionEvent[] = [...session.events, { type: 'chose', field, value }];
       const next = { ...session, calendar: undefined, choices: { ...session.choices, [field]: value } };
-      if (attempt.recipe.picture === 'shopping' || attempt.recipe.id === 'food') delete next.orderPlaced;
-      if (attempt.recipe.id === 'food' && field === 'restaurant' && session.choices.restaurant && session.choices.restaurant !== value) {
+      if (attempt.recipe.picture === 'shopping' || attempt.recipe.picture === 'food') delete next.orderPlaced;
+      if (attempt.recipe.picture === 'food' && field === 'restaurant' && session.choices.restaurant && session.choices.restaurant !== value) {
         delete next.choices.dish;
         next.choices.quantity = '1';
         return { ...next, events, explained: [] };
@@ -220,12 +220,12 @@ export function timesMade(mistakeId: string, { events }: Session) {
 export function canOpen(stepId: string, session: Session, { recipe }: Attempt) {
   const index = recipe.steps.findIndex(({ id }) => id === stepId);
   let choices = session.choices;
-  if (recipe.id === 'food' && stepId === 'receipt' && !session.orderPlaced) return false;
+  if (recipe.picture === 'food' && stepId === 'receipt' && !session.orderPlaced) return false;
   if (recipe.picture === 'shopping' && shoppingCheckoutScreens.has(stepId)) {
     if (stepId === 'quantity') return true;
     if (!session.shoppingBag) return false;
     if (stepId === 'receipt' && !session.orderPlaced) return false;
-    if ((stepId === 'confirm' || stepId === 'pin') && choices.method !== 'upi') return false;
+    if ((stepId === 'pay' || stepId === 'confirm' || stepId === 'pin') && choices.method !== 'upi') return false;
     choices = shoppingBagChoices(session);
   }
   return (
@@ -235,7 +235,11 @@ export function canOpen(stepId: string, session: Session, { recipe }: Attempt) {
 }
 
 export function foodOrderResult(session: Session, attempt: Attempt) {
-  if (attempt.recipe.id !== 'food' || session.screen !== 'review' || !canOpen('review', session, attempt)) return undefined;
+  if (attempt.recipe.picture !== 'food' || session.orderPlaced) return undefined;
+  const online = attempt.recipe.id === 'food-upi';
+  if (session.screen !== 'review' && !(online && session.screen === 'pin')) return undefined;
+  if (!canOpen(session.screen, session, attempt)) return undefined;
+  if (online && session.screen === 'review' && !findMistakes(session, attempt).length) return undefined;
   return findMistakes(session, attempt).length ? 'what-if' : 'receipt';
 }
 
@@ -248,7 +252,7 @@ export function shoppingOrderResult(session: Session, attempt: Attempt) {
 }
 
 export function totalInr(session: Session, { recipe }: Attempt) {
-  if (recipe.id === 'food') return foodBill(session.choices).total;
+  if (recipe.picture === 'food') return foodBill(session.choices).total;
   if (recipe.purchase) {
     const step = recipe.steps.find(item => item.kind === 'choose' && item.field === recipe.purchase?.priceField);
     const selected = step?.kind === 'choose' && step.options.find(option => option.id === session.choices[step.field]);
@@ -272,6 +276,7 @@ export function totalInr(session: Session, { recipe }: Attempt) {
 function isBroken({ field, check }: Rule, session: Session, attempt: Attempt) {
   const { choices } = session;
   if (!(field in choices)) return false;
+  if (check?.kind === 'allowed') return !check.values.includes(choices[field]);
   if (check?.kind === 'rail-availability') return waitlistPosition(attempt, choices[field]) !== undefined;
   if (check?.kind === 'rail-class') return selectedRail(attempt, choices)?.travelClass.code !== check.code ||
     totalInr(session, attempt) > check.limitInr;

@@ -29,13 +29,13 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
   const router = useRouter();
   const reducedMotion = useReducedMotion();
   const { onceMore } = usePracticeNav();
-  const { attempt, session, language } = usePractice();
+  const { attempt, session, language, checkout } = usePractice();
   // Starting over must not empty the receipt as it slides away.
   const [ended] = useState({ session, attempt });
   const shopping = ended.attempt.recipe.picture === 'shopping';
-  const food = ended.attempt.recipe.id === 'food';
+  const food = ended.attempt.recipe.picture === 'food';
   const inlineActions = (shopping || food) && fontScale >= 1.5;
-  const exit = shopping || food ? homeRoute : '/upi';
+  const exit = shopping || food || ended.attempt.recipe.picture === 'cab' ? homeRoute : '/upi';
 
   // The payment is over, so Android's back button leaves instead of returning to the PIN.
   useFocusEffect(
@@ -90,6 +90,7 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
         </>
       ) : <ReceiptCard paid {...ended} />}
       {inlineActions && actions}
+      {checkout.completed && <AppText variant="small">UPI · {checkout.completed.reference}</AppText>}
     </StepScreen>
   );
 }

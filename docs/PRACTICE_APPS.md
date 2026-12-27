@@ -53,6 +53,36 @@ The passenger screen is a `choose` step with a saved list of invented names. The
 
 Trains and fares are invented. The app says so on the ticket.
 
+## Full UPI checkout across lessons
+
+**Agreed design, December 28.** Every ready and generated lesson that offers UPI must take the learner through the entire simulated payment at the point money is due. The sections below describe existing coverage. This is the target for implementation and testing.
+
+| Journey | When the learner practises payment |
+|---|---|
+| Bus, train, movie, prepaid hotel or appointment | After reviewing the booking, including fees, before issuing a paid confirmation. |
+| Shopping, food, groceries, medicines or a gas refill | On choosing online payment at checkout. Keep cash on delivery as a separate branch. Add a UPI goal to food alongside its existing cash goal. |
+| Cab or another service billed later | Select the method at booking. Show the final fare and pay at the end of the service. For a prepaid scenario, collect at booking and show the paid receipt at the end. Never collect twice. See [cab research](CAB_RESEARCH.md). |
+| Recharge, electricity, transfers and shop QR | Enter from Seekho Pay. Keep the initial provider, recipient, amount or simulated scan steps. Continue within the same payment app. |
+| Free booking, pay later, cash or a declined scam request | Show what is due and when, if anything. Never invent an online payment. Checking a balance remains a separate non-payment exercise. |
+
+### What the learner does
+
+1. **Review the total.** Show the itemised bill, fees, discount and final amount. State who collects it and whether it is due now. Allow changes before authorisation.
+2. **Choose how to pay.** For a merchant checkout, select UPI and choose the fictional Seekho Pay app. Explain the change of screen. Never launch a real app, open a payment link or request account setup.
+3. **Check the recipient and account.** Show the expected recipient, fictional UPI ID, exact amount and a masked practice bank account. Let the learner check or switch the practice account. Keep merchant amounts fixed. For a transfer, let them enter the amount before review. A mismatch is a reason to go back and check.
+4. **Authorise once.** Show Pay with the amount, then the shared practice keypad. Use only the displayed practice PIN. Stop the microphone before the keypad opens. No real PIN, OTP or account details. A wrong practice PIN can be retried without starting a second payment.
+5. **Wait for the result.** Start a single simulated transaction. Keep the amount visible. Ignore duplicate taps. Use one gentle recorded prompt if the wait is noticeable. “थोड़ा वक़्त लग रहा है। ऐप खुला रहने दीजिए, साथ में देख लेते हैं।” Leave exit available. No listening while processing.
+6. **Check status.** Success, pending, failed and reversed are distinct. On interruption, reopen the same simulated transaction in history. Pending or an unexplained debit means check status and offer help, with no repeat payment or cash fallback. Offer a deliberate retry only after a confirmed failure without debit or a confirmed reversal. Closing the app does not establish failure.
+7. **Return and verify.** Show the payee, amount, time, status and fictional reference in history. Return to the original merchant. Verify the matching payment before marking it paid. If payment succeeded but the ticket or order is missing, show “Payment received · Booking being checked” and offer order status or help. Never ask for another payment. Finish on the matching receipt or a clear unresolved status with a safe next step.
+
+### Implementation checks
+
+Use one shared checkout for ready and generated lessons. Count it as one reusable part of a generated recipe so the three-to-seven-step limit cannot truncate payment. Code calculates totals and owns payment transitions. No model decides whether money moved. Keep recovery data local and fictional. Prepared audio and visible guidance must work offline.
+
+For each payable journey, test an edited total, wrong payee, wrong practice PIN, duplicate tap, exit during processing, pending followed by success, failed without debit, debit awaiting reversal and successful payment with a delayed merchant confirmation. Verify no duplicate debit and no premature paid receipt. Check cash and free branches separately.
+
+References include [UPI merchant handoff and verification](https://developers.google.com/pay/india/api/android/in-app-payments), [payment status and reversal guidance](https://support.google.com/pay/india/answer/16920039?hl=en) and [NPCI’s UPI FAQ](https://www.npci.org.in/what-we-do/upi/faqs). The lesson simulates an existing PIN-based UPI setup. Actual apps may differ.
+
 ## Ticket checkout
 
 Both reviews lead to a UPI app chooser. Seekho Pay opens directly on the confirmation screen with Chalo Bus or Meri Rail and the final fare. The train total includes the booking fee. Go back to edit the journey. The practice keypad, privacy reminder, retry and voice recordings are shared with the standalone lessons. A correct practice PIN starts the simulated payment. Booking mistakes still lead to the consequence screen.

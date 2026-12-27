@@ -7,6 +7,16 @@ const { action, actionSoft, card, ink } = colors;
 
 /** Small pictures of each task. They are decoration, so screen readers skip them. */
 const pictures = {
+  cab: (
+    <G>
+      <Rect x={14} y={48} width={12} height={22} rx={5} fill={ink} />
+      <Rect x={54} y={48} width={12} height={22} rx={5} fill={ink} />
+      <Path d="M10 40L20 16Q21 12 26 12H54Q59 12 60 16L70 40V59H10Z" fill={action} />
+      <Path d="M20 35L26 19H54L60 35Z" fill={card} />
+      <Circle cx={23} cy={47} r={5} fill={card} />
+      <Circle cx={57} cy={47} r={5} fill={card} />
+    </G>
+  ),
   shopping: (
     <G>
       <Rect x={11} y={22} width={58} height={51} rx={10} fill={action} />
