@@ -81,6 +81,12 @@ export function matchingProducts(query: string) {
   });
 }
 
+const searchHelp = at(t(
+  'यहाँ दो साड़ियाँ हैं। ऊपर खोज में क्रॉस दबाकर दोनों देखिए, या सूती साड़ी का सुझाव दबाइए।',
+  'इथे दोन साड्या आहेत. वर शोधाच्या जागेत फुली दाबली की दोन्ही दिसतील. किंवा सुती साडीचा पर्याय दाबा.',
+  'Our practice shop has two sarees. Tap the cross in the search box to see both, or tap the cotton saree suggestion.'
+), 'search');
+
 export const shopDetails = [
   ['rating', 'rating', t('पाँच में से चार दशमलव चार औसत है। पास में एक सौ अट्ठाईस लोगों की राय है।', 'पाचपैकी चार पूर्णांक चार ही सरासरी आहे. शेजारी एकशे अठ्ठावीस जणांनी गुण दिले आहेत.', 'Four point four is the average out of five. One hundred and twenty-eight people gave a rating. You can read reviews for more detail in a real shop.')],
   ['price', 'price', t('दाम चार सौ निन्यानवे रुपये है। कटा हुआ दाम पहले का है।', 'किंमत चारशे नव्याण्णव रुपये. काट मारलेली किंमत आधीची आहे.', 'The crossed-out price is the previous one. This saree costs four hundred and ninety-nine rupees.')],
@@ -88,6 +94,14 @@ export const shopDetails = [
   ['returns', 'returns', t('मिलने के सात दिन तक इसे लौटा सकते हैं। तब तक पहनिए मत और टैग लगा रहने दीजिए।', 'मिळाल्यावर सात दिवसांत परत करता येईल. तोवर वापरू नका, टॅग तसाच ठेवा.', 'For this saree, you have seven days after delivery to return it. Keep it unworn with the tags on.')],
   ['details', 'fabric', t('साड़ी के विवरण में कपड़ा और लंबाई देखिए। ये साढ़े पाँच मीटर की सूती साड़ी है।', 'साडीच्या तपशिलात कापड आणि लांबी पाहा. ही साडेपाच मीटरची सुती साडी आहे.', 'In Product details, look for the fabric and length. This is cotton, five and a half metres long.')],
 ] as const satisfies readonly (readonly [Point, keyof typeof shop, Text])[];
+
+const silkDetails: Record<typeof shopDetails[number][1], Text> = {
+  rating: t('पाँच में से चार दशमलव सात औसत है। ये चौंसठ लोगों की राय है।', 'पाचपैकी चार पूर्णांक सात ही सरासरी आहे. चौसष्ट लोकांनी गुण दिले आहेत.', 'The average is four point seven stars out of five. The number beside it tells us that sixty-four people rated this saree.'),
+  price: t('कटा हुआ दाम पुराना है। अभी सात सौ निन्यानवे रुपये लगेंगे। ये हमारे पाँच सौ रुपये से ज़्यादा है।', 'काट मारलेली किंमत आधीची आहे. आता सातशे नव्याण्णव रुपये लागतील. आपल्याला पाचशेच्या आत हवी आहे.', 'The crossed-out price is the old one. This saree costs seven hundred and ninety-nine rupees now, above our five hundred rupee budget.'),
+  delivery: t('पाँच दिन में मुफ़्त डिलीवरी है। यहाँ सिर्फ़ यूपीआई चलेगा। साड़ी मिलने पर नकद नहीं दे सकते।', 'पाच दिवसांत मोफत घरपोच मिळेल. इथे फक्त यूपीआय चालतं. साडी आल्यावर रोख देता येणार नाहीत.', 'Delivery is free in five days. This one takes UPI only, so you cannot pay cash when it arrives.'),
+  returns: t('अगर साड़ी खराब मिले तो सात दिन के अंदर बदलवा सकते हैं। यहाँ पैसे वापस करने की बात नहीं लिखी है।', 'साडी खराब आली तर सात दिवसांत बदलून मिळेल. इथे पैसे परत मिळतील असं लिहिलेलं नाही.', 'If this saree arrives damaged, you can ask for a replacement within seven days. A replacement means another saree. This listing does not promise a refund.'),
+  fabric: t('लंबाई वही साढ़े पाँच मीटर है। कपड़े में फ़र्क है। ये रेशमी है और हमें सूती चाहिए।', 'लांबी तीच साडेपाच मीटर आहे. फरक कापडात आहे. ही रेशमी आहे आणि आपल्याला सुती हवी आहे.', 'Both sarees are five and a half metres long. Look at the fabric here. This one is silk and we are looking for cotton.'),
+};
 
 const comparison = at(t('ये रेशमी साड़ी पाँच सौ से महँगी है। यहाँ नकद नहीं दे सकते। अपनी सूती साड़ी के लिए सूची में लौटिए।', 'ही रेशमी साडी पाचशेपेक्षा महाग आहे. इथे रोख देता येत नाही. सुती साडीसाठी यादीत परत जा.', 'This silk saree is over budget and takes UPI only. Go back to the sarees to find the cotton one for our order.'), 'details');
 const viewItem = t('नाम, कीमत और तारे तस्वीर के साथ हैं। विवरण खोलने से ऑर्डर नहीं होगा।', 'चित्रासोबत नाव, किंमत आणि तारे आहेत. तपशील उघडल्याने ऑर्डर होत नाही.', 'The name, price and rating sit beside the photo. You can open the details before deciding.');
@@ -111,9 +125,11 @@ const method = choice('method', shop.review, shop.method, [option('cod', shop.ca
 ));
 
 const picks: ChooseStep[] = [
-  { ...catalog, guidance: { ...catalog.guidance, right: [at(viewItem, 'done')] } },
+  { ...catalog, says: { searchHelp }, guidance: { ...catalog.guidance, right: [at(viewItem, 'done')] } },
   { ...details, guidance: { ...details.guidance, unavailable: [comparison] },
-    says: Object.fromEntries(shopDetails.map(([point, key, line]) => [key, at(line, point)])) },
+    says: Object.fromEntries(shopDetails.flatMap(([point, key, line]) => [
+      [key, at(line, point)], [`silk-${key}`, at(silkDetails[key], point)],
+    ])) },
   choice('quantity', shop.cart, shop.quantity, [option('1', t('1 साड़ी', '1 साडी', '1 saree')), option('2', t('2 साड़ियाँ', '2 साड्या', '2 sarees'))], tour(
     ['details', t('कार्ट में रंग और सामान जाँचिए।', 'कार्टमध्ये रंग आणि वस्तू तपासा.', 'Check the item and colour in your cart.')],
     ['choices', t('हमें एक साड़ी चाहिए। गिनती चुनते ही कुल दाम बदलेगा।', 'आपल्याला एक साडी हवी आहे. संख्या निवडताच एकूण किंमत बदलेल.', 'We need one saree. The total changes when you select the quantity.')],

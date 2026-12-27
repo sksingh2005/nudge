@@ -8909,6 +8909,231 @@
       "speech_sample_rate": 24000
     }
   },
+  "shopping/colour/says/silk-delivery.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Delivery is free in five days. This one takes UPI only, so you cannot pay cash when it arrives.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/colour/says/silk-delivery.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "पाँच दिन में मुफ़्त डिलीवरी है। यहाँ सिर्फ़ यूपीआई चलेगा। साड़ी मिलने पर नकद नहीं दे सकते।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/colour/says/silk-delivery.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "पाच दिवसांत मोफत घरपोच मिळेल. इथे फक्त यूपीआय चालतं. साडी आल्यावर रोख देता येणार नाहीत.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/colour/says/silk-fabric.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Both sarees are five and a half metres long. Look at the fabric here. This one is silk and we are looking for cotton.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/colour/says/silk-fabric.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "लंबाई वही साढ़े पाँच मीटर है। कपड़े में फ़र्क है। ये रेशमी है और हमें सूती चाहिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/colour/says/silk-fabric.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "लांबी तीच साडेपाच मीटर आहे. फरक कापडात आहे. ही रेशमी आहे आणि आपल्याला सुती हवी आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/colour/says/silk-price.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The crossed-out price is the old one. This saree costs seven hundred and ninety-nine rupees now, above our five hundred rupee budget.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/colour/says/silk-price.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कटा हुआ दाम पुराना है। अभी सात सौ निन्यानवे रुपये लगेंगे। ये हमारे पाँच सौ रुपये से ज़्यादा है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/colour/says/silk-price.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "काट मारलेली किंमत आधीची आहे. आता सातशे नव्याण्णव रुपये लागतील. आपल्याला पाचशेच्या आत हवी आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/colour/says/silk-rating.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The average is four point seven stars out of five. The number beside it tells us that sixty-four people rated this saree.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/colour/says/silk-rating.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "पाँच में से चार दशमलव सात औसत है। ये चौंसठ लोगों की राय है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/colour/says/silk-rating.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "पाचपैकी चार पूर्णांक सात ही सरासरी आहे. चौसष्ट लोकांनी गुण दिले आहेत.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/colour/says/silk-returns.en": {
+    "speaker": "aparna_en_companion",
+    "text": "If this saree arrives damaged, you can ask for a replacement within seven days. A replacement means another saree. This listing does not promise a refund.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/colour/says/silk-returns.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अगर साड़ी खराब मिले तो सात दिन के अंदर बदलवा सकते हैं। यहाँ पैसे वापस करने की बात नहीं लिखी है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/colour/says/silk-returns.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "साडी खराब आली तर सात दिवसांत बदलून मिळेल. इथे पैसे परत मिळतील असं लिहिलेलं नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "shopping/colour/stuck/0-1.en": {
     "speaker": "aparna_en_companion",
     "text": "The crossed-out price is the previous one. This saree costs four hundred and ninety-nine rupees.",
@@ -11642,6 +11867,51 @@
   "shopping/product/right/0.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "चित्रासोबत नाव, किंमत आणि तारे आहेत. तपशील उघडल्याने ऑर्डर होत नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/product/says/searchHelp.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Our practice shop has two sarees. Tap the cross in the search box to see both, or tap the cotton saree suggestion.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/product/says/searchHelp.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यहाँ दो साड़ियाँ हैं। ऊपर खोज में क्रॉस दबाकर दोनों देखिए, या सूती साड़ी का सुझाव दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "shopping/product/says/searchHelp.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "इथे दोन साड्या आहेत. वर शोधाच्या जागेत फुली दाबली की दोन्ही दिसतील. किंवा सुती साडीचा पर्याय दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",

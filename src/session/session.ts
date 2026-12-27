@@ -140,6 +140,8 @@ export function shouldSpeakUp(session: Session, attempt: Attempt): boolean {
 
 /** Whether this screen is waiting for something that a quiet hint could help with. */
 export function needsHint(session: Session, attempt: Attempt): boolean {
+  // The comparison listing has no colour picker. Give people time to read it.
+  if (attempt.recipe.id === 'shopping' && session.screen === 'colour' && session.choices.product === 'silk') return false;
   const step = attempt.recipe.steps.find(({ id }) => id === session.screen);
   if (!step?.guidance?.stuck) return false;
   if (!('field' in step)) return findMistakes(session, attempt).length === 0;

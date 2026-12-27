@@ -104,6 +104,8 @@ The lesson of `upi-collect` is the most important sentence in this app: **you ne
 
 ## Online shopping: "Apni Dukaan"
 
+If a search has no matches, tap the speaker to hear how to clear the search or use a suggestion. On either product page, tap a detail to hear the terms for that saree. Compare the cotton saree’s return window with the silk saree’s damaged-item replacement policy.
+
 Order one blue cotton saree for ₹500 or less to the saved practice Home address. Search by product name or tap a suggestion, compare the cotton and silk listings, then open the product details. The companion explains the fabric and length, average rating and rating count, current price, delivery, cash eligibility and return conditions. The silk listing can be inspected for comparison.
 
 The shopper chooses a colour and quantity, confirms a saved fictional address, and reviews the total. Cash on delivery leads to a practice order confirmation with the amount due at delivery. UPI opens Seekho Pay with the shop and amount filled in, then returns to the order confirmation after the practice PIN. The microphone is off on the keypad. Wrong choices have recorded explanations, and prepared speech covers each screen in Hindi, Marathi and English.

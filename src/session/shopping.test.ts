@@ -1,7 +1,7 @@
 import { brief } from '@/companion/brief';
 import { matchingProducts, shopping } from '@/recipe/shopping';
 import { practiceReducer, startPractice, type PracticeAction } from '@/session/practice';
-import { canOpen, shoppingOrderResult, totalInr } from '@/session/session';
+import { canOpen, needsHint, shoppingOrderResult, totalInr } from '@/session/session';
 
 const today = new Date(2026, 11, 27);
 const arrive = (screen: string): PracticeAction => ({ type: 'arrive', screen });
@@ -22,7 +22,29 @@ it('filters the catalog in the supported scripts and keeps comparison items out 
   expect(comparison.caption?.line.en).toContain('over budget');
   expect(canOpen('colour', comparison.session, comparison.attempt)).toBe(true);
   expect(canOpen('quantity', comparison.session, comparison.attempt)).toBe(false);
+  expect(needsHint(comparison.session, comparison.attempt)).toBe(false);
   expect(brief(comparison.attempt, comparison.session, 'en')).toContain('Replacement within 7 days');
+});
+
+it('explains how to recover from an empty search without selecting an item', () => {
+  const p = run(arrive('product'), { type: 'say', about: 'searchHelp' });
+  expect(p.caption?.line.points).toEqual(['search']);
+  expect(p.caption?.line.en).toContain('cotton saree suggestion');
+  expect(p.session.choices.product).toBeUndefined();
+});
+
+it.each([
+  ['rating', 'sixty-four', 'rating'],
+  ['price', 'seven hundred and ninety-nine', 'price'],
+  ['delivery', 'UPI only', 'delivery'],
+  ['returns', 'replacement', 'returns'],
+  ['fabric', 'silk', 'details'],
+])('explains silk %s without prompting for a hidden colour', (key, fact, point) => {
+  const p = run(arrive('product'), choose('product', 'silk'), arrive('colour'),
+    { type: 'say', about: `silk-${key}` }, { type: 'nudge', stage: 1 });
+  expect(p.caption?.clip).toBe(`shopping/colour/says/silk-${key}`);
+  expect(p.caption?.line.en).toContain(fact);
+  expect(p.caption?.line.points).toEqual([point]);
 });
 
 it('explains the exact product facts and offers an offline replay for the return policy', () => {

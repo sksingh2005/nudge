@@ -133,7 +133,16 @@ function Catalog({ setQuery, results }: {
       </View>
       <Pointed at="choices" style={styles.section}>
         <AppText variant="lead" accessibilityRole="header">{shop.results[language]}</AppText>
-        {results.length === 0 && <AppText aria-live="polite">{shop.noResults[language]}</AppText>}
+        {results.length === 0 && (
+          <Press label={shop.explain[language].replace('{part}', shop.search[language])}
+            style={styles.fact} onPress={() => {
+              Keyboard.dismiss();
+              dispatch({ type: 'say', about: 'searchHelp' });
+            }}>
+            <AppText style={styles.shrink} aria-live="polite">{shop.noResults[language]}</AppText>
+            <SymbolView name={{ ios: 'speaker.wave.2', android: 'volume_up', web: 'volume_up' }} size={layout.icon} tintColor={colors.action} />
+          </Press>
+        )}
         <View style={styles.grid}>
           {results.map(id => {
             const item = products[id];
@@ -184,15 +193,13 @@ function ProductDetails({ id, step }: { id: ProductId; step: ChooseStep }) {
     );
     return (
       <Pointed at={key === 'fabric' ? 'details' : key} room={3}>
-        {id === 'cotton' ? (
-          <Press
-            label={`${shop.explain[language].replace('{part}', shop[key][language])}, ${value}`}
-            style={styles.fact}
-            onPress={() => dispatch({ type: 'say', about: key })}>
-            {words}
-            <SymbolView name={{ ios: 'speaker.wave.2', android: 'volume_up', web: 'volume_up' }} size={layout.icon} tintColor={colors.action} />
-          </Press>
-        ) : <View style={styles.fact}>{words}</View>}
+        <Press
+          label={`${shop.explain[language].replace('{part}', shop[key][language])}, ${value}`}
+          style={styles.fact}
+          onPress={() => dispatch({ type: 'say', about: id === 'silk' ? `silk-${key}` : key })}>
+          {words}
+          <SymbolView name={{ ios: 'speaker.wave.2', android: 'volume_up', web: 'volume_up' }} size={layout.icon} tintColor={colors.action} />
+        </Press>
       </Pointed>
     );
   }

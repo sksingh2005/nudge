@@ -199,7 +199,7 @@ function shoppingScreen(step: ChooseStep, attempt: Attempt, session: Session, la
     const item = products[id];
     const values = `${item.name[language]}, ${item.fabric[language]}, ${item.rating[language]}. Price is ${formatInr(item.price)}. The crossed-out previous price is ${formatInr(item.previous)}. ${item.delivery[language]}. ${item.returns[language]}.`;
     return id === 'silk'
-      ? `${values} This product is for comparison. Use "${shop.back[language]}" to find the one that fits the goal.`
+      ? `${values} Tap a detail row to hear it explained. This product is for comparison. Use "${shop.back[language]}" to find the one that fits the goal.`
       : `${values} The colours are ${step.options.map(option => option.label[language]).join(' and ')}. ${chosen ? 'Selected: ' + chosen.label[language] + '.' : 'No colour is selected.'} Tap a detail row to hear it explained. "${next}" saves the item to the practice cart without making a payment.`;
   }
   const details = purchaseDetails(attempt, session.choices, language)
