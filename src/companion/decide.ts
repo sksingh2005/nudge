@@ -66,7 +66,6 @@ export function decide(
   switch (action.type) {
     case 'placeOrder':
     case 'addShoppingItem':
-    case 'openShoppingBag':
       return current;
 
     case 'removeShoppingItem':

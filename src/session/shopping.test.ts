@@ -1,7 +1,7 @@
 import { brief } from '@/companion/brief';
 import { matchingProducts, shopping } from '@/recipe/shopping';
 import { practiceReducer, startPractice, type PracticeAction } from '@/session/practice';
-import { canOpen, needsHint, shoppingOrderResult, totalInr } from '@/session/session';
+import { canOpen, findMistakes, needsHint, shoppingOrderResult, totalInr } from '@/session/session';
 
 const today = new Date(2026, 11, 27);
 const arrive = (screen: string): PracticeAction => ({ type: 'arrive', screen });
@@ -37,9 +37,39 @@ it('keeps the item and its quantity in the cart while browsing other products', 
   const comparing = run(...finishDetails, choose('quantity', '2'), arrive('product'),
     choose('product', 'silk'), arrive('colour'));
   expect(comparing.session.shoppingBag).toEqual({ colour: 'blue', quantity: '2' });
-  const reopened = practiceReducer(comparing, { type: 'openShoppingBag' });
+  const reopened = practiceReducer(comparing, arrive('quantity'));
   expect(reopened.session.choices).toMatchObject({ product: 'cotton', colour: 'blue', quantity: '2' });
   expect(totalInr(reopened.session, reopened.attempt)).toBe(998);
+});
+
+it.each([['cod', 'method'], ['upi', 'pin']])(
+  'checks out the saved colour after browser Back and Forward with %s',
+  (method, paymentScreen) => {
+    const draft = run(...finishDetails, arrive('colour'), choose('colour', 'rose'));
+    expect(draft.session.choices.colour).toBe('rose');
+    const cart = practiceReducer(draft, arrive('quantity'));
+    expect(cart.session.choices.colour).toBe('blue');
+    expect(cart.session.shoppingBag).toEqual({ colour: 'blue', quantity: '1' });
+    const checkout = [...saveAddress, choose('method', method), arrive('colour'), choose('colour', 'rose'), arrive(paymentScreen)]
+      .reduce(practiceReducer, cart);
+    expect(findMistakes(checkout.session, checkout.attempt)).toEqual([]);
+    expect(shoppingOrderResult(checkout.session, checkout.attempt)).toBe('receipt');
+  },
+);
+
+it('allows an existing checkout to reopen after viewing the comparison listing', () => {
+  const comparing = run(...finishDetails, ...saveAddress, choose('method', 'upi'), arrive('product'),
+    choose('product', 'silk'), arrive('colour'));
+  expect(canOpen('confirm', comparing.session, comparing.attempt)).toBe(true);
+  const checkout = practiceReducer(comparing, arrive('confirm'));
+  expect(checkout.session.choices).toMatchObject({ product: 'cotton', colour: 'blue', quantity: '1' });
+});
+
+it('uses a new colour in checkout when it was added to the cart', () => {
+  const cart = run(...finishDetails, arrive('colour'), choose('colour', 'rose'),
+    { type: 'addShoppingItem' }, arrive('quantity'));
+  expect(cart.session.shoppingBag?.colour).toBe('rose');
+  expect(cart.session.choices.colour).toBe('rose');
 });
 
 it('empties the cart and requires a fresh delivery and payment choice after re-adding', () => {

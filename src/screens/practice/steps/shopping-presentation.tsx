@@ -36,7 +36,7 @@ export function SareePhoto({ id, rose = false, detail = false, style }: {
 }
 
 export function ShopHeader({ title, showCart = true, children }: PropsWithChildren<{ title: string; showCart?: boolean }>) {
-  const { language, session, dispatch } = usePractice();
+  const { language, session } = usePractice();
   const { back, open } = usePracticeNav();
   const t = useStrings();
   const count = session.shoppingBag?.quantity ?? '0';
@@ -52,7 +52,7 @@ export function ShopHeader({ title, showCart = true, children }: PropsWithChildr
         </AppText>
         {showCart && (
           <Press label={cartLabel} style={styles.iconButton}
-            onPress={() => { dispatch({ type: 'openShoppingBag' }); open('quantity'); }}>
+            onPress={() => open('quantity')}>
             <SymbolView name={{ ios: 'bag', android: 'shopping_bag', web: 'shopping_bag' }} size={layout.icon} tintColor={colors.shopInk} />
             {count !== '0' && <AppText variant="small" style={styles.bagCount} aria-hidden>{count}</AppText>}
           </Press>
