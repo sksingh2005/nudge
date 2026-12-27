@@ -1,3 +1,5 @@
+import { askContext } from '@/companion/ask';
+import { readContext } from '@/server/read-context';
 import { brief } from '@/companion/brief';
 import { captionBeats } from '@/companion/caption-text';
 import { food, foodBill } from '@/recipe/food';
@@ -93,4 +95,14 @@ it('gives live questions the actual cart and stepper controls, even with a saved
   expect(facts).not.toContain('Tap 2');
   expect(facts).toContain('₹405');
   expect(practiceReducer(full, choose('quantity', '-1')).session.choices.quantity).toBe('3');
+});
+
+it.each(['remove', 'switch'])('keeps spoken questions available after a cart reset (%s)', action => {
+  const cart = run('plain', ...menu, choose('dish', 'veg'), choose('quantity', '2'));
+  const p = action === 'remove'
+    ? practiceReducer(cart, { type: 'removeMeal' })
+    : practiceReducer(practiceReducer(cart, arrive('restaurant')), choose('restaurant', 'rice'));
+  const sent = askContext(p.attempt, p.session, 'en');
+  expect(sent.learnerChoices).toEqual(['restaurant']);
+  expect(readContext(JSON.stringify(sent))?.session.choices).toEqual(p.session.choices);
 });
