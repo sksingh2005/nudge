@@ -1,5 +1,6 @@
 import { at, payName, words as t } from '@/recipe/pay-home';
 import type { ChoiceOption, ChooseStep, Line, Point, Recipe, Rule, Step, Text } from '@/recipe/types';
+import { bill, labels } from '@/recipe/sample-bill';
 import { upi } from '@/recipe/upi';
 
 export const rechargeName = t('मोबाइल रिचार्ज', 'मोबाइल रिचार्ज', 'Mobile recharge');
@@ -74,12 +75,23 @@ export const recharge = lesson('recharge', rechargeName, sim, { total: 249, pric
     ['plan', 'month', t('ये सात दिन का है। अट्ठाईस दिन वाला देखिए।', 'हा सात दिवसांचा आहे. अठ्ठावीस दिवसांचा पाहा.', 'This one only lasts seven days. Look for twenty-eight days.')],
   ], t('रिचार्ज का अभ्यास पूरा हुआ। असली रिचार्ज में दोबारा पैसे देने से पहले संदेश देखिए।', 'रिचार्जचा सराव झाला. पुन्हा पैसे देण्याआधी संदेश पाहा.', 'Practice recharge complete. On a real recharge check for confirmation before trying to pay again.'));
 
+function printedBill(l: 'hi' | 'mr' | 'en') {
+  const provider = t('किरण बिजली', 'किरण वीज', bill.provider)[l];
+  const due = t('31 दिसंबर', '31 डिसेंबर', bill.due_date)[l];
+  return [
+    provider + ' · ' + home[l],
+    labels['Consumer number'][l] + ' ' + bill.consumer_number,
+    labels['Amount due'][l] + ' ₹' + bill.amount_due,
+    labels['Due date'][l] + ' ' + due,
+  ].join('\n');
+}
+
 const sampleBill = {
   label: t('अभ्यास का बिल', 'सरावाचं बिल', 'Sample bill'),
-  value: t('किरण बिजली\nघर · ग्राहक नंबर 81', 'किरण वीज\nघर · ग्राहक क्रमांक 81', 'Kiran Power\nHome · Consumer number 81'),
+  value: t(printedBill('hi'), printedBill('mr'), printedBill('en')),
 };
 
-export const electricity = lesson('electricity', powerName, power, { total: 640, priceField: 'period', payeeField: 'provider' },
+export const electricity = lesson('electricity', powerName, power, { total: bill.amount_due, priceField: 'period', payeeField: 'provider' },
   t('किरण बिजली का घर का दिसंबर बिल भरिए। ग्राहक 81, रकम ₹640।', 'किरण वीजचं घरचं डिसेंबरचं बिल भरा. ग्राहक 81, रक्कम ₹640.', 'Pay the December home bill for Kiran Power. Consumer 81 · ₹640.'), [
     choice('provider', powerName, t('बिजली कंपनी', 'वीज कंपनी', 'Electricity provider'), [
       option('kiran', power), option('other', t('उजाला बिजली', 'उजाला वीज', 'Ujala Power')),

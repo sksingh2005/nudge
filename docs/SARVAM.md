@@ -199,3 +199,9 @@ After the collaborator reported persistent robotic delivery and changing tone on
 ## Responsive-action check
 
 `node --env-file=.env.local scripts/test-sarvam.mjs --responsive` checked a synthetic completed bus choice and a follow-up button question in Hindi, Marathi and English. The latest guide responses took 757 / 206 / 209 ms in one laptop run. The real Metro `/api/guide` route also returned a signed Hindi action response. These are model/route checks, not physical iPhone conversation tests. No user question was fabricated in the response.
+
+## December 27 — Bill preparation and delivery notes
+
+Run `node --env-file=.env.local scripts/prepare-bill.mjs` to regenerate the local practice bill. Document AI Extract read Kiran Power, consumer 81, December, ₹640 and 31 December from the synthetic PNG. Sarvam Translate supplied the three printed field labels in Hindi and Marathi. Review generated changes before publishing. Neither service is needed while practising the bill.
+
+The food address screen routes an explicit recording to `/v2/dictate` through the existing guarded ask route. Only the matched practice choice comes back. No raw note enters conversation history. On December 27, Bulbul recordings of both offered lines matched through Dictate in all three languages. This was a synthetic check, not a microphone or learner test.

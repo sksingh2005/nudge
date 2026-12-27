@@ -3,6 +3,8 @@ import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { Keyboard, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 
+import { deliveryNotes } from '@/companion/delivery-note';
+import { words } from '@/recipe/pay-home';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Highlight, Pointed } from '@/components/highlight';
@@ -166,7 +168,7 @@ function Bill({ session }: { session: Session }) {
 }
 
 export function FoodSummary({ session, edit = false }: { session: Session; edit?: boolean }) {
-  const { attempt, language: l, caption } = usePractice();
+  const { attempt, language: l, caption, deliveryNote } = usePractice();
   const { returnTo } = usePracticeNav();
   const t = useStrings();
   const { width, fontScale } = useWindowDimensions();
@@ -187,6 +189,7 @@ export function FoodSummary({ session, edit = false }: { session: Session; edit?
               <AppText variant="small">{label[l]}</AppText>
               <AppText variant="control">{value}</AppText>
               {address && <AppText variant="small">{address[l]}</AppText>}
+              {address && deliveryNote && <AppText>{deliveryNotes[deliveryNote][l]}</AppText>}
             </View>
             {edit && <Press testID={`food-edit-${field}`} label={t.change + ' ' + value} onPress={() => returnTo(field)} style={s.target}>
               <AppText variant="control" style={s.red}>{t.change}</AppText>
@@ -197,6 +200,42 @@ export function FoodSummary({ session, edit = false }: { session: Session; edit?
     </Pointed>
     <Bill session={session} />
   </>;
+}
+
+function DeliveryInstructions() {
+  const { language: l, deliveryNote, draft, dictating, startNote, cancelNote, chooseNote, phase, finish } = usePractice();
+  const action = (label: string, onPress: () => void) => (
+    <Press label={label} onPress={onPress} style={s.link}>
+      <AppText variant="control" style={s.red}>{label}</AppText>
+    </Press>
+  );
+  const cancel = words('रहने दीजिए', 'राहू द्या', 'Cancel')[l];
+  return <View style={s.card}>
+    <AppText variant="control">{words('डिलीवरी के लिए कुछ कहना है?', 'डिलिव्हरीसाठी काही सांगायचंय?', 'Anything to tell the delivery person?')[l]}</AppText>
+    {dictating ? <>
+      <AppText accessibilityLiveRegion="polite">{phase === 'thinking'
+        ? words('एक पल…', 'एक क्षण…', 'Just a moment…')[l]
+        : words('इनमें से एक बात बोलिए', 'यापैकी एक वाक्य बोला', 'Say either line')[l]}</AppText>
+      <AppText>{deliveryNotes.door[l]}</AppText>
+      <AppText>{deliveryNotes.bell[l]}</AppText>
+      {phase === 'listening' && action(words('हो गया', 'झालं', 'Done speaking')[l], finish)}
+      {action(cancel, cancelNote)}
+    </> : draft ? <>
+      <AppText accessibilityLiveRegion="polite">{deliveryNotes[draft][l]}</AppText>
+      {action(words('यही लिखिए', 'हेच लिहा', 'Add this note')[l], () => chooseNote(draft))}
+      {action(cancel, () => chooseNote(deliveryNote))}
+    </> : <>
+      {draft === null && !deliveryNote && <AppText accessibilityLiveRegion="polite">{words('साफ़ सुनाई नहीं दिया। चाहें तो नीचे छूकर चुन लीजिए।', 'नीट ऐकू आलं नाही. हवं तर खाली टॅप करून निवडा.', 'I missed that. You can tap a line instead.')[l]}</AppText>}
+      {deliveryNote ? <>
+        <AppText>{deliveryNotes[deliveryNote][l]}</AppText>
+        {action(words('हटाइए', 'काढा', 'Remove note')[l], () => chooseNote(null))}
+      </> : <>
+        {action(deliveryNotes.door[l], () => chooseNote('door'))}
+        {action(deliveryNotes.bell[l], () => chooseNote('bell'))}
+      </>}
+      {!deliveryNote && action(words('बोलकर लिखिए', 'बोलून लिहा', 'Say a note')[l], startNote)}
+    </>}
+  </View>;
 }
 
 function Checkout({ step }: { step: ChooseStep }) {
@@ -244,6 +283,7 @@ function Checkout({ step }: { step: ChooseStep }) {
         </Pointed>;
       })}
     </View>
+    {step.id === 'delivery' && <DeliveryInstructions />}
     <Bill session={session} />
   </>;
 }

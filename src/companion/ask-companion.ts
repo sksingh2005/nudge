@@ -1,4 +1,5 @@
 import { keepAnswer, readRecording } from '@/audio/sound-file';
+import type { DeliveryNote } from '@/companion/delivery-note';
 import type { StreamVoice } from '@/audio/source';
 import type { AskContext, AskResult } from '@/companion/ask';
 
@@ -33,6 +34,16 @@ export async function fetchGuidance(context: AskContext, clip: string, signal: A
   if (!body.byteLength) return null;
   const result = JSON.parse(new TextDecoder().decode(body));
   return { ...result, kind: 'answer' as const, heard: '', speechUrl: url ? new URL('/api/speak', url).href : undefined };
+}
+
+export async function sendDeliveryNote(recording: string, context: AskContext, signal: AbortSignal): Promise<DeliveryNote | null> {
+  const form = new FormData();
+  form.append('purpose', 'delivery-note');
+  form.append('audio', await readRecording(recording), 'note');
+  form.append('context', JSON.stringify(context));
+  const { body } = await post('/api/ask', form, signal);
+  const { note } = JSON.parse(new TextDecoder().decode(body));
+  return note === 'door' || note === 'bell' ? note : null;
 }
 
 export async function sendQuestion(recording: string | { live: string }, context: AskContext, signal: AbortSignal): Promise<AnswerResult> {

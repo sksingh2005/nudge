@@ -5986,7 +5986,7 @@
   },
   "food/check-delivery/consequence.en": {
     "speaker": "aparna_en_companion",
-    "text": "That would send lunch to the office. Choose Home.",
+    "text": "That’s the office address. We can still change it. Tap Home.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -6001,7 +6001,7 @@
   },
   "food/check-delivery/consequence.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "खाना दफ़्तर जाएगा। घर का पता चुनिए।",
+    "text": "अरे, ये तो दफ़्तर का पता है। अभी बदल सकते हैं। घर चुन लीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -6016,7 +6016,7 @@
   },
   "food/check-delivery/consequence.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "जेवण ऑफिसला जाईल. घरचा पत्ता निवडा.",
+    "text": "हा ऑफिसचा पत्ता आहे. अजून बदलता येईल. घर निवडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -6031,7 +6031,7 @@
   },
   "food/check-delivery/first.en": {
     "speaker": "aparna_en_companion",
-    "text": "That would send lunch to the office. Choose Home.",
+    "text": "That’s the office address. We can still change it. Tap Home.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -6046,7 +6046,7 @@
   },
   "food/check-delivery/first.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "खाना दफ़्तर जाएगा। घर का पता चुनिए।",
+    "text": "अरे, ये तो दफ़्तर का पता है। अभी बदल सकते हैं। घर चुन लीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -6061,7 +6061,7 @@
   },
   "food/check-delivery/first.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "जेवण ऑफिसला जाईल. घरचा पत्ता निवडा.",
+    "text": "हा ऑफिसचा पत्ता आहे. अजून बदलता येईल. घर निवडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -6076,7 +6076,7 @@
   },
   "food/check-delivery/review.en": {
     "speaker": "aparna_en_companion",
-    "text": "That would send lunch to the office. Choose Home.",
+    "text": "That’s the office address. We can still change it. Tap Home.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -6091,7 +6091,7 @@
   },
   "food/check-delivery/review.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "खाना दफ़्तर जाएगा। घर का पता चुनिए।",
+    "text": "अरे, ये तो दफ़्तर का पता है। अभी बदल सकते हैं। घर चुन लीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -6106,7 +6106,7 @@
   },
   "food/check-delivery/review.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "जेवण ऑफिसला जाईल. घरचा पत्ता निवडा.",
+    "text": "हा ऑफिसचा पत्ता आहे. अजून बदलता येईल. घर निवडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -6931,7 +6931,7 @@
   },
   "food/delivery/stuck/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Even a saved address needs a check. Today we want delivery to Home.",
+    "text": "We’re eating at home today. Let’s check which address is picked.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -6946,7 +6946,7 @@
   },
   "food/delivery/stuck/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पहले से चुना पता भी जाँचिए। आज खाना घर पर चाहिए।",
+    "text": "आज खाना घर पर मँगाना है। एक बार देख लें, पता घर का ही है ना?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -6961,7 +6961,7 @@
   },
   "food/delivery/stuck/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "निवडलेला पत्ताही तपासा. आज जेवण घरी हवं आहे.",
+    "text": "आज जेवण घरी मागवायचंय. एकदा बघूया, पत्ता घरचाच आहे ना?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -6976,7 +6976,7 @@
   },
   "food/delivery/welcome/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Even a saved address needs a check. Today we want delivery to Home.",
+    "text": "We’re eating at home today. Let’s check which address is picked.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -6991,7 +6991,7 @@
   },
   "food/delivery/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पहले से चुना पता भी जाँचिए। आज खाना घर पर चाहिए।",
+    "text": "आज खाना घर पर मँगाना है। एक बार देख लें, पता घर का ही है ना?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -7006,7 +7006,7 @@
   },
   "food/delivery/welcome/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "निवडलेला पत्ताही तपासा. आज जेवण घरी हवं आहे.",
+    "text": "आज जेवण घरी मागवायचंय. एकदा बघूया, पत्ता घरचाच आहे ना?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -7471,7 +7471,7 @@
   },
   "food/hint/delivery.en": {
     "speaker": "aparna_en_companion",
-    "text": "Even a saved address needs a check. Today we want delivery to Home.",
+    "text": "We’re eating at home today. Let’s check which address is picked.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -7486,7 +7486,7 @@
   },
   "food/hint/delivery.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पहले से चुना पता भी जाँचिए। आज खाना घर पर चाहिए।",
+    "text": "आज खाना घर पर मँगाना है। एक बार देख लें, पता घर का ही है ना?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -7501,7 +7501,7 @@
   },
   "food/hint/delivery.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "निवडलेला पत्ताही तपासा. आज जेवण घरी हवं आहे.",
+    "text": "आज जेवण घरी मागवायचंय. एकदा बघूया, पत्ता घरचाच आहे ना?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",

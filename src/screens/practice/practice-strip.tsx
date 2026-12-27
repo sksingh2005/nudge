@@ -21,7 +21,7 @@ export function PracticeStrip() {
   const largeText = fontScale >= 1.5;
   const reducedMotion = useReducedMotion();
   const t = useStrings();
-  const { attempt, session, paying, phase, mode, partial, line, longest, sayAgain, toggle, interrupt, finish, activity } = usePractice();
+  const { attempt, session, paying, phase, mode, partial, line, longest, dictating, sayAgain, toggle, interrupt, finish, activity } = usePractice();
   const listening = phase === 'listening';
   const micLabel = mode === 'independent' ? t.resumeHelp : mode === 'on' ? t.stopMic : t.unmute;
   const canInterrupt = phase === 'speaking' || phase === 'preparing' || phase === 'thinking';
@@ -40,6 +40,7 @@ export function PracticeStrip() {
     if (phase === 'opening') return t.micOpening;
     if (phase === 'thinking') return t.thinking;
     if (listening && partial) return partial;
+    if (dictating) return t.listening;
     if (line) return line.text;
     if (step?.kind === 'pin') return t.neverReal;
     if (mode === 'blocked') return t.micBlocked;
@@ -58,7 +59,7 @@ export function PracticeStrip() {
   const captionHeight = compact
     ? expanded ? Math.max(preview, height * 0.32) : preview
     : height * (largeText || step?.kind === 'pin' ? 0.16 : 0.22);
-  const controls = !paying && session.screen !== 'goal' && step?.kind !== 'pin' && (
+  const controls = !dictating && !paying && session.screen !== 'goal' && step?.kind !== 'pin' && (
     <>
       <View style={[styles.row, styles.controls]}>
         {sayAgain && <SayAgain small onPress={sayAgain} />}

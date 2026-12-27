@@ -127,3 +127,9 @@ Use direct spoken pace commands after Sarvam transcription. Slow playback to 80%
 ## December 27 · Food ordering
 
 Ghar Ka Khana uses the shopping lesson’s prepared speech and live question path. The menu holds one dish type, with one to four portions. Replace switches dishes and keeps the count. Changing restaurants clears the dish. Only the final review can place the simulated order. The lesson specifies cash, so choosing online payment demonstrates the consequence without opening a PIN screen. [Research and rationale](FOOD_RESEARCH.md).
+
+## December 27 — Companion and practice details
+
+Speak like a grown child sitting beside a parent. If something can still be changed, say so and offer one small next step. Leave the choice to the learner. Never pretend to be a relative.
+
+The electricity lesson uses one fictional bill prepared offline. No personal uploads. Delivery notes are optional. Dictation starts only from the note button and returns one of two practice choices for confirmation. A spoken question stays a question. The note lasts only for this attempt.

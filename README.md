@@ -33,9 +33,11 @@ With microphone access, ask “Why does the date matter?” You can ask about th
 
 Code compares each choice with the task. When a date is wrong, the app already knows which day the learner chose and which day they need. The companion can explain that specific mistake.
 
+- **Document AI** extracts the provider, consumer number, month, amount and due date from a [fictional bill](scripts/sample-bill.png). **Sarvam Translate** prepares Hindi and Marathi bill labels. The [preparation script](scripts/prepare-bill.mjs) checks the extracted facts against the recorded lesson before updating the offline bill. Open Seekho Pay → Electricity bill to compare the bill with the saved connections.
+- **Dictate** lets learners practise leaving a delivery note. In Order food → Delivery address, tap **Say a note**, speak either example, then check the result before adding it. Both lines also work by touch.
 - **Saaras v4** transcribes spoken questions.
 - **Sarvam Prism** identifies the learner’s intent, including whether they might be reporting real fraud.
-- **Sarvam 105B Conversations** uses screen facts rebuilt on the server and recent conversation to answer questions and give guidance. The server checks replies before sending them for speech.
+- **Sarvam 105B Conversations** on **Token Factory** uses screen facts rebuilt on the server and recent conversation to answer questions and give guidance. The server checks replies before sending them for speech.
 - **Bulbul v4 Flash** speaks the reply. The server streams live speech, and prepared recordings keep practice usable when the service is slow or unavailable.
 
 See the [API routes](src/app/api), [Sarvam calls](src/server/sarvam.ts) and [voice settings](src/audio/spoken.ts).

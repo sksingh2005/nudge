@@ -13,7 +13,8 @@ import { afterReply, enoughToStop, listenForSpeech, listenOver } from '@/audio/t
 import { sourceOf, useVoice, type Said as VoiceSource } from '@/audio/use-voice';
 import { speak, stopSpeaking } from '@/audio/voice';
 import { askContext, type AskContext, type LastSaid, type Turn } from '@/companion/ask';
-import { fetchAnswerVoice, fetchGuidance, sendQuestion } from '@/companion/ask-companion';
+import { fetchAnswerVoice, fetchGuidance, sendDeliveryNote, sendQuestion } from '@/companion/ask-companion';
+import type { DeliveryNote } from '@/companion/delivery-note';
 import { captionBeats } from '@/companion/caption-text';
 import { withoutEcho } from '@/companion/echo';
 import { replies, type ReplyId } from '@/companion/replies';
@@ -53,7 +54,26 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     setFocused(true);
     return () => setFocused(false);
   }, []));
-  const [request, setRequest] = useState<{ replay?: Answer[]; listen?: boolean }>({});
+  const [request, setRequest] = useState<{ replay?: Answer[]; listen?: boolean; noteFor?: Session }>({});
+  const [deliveryNote, setDeliveryNote] = useState<DeliveryNote | null>(null);
+  const [draft, setDraft] = useState<DeliveryNote | null>();
+  const dictating = request.noteFor === session && recipeId === 'food' && session.screen === 'delivery';
+
+  function startNote() {
+    activity();
+    stopSpeaking();
+    setSaid(null);
+    setDraft(undefined);
+    access.current = permission(true);
+    setRequest({ noteFor: session });
+  }
+
+  function chooseNote(note: DeliveryNote | null) {
+    setDeliveryNote(note);
+    setDraft(undefined);
+    if (dictating) setRequest({});
+    activity();
+  }
   const history = useRef<Turn[]>([]);
   const lastSpoken = useRef<(Said & { session: Session }) | null>(null);
   const pace = useRef(1);
@@ -106,11 +126,20 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
   }
 
   useEffect(() => {
+    if (!active || session.screen !== 'delivery') {
+      setDraft(undefined);
+      if (request.noteFor) setRequest({});
+    }
+  }, [active, session.screen, request.noteFor]);
+
+  useEffect(() => {
     const subscription = AppState.addEventListener('change', state => setForeground(state === 'active'));
     return () => subscription.remove();
   }, []);
 
   useEffect(() => {
+    setDeliveryNote(null);
+    setDraft(undefined);
     history.current = [];
     lastSpoken.current = null;
     setSaid(null);
@@ -151,7 +180,14 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     setPhase('idle');
     activity();
 
+    function endNote(note: DeliveryNote | null) {
+      if (signal.aborted) return;
+      setDraft(note);
+      setRequest({});
+    }
+
     function block() {
+      if (dictating) return endNote(null);
       enabled.current = false;
       setMode('blocked');
       setPhase('idle');
@@ -191,7 +227,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       const unwanted = () => signal.aborted || mine !== turn;
       pending.current = pending.current.then(async () => {
         if (unwanted()) return;
-        if (capture && useLive.current) {
+        if (!dictating && capture && useLive.current) {
           const input = new LiveTurn(language, text => {
             if (!unwanted()) setPartial(withoutEcho(text, spoken.join(' ')));
           });
@@ -290,7 +326,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     function listen(force = learnerHasFloor) {
       if (signal.aborted) return;
       cut = null;
-      if (privateEntry || !enabled.current || session.screen === 'goal' || (!force && shouldSpeakUp(session, attempt))) {
+      if (privateEntry || (!dictating && !enabled.current) || session.screen === 'goal' || (!force && shouldSpeakUp(session, attempt))) {
         drop();
         return setPhase('idle');
       }
@@ -364,10 +400,16 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       const forget = () => { if (typeof file === 'string') forgetRecording(file); };
       if (!send || signal.aborted) {
         forget();
+        if (dictating) return endNote(null);
         return listen();
       }
       setPhase('thinking');
       const context = { ...contextForTurn(), ...(spoken.length > 0 && { spoken: spoken.join(' ').slice(-1_500) }) };
+      if (dictating) {
+        if (typeof file !== 'string') return endNote(null);
+        const note = await sendDeliveryNote(file, askContext(attempt, session, language), signal).catch(() => null).finally(forget);
+        return endNote(note);
+      }
       const result = await sendQuestion(file, context, signal).catch(() => null).finally(forget);
       if (signal.aborted) return;
       failures.current = result ? 0 : failures.current + 1;
@@ -434,6 +476,11 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
 
     void pending.current.then(async () => {
       if (signal.aborted) return;
+      if (dictating) {
+        const allowed = await access.current;
+        if (!signal.aborted) allowed ? listen(true) : endNote(null);
+        return;
+      }
       if (!privateEntry && enabled.current && !(await access.current) && !signal.aborted) block();
       if (signal.aborted) return;
       if (listenRequested) listen(true);
@@ -448,7 +495,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       stopSpeaking();
       drop();
     };
-  }, [active, paying, request, recorder, capture, session, attempt, language, caption, activity, name]);
+  }, [active, paying, request, dictating, recorder, capture, session, attempt, language, caption, activity, name]);
 
   const beats = said?.beats ?? (caption && captionBeats(caption, attempt, language, name));
   const line: Answer | null = beats?.[said?.at ?? 0] ?? null;
@@ -458,6 +505,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     ? () => setRequest({ replay: beats }) : undefined;
   return {
     phase, mode, partial, line, longest, active, stopped: mode === 'stopped' || mode === 'independent',
+    deliveryNote, draft, dictating, startNote, chooseNote, cancelNote: () => setRequest({}),
     start, toggle, interrupt, sayAgain, activity, lastActivity,
     finish: () => finishNow.current(),
     wake: () => { activity(); if (phase === 'rest') setRequest({}); },

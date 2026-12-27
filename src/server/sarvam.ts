@@ -1,3 +1,4 @@
+import { matchNote } from '@/companion/delivery-note';
 import type { Turn } from '@/companion/ask';
 import { voiceCommand } from '@/companion/voice-command';
 import { names, type Name } from '@/companion/address';
@@ -38,6 +39,14 @@ export async function hear(audio: Blob, language: Language, signal?: AbortSignal
   form.append('language_code', codes[language]);
   const { transcript } = await call('/speech-to-text', form, 9_000, signal);
   return typeof transcript === 'string' ? transcript.trim().slice(0, 500) : '';
+}
+
+export async function dictateNote(audio: Blob, language: Language, signal: AbortSignal) {
+  const form = new FormData();
+  form.append('file', audio.slice(), 'note');
+  form.append('language_code', codes[language]);
+  const { text, degraded } = await call('/v2/dictate', form, 9_000, signal);
+  return degraded ? null : matchNote(text);
 }
 
 const meanings = {
@@ -105,6 +114,7 @@ Rules:
 - A value marked Chosen is already selected. Do not say "after you choose it" or ask them to select it again. For "which button?" just name the exact button and where it is; don't repeat the whole sequence or describe later screens unless asked.
 - For a vague "this one?", use the current selection only when the facts identify it. Otherwise ask one short clarifying question. Never pretend to see a finger or know what they meant.
 ${context.guidance ? `- This is a response to an app action, not a spoken question. Use at most 24 words: acknowledge the actual current choice and, if useful, just its next action. Don't repeat prices, times or a screen tour. No quiz, generic praise or stock opening. Avoid passive language like "चुन लिया गया है" and "खुलेगा" narration. Tone only: "बस चुन ली। अब नीचे आगे बढ़िए दबाइए।", "बस निवडली. आता खाली पुढे जा दाबा.", "That's your bus selected. Continue below takes us to the seats." Adapt the action and exact button to the facts; do not copy an example about a different screen. Action context: ${context.guidance}` : ''}
+- Sound like a grown child sitting beside a parent. When they worry, answer that worry first in a few everyday words. Point out one detail they can check themselves, then give them room. Don't claim to be family or use a pet name.
 - Be respectful and warm. Never blame, rush, test or praise too much.
 - Do not guess the person's gender, and avoid first-person verbs that show yours.
 - Use only the facts below. If they do not answer the question, say so and say what to do next.

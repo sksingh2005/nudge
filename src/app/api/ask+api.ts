@@ -5,7 +5,7 @@ import { voiceCommand } from '@/companion/voice-command';
 import { isTooOften, sign } from '@/server/guard';
 import { readContext } from '@/server/read-context';
 import { verifiedTranscript } from '@/server/live';
-import { answer, hear, understand } from '@/server/sarvam';
+import { answer, dictateNote, hear, understand } from '@/server/sarvam';
 
 const LARGEST = 1_000_000;
 
@@ -22,6 +22,12 @@ export async function POST(request: Request) {
   const audio = file instanceof Blob ? file : verifiedTranscript(form?.get('live'), context.language);
   if (audio === null) return refuse(400);
   if (isTooOften(request)) return refuse(429);
+
+  if (form?.get('purpose') === 'delivery-note') {
+    if (context.attempt.recipe.id !== 'food' || context.session.screen !== 'delivery' || !(audio instanceof Blob)) return refuse(400);
+    const note = await dictateNote(audio, context.language, request.signal).catch(() => null);
+    return Response.json({ note }, { headers: { 'Cache-Control': 'no-store' } });
+  }
 
   const result = await reply(audio, context, request.signal).catch(report);
   // The app must know that this is our failure, and not a silent room.

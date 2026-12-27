@@ -50,7 +50,7 @@ export function PracticeProvider({ recipe, children }: PropsWithChildren<{ recip
   const inPayApp = recipe.picture === 'upi' || current?.kind === 'confirm' || current?.kind === 'pin';
   const asking = useQuestion(practice, language, paying);
   const { phase, active, lastActivity } = asking;
-  const quiet = active && (phase === 'idle' || phase === 'listening' || phase === 'rest');
+  const quiet = active && !asking.dictating && (phase === 'idle' || phase === 'listening' || phase === 'rest');
   const speakUp = quiet && phase !== 'listening' && shouldSpeakUp(session, attempt);
   const canNudge =
     quiet && !paying && !asking.stopped && current?.kind !== 'pin' && practice.nudges < 2 && needsHint(session, attempt);

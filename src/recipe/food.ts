@@ -57,7 +57,7 @@ const count = at(t('गिनती देखिए। प्लस से ब�
 const bill = tour(
   ['choices', t('टिप देना ज़रूरी नहीं है। चाहें तो बिना टिप चुनिए।', 'टीप देणं गरजेचं नाही. टीप नको निवडू शकता.', 'A tip is optional. You can choose No tip.')],
   ['price', t('डिलीवरी और पैकिंग जोड़कर कुल तीन सौ रुपये तक होना चाहिए।', 'डिलिव्हरी आणि पॅकिंगसह एकूण तीनशे रुपयांच्या आत पाहिजे.', 'Check the total including delivery and packaging. Our limit is three hundred rupees.')]);
-const address = at(t('पहले से चुना पता भी जाँचिए। आज खाना घर पर चाहिए।', 'निवडलेला पत्ताही तपासा. आज जेवण घरी हवं आहे.', 'Even a saved address needs a check. Today we want delivery to Home.'), 'choices');
+const address = at(t('आज खाना घर पर मँगाना है। एक बार देख लें, पता घर का ही है ना?', 'आज जेवण घरी मागवायचंय. एकदा बघूया, पत्ता घरचाच आहे ना?', 'We’re eating at home today. Let’s check which address is picked.'), 'choices');
 const payment = at(t('नकद में खाना मिलने पर पैसे देते हैं। आज यही चुनिए।', 'रोख निवडल्यास जेवण आल्यावर पैसे द्यायचे. आज ते निवडा.', 'Cash on delivery means paying when the food arrives. Choose that for today.'), 'choices');
 const review = tour(
   ['details', t('थाली, गिनती, पता और भुगतान फिर देखिए। बदलने के लिए साथ वाला बटन दबाइए।', 'थाळी, संख्या, पत्ता आणि पैसे कसे द्यायचे ते तपासा. शेजारी बदलता येईल.', 'Check the meals, address and payment. Tap Change beside anything you want to fix.')],
@@ -87,7 +87,7 @@ export const food: Recipe = {
     rule('dish', t('इससे दूसरी डिश आएगी। हरे बिंदु वाली शाकाहारी थाली चुनिए।', 'यामुळे वेगळा पदार्थ येईल. हिरव्या ठिपक्याची शाकाहारी थाळी निवडा.', 'That would bring a different dish. Choose Veg thali with the green dot.')),
     rule('quantity', t('इस गिनती से दो थालियाँ नहीं आएँगी। प्लस या माइनस से दो करिए।', 'या संख्येने दोन थाळ्या येणार नाहीत. अधिक किंवा वजा दाबून दोन करा.', 'That count won’t give us two meals. Use plus or minus to reach two.')),
     rule('tip', t('दो थालियों के साथ टिप से बजट पार होगा। बिना टिप चुनिए।', 'दोन थाळ्यांसोबत टीप दिल्यास बजेट वाढेल. टीप नको निवडा.', 'With two veg thalis the tip takes us over budget. Choose No tip.')),
-    rule('delivery', t('खाना दफ़्तर जाएगा। घर का पता चुनिए।', 'जेवण ऑफिसला जाईल. घरचा पत्ता निवडा.', 'That would send lunch to the office. Choose Home.')),
+    rule('delivery', t('अरे, ये तो दफ़्तर का पता है। अभी बदल सकते हैं। घर चुन लीजिए।', 'हा ऑफिसचा पत्ता आहे. अजून बदलता येईल. घर निवडा.', 'That’s the office address. We can still change it. Tap Home.')),
     rule('method', t('यूपीआई से अभी पैसे देने होंगे। मिलने पर नकद चुनिए।', 'यूपीआयने आत्ताच पैसे द्यावे लागतील. आल्यावर रोख निवडा.', 'UPI would mean paying now. Choose cash on delivery to pay when the food arrives.')),
   ],
   variations: [

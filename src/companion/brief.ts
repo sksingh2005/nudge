@@ -2,6 +2,7 @@ import { railStrings, strings, type Language } from '@/i18n/strings';
 import { replies } from '@/companion/replies';
 import { monthIndex, type Attempt } from '@/recipe/attempt';
 import { describe, fill, fillGoal, formatInr, payee, purchaseDetails } from '@/recipe/describe';
+import { deliveryNotes } from '@/companion/delivery-note';
 import { foodBill } from '@/recipe/food';
 import { payName } from '@/recipe/pay-home';
 import { selectedRail, waitlistPosition } from '@/recipe/rail';
@@ -135,6 +136,7 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
         step.id === 'dish' ? (bill.items
           ? `Replace changes the dish. Plus and minus change quantity. View cart shows food subtotal ₹${bill.items} before fees. If two veg thalis are selected, open the cart.`
           : 'No dish has been added yet. Tap Add below Veg thali. The Veg only filter hides chicken.') :
+        step.id === 'delivery' ? `Check the delivery address first. The note is optional. Tap either line or dictate one and confirm it: ${deliveryNotes.door[language]} / ${deliveryNotes.bell[language]} No personal details. Nothing is sent to a driver.` :
         'Choose an option then continue.';
       return `${help} Options: ${options.map(o => o.label[language] + (o.priceInr ? ' ₹' + o.priceInr : '')).join(', ')}. ${summary}. ${amounts} Next: ${step.next?.[language]}.`;
     }
