@@ -1,4 +1,4 @@
-import { longestQuestion, type AskResult } from '@/companion/ask';
+import { quietLimit, recordingLimit, type AskResult } from '@/companion/ask';
 
 /**
  * One meter sample every 100 ms. It ignores single bumps and short pauses. The
@@ -30,7 +30,10 @@ export function listenForSpeech(alreadySpeaking = false) {
       floor += (level - floor) * (level < floor ? 0.3 : isVoice ? 0.01 : 0.05);
     }
     if (lastVoice && elapsed - lastVoice >= 1300) return 'send';
-    if (elapsed >= longestQuestion * 1000) return lastVoice ? 'send' : 'discard';
+    // A question begun just before a silent recording rolls over deserves its
+    // ending too. Keep two seconds below the service's 30-second limit.
+    if (elapsed >= recordingLimit) return lastVoice ? 'send' : 'discard';
+    if (elapsed >= quietLimit && !lastVoice && !voiced) return 'discard';
     if (lastVoice) return 'speech';
     return 'listen';
   };

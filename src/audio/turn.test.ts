@@ -1,5 +1,21 @@
 import { afterReply, enoughToStop, listenForSpeech, listenOver } from '@/audio/turn';
 
+it('keeps a question beginning at the quiet recording boundary, including its pause', () => {
+  const sample = listenForSpeech();
+  sample(-64, 23900);
+  expect(sample(-14, 24000)).toBe('listen');
+  expect(sample(-15, 24100)).toBe('speech');
+  expect(sample(-62, 25300)).toBe('speech');
+  expect(sample(-15, 25400)).toBe('speech');
+  expect(sample(-62, 26700)).toBe('send');
+});
+
+it('bounds even a continuous recording', () => {
+  const sample = listenForSpeech(true);
+  sample(-60, 27000);
+  expect(sample(-15, 28000)).toBe('send');
+});
+
 it.each([-70, -32])('hears speech over a room at %i dB and waits through a pause', (noise) => {
   const sample = listenForSpeech();
   for (let t = 100; t <= 800; t += 100) expect(sample(noise, t)).toBe('listen');

@@ -1,8 +1,10 @@
 import type { AskResult } from '@/companion/ask';
 import { brief, isFalseComfort } from '@/companion/brief';
 import { withoutEcho } from '@/companion/echo';
+import { voiceCommand } from '@/companion/voice-command';
 import { isTooOften, sign } from '@/server/guard';
 import { readContext } from '@/server/read-context';
+import { verifiedTranscript } from '@/server/live';
 import { answer, hear, understand } from '@/server/sarvam';
 
 const LARGEST = 1_000_000;
@@ -12,10 +14,13 @@ export async function POST(request: Request) {
   if (Number(request.headers.get('content-length')) > LARGEST + 22_000) return refuse(413);
   // React Native's own FormData type has no get().
   const form = (await request.formData().catch(() => null)) as { get(name: string): unknown } | null;
-  const audio = form?.get('audio');
   const context = readContext(form?.get('context'));
-  if (!context || !(audio instanceof Blob) || audio.size === 0) return refuse(400);
-  if (audio.size > LARGEST) return refuse(413);
+  if (!context) return refuse(400);
+  const file = form?.get('audio');
+  if (file != null && (!(file instanceof Blob) || file.size === 0)) return refuse(400);
+  if (file instanceof Blob && file.size > LARGEST) return refuse(413);
+  const audio = file instanceof Blob ? file : verifiedTranscript(form?.get('live'), context.language);
+  if (audio === null) return refuse(400);
   if (isTooOften(request)) return refuse(429);
 
   const result = await reply(audio, context, request.signal).catch(report);
@@ -25,18 +30,23 @@ export async function POST(request: Request) {
 }
 
 async function reply(
-  audio: Blob,
+  audio: Blob | string,
   { attempt, session, language, history, name, lastSaid, spoken }: NonNullable<ReturnType<typeof readContext>>,
   signal: AbortSignal,
 ): Promise<AskResult> {
-  const heard = withoutEcho(await hear(audio, language, signal), spoken);
+  const heard = withoutEcho(typeof audio === 'string' ? audio : await hear(audio, language, signal), spoken);
   if (!heard) return { kind: 'reply', reply: 'notHeard' };
+  // A familiar control should never wait for a generated answer.
+  const command = voiceCommand(heard);
+  if (command === 'independent') return { kind: command };
+  if (command === 'repeat' && lastSaid) return { kind: command, heard };
+  if (command === 'stop') return { kind: 'reply', reply: command, heard };
 
   // Both at once, because most of what learners say is a question.
   const scamLesson = attempt.recipe.steps.some(({ kind }) => kind === 'request' || kind === 'caller');
   const facts = brief(attempt, session, language);
   const [meaning, text] = await Promise.all([
-    understand(heard, history.length > 0, signal, scamLesson),
+    understand(heard, Boolean(lastSaid || history.length), signal, scamLesson),
     answer(heard, facts, language, history, name, signal, { lastSaid }).catch(report),
   ]);
   if (meaning === 'repeat') return { kind: 'repeat', heard };

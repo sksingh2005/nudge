@@ -259,6 +259,9 @@ importers:
       react-native-worklets:
         specifier: 0.13.3
         version: 0.13.3(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.89.1(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(react-native@0.88.2(@babel/core@7.29.21(supports-color@8.1.1))(@react-native/metro-config@0.89.1(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.4)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)
+      ws:
+        specifier: 8.23.4
+        version: 8.23.4
     devDependencies:
       '@types/jest':
         specifier: 30.0.0

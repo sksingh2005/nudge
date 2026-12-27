@@ -1,13 +1,15 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 
 import { setSpeaking } from '@/audio/speaking';
-import type { VoiceSource } from '@/audio/source';
+import { ownsAudioSession } from '@/audio/capture';
+import { streamStartLimit, type VoiceSource } from '@/audio/source';
 
 let player: AudioPlayer | undefined;
 let current: VoiceSource | undefined;
 let inFlight = false;
 let playbackId = 0;
 let timeout: ReturnType<typeof setTimeout> | undefined;
+let startup: ReturnType<typeof setTimeout> | undefined;
 let unsubscribe: (() => void) | undefined;
 
 function releasePlayer() {
@@ -21,6 +23,7 @@ function releasePlayer() {
 }
 
 function complete(played: boolean) {
+  clearTimeout(startup);
   clearTimeout(timeout);
   inFlight = false;
   if (!played) releasePlayer();
@@ -33,13 +36,14 @@ function getPlayer(source: VoiceSource) {
   if (player && current === source) return player;
   releasePlayer();
   // The companion is the point of the app, so a phone left on silent still speaks.
-  setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'duckOthers' }).catch(() => {});
+  if (!ownsAudioSession()) setAudioModeAsync({ playsInSilentMode: true, interruptionMode: 'duckOthers' }).catch(() => {});
   const created = createAudioPlayer(source, { updateInterval: 100, preferredForwardBufferDuration: 0.3 });
   player = created;
   current = source;
   const subscription = created.addListener('playbackStatusUpdate', ({ playing, didJustFinish, error }) => {
     // A queued event from a replaced source cannot finish the next sentence.
     if (player !== created) return;
+    if (playing) clearTimeout(startup);
     if (error && __DEV__) console.warn('The companion could not speak:', error);
     setSpeaking(playing && !didJustFinish);
     if (didJustFinish || error) {
@@ -56,11 +60,14 @@ export function speak(clip: VoiceSource, onEnd?: (played: boolean) => void) {
   finished = onEnd;
   clearTimeout(timeout);
   // A broken player must not leave practice permanently unable to listen.
-  timeout = setTimeout(() => {
+  const stalled = () => {
     if (id !== playbackId) return;
     setSpeaking(false);
     complete(false);
-  }, 30_000);
+  };
+  timeout = setTimeout(stalled, 30_000);
+  clearTimeout(startup);
+  if (typeof clip === 'object') startup = setTimeout(stalled, streamStartLimit);
   const replay = player && current === clip && !inFlight;
   try {
     const voice = getPlayer(clip);
@@ -80,6 +87,7 @@ let finished: ((played: boolean) => void) | undefined;
 
 export function stopSpeaking() {
   playbackId++;
+  clearTimeout(startup);
   clearTimeout(timeout);
   finished = undefined;
   player?.pause();

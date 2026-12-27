@@ -84,6 +84,10 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
     `Goal: ${fillGoal(goal.short, attempt, language)}.`,
     ...goal.facts.map(({ label, value }) => `${label[language]}: ${fillGoal(value, attempt, language)}.`),
     `Screen title: "${title[language]}".`,
+    ...(attempt.wants.date !== undefined && session.choices.date === attempt.wants.date && step?.kind === 'trip' &&
+      steps[steps.indexOf(step) - 1]?.kind === 'date' ? [
+      `The selected travel date already matches the goal: ${describe('date', attempt.wants.date, attempt, language)}. If they ask about choosing this same day, say it is already set and they can stay here. Never direct them back to select it again. There is no date button on this bus list. Only for a DIFFERENT date, the top-left back arrow returns to the date picker.`,
+    ] : []),
     `Completed earlier selections: ${steps.slice(0, steps.findIndex(item => item.id === session.screen))
       .filter(item => 'field' in item && item.field in session.choices)
       .map(item => 'field' in item ? `${item.field}: ${describe(item.field, session.choices[item.field], attempt, language)}` : '').join('; ') || 'none'}. Do not ask to redo completed choices unless code identifies a mistake.`,

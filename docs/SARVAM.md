@@ -59,7 +59,7 @@ For the live link, add `SARVAM_API_KEY` in Vercel under Settings, Environment Va
 | `mode` | `transcribe`, so that the learner sees their question in their own script |
 | `language_code` | The learner's language, such as `hi-IN` |
 
-The response has `transcript` and `language_code`. The limit is 30 seconds for each request. We rotate recordings at 24 seconds, dropping quiet clips locally. After speech, a pause of about 1.3 seconds ends the turn.
+The response has `transcript` and `language_code`. The limit is 30 seconds for each request. We drop quiet clips locally at 24 seconds. Allow an ongoing question to continue to 28 seconds. After speech, a pause of about 1.3 seconds ends the turn.
 
 - Opus inside WebM from Chrome works. Send the file without a type: Saaras returns 400 for `audio/webm;codecs=opus`, the type that Chrome gives.
 - Quiet and background noise return an empty transcript. A file of pure zeros returned a word that nobody said.

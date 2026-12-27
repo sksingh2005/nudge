@@ -82,6 +82,26 @@ it('does not resume a cancelled seek when another turn has started', async () =>
   expect(old.play).toHaveBeenCalledTimes(1);
 });
 
+it('falls back promptly when a stream never starts and ignores its late events', () => {
+  const done = jest.fn();
+  speak({ uri: 'https://nudge.test/api/speak', headers: {} }, done);
+  jest.advanceTimersByTime(4000);
+  expect(done).toHaveBeenCalledWith(false);
+  players[0].emit({ didJustFinish: true });
+  expect(done).toHaveBeenCalledTimes(1);
+});
+
+it('lets a longer spoken answer finish once it has started', () => {
+  const done = jest.fn();
+  speak({ uri: 'https://nudge.test/api/speak', headers: {} }, done);
+  jest.advanceTimersByTime(1500);
+  players[0].emit({ playing: true });
+  jest.advanceTimersByTime(8000);
+  expect(done).not.toHaveBeenCalled();
+  players[0].emit({ didJustFinish: true });
+  expect(done).toHaveBeenCalledWith(true);
+});
+
 it('returns to the caption if the player never finishes', () => {
   const done = jest.fn();
   speak('stalled', done);

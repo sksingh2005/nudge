@@ -309,7 +309,7 @@ Ready recipes ship with prepared audio, so a whole ready session works without S
 
 - Give learner questions and their speech a per-IP allowance of 24 requests per minute and 360 per hour. Automatic guidance and its speech have a separate allowance of 12 requests per minute and 120 per hour, including failed model calls. One voiced turn takes two requests. Exhausted guidance falls back to prepared recordings without consuming question capacity. These in-memory guards are partial because server instances do not share memory.
 - The prepaid Sarvam balance is the hard limit on spending. Do not turn on automatic top-up. Check the balance daily.
-- The recorder stops at 24 seconds. `/api/ask` also rejects files over 1 MB, because Chrome recordings may carry no duration.
+- Refresh quiet recordings at 24 seconds. A question already starting can continue to 28 seconds. `/api/ask` also rejects files over 1 MB, because Chrome recordings may carry no duration.
 - `/api/speak` reads out only text signed by `/api/ask` or `/api/guide`. The signature binds automatic speech to the guidance allowance; GET and POST derive the purpose from that signature, never from a client-supplied purpose field. Existing question signatures remain compatible. Answers are at most 300 characters.
 - Do not save recordings or transcripts. Do not log request bodies.
 - Remove the PIN step from any context sent to a model.

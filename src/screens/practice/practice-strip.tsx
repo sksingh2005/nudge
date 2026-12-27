@@ -21,8 +21,9 @@ export function PracticeStrip() {
   const largeText = fontScale >= 1.5;
   const reducedMotion = useReducedMotion();
   const t = useStrings();
-  const { attempt, session, paying, phase, mode, line, longest, sayAgain, toggle, interrupt, finish, activity } = usePractice();
+  const { attempt, session, paying, phase, mode, partial, line, longest, sayAgain, toggle, interrupt, finish, activity } = usePractice();
   const listening = phase === 'listening';
+  const micLabel = mode === 'independent' ? t.resumeHelp : mode === 'on' ? t.stopMic : t.unmute;
   const canInterrupt = phase === 'speaking' || phase === 'preparing' || phase === 'thinking';
   const step = attempt.recipe.steps.find(({ id }) => id === session.screen);
   const field = step && 'field' in step ? step.field : undefined;
@@ -38,9 +39,11 @@ export function PracticeStrip() {
     if (paying) return t.quiet;
     if (phase === 'opening') return t.micOpening;
     if (phase === 'thinking') return t.thinking;
+    if (listening && partial) return partial;
     if (line) return line.text;
     if (step?.kind === 'pin') return t.neverReal;
     if (mode === 'blocked') return t.micBlocked;
+    if (mode === 'independent') return t.tryAlone;
     if (listening) return t.listening;
     return isRight ? t.right : t.ask;
   }
@@ -78,9 +81,9 @@ export function PracticeStrip() {
             <AppText variant="small">{t.done}</AppText>
           </Press>
         )}
-        <Press label={mode === 'on' ? t.stopMic : t.unmute} onPress={toggle} style={[styles.control, styles.mic]}>
+        <Press label={micLabel} onPress={toggle} style={[styles.control, styles.mic]}>
           <AppText variant="control" maxFontSizeMultiplier={layout.pinnedTextScale} style={styles.micLabel}>
-            {mode === 'on' ? t.stopMic : t.unmute}
+            {micLabel}
           </AppText>
         </Press>
       </View>
@@ -94,7 +97,7 @@ export function PracticeStrip() {
         {!paying && step?.kind === 'pin' && sayAgain && <SayAgain small onPress={sayAgain} />}
         <ScrollView
           key={text}
-          aria-live="polite"
+          aria-live={listening && partial ? 'off' : 'polite'}
           onContentSizeChange={(_, measured) => setContentHeight(measured)}
           onScroll={activity}
           style={[styles.scroll, { maxHeight: captionHeight }]}
@@ -119,7 +122,7 @@ export function PracticeStrip() {
               animationDelay: phase === 'thinking' ? motion.thinkingDelay : 0,
               animationFillMode: 'backwards',
             }]}>
-            {line?.heard && phase !== 'thinking' && (
+            {line?.heard && phase !== 'thinking' && !partial && (
               <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>
                 {t.youAsked} {line.heard}
               </AppText>

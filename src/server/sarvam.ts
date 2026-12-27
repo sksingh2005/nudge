@@ -1,4 +1,5 @@
 import type { Turn } from '@/companion/ask';
+import { voiceCommand } from '@/companion/voice-command';
 import { names, type Name } from '@/companion/address';
 import { mentionsFraud } from '@/companion/fraud';
 import type { Language } from '@/i18n/strings';
@@ -54,7 +55,7 @@ export type Meaning = keyof typeof meanings;
 export async function understand(heard: string, followUp = false, signal?: AbortSignal, scamLesson = false): Promise<Meaning> {
   if (mentionsFraud(heard, scamLesson)) return 'realFraud';
   if (followUp && /^(और )?(उसके बाद|फिर|आगे क्या|मग पुढे|त्यानंतर|and then|what next)[?.।! ]*$/i.test(heard)) return 'question';
-  if (/^(बस|रुकिए|रुको|थांबा|थांब|पुरे|stop|(?:माइक |माईक )?बंद (करो|करें|कीजिए|करा))[।.! ]*$/i.test(heard)) return 'stop';
+  if (voiceCommand(heard) === 'stop') return 'stop';
   try {
     const { answers } = await call(
       '/v2/systemone',

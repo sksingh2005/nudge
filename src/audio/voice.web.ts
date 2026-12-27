@@ -1,7 +1,7 @@
 import { Asset } from 'expo-asset';
 
 import { setSpeaking } from '@/audio/speaking';
-import type { StreamVoice, VoiceSource } from '@/audio/source';
+import { streamStartLimit, type StreamVoice, type VoiceSource } from '@/audio/source';
 
 // Two samples of silence.
 const SILENCE = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQQAAAAAAAAA';
@@ -13,6 +13,7 @@ const SILENCE = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+A
 let audio: HTMLAudioElement | undefined;
 const fetched = new Set<string>();
 let transfer: AbortController | undefined;
+let startup: ReturnType<typeof setTimeout> | undefined;
 let streamUrl: string | undefined;
 let cached: { source: StreamVoice; url: string } | undefined;
 
@@ -20,7 +21,10 @@ function getAudio() {
   if (audio) return audio;
   audio = new Audio();
   const update = () => setSpeaking(!audio!.paused && !audio!.ended && audio!.src !== SILENCE);
-  audio.onplaying = update;
+  audio.onplaying = () => {
+    if (audio?.src !== SILENCE) clearTimeout(startup);
+    update();
+  };
   audio.onpause = update;
   audio.onended = () => {
     update();
@@ -36,6 +40,7 @@ function getAudio() {
 }
 
 function complete(played: boolean) {
+  clearTimeout(startup);
   transfer?.abort();
   transfer = undefined;
   const callback = finished;
@@ -65,6 +70,12 @@ export function speak(clip: VoiceSource, onEnd?: (played: boolean) => void) {
 async function playStream(source: StreamVoice) {
   const controller = new AbortController();
   transfer = controller;
+  startup = setTimeout(() => {
+    if (transfer !== controller) return;
+    const callback = finished;
+    stopSpeaking();
+    callback?.(false);
+  }, streamStartLimit);
   const { signal } = controller;
   const timeout = setTimeout(() => controller.abort(), 20_000);
   try {
@@ -146,6 +157,7 @@ function appendAudio(buffer: SourceBuffer, bytes: Uint8Array<ArrayBuffer>, signa
 let finished: ((played: boolean) => void) | undefined;
 
 export function stopSpeaking() {
+  clearTimeout(startup);
   finished = undefined;
   transfer?.abort();
   transfer = undefined;

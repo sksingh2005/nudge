@@ -1,5 +1,28 @@
 # Natural companion voice
 
+## Current behaviour, December 26
+
+The earlier turn-recovery notes below describe previous builds. Android, the web app and custom iOS builds can send live audio to Saaras. Expo Go lacks the iOS module and keeps **Let me speak** on iPhone. Apple autolinking finds the module on Windows. Compilation, speaker routing, echo rejection and actual interruption still need a physical iPhone and an iOS build.
+
+### Run the live path
+
+The Vercel build sets `EXPO_PUBLIC_VOICE_RELAY=wss://codinzhub.com/nudge-voice` for the web export. Only the endpoint is public. The relay and Vercel API need the same server-side key to verify final transcripts. The relay has a dedicated systemd service enabled for boot. The initial transient instance continues until reboot.
+
+1. Run `pnpm voice:relay` with the same server-side `SARVAM_API_KEY` as the Expo API. The relay binds to 127.0.0.1 on port 8787. Run `pnpm web` alongside it. Localhost on port 8081 selects the local relay automatically.
+2. For a device or hosted client, put the relay behind a secure WebSocket reverse proxy. Preserve the language path (/hi, /mr, /en). Set `VOICE_ORIGIN` on the relay to the exact allowed browser origin and set `EXPO_PUBLIC_VOICE_RELAY` to the wss URL without a trailing slash before bundling. Only the URL is public. The relay is a separate long-running service. The Expo web export alone does not host it. The loopback relay has a process-wide budget. Add access controls at the proxy before public exposure.
+3. Rebuild the native iOS app to include the local NudgeVoice module. It requests system voice processing and speaker output. When the relay is absent the module can still use local interruption and the recorded-question endpoint. If capture fails to start, use the original recorder and button.
+4. On Android, React Native sets Origin from the socket URL. Set the same `EXPO_PUBLIC_VOICE_RELAY` on the relay process or include the relay's HTTPS origin in `VOICE_ORIGIN` alongside the web origin, separated by commas. For a USB debugging session, run `adb reverse tcp:8787 tcp:8787` and start Metro with `EXPO_PUBLIC_VOICE_RELAY=ws://127.0.0.1:8787` in the client environment. The phone's loopback address needs that forwarding rule to reach the laptop. Restart Metro after changing the URL.
+
+Android uses Expo's microphone stream with mono 16 kHz signed 16-bit samples. If no relay is configured, the original recorder handles questions. If startup fails, the sample rate changes at startup or no usable frame arrives within 1.5 seconds of opening, release the stream and switch to the recorder for this practice session. The stream uses Android's MIC source. Test echo and interruption on speaker as well as headphones. Verify that the practice PIN screen, mute and backgrounding turn off capture, and disconnect the relay during a question to test the WAV fallback.
+
+The meter holds about a second of mono PCM locally until speech or **Done**. The relay forwards audio to [Saaras realtime](https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/realtime-streaming) with manual endpoints. Interim words stay on the device after receipt. The relay signs the final text and language for 15 seconds. The existing ask route checks the signature before using the transcript. If the socket fails or the final takes over 2.2 seconds, the same audio goes through the usual clip route. This may incur a second transcription charge. Stop and navigation cancel pending work.
+
+A synthetic English question sent at real-time speed through the local relay produced partial and final transcripts and reached the exported ask route. This tests the network path only.
+
+On December 27, a synthetic English bus question passed through the Android adapter and live client in 100 ms PCM frames with the Android origin header. Saaras returned 13 partials and a signed final transcript matching the question. The test used Node and a simulated microphone. It did not exercise a real Android audio device.
+
+On a tour, ask “which one?” during the second highlight. Check that the answer refers to that item. Ask to hear it again, then say “let me try myself”. Check that automatic speech and the mic stay off across screens, corrections remain visible, and **Get help** brings listening back. Repeat in Hindi and Marathi. Try near a television, with a quiet voice and with a pause mid-question.
+
 ## Responsive conversation revision
 
 After the next physical-iPhone test, the collaborator said the voice is better but the conversation still sounds scripted. Add optional brief live reactions to ordinary code-selected screen guidance and choices, with a 900 ms deadline before falling back to prepared speech. Corrections and unavailable choices stay on their code-selected recordings. The server accepts only known recording identifiers for the current screen, rebuilds the screen facts and checks generated answers. It never decides whether a tap is a mistake. Pass the last issued companion line (known clip or signed answer) alongside real question history so follow-ups refer to what was just said. Do not invent user speech for action responses or display “you asked” for them. Voice identity and audio settings stay unchanged. Physical-device conversational review remains required.

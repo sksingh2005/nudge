@@ -91,7 +91,10 @@ These are written into the docs as the working plan. The user has not confirmed 
 
 | Ordinary tap reactions can use live Sarvam wording, with prepared fallback | The collaborator said the voice improved but dialogue still felt scripted. Send current choices and the last issued companion line; treat completed choices as completed. Use a 900 ms deadline, keep corrections deterministic, and keep the chosen voice unchanged. |
 
-| Add explicit interruption and recover to listening | Physical iPhone feedback exposed missed replies and repeated completed instructions. Let me speak cancels the active turn without erasing memory. Failed answers no longer restart hints or silently mute; completed selections remain quiet on repeats. Automatic simultaneous listening/playback is still unimplemented. |
+| Add explicit interruption and recover to listening | Physical iPhone feedback exposed missed replies and repeated completed instructions. Let me speak cancels the active turn without erasing memory. Retain the button alongside meter-based interruption and as the fallback in Expo Go on iOS. |
+| Stream only detected questions through a separate relay | Keep Sarvam credentials server-side and preserve the existing correction logic. Use direct Saaras realtime with signed finals and a recorded fallback. Custom iOS builds use a local voice-processing module because the SDK 58 microphone stream selects a record-only audio session. Physical validation remains open. |
+| Give the learner room to try independently | A direct request to try alone turns off automatic speech, hints and the mic until help is requested. Preserve conversation and visual corrections. Direct stop and repeat requests can also skip answer generation after transcription. |
+| Keep the current thought and bound the wait for speech | A follow-up during a tour refers to the highlighted thought. Allow four extra seconds for speech at the quiet recording boundary. Give live audio four seconds to begin before falling back to prepared speech or a caption. These are initial choices pending phone tests. |
 
 Review follow-up: keep Say again visible whenever replay is available, including during speech, thinking and listening. On December 26 the user reported that the tray obscured booking options. Use a compact replay button alongside the other controls and let learners expand the two-line caption.
 
@@ -104,3 +107,7 @@ Real bookings or payments, copies of real apps, screen recording, accounts, a fa
 ## Train booking
 
 The collaborator approved starting train booking after the working bus flow and asked for online research first. Meri Rail uses station search by name or code, inline train-class availability, a saved passenger, and a separate pretend checkout. The first retry scenarios are the wrong-date default and the waitlist. See [Train booking research](TRAIN_RESEARCH.md) for the screen references and scope.
+
+## Android live voice, December 27
+
+Use SDK 58's microphone stream when a relay URL is configured. Wait for a usable PCM frame before showing listening. Fall back to the original recorder on unsupported hardware and keep the same question as WAV if the relay drops. Accept the configured relay origin alongside the browser origin because React Native derives its Origin header from the socket URL.

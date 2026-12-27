@@ -35,9 +35,10 @@ export async function fetchGuidance(context: AskContext, clip: string, signal: A
   return { ...result, kind: 'answer' as const, heard: '', speechUrl: url ? new URL('/api/speak', url).href : undefined };
 }
 
-export async function sendQuestion(recording: string, context: AskContext, signal: AbortSignal): Promise<AnswerResult> {
+export async function sendQuestion(recording: string | { live: string }, context: AskContext, signal: AbortSignal): Promise<AnswerResult> {
   const form = new FormData();
-  form.append('audio', await readRecording(recording), 'question');
+  if (typeof recording === 'string') form.append('audio', await readRecording(recording), 'question');
+  else form.append('live', recording.live);
   form.append('context', JSON.stringify(context));
   const { body, url } = await post('/api/ask', form, signal);
   const result: AnswerResult = JSON.parse(new TextDecoder().decode(body));

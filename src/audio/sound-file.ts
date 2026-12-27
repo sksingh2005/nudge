@@ -1,5 +1,11 @@
 import { File, Paths } from 'expo-file-system';
 
+export function keepQuestion(bytes: Uint8Array) {
+  const file = new File(Paths.cache, `question-${Date.now()}.wav`);
+  file.write(bytes);
+  return file.uri;
+}
+
 /** A finished recording, ready to send. */
 export const readRecording = async (uri: string): Promise<Blob> => new File(uri) as unknown as Blob;
 

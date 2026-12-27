@@ -26,6 +26,7 @@ export type AskContext = {
 };
 
 export type AskResult =
+  | { kind: 'independent' }
   /** A live answer. `signature` lets /api/speak read out this text and no other. */
   | { kind: 'answer'; heard: string; text: string; signature: string; stream?: boolean }
   | { kind: 'reply'; heard?: string; reply: ReplyId }
@@ -34,5 +35,6 @@ export type AskResult =
   /** The answer failed, so say where to look on this screen. */
   | { kind: 'hint'; heard: string };
 
-/** The longest recording, in seconds. Saaras stops at 30. */
-export const longestQuestion = 24;
+/** Refresh quiet recordings after 24 seconds. Allow speech up to 28 seconds. */
+export const quietLimit = 24_000;
+export const recordingLimit = 28_000;

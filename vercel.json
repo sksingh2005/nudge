@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npx --yes pnpm@12.15.0 install --frozen-lockfile",
-  "buildCommand": "npx expo export -p web",
+  "buildCommand": "EXPO_PUBLIC_VOICE_RELAY=wss://codinzhub.com/nudge-voice npx expo export -p web",
   "outputDirectory": "dist/client",
   "regions": ["bom1"],
   "functions": {

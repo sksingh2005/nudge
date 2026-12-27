@@ -38,6 +38,13 @@ describe('what the app sends', () => {
 });
 
 describe('the facts for the model', () => {
+  it('distinguishes an optional date edit from a necessary correction on the bus list', () => {
+    const facts = briefFor({ screen: 'bus', choices: { date: 1 } });
+    expect(facts).toContain('already matches the goal: Saturday, 26 December');
+    expect(facts).toContain('Never direct them back to select it again');
+    expect(facts).toContain('top-left back arrow returns to the date picker');
+    expect(briefFor({ screen: 'bus' })).not.toContain('already matches the goal');
+  });
   it('say what is wrong, as code decided it', () => {
     expect(briefFor()).toContain('Sunday, 27 December. That is not right for the goal, which needs Saturday, 26 December');
     expect(briefFor({ choices: { date: 1 } })).not.toContain('not right');

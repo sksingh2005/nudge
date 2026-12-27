@@ -5,6 +5,8 @@ import { AppState } from 'react-native';
 
 import { canTalkOver, closeMicrophone, dropRecording, openMicrophone, permission, questionRecording } from '@/audio/microphone';
 import { forgetRecording } from '@/audio/sound-file';
+import { useCapture } from '@/audio/use-capture';
+import { LiveTurn } from '@/audio/live';
 import { setVoiceLevel } from '@/audio/speaking';
 import { replyClip, voices } from '@/audio/spoken';
 import { afterReply, enoughToStop, listenForSpeech, listenOver } from '@/audio/turn';
@@ -13,6 +15,7 @@ import { speak, stopSpeaking } from '@/audio/voice';
 import type { AskContext, LastSaid, Turn } from '@/companion/ask';
 import { fetchAnswerVoice, fetchGuidance, sendQuestion } from '@/companion/ask-companion';
 import { captionBeats } from '@/companion/caption-text';
+import { withoutEcho } from '@/companion/echo';
 import { replies, type ReplyId } from '@/companion/replies';
 import { tapHaptic } from '@/haptics';
 import { useName } from '@/learner';
@@ -28,7 +31,7 @@ type Answer = VoiceSource & { text: string; heard?: string; signature?: string; 
 type Said = { beats: Answer[]; at: number };
 
 type Phase = 'idle' | 'opening' | 'listening' | 'thinking' | 'preparing' | 'speaking' | 'rest';
-type Mode = 'off' | 'on' | 'blocked' | 'muted';
+type Mode = 'off' | 'on' | 'blocked' | 'muted' | 'independent' | 'stopped';
 
 export function useQuestion({ attempt, session, caption }: Practice, language: Language, paying: boolean) {
   const recorder = useAudioRecorder(questionRecording);
@@ -40,7 +43,9 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
   useVoice(language, recipeId, [...near.map(({ id }) => id), ...(corrects ? rules.map(({ mistakeId }) => mistakeId) : [])], name);
   const [said, setSaid] = useState<Said | null>(null);
   const [phase, setPhase] = useState<Phase>('idle');
-  const [stopped, setStopped] = useState(false);
+  const [partial, setPartial] = useState('');
+  const capture = useCapture();
+  const useLive = useRef(Boolean(capture));
   const [mode, setMode] = useState<Mode>('off');
   const [focused, setFocused] = useState(false);
   const [foreground, setForeground] = useState(AppState.currentState === 'active');
@@ -51,7 +56,8 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
   }, []));
   const [request, setRequest] = useState<{ replay?: Answer[]; listen?: boolean }>({});
   const history = useRef<Turn[]>([]);
-  const lastSpoken = useRef<Answer[] | null>(null);
+  const lastSpoken = useRef<Answer | null>(null);
+  const quiet = useRef(false);
   const access = useRef<Promise<boolean> | null>(null);
   const enabled = useRef(false);
   const previous = useRef<{ caption: Practice['caption']; request: typeof request } | null>(null);
@@ -77,19 +83,20 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
 
   function toggle() {
     tapHaptic();
-    setStopped(false);
+    quiet.current = false;
+    if (mode === 'independent' || mode === 'stopped') setSaid(null);
     enabled.current = !enabled.current;
     stopSpeaking();
     failures.current = 0;
     if (enabled.current) access.current = permission(true);
     setMode(enabled.current ? 'on' : 'muted');
-    setRequest({});
+    setRequest(mode === 'independent' ? { listen: true } : {});
   }
 
   function interrupt() {
     tapHaptic();
+    quiet.current = false;
     stopSpeaking();
-    setStopped(false);
     enabled.current = true;
     failures.current = 0;
     access.current = permission(true);
@@ -106,7 +113,6 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
   useEffect(() => {
     history.current = [];
     lastSpoken.current = null;
-    setStopped(false);
     setSaid(null);
   }, [attempt, language, name]);
 
@@ -122,6 +128,9 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     let timer: ReturnType<typeof setInterval>;
     let pause: ReturnType<typeof setTimeout>;
     let recording = false;
+    let live: LiveTurn | undefined;
+    let stopCapture: (() => Promise<void>) | undefined;
+    const level = () => live ? live.level() : recorder.getStatus().metering;
     let opened = 0;
     /** Counts openings, so that one no longer wanted closes again. */
     let turn = 0;
@@ -138,6 +147,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     previous.current = { caption, request };
     const prepared = caption && captionBeats(caption, attempt, language, name);
     if (changed) setSaid(null);
+    setPartial('');
     setPhase('idle');
     activity();
 
@@ -148,7 +158,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     }
 
     function contextForTurn(): AskContext {
-      const last = lastSpoken.current?.[0];
+      const last = lastSpoken.current;
       const lastSaid: LastSaid | undefined = last?.clip ? { clip: last.clip } :
         last?.signature ? { text: last.text, signature: last.signature } : undefined;
       return { ...askContext(attempt, session, language), name, history: history.current, lastSaid };
@@ -176,6 +186,25 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       const unwanted = () => signal.aborted || mine !== turn;
       pending.current = pending.current.then(async () => {
         if (unwanted()) return;
+        if (capture && useLive.current) {
+          const input = new LiveTurn(language, text => {
+            if (!unwanted()) setPartial(withoutEcho(text, spoken.join(' ')));
+          });
+          try {
+            const stop = await capture(input.push, signal);
+            if (unwanted()) return await stop().catch(() => {});
+            live = input;
+            stopCapture = stop;
+            recording = true;
+            opened = Date.now();
+            ready();
+            return;
+          } catch {
+            if (unwanted()) return;
+            useLive.current = false;
+            if (saying && !canTalkOver() && !learnerHasFloor) return failed();
+          }
+        }
         try {
           await openMicrophone(recorder);
           if (unwanted()) return await dropRecording(recorder);
@@ -197,19 +226,22 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       voiced = 0;
       if (!recording) return;
       recording = false;
-      pending.current = pending.current.then(() => dropRecording(recorder));
+      const stop = stopCapture;
+      live?.cancel();
+      live = stopCapture = undefined;
+      pending.current = pending.current.then(() => stop ? stop().catch(() => {}) : dropRecording(recorder));
     }
 
     /** Opens the microphone while the companion speaks, so that the learner can cut in. */
     function listenWhileSpeaking() {
-      if (privateEntry || !enabled.current || session.screen === 'goal' || !canTalkOver()) return;
+      if (privateEntry || !enabled.current || session.screen === 'goal' || (!useLive.current && !canTalkOver())) return;
       record(() => {
         const sample = listenOver(margin.current);
         timer = setInterval(() => {
-          voiced = sample(recorder.getStatus().metering, Date.now() - opened);
+          voiced = sample(level(), Date.now() - opened);
           if (voiced >= enoughToStop) return cutIn();
           // Start afresh now and then, or a question would come after many seconds of the companion's own voice.
-          if (voiced === 0 && Date.now() - opened > 8_000) {
+          if (!live && voiced === 0 && Date.now() - opened > 8_000) {
             const heard = spoken;
             drop();
             spoken = heard;
@@ -226,6 +258,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       clearInterval(timer);
       cut = saying;
       learnerHasFloor = true;
+      live?.start();
       activity();
       follow(true);
     }
@@ -236,10 +269,13 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       // An explicit Done tap must not discard a short reply the meter missed.
       finishNow.current = () => void finish(true);
       timer = setInterval(() => {
-        const db = recorder.getStatus().metering;
+        const db = level();
         setVoiceLevel(db);
         const result = sample(db, Date.now() - opened);
-        if (result === 'speech') activity();
+        if (result === 'speech') {
+          activity();
+          live?.start();
+        }
         if (result === 'send') void finish(true);
         else if (result === 'discard' || Date.now() - lastActivity.current >= 60_000) void finish(false);
       }, 100);
@@ -273,7 +309,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       if (signal.aborted) return;
       if (!beats) return listen();
       learnerHasFloor = false;
-      lastSpoken.current = beats;
+      lastSpoken.current = beats[at];
       cut = null;
       saying = { beats, at };
       const beat = beats[at];
@@ -283,14 +319,14 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
         if (signal.aborted) return;
         activity();
         // She had just begun, so keep her first words.
-        if (isLast && recording && voiced >= 2) return cutIn();
+        if (recording && voiced >= 2) return cutIn();
         pause = setTimeout(() => isLast ? listen() : play(beats, at + 1), wait);
       };
       const source = sourceOf(beat, language);
       if (source === undefined) return next(readingTime(beat.text));
       setPhase('speaking');
       // A long recording would be mostly the companion's own voice.
-      if (at === 0 || !recording || Date.now() - opened > 4_000) {
+      if (at === 0 || !recording || (!live && Date.now() - opened > 4_000)) {
         drop();
         listenWhileSpeaking();
       }
@@ -307,17 +343,27 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       if (!recording) return;
       recording = false;
       clearInterval(timer);
-      const closing = closeMicrophone(recorder).catch(() => null);
+      const input = live;
+      const stop = stopCapture;
+      live = stopCapture = undefined;
+      setPartial('');
+      if (send) setPhase('thinking');
+      const closing = input && stop ? stop().then(() => {
+        if (!send || signal.aborted) { input.cancel(); return null; }
+        return input.finish(signal);
+      }).catch(() => { input.cancel(); return null; }) : closeMicrophone(recorder).catch(() => null);
       pending.current = closing.then(() => {});
       const file = await closing;
+      if (input && !send) return listen();
       if (!file) return signal.aborted ? undefined : block();
+      const forget = () => { if (typeof file === 'string') forgetRecording(file); };
       if (!send || signal.aborted) {
-        forgetRecording(file);
+        forget();
         return listen();
       }
       setPhase('thinking');
       const context = { ...contextForTurn(), ...(spoken.length > 0 && { spoken: spoken.join(' ').slice(-1_500) }) };
-      const result = await sendQuestion(file, context, signal).catch(() => null).finally(() => forgetRecording(file));
+      const result = await sendQuestion(file, context, signal).catch(() => null).finally(forget);
       if (signal.aborted) return;
       failures.current = result ? 0 : failures.current + 1;
       if (!result) {
@@ -337,7 +383,15 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       }
       unclear.current = isUnclear ? unclear.current + 1 : 0;
       if (unclear.current > 1) return listen();
-      if (result.kind === 'repeat') return play(lastSpoken.current ?? prepared);
+      if (result.kind === 'independent') {
+        quiet.current = true;
+        enabled.current = false;
+        setMode('independent');
+        setPhase('idle');
+        setSaid({ beats: [{ text: strings[language].tryAlone }], at: 0 });
+        return;
+      }
+      if (result.kind === 'repeat') return play(lastSpoken.current ? [lastSpoken.current] : prepared);
       if (result.kind === 'hint') {
         setSaid({ beats: [{ text: strings[language].answerRetry, heard: result.heard }], at: 0 });
         return listen();
@@ -345,11 +399,11 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       if (result.kind === 'reply') {
         const action = afterReply(result.reply);
         if (action === 'mute') {
+          quiet.current = true;
           enabled.current = false;
-          setStopped(true);
           history.current = [];
           lastSpoken.current = null;
-          setMode('muted');
+          setMode('stopped');
         }
         return play([{ ...reply(result.reply, language), heard: result.heard }]);
       }
@@ -369,7 +423,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       if (signal.aborted) return;
       if (listenRequested) listen(true);
       else if (replay) play(replay);
-      else if (changed && prepared) pause = setTimeout(() => void reactToScreen(), settle);
+      else if (changed && prepared && !quiet.current) pause = setTimeout(() => void reactToScreen(), settle);
       else listen();
     });
     return () => {
@@ -379,7 +433,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       stopSpeaking();
       drop();
     };
-  }, [active, paying, request, recorder, session, attempt, language, caption, activity, name]);
+  }, [active, paying, request, recorder, capture, session, attempt, language, caption, activity, name]);
 
   const beats = said?.beats ?? (caption && captionBeats(caption, attempt, language, name));
   const line: Answer | null = beats?.[said?.at ?? 0] ?? null;
@@ -388,7 +442,8 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
   const sayAgain = beats && beats.some((beat) => sourceOf(beat, language) !== undefined)
     ? () => setRequest({ replay: beats }) : undefined;
   return {
-    phase, mode, line, longest, active, stopped, start, toggle, interrupt, sayAgain, activity, lastActivity,
+    phase, mode, partial, line, longest, active, stopped: mode === 'stopped' || mode === 'independent',
+    start, toggle, interrupt, sayAgain, activity, lastActivity,
     finish: () => finishNow.current(),
     wake: () => { activity(); if (phase === 'rest') setRequest({}); },
   };

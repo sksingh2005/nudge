@@ -1,3 +1,7 @@
+export function keepQuestion(bytes: Uint8Array<ArrayBuffer>) {
+  return URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
+}
+
 /** A finished recording, ready to send. */
 export const readRecording = async (uri: string): Promise<Blob> => (await fetch(uri)).blob();
 
