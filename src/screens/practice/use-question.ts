@@ -175,7 +175,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       // Keep corrections and unavailable choices on their code-selected recordings.
       // Payment lessons always say their checked words, which the ring also follows.
       const adaptable = !privateEntry && kind !== 'pay' && kind !== 'confirm' && attempt.recipe.picture !== 'upi' && (caption?.rotation && !caption.clip.includes('/unavailable/') || caption?.clip.includes('/says/'));
-      if (!adaptable) return play(prepared);
+      if (!adaptable || attempt.recipe.purchase) return play(prepared);
       setPhase('preparing');
       const result = await fetchGuidance(contextForTurn(), prepared[0].clip, signal).catch(() => null);
       if (signal.aborted) return;

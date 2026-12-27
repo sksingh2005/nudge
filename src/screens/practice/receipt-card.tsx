@@ -5,7 +5,7 @@ import { AppText } from '@/components/app-text';
 import { Pointed } from '@/components/highlight';
 import { useStrings } from '@/i18n/language';
 import type { Attempt } from '@/recipe/attempt';
-import { formatInr, payee } from '@/recipe/describe';
+import { formatInr, payee, purchaseDetails } from '@/recipe/describe';
 import { usePractice } from '@/screens/practice/provider';
 import { totalInr, type Session } from '@/session/session';
 import { colors, radius, spacing } from '@/theme';
@@ -82,6 +82,12 @@ export function ReceiptCard({
           {request?.from[language] ?? payee(attempt, session.choices, language)}
         </AppText>
       </View>
+      {purchaseDetails(attempt, session.choices, language).map(({ id, label, value }) => (
+        <View key={id} style={styles.row}>
+          <AppText style={styles.label}>{label}</AppText>
+          <AppText variant="control" style={styles.value}>{value}</AppText>
+        </View>
+      ))}
       <AppText variant="small" style={styles.centred}>
         {t.practicePayment}
       </AppText>

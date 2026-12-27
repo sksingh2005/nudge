@@ -122,7 +122,7 @@ export function allRecordings(recipes: Recipe[]): Recording[] {
       ...steps.flatMap((step) => {
         const says =
           'says' in step
-            ? Object.entries<Line>(step.says)
+            ? Object.entries<Line>(step.says ?? {})
             : step.kind === 'trip'
               ? step.trips.flatMap((trip) => (trip.says ? [[trip.id, trip.says] as const] : []))
               : [];

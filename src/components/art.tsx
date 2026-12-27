@@ -7,6 +7,13 @@ const { action, actionSoft, card, ink } = colors;
 
 /** Small pictures of each task. They are decoration, so screen readers skip them. */
 const pictures = {
+  shopping: (
+    <G>
+      <Rect x={11} y={22} width={58} height={51} rx={10} fill={action} />
+      <Path d="M26 30V18a14 14 0 0 1 28 0v12" stroke={ink} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <Path d="M27 46q13 17 26 0" stroke={card} strokeWidth={4} fill="none" strokeLinecap="round" />
+    </G>
+  ),
   ticket: (
     <G transform="rotate(-8 40 40)">
       <Path

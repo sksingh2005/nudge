@@ -14,7 +14,7 @@ import { useLanguage, useStrings } from '@/i18n/language';
 import { useName } from '@/learner';
 import { meena, tiles } from '@/recipe/pay-home';
 import { upi } from '@/recipe/upi';
-import { PayHomeView, PaySearch, type PaySpot } from '@/screens/practice/pay-home-view';
+import { PayHomeView, PaySearch, PayServices, type PaySpot } from '@/screens/practice/pay-home-view';
 import { SayAgain } from '@/screens/practice/say-again';
 import { colors, layout, radius, spacing, type } from '@/theme';
 
@@ -25,6 +25,8 @@ const lessons: Partial<Record<PaySpot, Href>> = {
   address: '/practice/upi-address',
   bank: '/practice/upi-bank',
   balance: '/practice/upi-balance',
+  recharge: '/practice/recharge',
+  electricity: '/practice/electricity',
 };
 
 /** The welcome is long, so it is said once each time the app is opened. */
@@ -66,6 +68,7 @@ export function Upi() {
               history: tiles.history[language],
             }}
             banner={showBanner ? { title: t.whichUpi, detail: t.whichUpiDetail } : undefined}
+            services={<PayServices tap={tap} />}
             peopleTitle={t.upiRecipients}
             people={[
               { name: meena[language], tap: tap('mobile') },

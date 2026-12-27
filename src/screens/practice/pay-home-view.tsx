@@ -1,6 +1,6 @@
 import type { Href } from 'expo-router';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
-import type { PropsWithChildren } from 'react';
+import type { PropsWithChildren, ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
@@ -8,11 +8,12 @@ import { AppText } from '@/components/app-text';
 import { Pointed } from '@/components/highlight';
 import { Press } from '@/components/press';
 import { PressLink } from '@/components/press-link';
-import { useStrings } from '@/i18n/language';
+import { useLanguage, useStrings } from '@/i18n/language';
+import { bills, powerName, rechargeName } from '@/recipe/purchases';
 import { firstLetter } from '@/screens/practice/shop-row';
 import { colors, layout, radius, spacing } from '@/theme';
 
-export type PaySpot = 'scan' | 'mobile' | 'bank' | 'address' | 'balance' | 'history' | 'search' | 'people' | 'you';
+export type PaySpot = 'scan' | 'mobile' | 'bank' | 'address' | 'balance' | 'history' | 'search' | 'people' | 'you' | 'recharge' | 'electricity';
 /** What a tap does: open a lesson, or tell the practice screen. */
 export type PayTap = (spot: PaySpot) => { href: Href } | { onPress: () => void };
 export type PayPerson = { name: string; tap: ReturnType<PayTap> };
@@ -27,6 +28,8 @@ const icons = {
   search: { ios: 'magnifyingglass', android: 'search', web: 'search' },
   people: { ios: 'person', android: 'person', web: 'person' },
   you: { ios: 'person.crop.circle', android: 'account_circle', web: 'account_circle' },
+  recharge: { ios: 'iphone', android: 'phone_iphone', web: 'phone_iphone' },
+  electricity: { ios: 'bolt.fill', android: 'bolt', web: 'bolt' },
 } satisfies Record<PaySpot, SymbolViewProps['name']>;
 
 function Spot({
@@ -69,6 +72,7 @@ export function PayHomeView({
   peopleTitle,
   banner,
   history = true,
+  services,
 }: {
   tap: PayTap;
   labels: Record<'scan' | 'mobile' | 'bank' | 'address' | 'balance' | 'history', string>;
@@ -76,6 +80,7 @@ export function PayHomeView({
   peopleTitle?: string;
   banner?: { title: string; detail: string };
   history?: boolean;
+  services?: ReactNode;
 }) {
   const t = useStrings();
   const large = useWindowDimensions().fontScale > 1.3;
@@ -125,6 +130,7 @@ export function PayHomeView({
           </Pointed>
         ))}
       </Pointed>
+      {services}
       <Pointed at="people" style={[styles.people, peopleTitle && styles.peopleCard]}>
         <AppText variant="lead" accessibilityRole="header">
           {peopleTitle ?? t.sendMoney}
@@ -145,6 +151,30 @@ export function PayHomeView({
         </View>
       </Pointed>
     </>
+  );
+}
+
+export function PayServices({ tap }: { tap: PayTap }) {
+  const language = useLanguage() ?? 'hi';
+  return (
+    <Pointed at="services" corner={radius.card} style={[styles.people, styles.peopleCard]}>
+      <AppText variant="lead" accessibilityRole="header">{bills[language]}</AppText>
+      <View style={styles.pills}>
+        {([
+          ['recharge', rechargeName],
+          ['electricity', powerName],
+        ] as const).map(([id, label]) => (
+          <View key={id} style={styles.pillBox}>
+            <Spot tap={tap(id)} label={label[language]} style={styles.service}>
+              <View style={styles.pillIcon}>
+                <SymbolView name={icons[id]} size={22} tintColor={colors.pay} />
+              </View>
+              <AppText variant="small" style={styles.pillLabel}>{label[language]}</AppText>
+            </Spot>
+          </View>
+        ))}
+      </View>
+    </Pointed>
   );
 }
 
@@ -270,6 +300,14 @@ const styles = StyleSheet.create({
     backgroundColor: colors.page,
   },
   pillLabel: { flex: 1, color: colors.ink },
+  service: {
+    minHeight: layout.touch,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+    paddingVertical: spacing.xs,
+    borderRadius: radius.control,
+  },
   people: { gap: spacing.sm },
   peopleCard: { padding: spacing.md, borderRadius: radius.card, backgroundColor: colors.card },
   face: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center', borderRadius: radius.full },

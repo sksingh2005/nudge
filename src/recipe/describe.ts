@@ -75,6 +75,23 @@ export function fillGoal(text: Text, attempt: Attempt, language: Language) {
 
 /** The name shown by the practice bank, even if it differs from the goal. */
 export function payee(attempt: Attempt, choices: Record<string, Value>, language: Language) {
+  const field = attempt.recipe.purchase?.payeeField;
+  if (field && choices[field] !== undefined) return describe(field, choices[field], attempt, language);
   if (attempt.recipe.steps.some(step => step.kind === 'pay')) return attempt.recipe.appName[language];
   return choices.recipient ? describe('recipient', choices.recipient, attempt, language) : attempt.recipe.route.to[language];
+}
+
+export function purchaseDetails(attempt: Attempt, choices: Record<string, Value>, language: Language) {
+  const purchase = attempt.recipe.purchase;
+  if (!purchase) return [];
+  return attempt.recipe.steps.flatMap(step => {
+    if (step.kind !== 'choose' || step.field === purchase.payeeField) return [];
+    const picked = step.options.find(option => option.id === choices[step.field]);
+    return picked ? [{
+      id: step.id,
+      label: step.label[language],
+      value: picked.label[language],
+      detail: picked.detail?.[language],
+    }] : [];
+  });
 }

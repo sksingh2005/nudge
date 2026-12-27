@@ -10,6 +10,7 @@ import { describe, fill, formatInr } from '@/recipe/describe';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { ReceiptCard } from '@/screens/practice/receipt-card';
 import { StepScreen } from '@/screens/practice/step-screen';
+import { ShopOrderSummary } from '@/screens/practice/steps/shopping';
 import { TicketCard } from '@/screens/practice/ticket-card';
 import { canOpen, findMistakes, totalInr } from '@/session/session';
 import { colors, spacing } from '@/theme';
@@ -22,8 +23,11 @@ export function WhatIf() {
   // The result is settled when the screen opens, so it does not change while it slides away.
   const [ended] = useState(session);
   const [rule] = findMistakes(ended, attempt);
-  const { steps } = attempt.recipe;
-  if (!rule || !canOpen(steps[steps.length - 1].id, ended, attempt)) {
+  const { steps, picture } = attempt.recipe;
+  const checkoutReady = picture === 'shopping'
+    ? !!ended.choices.method && canOpen('method', ended, attempt)
+    : canOpen(steps[steps.length - 1].id, ended, attempt);
+  if (!rule || !checkoutReady) {
     return <Redirect href={`/practice/${attempt.recipe.id}`} />;
   }
 
@@ -44,7 +48,9 @@ export function WhatIf() {
             total: formatInr(totalInr(ended, attempt)),
           })}
         </AppText>
-        {steps.some(({ kind }) => kind === 'ticket') ? (
+        {picture === 'shopping' ? (
+          <ShopOrderSummary order={{ attempt, session: ended }} />
+        ) : steps.some(({ kind }) => kind === 'ticket') ? (
           <TicketCard session={ended} attempt={attempt} behind={colors.whatIf} />
         ) : (
           <ReceiptCard session={ended} attempt={attempt} />

@@ -152,6 +152,12 @@ Use ruled rows for results and review. Keep the fare close to the action and mar
 
 Laid out like the home page of a real payment app: search bar, banner, four square buttons, balance and past payments, people, and a bottom bar with **Scan QR**. It has no brand's name, logo or pictures. The banner stands still, holds no offer, and is left out on phones shorter than 700 px. Every button that is not needed explains itself. The `/upi` page has the same look, and each button there opens a lesson. Its companion strip says what the page is for, and has **Phir se suniye** and a way to ask for something else.
 
+On `/upi`, **Recharge & bills** has its own card below the balance row. Keep the sample electricity bill above the provider and consumer choices. Show the selected number or connection and plan or billing month alongside the payee and amount at confirmation. Keep each edit action next to the detail it changes.
+
+### Apni Dukaan
+
+Place search and suggestions above the product photos, names, prices and ratings. Put the larger product photo above the fabric, ratings, price, delivery, cash eligibility and return policy. Each cotton saree detail row can replay its explanation. Keep the cart total below the selections, and place the address and payment choices in the order flow. Use Service Desk colours for shopping and the Seekho Pay colours once UPI opens.
+
 ### Journey date sheet
 
 Only the practice area dims. The goal and companion stay available. A sheet rises from the bottom of that area and shows one complete month. Dim disabled dates and use labelled month arrows within the booking window. Keep the header and close button visible while the grid scrolls. A day tap closes the sheet and updates the row. Escape, Android Back and the close button dismiss without changing the date. Return focus to the calendar button. Fade instead of sliding with reduced motion.

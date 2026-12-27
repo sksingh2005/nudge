@@ -5,15 +5,19 @@ import { useCallback, useState } from 'react';
 import { BackHandler, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Pointed } from '@/components/highlight';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { homeRoute } from '@/home-route';
 import { useStrings } from '@/i18n/language';
 import { motion } from '@/motion';
+import { shop } from '@/recipe/shopping';
 import type { ReceiptStep } from '@/recipe/types';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { ReceiptCard } from '@/screens/practice/receipt-card';
 import { StepScreen } from '@/screens/practice/step-screen';
+import { ShopOrderSummary } from '@/screens/practice/steps/shopping';
 import { findMistakes } from '@/session/session';
 import { colors, layout, radius, spacing } from '@/theme';
 
@@ -27,16 +31,18 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
   const { attempt, session, language } = usePractice();
   // Starting over must not empty the receipt as it slides away.
   const [ended] = useState({ session, attempt });
+  const shopping = ended.attempt.recipe.picture === 'shopping';
+  const exit = shopping ? homeRoute : '/upi';
 
   // The payment is over, so Android's back button leaves instead of returning to the PIN.
   useFocusEffect(
     useCallback(() => {
       const back = BackHandler.addEventListener('hardwareBackPress', () => {
-        router.dismissTo('/upi');
+        router.dismissTo(exit);
         return true;
       });
       return () => back.remove();
-    }, [router]),
+    }, [exit, router]),
   );
 
   if (findMistakes(ended.session, ended.attempt).length > 0) {
@@ -51,7 +57,7 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
       footer={
         <View style={styles.footer}>
           <Button label={t.onceMore} onPress={onceMore} />
-          <Button secondary label={t.enough} onPress={() => router.dismissTo('/upi')} />
+          <Button secondary label={t.enough} onPress={() => router.dismissTo(exit)} />
         </View>
       }>
       <Stack.Screen options={{ gestureEnabled: false }} />
@@ -73,7 +79,12 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
           </Animated.View>
         </Pointed>
       )}
-      <ReceiptCard paid {...ended} />
+      {shopping ? (
+        <>
+          <ShopOrderSummary order={ended} />
+          <AppText variant="small">{shop.noOrder[language]}</AppText>
+        </>
+      ) : <ReceiptCard paid {...ended} />}
     </StepScreen>
   );
 }

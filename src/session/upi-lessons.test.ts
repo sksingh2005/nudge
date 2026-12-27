@@ -137,7 +137,7 @@ it('keeps all UPI tours, hints, tile replies and variation lines aligned', () =>
       ...recipe.steps.flatMap(step => [
         step.hint,
         ...Object.values(step.guidance ?? {}).flat(),
-        ...('says' in step ? Object.values(step.says) : []),
+        ...('says' in step ? Object.values(step.says ?? {}) : []),
       ]),
       ...recipe.rules.flatMap(rule => Object.values(rule.lines)),
     ];

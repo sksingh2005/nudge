@@ -17,6 +17,7 @@ import { RequestScreen } from '@/screens/practice/steps/request';
 import { ScanScreen } from '@/screens/practice/steps/scan';
 import { ReviewScreen } from '@/screens/practice/steps/review';
 import { SeatScreen } from '@/screens/practice/steps/seat';
+import { ShoppingChooseScreen } from '@/screens/practice/steps/shopping';
 import { TicketScreen } from '@/screens/practice/steps/ticket';
 import { TripScreen } from '@/screens/practice/steps/trip';
 import { WhatIf } from '@/screens/practice/what-if';
@@ -39,9 +40,10 @@ function RecipeStep({ stepId }: { stepId: string }) {
 
 /** A new kind of step needs one case here. */
 function StepView({ step }: { step: Step }) {
+  const { attempt } = usePractice();
   switch (step.kind) {
     case 'choose':
-      return <ChooseScreen step={step} />;
+      return attempt.recipe.picture === 'shopping' ? <ShoppingChooseScreen step={step} /> : <ChooseScreen step={step} />;
     case 'date':
       return <DateScreen step={step} />;
     case 'trip':

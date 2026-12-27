@@ -13,6 +13,7 @@ import { TaskRow } from '@/components/task-row';
 import { useLanguage, useStrings } from '@/i18n/language';
 import { languages } from '@/i18n/strings';
 import { useName, useSavedName } from '@/learner';
+import { shop } from '@/recipe/shopping';
 import { Welcome } from '@/screens/welcome';
 import { colors, layout, radius, spacing } from '@/theme';
 
@@ -74,6 +75,12 @@ export function Home() {
               picture="upi"
               title={t.upi}
               detail={t.upiDetail}
+            />
+            <TaskRow
+              href="/practice/shopping"
+              picture="shopping"
+              title={shop.lesson[language]}
+              detail={shop.lessonDetail[language]}
             />
             <TaskRow
               href="/practice/food"

@@ -50,7 +50,7 @@ export function decide(
     return step?.kind === 'recipient' ? { line: step.says.edit, clip: saysClip(recipeId, step.id, 'edit') } : current;
   }
   if (action.type === 'say') {
-    const line = step && 'says' in step && (step.says as Says)[action.about];
+    const line = step && 'says' in step && (step.says as Says | undefined)?.[action.about];
     return line ? { line, clip: saysClip(recipeId, step.id, action.about) } : current;
   }
   if (session === previous) return current;
@@ -64,6 +64,9 @@ export function decide(
   };
 
   switch (action.type) {
+    case 'placeOrder':
+      return current;
+
     case 'calendar': {
       if (action.month === undefined) return null;
       if (previous.calendar !== undefined || !step || counts[step.id + '/calendar']) return null;
@@ -100,6 +103,10 @@ export function decide(
         const place = seatPlace(Number(action.value));
         return { line: step.says[place], clip: saysClip(recipeId, step.id, place) };
       }
+      if (step?.kind === 'choose' && action.field === step.field && step.says?.[String(action.value)]) {
+        const key = String(action.value);
+        return { line: step.says[key], clip: saysClip(recipeId, step.id, key) };
+      }
       return step && 'field' in step && action.field === step.field &&
         !findMistakes(session, attempt).some(rule => rule.field === action.field)
         ? guidance('right') : null;
@@ -113,7 +120,9 @@ export function decide(
       if (shouldSpeakUp(session, attempt)) return null;
       const [wrong] = findMistakes(session, attempt);
       if (wrong && action.screen === 'what-if') return say(wrong, 'consequence');
-      const isLastLook = step?.kind === 'review' || (step?.kind === 'confirm' && attempt.recipe.picture === 'upi') || (step?.kind === 'pin' && (!step.guidance || step.balance));
+      if (recipeId === 'shopping' && step?.id === 'colour' && session.choices.product === 'silk') return guidance('unavailable');
+      const isLastLook = step?.kind === 'review' || (step?.kind === 'confirm' && attempt.recipe.picture === 'upi') ||
+        (recipeId === 'shopping' && step?.id === 'method') || (step?.kind === 'pin' && (!step.guidance || step.balance));
       if (wrong && isLastLook) {
         return { ...say(wrong, 'review'), highlight: { field: wrong.field, value: attempt.wants[wrong.field] } };
       }

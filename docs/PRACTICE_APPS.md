@@ -59,9 +59,18 @@ Both reviews lead to a UPI app chooser. Seekho Pay opens directly on the confirm
 
 This models [mobile UPI intent checkout](https://www.cashfree.com/blog/payment-processing/) and the [return to the merchant](https://developers.google.com/pay/india/api/android/in-app-payments). No external app opens and no money moves.
 
-## UPI payment: "Seekho Pay"
+## Payments: "Seekho Pay"
 
-Home opens `/upi`. All five lessons are available immediately. Each starts with its own goal and the same Seekho Pay home page, which also has a search bar, people paid before and a profile button. The button for the goal opens the next page. The others explain what they do. Closing or finishing takes the learner back to the five lessons.
+**Recharge & bills** sits alongside the existing UPI lessons.
+
+| Lesson | What the companion explains |
+|---|---|
+| Mobile recharge (`recharge`) | Match the saved number and operator, compare price and validity, and distinguish a daily data allowance from a total allowance. Review the number and plan before paying. |
+| Electricity bill (`electricity`) | Find the provider and consumer number on a sample bill. Match the saved connection, check the bill month, amount and due date, and distinguish a paid bill from one that is due. |
+
+Both lessons use Seekho Pay's simulated UPI confirmation, practice PIN and receipt. They use fictional details and prepared guidance in Hindi, Marathi and English.
+
+Home opens `/upi`, where all seven lessons are available immediately. The five UPI lessons below start with their own goals and a practice copy of the Seekho Pay home page. The button for the goal opens the next page. The others explain what they do. Closing or finishing takes the learner back to the lesson chooser.
 
 | Lesson | First round | Next round |
 |---|---|---|
@@ -92,6 +101,12 @@ The QR is a drawing that no real app can read, and the camera is never opened. `
 The lesson of `upi-collect` is the most important sentence in this app: **you never enter a PIN to receive money.** Say it every time this variation runs, in the explanation and in the finish line. This variation has its own steps and its own goal: "Humara koi refund nahi aana hai." There is no payment in this round, and a correct decline finishes the attempt.
 
 **PIN safety.** The practice PIN is always 1234, printed above the keypad. The screen says "Apna asli PIN yahan kabhi na daalein." The app compares digits in memory and never stores, logs, or sends them.
+
+## Online shopping: "Apni Dukaan"
+
+Order one blue cotton saree for ₹500 or less to the saved practice Home address. Search by product name or tap a suggestion, compare the cotton and silk listings, then open the product details. The companion explains the fabric and length, average rating and rating count, current price, delivery, cash eligibility and return conditions. The silk listing can be inspected for comparison.
+
+The shopper chooses a colour and quantity, confirms a saved fictional address, and reviews the total. Cash on delivery leads to a practice order confirmation with the amount due at delivery. UPI opens Seekho Pay with the shop and amount filled in, then returns to the order confirmation after the practice PIN. The microphone is off on the keypad. Wrong choices have recorded explanations, and prepared speech covers each screen in Hindi, Marathi and English.
 
 ## Food ordering: "Ghar Ka Khana"
 

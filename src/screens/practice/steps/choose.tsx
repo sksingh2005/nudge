@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Keyboard, StyleSheet, TextInput, View } from 'react-native';
 
+import { useAccent } from '@/components/accent';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
+import { Pointed } from '@/components/highlight';
 import { Press } from '@/components/press';
 import { useStrings } from '@/i18n/language';
 import { railStrings } from '@/i18n/strings';
@@ -14,7 +16,9 @@ import { colors, layout, radius, spacing, type } from '@/theme';
 
 export function ChooseScreen({ step }: { step: ChooseStep }) {
   const t = useStrings();
+  const accent = useAccent();
   const { attempt, session, caption, dispatch, language, activity } = usePractice();
+  const payment = attempt.recipe.picture === 'upi';
   const { goOn } = usePracticeNav();
   const [query, setQuery] = useState('');
   const rail = railStrings[language];
@@ -35,7 +39,11 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
       id={step.id}
       title={step.title[language]}
       subtitle={subtitle}
-      footer={<Button label={step.next?.[language] ?? t.goOn} disabled={picked === undefined} onPress={() => goOn(step.id)} />}>
+      footer={
+        <Pointed at="done">
+          <Button label={step.next?.[language] ?? t.goOn} disabled={picked === undefined} onPress={() => goOn(step.id)} />
+        </Pointed>
+      }>
       {search && (
         <View style={styles.search}>
           <TextInput
@@ -54,29 +62,39 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
           </Press>}
         </View>
       )}
-      <AppText variant="lead" accessibilityRole="header">{step.label[language]}</AppText>
-      {options.length === 0 && <AppText variant="small" aria-live="polite">{rail.noStations}</AppText>}
-      {options.map(option => (
-        <Highlight key={option.id} on={target === option.id}>
-          <Press
-            accessibilityState={{ selected: option.id === picked }}
-            label={[option.label[language], option.code, option.detail?.[language]].filter(Boolean).join(', ')}
-            selected={option.id === picked}
-            style={[styles.option, picked === option.id && styles.selected]}
-            onPress={() => {
-              Keyboard.dismiss();
-              if (search) setQuery('');
-              dispatch({ type: 'choose', field: step.field, value: option.id });
-            }}>
-            <View style={styles.words}>
-              <AppText variant="lead">{option.label[language]}</AppText>
-              {option.detail && <AppText variant="small">{option.detail[language]}</AppText>}
-            </View>
-            {option.code && <AppText variant="control" style={styles.code}>{option.code}</AppText>}
-            <View aria-hidden style={[styles.radio, option.id === picked && styles.radioSelected]} />
-          </Press>
-        </Highlight>
-      ))}
+      {step.sample && (
+        <Pointed at="slip" corner={radius.card} style={styles.sample}>
+          <AppText variant="small">{step.sample.label[language]}</AppText>
+          <AppText variant="control">{step.sample.value[language]}</AppText>
+        </Pointed>
+      )}
+      <Pointed at="choices" style={payment ? styles.payChoices : styles.choices}>
+        <AppText variant="lead" accessibilityRole="header">{step.label[language]}</AppText>
+        {options.length === 0 && <AppText variant="small" aria-live="polite">{rail.noStations}</AppText>}
+        {options.map(option => (
+          <Highlight key={option.id} on={target === option.id}>
+            <Press
+              accessibilityState={{ selected: option.id === picked }}
+              label={[option.label[language], option.code, option.detail?.[language]].filter(Boolean).join(', ')}
+              selected={option.id === picked}
+              style={[styles.option, payment && styles.payOption, picked === option.id && {
+                borderColor: accent, backgroundColor: payment ? colors.paySoft : colors.actionSoft,
+              }]}
+              onPress={() => {
+                Keyboard.dismiss();
+                if (search) setQuery('');
+                dispatch({ type: 'choose', field: step.field, value: option.id });
+              }}>
+              <View style={styles.words}>
+                <AppText variant="lead">{option.label[language]}</AppText>
+                {option.detail && <AppText variant="small">{option.detail[language]}</AppText>}
+              </View>
+              {option.code && <AppText variant="control" style={styles.code}>{option.code}</AppText>}
+              <View aria-hidden style={[styles.radio, option.id === picked && { borderWidth: 6, borderColor: accent }]} />
+            </Press>
+          </Highlight>
+        ))}
+      </Pointed>
     </StepScreen>
   );
 }
@@ -93,9 +111,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.sm, paddingVertical: spacing.md, backgroundColor: colors.card,
     borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line,
   },
-  selected: { borderColor: colors.action, backgroundColor: colors.actionSoft },
+  choices: { gap: spacing.md },
+  payChoices: { gap: spacing.sm },
+  sample: {
+    gap: spacing.xs, padding: spacing.md, backgroundColor: colors.paySoft,
+    borderRadius: radius.card, borderCurve: 'continuous',
+  },
+  payOption: {
+    paddingHorizontal: spacing.md, borderWidth: 1, borderBottomWidth: 1,
+    borderRadius: radius.card, borderCurve: 'continuous',
+  },
   words: { flexGrow: 1, flexBasis: 100 },
   code: { color: colors.action },
   radio: { width: 20, height: 20, borderWidth: 1, borderColor: colors.line, borderRadius: radius.full },
-  radioSelected: { borderWidth: 6, borderColor: colors.action },
 });

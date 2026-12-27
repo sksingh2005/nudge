@@ -8,6 +8,7 @@ export type Session = {
   /** Month relative to today, only while the date sheet is open. */
   calendar?: number;
   choices: Record<string, Value>;
+  orderPlaced?: boolean;
   /** Mistakes already explained for the value chosen now. */
   explained: string[];
   events: SessionEvent[];
@@ -21,6 +22,7 @@ export type SessionEvent =
 export type SessionAction =
   | { type: 'calendar'; month?: number }
   | { type: 'arrive'; screen: string }
+  | { type: 'placeOrder' }
   | { type: 'choose'; field: string; value: Value }
   /** A tap on something taken. It chooses nothing, and the companion says why. */
   | { type: 'editRecipient' }
@@ -47,6 +49,9 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
     case 'arrive':
       return session.screen === action.screen ? session : { ...session, calendar: undefined, screen: action.screen };
 
+    case 'placeOrder':
+      return shoppingOrderResult(session, attempt) === 'receipt' ? { ...session, orderPlaced: true } : session;
+
     case 'editRecipient': {
       const choices = { ...session.choices };
       delete choices.recipient;
@@ -63,6 +68,7 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
       // A second tap is a fresh turn, even on the same day.
       const events: SessionEvent[] = [...session.events, { type: 'chose', field, value }];
       const next = { ...session, calendar: undefined, choices: { ...session.choices, [field]: value } };
+      if (attempt.recipe.picture === 'shopping') delete next.orderPlaced;
       const rules = attempt.recipe.rules.filter((rule) => rule.field === field);
       const fixed = rules.every(rule => !isBroken(rule, next, attempt));
       for (const rule of rules) {
@@ -150,13 +156,33 @@ export function timesMade(mistakeId: string, { events }: Session) {
 /** False when a link opens a step before the choices it needs. */
 export function canOpen(stepId: string, session: Session, { recipe }: Attempt) {
   const index = recipe.steps.findIndex(({ id }) => id === stepId);
+  if (recipe.picture === 'shopping') {
+    if (stepId === 'receipt' && !session.orderPlaced) return false;
+    if ((stepId === 'confirm' || stepId === 'pin') && session.choices.method !== 'upi') return false;
+    if (index > 1 && session.choices.product !== 'cotton') return false;
+  }
   return (
     index >= 0 &&
     recipe.steps.slice(0, index).every((step) => !isChoice(step) || step.field in session.choices)
   );
 }
 
+export function shoppingOrderResult(session: Session, attempt: Attempt) {
+  if (attempt.recipe.picture !== 'shopping' || session.orderPlaced) return undefined;
+  const placingCashOrder = session.screen === 'method' && session.choices.method === 'cod';
+  const payingWithUpi = session.screen === 'pin' && session.choices.method === 'upi';
+  if ((!placingCashOrder && !payingWithUpi) || !canOpen(session.screen, session, attempt)) return undefined;
+  return findMistakes(session, attempt).length ? 'what-if' : 'receipt';
+}
+
 export function totalInr(session: Session, { recipe }: Attempt) {
+  if (recipe.purchase) {
+    const step = recipe.steps.find(item => item.kind === 'choose' && item.field === recipe.purchase?.priceField);
+    const selected = step?.kind === 'choose' && step.options.find(option => option.id === session.choices[step.field]);
+    const price = (selected ? selected.priceInr : undefined) ?? recipe.purchase.total;
+    const quantity = recipe.purchase.quantityField;
+    return price * (quantity ? Number(session.choices[quantity] ?? 1) : 1);
+  }
   return recipe.steps.reduce((total, step) => {
     if (step.kind === 'rail') {
       const picked = step.trains.flatMap(train => train.classes).find(option => option.id === session.choices[step.field]);

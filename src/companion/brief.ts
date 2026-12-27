@@ -1,10 +1,11 @@
 import { railStrings, strings, type Language } from '@/i18n/strings';
 import { replies } from '@/companion/replies';
 import { monthIndex, type Attempt } from '@/recipe/attempt';
-import { describe, fill, fillGoal, formatInr, payee } from '@/recipe/describe';
+import { describe, fill, fillGoal, formatInr, payee, purchaseDetails } from '@/recipe/describe';
 import { payName } from '@/recipe/pay-home';
 import { selectedRail, waitlistPosition } from '@/recipe/rail';
-import type { Step } from '@/recipe/types';
+import { currentProduct, products, shop } from '@/recipe/shopping';
+import type { ChooseStep, Step } from '@/recipe/types';
 import { visibleMistakes, totalInr, type Session } from '@/session/session';
 
 /** What the brief says while a choice is wrong. */
@@ -41,7 +42,9 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
   const { id, picture } = attempt.recipe;
   const outcome = steps.some((item) => item.kind === 'pin' && item.balance)
     ? 'Telling a caller a PIN could expose the account. No PIN was shared and no money moved.'
-    : picture === 'upi' ? `It shows a payment that went wrong. ${realRisk}` : id === 'bus' ? realRisk : '';
+    : picture === 'upi' ? `It shows a payment that went wrong. ${realRisk}`
+    : picture === 'shopping' ? 'It shows what would have gone wrong with the order. This is practice, and nothing was bought.'
+    : id === 'bus' ? realRisk : '';
   const [title, shown, next] = step
     ? step.kind === 'recipient' && session.choices.recipient
       ? [sameInAll(t.checkName), describeScreen(step, attempt, session, language), sameInAll(t.goOn)]
@@ -74,6 +77,8 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
         ? step.kind === 'amount' ? `Erase it and type ${wanted}` : `Tap ${wanted}`
         : step?.kind === 'review'
           ? `Tap "${t.change}" beside the ${field}, then choose ${wanted}`
+          : (step?.kind === 'confirm' && attempt.recipe.purchase) || (step?.id === 'method' && picture === 'shopping')
+            ? `Tap "${t.change}" beside that detail, then choose ${wanted}`
           : step?.kind === 'confirm'
             ? `Tap "${t.change}" beside the amount, then type ${wanted}`
           : `Go back with the arrow, then choose ${wanted}`;
@@ -104,6 +109,15 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
   const rail = railStrings[language];
   const total = formatInr(totalInr(session, attempt));
   const name = payee(attempt, session.choices, language);
+  if (attempt.recipe.picture === 'shopping') {
+    if (step.kind === 'choose') return shoppingScreen(step, attempt, session, language);
+    if (step.kind === 'receipt') {
+      const payment = session.choices.method === 'cod'
+        ? `Cash on delivery means nothing is due now. The simulated amount at delivery is ${total}.`
+        : `The simulated UPI payment of ${total} is complete.`;
+      return `The practice order is placed. ${payment} Nothing will be shipped. On real shopping apps, My Orders shows tracking and eligible returns. Buttons: "${t.onceMore}" and "${t.enough}".`;
+    }
+  }
   if (step.kind === 'recipient') {
     if (session.choices.recipient) return 'The name on the account is ' + name + '. Compare with Meena. Buttons: ' + t.change + ', ' + t.goOn + '.';
     return 'Use only the invented ' + ({ mobile: 'ten-digit mobile number', address: 'UPI ID including the at sign', bank: 'account number and IFSC branch code' })[step.method] +
@@ -152,6 +166,12 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
     case 'scan':
       return `A pretend camera faces the shop's QR code, a square pattern that tells the app which shop to pay. Reading it only brings up the shop's name, and sends no money. Button: "${step.point[language]}".`;
     case 'confirm':
+      if (attempt.recipe.purchase) {
+        const details = purchaseDetails(attempt, session.choices, language)
+          .map(({ label, value, detail }) => [label, value, detail].filter(Boolean).join(', ')).join('; ');
+        const recipient = attempt.recipe.picture === 'shopping' ? 'shop' : 'provider';
+        return `Review the ${recipient} ${name}, amount ${total}, and selected details: ${details}. Use "${t.change}" beside the relevant detail to edit it. "${fill(sameInAll(t.sendPay), language, { total })}" opens the practice PIN. No money has moved.`;
+      }
       return `It shows who gets the money, ${name}, and the amount, ${total}. No money has gone yet. ${session.choices.recipient ? "The name can also be changed. " : ""}${attempt.recipe.picture === 'upi' ? `Beside the amount is "${t.change}".` : "The fare is fixed. Go back to change the booking."} The button "${fill(sameInAll(t.sendPay), language, { total })}" opens the PIN page.`;
     case 'pin':
       return (step.balance ? 'This only checks your balance. No money moves. Never tell a caller your PIN or balance.'
@@ -161,9 +181,37 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
       if (step.balanceInr !== undefined) return 'The practice balance is ' + formatInr(step.balanceInr) + '. No money moved. Keep the PIN and balance private. Buttons: ' + t.onceMore + ', ' + t.enough + '.';
       return attempt.recipe.steps.some(({ kind }) => kind === 'request')
         ? `The request was declined and no money was lost. Buttons: "${t.onceMore}" and "${t.enough}".`
-        : `The payment is finished: ${total} to ${attempt.recipe.route.to[language]}. The green tick means that the recipient has the money. In a real app, if the tick does not come, do not pay again. Look in the list of old payments first, and ask the recipient. Buttons: "${t.onceMore}" and "${t.enough}".`;
+        : `The practice payment is finished: ${total} to ${name}. The green tick marks a successful payment. In a real app, if the tick does not come, do not pay again. Look in the list of old payments first, and ask the recipient. Buttons: "${t.onceMore}" and "${t.enough}".`;
   }
   return `The booking is finished: ${steps(attempt, session, language)}, ${total}. Buttons: "${t.onceMore}" and "${t.enough}".`;
+}
+
+function shoppingScreen(step: ChooseStep, attempt: Attempt, session: Session, language: Language) {
+  const total = formatInr(totalInr(session, attempt));
+  const chosen = step.options.find(option => option.id === session.choices[step.field]);
+  const next = step.next?.[language];
+  if (step.id === 'product') {
+    const catalog = Object.values(products).map(item => `${item.name[language]} at ${formatInr(item.price)}, ${item.rating[language]}`);
+    return `Search box at the top: "${shop.search[language]}". Type a product name or tap a search suggestion. The catalog contains ${catalog.join('; ')}. The text being typed stays on the phone. Select a product, then tap "${shop.view[language]}" to inspect it. This does not place an order.`;
+  }
+  if (step.id === 'colour') {
+    const id = currentProduct(session.choices.product);
+    const item = products[id];
+    const values = `${item.name[language]}, ${item.fabric[language]}, ${item.rating[language]}. Price is ${formatInr(item.price)}. The crossed-out previous price is ${formatInr(item.previous)}. ${item.delivery[language]}. ${item.returns[language]}.`;
+    return id === 'silk'
+      ? `${values} This product is for comparison. Use "${shop.back[language]}" to find the one that fits the goal.`
+      : `${values} The colours are ${step.options.map(option => option.label[language]).join(' and ')}. ${chosen ? 'Selected: ' + chosen.label[language] + '.' : 'No colour is selected.'} Tap a detail row to hear it explained. "${next}" saves the item to the practice cart without making a payment.`;
+  }
+  const details = purchaseDetails(attempt, session.choices, language)
+    .filter(({ id }) => id !== 'method')
+    .map(({ label, value, detail }) => [label, value, detail].filter(Boolean).join(', ')).join('; ');
+  if (step.id === 'method') {
+    return `Review the order: ${details}. Total ${total} with free delivery. Choose "${shop.cash[language]}" to pay at delivery. "${shop.place[language]}" then places the practice order without a PIN. Or choose "${shop.online[language]}" and tap "${shop.pay[language]}" to confirm payment in Seekho Pay. ${chosen ? 'Selected: ' + chosen.label[language] + '.' : 'No method is selected.'}`;
+  }
+  const choices = step.options.map(option => [option.label[language], option.detail?.[language]].filter(Boolean).join(', ')).join('; ');
+  return step.id === 'delivery'
+    ? `Choose from fictional saved addresses: ${choices}. ${chosen ? 'Selected: ' + chosen.label[language] + '.' : 'No address is selected.'} Tap "${next}" to review the order.`
+    : `The cart shows ${details}, free delivery, and total ${total}. Choose ${choices}. The total updates with quantity. Tap "${next}" after selecting.`;
 }
 
 function options(step: Exclude<Extract<Step, { field: string }>, { kind: 'amount' | 'request' | 'recipient' | 'caller' }>, attempt: Attempt, language: Language) {
@@ -172,6 +220,10 @@ function options(step: Exclude<Extract<Step, { field: string }>, { kind: 'amount
     case 'date':
       return 'Slide the date row left to see later dates or tap the calendar on its left to open a month. Tapping a day selects it.';
     case 'choose':
+      if (attempt.recipe.purchase) {
+        const sample = step.sample ? ` ${step.sample.label[language]}: ${step.sample.value[language]}.` : '';
+        return `${step.label[language]}: ${step.options.map(option => [option.label[language], option.detail?.[language]].filter(Boolean).join(', ')).join('; ')}.${sample} All details shown are fictional. No real account information is needed.`;
+      }
       return `${step.label[language]}: ${step.options.map(option => [option.label[language], option.code, option.detail?.[language]].filter(Boolean).join(', ')).join('; ')}.${step.search ? ' The learner can filter by station name or code.' : ' The passenger names are fictional.'}`;
     case 'rail':
       return `Choose a travel class on a train. SL means Sleeper, 3A means AC three tier. WL means waitlisted without a confirmed berth. Trains: ${step.trains.map(train => {

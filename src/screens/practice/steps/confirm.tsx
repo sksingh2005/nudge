@@ -6,7 +6,7 @@ import { Pointed } from '@/components/highlight';
 import { Button } from '@/components/button';
 import { Press } from '@/components/press';
 import { useStrings } from '@/i18n/language';
-import { formatInr, payee } from '@/recipe/describe';
+import { formatInr, payee, purchaseDetails } from '@/recipe/describe';
 import type { ConfirmStep } from '@/recipe/types';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { ShopRow } from '@/screens/practice/shop-row';
@@ -20,9 +20,12 @@ export function ConfirmScreen({ step }: { step: ConfirmStep }) {
   const accent = useAccent();
   const { attempt, session, caption, language } = usePractice();
   const { goOn, returnTo } = usePracticeNav();
-  const { steps } = attempt.recipe;
+  const { steps, purchase } = attempt.recipe;
   const recipient = steps.find((each) => each.kind === 'recipient');
-  const detail = attempt.recipe.picture === 'train' ? t.trainTicket
+  const payeeField = recipient?.field ?? purchase?.payeeField;
+  const payeeStep = recipient?.id ?? purchase?.payeeField;
+  const details = purchaseDetails(attempt, session.choices, language);
+  const detail = purchase ? steps.find(item => item.kind === 'receipt')?.title[language] ?? '' : attempt.recipe.picture === 'train' ? t.trainTicket
     : attempt.recipe.picture === 'bus' ? t.busTicket
     : session.choices.recipient ? t.bankName : t.verified;
   const amount = steps.find((each) => each.kind === 'amount');
@@ -45,9 +48,9 @@ export function ConfirmScreen({ step }: { step: ConfirmStep }) {
               detail={detail}
             />
           </View>
-          {recipient && (
-            <Highlight on={caption?.highlight?.field === recipient.field}>
-              <Press label={t.bankName + ', ' + t.change} onPress={() => returnTo(recipient.id)} style={styles.change}>
+          {payeeStep && (
+            <Highlight on={caption?.highlight?.field === payeeField}>
+              <Press label={`${t.to}, ${t.change}`} onPress={() => returnTo(payeeStep)} style={styles.change}>
                 <AppText variant="control" style={[styles.changeLabel, { color: accent }]}>
                   {t.change}
                 </AppText>
@@ -55,6 +58,20 @@ export function ConfirmScreen({ step }: { step: ConfirmStep }) {
             </Highlight>
           )}
         </View>
+        {details.map(({ id, label, value, detail }) => (
+          <View key={id} style={styles.row}>
+            <View style={styles.words}>
+              <AppText variant="small">{label}</AppText>
+              <AppText variant="control">{value}</AppText>
+              {detail && <AppText variant="small">{detail}</AppText>}
+            </View>
+            <Highlight on={caption?.highlight?.field === id}>
+              <Press label={`${label}, ${t.change}`} onPress={() => returnTo(id)} style={styles.change}>
+                <AppText variant="control" style={[styles.changeLabel, { color: accent }]}>{t.change}</AppText>
+              </Press>
+            </Highlight>
+          </View>
+        ))}
         <View style={styles.row}>
           <View style={styles.words}>
             <AppText variant="small">{t.amount}</AppText>

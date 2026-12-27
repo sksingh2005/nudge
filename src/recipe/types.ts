@@ -14,6 +14,7 @@ export type Line = Text & {
 };
 
 export type Point =
+  | 'rating' | 'returns' | 'delivery' | 'services' | 'price' | 'cash' | 'online'
   | ''
   | PayOption
   // Payment home.
@@ -46,8 +47,10 @@ export type DateStep = StepBase & { kind: 'date'; field: string; days: number; s
 export type TripStep = StepBase & { kind: 'trip'; field: string; trips: Trip[] };
 export type ChooseStep = StepBase & {
   kind: 'choose'; field: string; label: Text; options: ChoiceOption[]; search?: Text; next?: Text;
+  sample?: { label: Text; value: Text };
+  says?: Says;
 };
-export type ChoiceOption = { id: string; label: Text; detail?: Text; code?: string; aliases?: string[] };
+export type ChoiceOption = { id: string; label: Text; detail?: Text; code?: string; aliases?: string[]; priceInr?: number };
 export type RailStep = StepBase & { kind: 'rail'; field: string; trains: RailService[]; next: Text };
 export type RailClass = { id: string; code: 'SL' | '3A'; label: Text; priceInr: number; seats: number; coach: string; berth: number };
 export type RailService = {
@@ -153,6 +156,8 @@ export type Variation = {
 } & Partial<Pick<Recipe, 'goal' | 'steps' | 'rules'>>;
 
 export type Recipe = {
+  /** A practice checkout with a base price and saved, fictional details. */
+  purchase?: { total: number; priceField?: string; quantityField?: string; payeeField?: string };
   id: string;
   appName: Text;
   picture: Picture;
