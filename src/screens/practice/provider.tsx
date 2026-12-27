@@ -120,7 +120,10 @@ export function usePracticeNav() {
         return;
       }
       const next = steps[steps.findIndex((step) => step.id === from) + 1];
-      slide(next.kind === 'pin' || next.kind === 'pay' ? 'sheet' : 'forward', () => router.navigate(`${base}/${next.id}`));
+      slide(next.kind === 'pin' || next.kind === 'pay' ? 'sheet' : 'forward', () => {
+        if (id === 'shopping' && from === 'colour') dispatch({ type: 'addShoppingItem' });
+        router.navigate(`${base}/${next.id}`);
+      });
     },
     back: () =>
       slide('back', () => (router.canGoBack() ? router.back() : router.replace(base))),

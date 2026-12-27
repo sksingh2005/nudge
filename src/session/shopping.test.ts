@@ -8,8 +8,9 @@ const arrive = (screen: string): PracticeAction => ({ type: 'arrive', screen });
 const choose = (field: string, value: string): PracticeAction => ({ type: 'choose', field, value });
 const run = (...actions: PracticeAction[]) => actions.reduce(practiceReducer, startPractice(shopping, 'plain', today));
 const finishDetails = [
-  arrive('product'), choose('product', 'cotton'), arrive('colour'), choose('colour', 'blue'), arrive('quantity'),
-];
+  arrive('product'), choose('product', 'cotton'), arrive('colour'), choose('colour', 'blue'),
+  { type: 'addShoppingItem' }, arrive('quantity'),
+] satisfies PracticeAction[];
 const saveAddress = [arrive('delivery'), choose('delivery', 'home'), arrive('method')];
 
 it('filters the catalog in the supported scripts and keeps comparison items out of checkout', () => {
@@ -21,9 +22,36 @@ it('filters the catalog in the supported scripts and keeps comparison items out 
   const comparison = run(arrive('product'), choose('product', 'silk'), arrive('colour'));
   expect(comparison.caption?.line.en).toContain('over budget');
   expect(canOpen('colour', comparison.session, comparison.attempt)).toBe(true);
-  expect(canOpen('quantity', comparison.session, comparison.attempt)).toBe(false);
+  expect(canOpen('quantity', comparison.session, comparison.attempt)).toBe(true);
+  expect(canOpen('delivery', comparison.session, comparison.attempt)).toBe(false);
+  expect(practiceReducer(comparison, { type: 'addShoppingItem' }).session.shoppingBag).toBeUndefined();
   expect(needsHint(comparison.session, comparison.attempt)).toBe(false);
   expect(brief(comparison.attempt, comparison.session, 'en')).toContain('Replacement within 7 days');
+});
+
+it('keeps the item and its quantity in the cart while browsing other products', () => {
+  const cart = run(...finishDetails);
+  expect(cart.session.shoppingBag).toEqual({ colour: 'blue', quantity: '1' });
+  expect(cart.caption?.clip).toBe('shopping/quantity/welcome/0');
+
+  const comparing = run(...finishDetails, choose('quantity', '2'), arrive('product'),
+    choose('product', 'silk'), arrive('colour'));
+  expect(comparing.session.shoppingBag).toEqual({ colour: 'blue', quantity: '2' });
+  const reopened = practiceReducer(comparing, { type: 'openShoppingBag' });
+  expect(reopened.session.choices).toMatchObject({ product: 'cotton', colour: 'blue', quantity: '2' });
+  expect(totalInr(reopened.session, reopened.attempt)).toBe(998);
+});
+
+it('empties the cart and requires a fresh delivery and payment choice after re-adding', () => {
+  const emptied = run(...finishDetails, ...saveAddress, choose('method', 'cod'),
+    arrive('quantity'), { type: 'removeShoppingItem' });
+  expect(emptied.session.shoppingBag).toBeUndefined();
+  expect(emptied.session.choices).not.toHaveProperty('delivery');
+  expect(emptied.session.choices).not.toHaveProperty('method');
+  expect(canOpen('delivery', emptied.session, emptied.attempt)).toBe(false);
+  const readded = run(...finishDetails, choose('quantity', '2'), { type: 'removeShoppingItem' },
+    arrive('colour'), { type: 'addShoppingItem' });
+  expect(readded.session.shoppingBag).toEqual({ colour: 'blue', quantity: '1' });
 });
 
 it('explains how to recover from an empty search without selecting an item', () => {

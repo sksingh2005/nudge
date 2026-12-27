@@ -65,7 +65,12 @@ export function decide(
 
   switch (action.type) {
     case 'placeOrder':
+    case 'addShoppingItem':
+    case 'openShoppingBag':
       return current;
+
+    case 'removeShoppingItem':
+      return null;
 
     case 'calendar': {
       if (action.month === undefined) return null;
@@ -121,6 +126,10 @@ export function decide(
       const [wrong] = findMistakes(session, attempt);
       if (wrong && action.screen === 'what-if') return say(wrong, 'consequence');
       if (recipeId === 'shopping' && step?.id === 'colour' && session.choices.product === 'silk') return guidance('unavailable');
+      if (recipeId === 'shopping' && step?.id === 'quantity') {
+        if (!session.shoppingBag) return null;
+        if (!counts['quantity/welcome']) return guidance('welcome');
+      }
       const isLastLook = step?.kind === 'review' || (step?.kind === 'confirm' && attempt.recipe.picture === 'upi') ||
         (recipeId === 'shopping' && step?.id === 'method') || (step?.kind === 'pin' && (!step.guidance || step.balance));
       if (wrong && isLastLook) {
