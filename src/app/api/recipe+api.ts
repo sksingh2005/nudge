@@ -1,3 +1,5 @@
+import { safetyTitle } from '@/companion/safety';
+import { safetyRequest } from '@/companion/fraud';
 import { isTooOften } from '@/server/guard';
 import { hear, planLesson } from '@/server/sarvam';
 
@@ -15,10 +17,14 @@ export async function POST(request: Request) {
   try {
     if (file instanceof Blob && file.size > 0 && file.size <= 1_000_000) {
       const heard = await hear(file, language, request.signal);
+      const intent = safetyRequest(heard);
+      if (intent === 'help') return response({ id: 'help' });
+      // Offer a fixed topic instead of echoing a potentially sensitive account or code.
+      if (intent === 'safety') return response({ heard: safetyTitle[language] });
       return response({ heard: safeRequest(heard) ? heard : null });
     }
     if (typeof confirmed === 'string' && safeRequest(confirmed)) {
-      return response({ id: await planLesson(confirmed, request.signal) });
+      return response({ id: safetyRequest(confirmed) ?? await planLesson(confirmed, request.signal) });
     }
     return response({}, 400);
   } catch {

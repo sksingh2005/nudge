@@ -153,3 +153,11 @@ Each lesson keeps its latest simulated transaction on the device, with a fiction
 Offer both as ready lessons and by confirmed voice request. Keep all names, prices, connections and addresses fictional. The clinic lesson collects a simulated ₹350 fee after review and before confirmation. The refill lesson offers ₹850 by UPI now or cash at delivery. Cash orders require review and show zero due now. They cannot open the payment app or PIN screen.
 
 The clinic uses an invented patient profile, with no symptoms or personal forms. The refill uses saved example connections. Both include a plain attempt and two variations with a preselected detail to check. Only the cab generator varies fares.
+
+## December 28 — Scam practice before companion memory
+
+The home screen opens Spot a scam, with 28 fictional situations in six groups. Each offers two simulated actions and an optional clue. The learner can try again, skip between topics or stop the voice. The example, choices and explanation use prepared recordings. The page never starts a microphone, launches another app, moves money or saves answers. A voice request from Home still uses Saaras for transcription.
+
+Keep real help separate from practice. A fixed help page is reachable from any example. Recognised reports of actual loss or sharing a secret go straight to help from the voice request. Detection is a fallback and cannot recognise every report. Never delay help behind a quiz.
+
+Reference guidance for this version includes [NPCI on QR and payment fraud](https://www.npci.org.in/fraud-awareness), [I4C on digital arrest](https://cybercrime.gov.in/Webform/theme/resources/advisories/ADVISORYTAU-ADV-003DigitalArrest06.03.2025.pdf), [CERT-In on remote access](https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2020-0003&pageid=PUBVLNOTES02) and [the national reporting portal](https://cybercrime.gov.in/).

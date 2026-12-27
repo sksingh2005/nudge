@@ -75,6 +75,8 @@ export function VoiceLesson({ language: l }: { language: Language }) {
       const { body } = await post('/api/recipe', form, signal, 15000);
       if (signal.aborted) return;
       const result = JSON.parse(new TextDecoder().decode(body));
+      if (result.id === 'help') return router.navigate('/safety?help=1');
+      if (confirmed && result.id === 'safety') return router.navigate('/safety');
       if (!confirmed && result.heard) {
         setHeard(result.heard);
         setPhase('confirm');

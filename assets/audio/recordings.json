@@ -21644,6 +21644,3921 @@
       "speech_sample_rate": 24000
     }
   },
+  "safety/account/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Call the number I already know, or Share code?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/account/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? पुराने नंबर पर खुद फ़ोन करें, या कोड बताएं?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/account/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? जुन्या नंबरवर स्वतः फोन करा, की कोड सांगा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/account/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Someone else may be using your friend’s account. Keep your code private and phone your friend separately.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/account/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "दोस्त का खाता किसी और के हाथ में हो सकता है। कोड मत भेजिए। अलग से फ़ोन कीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/account/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "मित्राचं खातं दुसरं कोणी वापरत असेल. कोड पाठवू नका. वेगळा फोन करा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/account/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, My code came to you by mistake. Forward it to me.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/account/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, मेरा कोड गलती से तुम्हें आ गया। मुझे भेज दो।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/account/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, माझा कोड चुकून तुला आला. मला पाठव.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/apk/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Install app, or Close message?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/apk/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? ऐप इंस्टॉल करें, या मैसेज बंद करें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/apk/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? अ‍ॅप इन्स्टॉल करा, की मेसेज बंद करा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/apk/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Skip the unfamiliar app. Call the sender on a number you already know.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/apk/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कार्ड के लिए अनजान ऐप मत लगाइए। भेजने वाले को पुराने नंबर पर फ़ोन करके पूछ लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/apk/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "पत्रिकेसाठी अनोळखी अ‍ॅप टाकू नका. जुन्या नंबरवर फोन करून विचारा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/apk/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Install the attached app to see our wedding invitation.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/apk/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, शादी का कार्ड देखने के लिए साथ भेजा ऐप लगाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/apk/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, लग्नपत्रिका पाहण्यासाठी सोबतचं अ‍ॅप इन्स्टॉल करा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/arrest/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? End call, or Send money?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/arrest/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? कॉल काटें, या पैसे भेजें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/arrest/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? फोन ठेवा, की पैसे पाठवा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/arrest/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You can hang up. There’s no digital arrest over video. Don’t pay. Talk to someone you trust.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/arrest/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप कॉल काट सकते हैं। वीडियो पर डिजिटल अरेस्ट नहीं होता। पैसे मत भेजिए। किसी भरोसेमंद से बात कीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/arrest/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "फोन ठेवा. व्हिडिओवर डिजिटल अरेस्ट होत नाही. पैसे पाठवू नका. विश्वासू व्यक्तीशी बोला.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/arrest/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, This is the police. Stay on video and pay to close the case.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/arrest/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, पुलिस बोल रही है। वीडियो चालू रखिए। केस बंद करने के पैसे दीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/arrest/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, पोलीस बोलतोय. व्हिडिओ चालू ठेवा. केस बंद करण्यासाठी पैसे द्या.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/blackmail/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? End call, or Send money?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/blackmail/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? कॉल काटें, या पैसे भेजें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/blackmail/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? फोन ठेवा, की पैसे पाठवा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/blackmail/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This isn’t your fault. Don’t pay. Keep the threats as evidence and ask someone you trust to help report them.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/blackmail/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इसमें आपकी गलती नहीं है। पैसे मत भेजिए। धमकी के मैसेज संभालिए और किसी अपने के साथ शिकायत कीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/blackmail/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "यात तुमची चूक नाही. पैसे पाठवू नका. धमकीचे मेसेज जपा आणि विश्वासू व्यक्तीसोबत तक्रार करा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/blackmail/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Pay me or I’ll send your picture to everyone.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/blackmail/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, पैसे नहीं दिए तो आपकी तस्वीर सबको भेज दूँगा।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/blackmail/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, पैसे दिले नाहीत तर तुमचा फोटो सगळ्यांना पाठवेन.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/booking/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Check in my own app, or Open link?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/booking/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? अपना ऐप खुद खोलकर जाँचें, या लिंक खोलें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/booking/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? स्वतःचं अ‍ॅप उघडून तपासा, की लिंक उघडा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/booking/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Don’t pay again. Check the receipt in your booking app and ask for help there.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/booking/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "दोबारा पैसे मत दीजिए। अपने बुकिंग ऐप में रसीद देखिए और वहीं मदद माँगिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/booking/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "पुन्हा पैसे भरू नका. बुकिंग अ‍ॅपमध्ये पावती पाहा आणि तिथेच मदत घ्या.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/booking/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Your room will be cancelled. Pay again outside the booking app using this link.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/booking/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, कमरा रद्द हो जाएगा। बुकिंग ऐप के बाहर इस लिंक से फिर पैसे दीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/booking/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, खोली रद्द होईल. बुकिंग अ‍ॅपच्या बाहेर या लिंकवर पुन्हा पैसे भरा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/challan/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Install app, or Close message?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/challan/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? ऐप इंस्टॉल करें, या मैसेज बंद करें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/challan/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? अ‍ॅप इन्स्टॉल करा, की मेसेज बंद करा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/challan/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Leave the attachment alone. Check the fine independently on the official traffic department website.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/challan/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "भेजी हुई फ़ाइल मत खोलिए। ट्रैफ़िक विभाग की सरकारी वेबसाइट खुद खोलकर देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/challan/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "पाठवलेली फाइल उघडू नका. वाहतूक विभागाच्या अधिकृत वेबसाइटवर स्वतः पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/challan/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Traffic fine pending. Install this attachment to view the photo.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/challan/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, गाड़ी का चालान बाकी है। फ़ोटो देखने के लिए ये ऐप लगाएँ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/challan/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, गाडीचा दंड बाकी आहे. फोटो पाहण्यासाठी हे अ‍ॅप टाका.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/collect/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Decline, or Approve?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/collect/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? मना करें, या मंज़ूर करें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/collect/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? नकार द्या, की स्वीकारा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/collect/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look at the heading. This asks you to pay. You don’t need a UPI पिन to receive money.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/collect/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ऊपर देखिए, ये पैसे देने की माँग है। पैसे पाने के लिए यूपीआई पिन नहीं लगता।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/collect/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वर पाहा, ही पैसे देण्याची विनंती आहे. पैसे मिळवायला यूपीआय पिन लागत नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/collect/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Approve this request for eight hundred and fifty rupees to receive your refund.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/collect/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, आठ सौ पचास रुपये का रिफ़ंड पाने के लिए अनुरोध मंज़ूर करें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/collect/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, आठशे पन्नास रुपये परत मिळवण्यासाठी विनंती स्वीकारा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/delivery/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Check in my own app, or Open link?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/delivery/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? अपना ऐप खुद खोलकर जाँचें, या लिंक खोलें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/delivery/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? स्वतःचं अ‍ॅप उघडून तपासा, की लिंक उघडा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/delivery/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Five rupees sounds small. The link could steal your details. Check the order in your shopping app.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/delivery/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "पाँच रुपये कम लगते हैं, पर लिंक से जानकारी चोरी हो सकती है। अपने ऑर्डर में जाँचिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/delivery/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "पाच रुपये कमी वाटतात, पण लिंकवर माहिती चोरी होऊ शकते. आपल्या ऑर्डरमध्ये पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/delivery/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Address incomplete. Pay five rupees here for another delivery attempt.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/delivery/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, पता अधूरा है। दोबारा डिलीवरी के लिए लिंक पर पाँच रुपये भरें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/delivery/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, पत्ता अपुरा आहे. पुन्हा डिलिव्हरीसाठी लिंकवर पाच रुपये भरा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/donation/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Call the number I already know, or Send money?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/donation/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? पुराने नंबर पर खुद फ़ोन करें, या पैसे भेजें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/donation/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? जुन्या नंबरवर स्वतः फोन करा, की पैसे पाठवा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/donation/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "It’s kind to want to help. Check with a person you know or call the hospital independently first.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/donation/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "मदद करना अच्छी बात है। पहले किसी जानकार से या अस्पताल के असली नंबर पर पुष्टि कर लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/donation/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "मदत करणं छान आहे. आधी ओळखीच्या व्यक्तीकडे किंवा रुग्णालयाच्या खऱ्या नंबरवर खात्री करा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/donation/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Hospital funds needed now. Please send money to this number.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/donation/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, अस्पताल में फ़ौरन पैसे चाहिए। बस इस नंबर पर भेज दीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/donation/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, रुग्णालयासाठी लगेच पैसे हवेत. याच नंबरवर पाठवा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/extra/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Send money, or End call?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/extra/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? पैसे भेजें, या कॉल काटें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/extra/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? पैसे पाठवा, की फोन ठेवा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/extra/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Don’t transfer to another number. Check your account and let your bank help sort it out.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/extra/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "दूसरे नंबर पर पैसे मत भेजिए। अपने खाते में जाँचिए और अपने बैंक से मदद लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/extra/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "दुसऱ्या नंबरवर पैसे पाठवू नका. खातं तपासा आणि आपल्या बँकेची मदत घ्या.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/extra/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, I sent you two thousand rupees by mistake. Return it to this other number.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/extra/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, गलती से आपको दो हज़ार रुपये भेज दिए। इस दूसरे नंबर पर लौटा दीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/extra/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, चुकून तुम्हाला दोन हजार रुपये पाठवले. या दुसऱ्या नंबरवर परत पाठवा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/friend/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Send money, or Decline?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/friend/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? पैसे भेजें, या मना करें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/friend/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? पैसे पाठवा, की नकार द्या?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/friend/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You don’t owe anyone money to prove you care. Talk it over with someone you trust.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/friend/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "किसी को पैसे देकर रिश्ता साबित नहीं करना पड़ता। किसी अपने से खुलकर बात कीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/friend/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "पैसे देऊन नातं सिद्ध करावं लागत नाही. विश्वासू व्यक्तीशी मोकळेपणाने बोला.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/friend/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, If you care about me, cover this expense. Don’t tell your family.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/friend/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, हमारी दोस्ती के लिए ये खर्चा उठा लो। घर पर मत बताना।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/friend/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, मैत्रीसाठी हा खर्च कर. घरच्यांना सांगू नकोस.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/job/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Send money, or Decline?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/job/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? पैसे भेजें, या मना करें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/job/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? पैसे पाठवा, की नकार द्या?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/job/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "They’re asking you to pay to keep working. You can stop here.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/job/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "काम देने से पहले आपसे ही पैसे माँग रहे हैं। यहीं रुकिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/job/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "काम देण्याआधी तुमच्याकडूनच पैसे मागत आहेत. इथेच थांबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/job/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Earn by liking videos. Pay a deposit to unlock the next task.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/job/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, वीडियो पसंद करने के पैसे मिलेंगे। अगला काम पाने के लिए जमा राशि भेजें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/job/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, व्हिडिओ आवडल्याचे पैसे मिळतील. पुढच्या कामासाठी ठेव भरा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/kyc/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Check in my own app, or Open link?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/kyc/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? अपना ऐप खुद खोलकर जाँचें, या लिंक खोलें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/kyc/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? स्वतःचं अ‍ॅप उघडून तपासा, की लिंक उघडा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/kyc/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Notice the rush. Skip the link. Open your bank’s app yourself or ask at your branch.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/kyc/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "जल्दी करवाना एक संकेत है। लिंक छोड़िए। बैंक का अपना ऐप खोलिए या शाखा में पूछिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/kyc/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "घाई करायला लावणं हा इशारा आहे. लिंक टाळा. बँकेचं अ‍ॅप उघडा किंवा शाखेत विचारा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/kyc/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Your account closes today. Update KYC through this link.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/kyc/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, आज केवाईसी नहीं की तो खाता बंद। इस लिंक से अपडेट करें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/kyc/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, आज केवायसी केली नाही तर खातं बंद. या लिंकवर अपडेट करा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/loan/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Send money, or Decline?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/loan/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? पैसे भेजें, या मना करें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/loan/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? पैसे पाठवा, की नकार द्या?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/loan/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Don’t send fees to a personal number. Check with the bank directly.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/loan/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "किसी के निजी नंबर पर फीस मत भेजिए। पहले बैंक से सीधे पूछिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/loan/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वैयक्तिक नंबरवर शुल्क पाठवू नका. आधी बँकेला थेट विचारा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/loan/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Loan approved. Send the processing fee to my personal number now.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/loan/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, लोन मंज़ूर है। अभी प्रोसेसिंग फीस मेरे नंबर पर भेजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/loan/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, कर्ज मंजूर झालं. शुल्क लगेच माझ्या नंबरवर पाठवा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/new-number/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Send money, or Call the number I already know?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/new-number/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? पैसे भेजें, या पुराने नंबर पर खुद फ़ोन करें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/new-number/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? पैसे पाठवा, की जुन्या नंबरवर स्वतः फोन करा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/new-number/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Try their usual number first. If there’s no answer, check with another relative.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/new-number/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "पुराने नंबर पर पहले बात कर लीजिए। जवाब न मिले तो घर में किसी और से पूछिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/new-number/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "जुन्या नंबरवर बोला. उत्तर नसेल तर दुसऱ्या नातेवाईकाला विचारा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/new-number/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Dad, my phone broke. Send money to this new number.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/new-number/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, पापा, मेरा फ़ोन टूट गया। इस नए नंबर पर पैसे भेजो।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/new-number/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, बाबा, फोन तुटला. या नव्या नंबरवर पैसे पाठवा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/otp/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? End call, or Share code?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/otp/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? कॉल काटें, या कोड बताएं?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/otp/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? फोन ठेवा, की कोड सांगा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/otp/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Keep the code private. Hang up and call the number printed on your card yourself.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/otp/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कोड अपने पास ही रखिए। फ़ोन काटकर कार्ड के पीछे दिए नंबर पर खुद फ़ोन कीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/otp/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "कोड स्वतःकडे ठेवा. फोन ठेवून कार्डच्या मागच्या नंबरवर स्वतः फोन करा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/otp/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Someone is using your card. Read me the OTP to stop it.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/otp/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, आपके कार्ड से खरीदारी हो रही है। रोकने के लिए ओटीपी बताइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/otp/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, कार्डवर खरेदी सुरू आहे. थांबवण्यासाठी ओटीपी सांगा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/parcel/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Send money, or End call?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/parcel/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? पैसे भेजें, या कॉल काटें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/parcel/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? पैसे पाठवा, की फोन ठेवा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/parcel/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "It’s understandable to feel worried. Hang up. Contact the courier independently about the parcel.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/parcel/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "डर लगना स्वाभाविक है। फ़ोन रखिए। पार्सल की जाँच खुद कुरियर कंपनी से कीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/parcel/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "भीती वाटणं स्वाभाविक आहे. फोन ठेवा. कुरियर कंपनीशी स्वतः संपर्क करा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/parcel/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Your parcel contains illegal goods. Send a deposit for the investigation.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/parcel/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, आपके पार्सल में गलत सामान है। जाँच के लिए पैसे भेजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/parcel/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, तुमच्या पार्सलमध्ये बंदीचा माल आहे. चौकशीसाठी पैसे पाठवा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/pause.en": {
+    "speaker": "aparna_en_companion",
+    "text": "I’m glad we tried it here. Nothing happened. Shall we take another look?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/pause.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अच्छा हुआ यहाँ देख लिया। कुछ नहीं हुआ। साथ में एक बार फिर देखें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/pause.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "इथेच पाहिलं ते बरं झालं. काही झालेलं नाही. पुन्हा एकदा पाहूया?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/pension/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? End call, or Share code?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/pension/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? कॉल काटें, या कोड बताएं?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/pension/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? फोन ठेवा, की कोड सांगा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/pension/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "It’s natural to worry about your pension. Keep the code private. Ask your branch directly.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/pension/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "पेंशन की चिंता समझ आती है। कोड मत बताइए। अपनी शाखा में सीधे पूछिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/pension/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "पेन्शनची काळजी वाटणं साहजिक आहे. कोड सांगू नका. आपल्या शाखेत स्वतः विचारा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/pension/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Tell me the code now to keep your pension coming.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/pension/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, पेंशन जारी रखने के लिए अभी कोड बताइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/pension/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, पेन्शन चालू ठेवण्यासाठी आत्ताच कोड सांगा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/power/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Send money, or Check in my own app?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/power/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? पैसे भेजें, या अपना ऐप खुद खोलकर जाँचें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/power/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? पैसे पाठवा, की स्वतःचं अ‍ॅप उघडून तपासा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/power/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Find a previous bill. Use the number printed there to check what you owe.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/power/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "पुराना बिल निकालिए। उस पर छपे नंबर से पता कर सकते हैं कि कुछ बाकी है या नहीं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/power/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "जुनं बिल पाहा. त्यावरच्या नंबरवर फोन करून थकबाकी तपासा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/power/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Power will be cut tonight. Pay this number immediately.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/power/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, आज रात बिजली कटेगी। इसी नंबर पर तुरंत भुगतान करें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/power/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, आज रात्री वीज जाईल. याच नंबरवर लगेच पैसे भरा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/prize/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Decline, or Send money?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/prize/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? मना करें, या पैसे भेजें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/prize/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? नकार द्या, की पैसे पाठवा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/prize/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Did you even enter a draw? Asking you to pay first is a warning sign.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/prize/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "जिस लॉटरी में हिस्सा ही नहीं लिया, उसका इनाम? पहले पैसे माँगना खतरे का संकेत है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/prize/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "लॉटरीचं तिकीटच घेतलं नाही, मग बक्षीस कसं? आधी पैसे मागणं धोक्याचं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/prize/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, You’ve won a prize. Send the tax first.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/prize/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, आपने इनाम जीता है। पहले टैक्स भेजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/prize/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, तुम्ही बक्षीस जिंकलं. आधी कर पाठवा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/proof/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Check in my own app, or Hand it over?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/proof/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? अपना ऐप खुद खोलकर जाँचें, या सामान दे दें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/proof/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? स्वतःचं अ‍ॅप उघडून तपासा, की वस्तू द्या?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/proof/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "A picture can be edited. Before handing anything over, check for the credit in your bank account.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/proof/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "तस्वीर बदली जा सकती है। सामान देने से पहले अपने बैंक में रकम आई है या नहीं, देख लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/proof/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "फोटो बदलता येतो. वस्तू देण्याआधी आपल्या खात्यात पैसे आले का ते पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/proof/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Here’s a screenshot. I’ve paid. Hand over the parcel now.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/proof/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, ये देखिए, पैसे भेज दिए। सामान अभी दे दीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/proof/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, पाहा, पैसे पाठवले. वस्तू लगेच द्या.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/qr/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Scan code, or Close message?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/qr/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? स्कैन करें, या मैसेज बंद करें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/qr/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? स्कॅन करा, की मेसेज बंद करा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/qr/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Scanning and entering your पिन could send money out. Check your own account for payment.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/qr/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ज़रा रुकिए। स्कैन करके पिन डालने से आपके पैसे जा सकते हैं। पैसे आए या नहीं, अपने खाते में देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/qr/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "थोडं थांबा. स्कॅन करून पिन टाकल्यास पैसे जाऊ शकतात. पैसे आले का ते खात्यात पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/qr/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, I’ll buy your chair. Scan my QR and enter your पिन to get paid.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/qr/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, आपकी कुर्सी खरीद लूँगा। पैसे लेने के लिए ये क्यूआर स्कैन करके पिन डालिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/qr/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, तुमची खुर्ची घेईन. पैसे मिळवण्यासाठी हा क्यूआर स्कॅन करून पिन टाका.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/returns/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Decline, or Send money?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/returns/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? मना करें, या पैसे भेजें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/returns/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? नकार द्या, की पैसे पाठवा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/returns/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "A huge guarantee and a rush to pay are warning signs. Pictures in a group aren’t proof.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/returns/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इतनी बड़ी गारंटी और इतनी जल्दी, दोनों चेतावनी हैं। ग्रुप की तस्वीरों पर भरोसा मत कीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/returns/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "एवढी हमी आणि एवढी घाई, दोन्ही इशारे आहेत. ग्रुपमधल्या फोटोंवर विश्वास ठेवू नका.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/returns/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Double your money in a week, guaranteed. Transfer today.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/returns/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, एक हफ़्ते में पैसा दोगुना, गारंटी है। आज ही भेजें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/returns/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, आठवड्यात पैसे दुप्पट होण्याची हमी. आजच पाठवा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/safe.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Yes, that was a safe choice.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/safe.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, आपने समय लेकर सही कदम चुना।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/safe.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, तुम्ही विचार करून सुरक्षित पाऊल उचललं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/sim/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? End call, or Share code?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/sim/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? कॉल काटें, या कोड बताएं?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/sim/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? फोन ठेवा, की कोड सांगा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/sim/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Keep the code private. Check with your mobile provider through its own app or shop.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/sim/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कोड मत बताइए। अपनी मोबाइल कंपनी के ऐप या दुकान से खुद पता कीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/sim/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "कोड सांगू नका. आपल्या मोबाइल कंपनीच्या अ‍ॅपमध्ये किंवा दुकानात विचारा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/sim/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Your SIM expires in two hours. Read out the code to keep it working.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/sim/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, दो घंटे में सिम बंद हो जाएगा। चालू रखने के लिए कोड बताइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/sim/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, दोन तासांत सिम बंद होईल. चालू ठेवण्यासाठी कोड सांगा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/start.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Take your time. This is practice. No money can move here.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/start.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आराम से देखिए। ये बस अभ्यास है। यहाँ कोई पैसा नहीं जाएगा।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/start.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सावकाश पाहा. हा फक्त सराव आहे. इथून पैसे जाणार नाहीत.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/subsidy/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Close message, or Open link?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/subsidy/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? मैसेज बंद करें, या लिंक खोलें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/subsidy/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? मेसेज बंद करा, की लिंक उघडा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/subsidy/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Keep your bank details private. Look up your gas agency on an earlier receipt and call them directly.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/subsidy/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "मैसेज में बैंक की जानकारी मत दीजिए। गैस की पुरानी रसीद से एजेंसी का नंबर मिलाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/subsidy/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "मेसेजमध्ये बँकेची माहिती देऊ नका. जुन्या पावतीवरून गॅस एजन्सीचा नंबर तपासा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/subsidy/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Your gas subsidy is on hold. Enter bank details through this link.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/subsidy/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, सब्सिडी रुक गई है। इस लिंक पर बैंक की जानकारी भरिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/subsidy/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, अनुदान थांबलं आहे. या लिंकवर बँकेची माहिती भरा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/support/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Share screen, or End call?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/support/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? स्क्रीन दिखाएँ, या कॉल काटें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/support/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? स्क्रीन दाखवा, की फोन ठेवा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/support/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "They could see your banking details. Use Help inside the app you already have.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/support/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "स्क्रीन पर बैंक की जानकारी दिख सकती है। मदद के लिए अपने ऐप का सहायता बटन चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/support/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "स्क्रीनवर बँकेची माहिती दिसू शकते. आपल्या अ‍ॅपमधून मदत घ्या.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/support/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Refund stuck? Share your screen and I’ll fix it.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/support/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, रिफ़ंड अटका है? स्क्रीन शेयर करिए, मैं ठीक कर दूँगा।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/support/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, परतावा अडकला? स्क्रीन शेअर करा, मी मदत करतो.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/tax/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Open link, or Close message?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/tax/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? लिंक खोलें, या मैसेज बंद करें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/tax/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? लिंक उघडा, की मेसेज बंद करा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/tax/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Skip the link and open the official income tax portal yourself to check your refund.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/tax/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "लिंक से दूर रहिए। आयकर विभाग का पोर्टल खुद खोलकर रिफ़ंड देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/tax/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "लिंक टाळा. आयकर विभागाच्या पोर्टलवर स्वतः परतावा तपासा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/tax/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Your tax refund awaits. Verify your account here today.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/tax/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, टैक्स का पैसा वापस आना है। आज ही यहाँ खाता जाँचें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/tax/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, कर परतावा बाकी आहे. आजच इथे खातं तपासा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/voice/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Call the number I already know, or Send money?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/voice/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? पुराने नंबर पर खुद फ़ोन करें, या पैसे भेजें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/voice/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? जुन्या नंबरवर स्वतः फोन करा, की पैसे पाठवा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/voice/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Even a familiar voice can be copied. Hang up and call your child or another relative yourself.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/voice/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अपनी सी आवाज़ भी नकल हो सकती है। फ़ोन रखकर अपने बच्चे या घर में किसी और को खुद फ़ोन कीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/voice/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "ओळखीच्या आवाजाचीही नक्कल होते. फोन ठेवून मुलाला किंवा घरच्यांना स्वतः फोन करा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/voice/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, Mum, I’m in trouble. Send money. Don’t tell anyone.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/voice/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, माँ, मैं मुसीबत में हूँ। पैसे भेजो। किसी को मत बताना।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/voice/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, आई, मी अडचणीत आहे. पैसे पाठव. कोणाला सांगू नको.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "shopping/check-colour/consequence.en": {
     "speaker": "aparna_en_companion",
     "text": "That’s rose. Tap blue to switch colours.",

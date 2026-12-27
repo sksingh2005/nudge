@@ -178,3 +178,9 @@ Every generated app carries this line: "Yeh sirf practice ke liye hai. Asli app 
 - An accepted choice that takes the total over the limit. Code calculates every total.
 - A name on our blocked brand list, a phone number, or a web link. The prompt also forbids brands, because the list cannot be complete.
 - A field that asks for a real PIN, OTP, card, Aadhaar, or password.
+
+## Spot a scam
+
+Open from Home or ask to practise recognising scams. The six groups cover payments and refunds, high-pressure calls, suspicious messages, impersonation, official-looking notices, and money offers. Every example is available immediately. The learner hears the fictional request framed as practice and the options in the same order they appear on screen. Neither button carries out the action. The companion explains what to notice, with a retry after an unsafe response and no score or timer.
+
+To check manually, try both responses to a refund request, replay the explanation, then open a family voice impersonation example. Check that leaving stops speech. Open real help from an example and confirm that no call starts automatically. Repeat with large text and each language.

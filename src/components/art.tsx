@@ -7,6 +7,12 @@ const { action, actionSoft, card, ink } = colors;
 
 /** Small pictures of each task. They are decoration, so screen readers skip them. */
 const pictures = {
+  safety: (
+    <G>
+      <Path d="M40 6L69 17V36Q69 61 40 75Q11 61 11 36V17Z" fill={action} />
+      <Path d="M25 39L36 50L56 28" stroke={card} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </G>
+  ),
   doctor: (
     <G>
       <Rect x={10} y={13} width={60} height={57} rx={12} fill={action} />

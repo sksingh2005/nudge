@@ -15,3 +15,11 @@ export function mentionsFraud(heard: string, scamLesson = false) {
 }
 
 const happened = /हुआ|हुई|हो गय|झाल|ठग लिया|फसवल|मेरे साथ|माझी|माझ्या|\b(scammed|happened|was|lost)\b/i;
+
+/** A real loss takes precedence over choosing a practice lesson. */
+export function safetyRequest(text: string) {
+  if (/\b(?:shared|told|gave|sent)\b.*\b(?:otp|pin|password|code)\b|(?:ओटीपी|पिन|पासवर्ड).*(?:बता दिया|दे दिया|सांगितला|दिला)|मेरे साथ स्कैम|मला फसवल|माझ्यासोबत फसवणूक झाली/iu.test(text)) return 'help';
+  if (mentionsFraud(text, true) || /lost (?:my )?money|money (?:is )?gone|पैसे कट गए|पैसे गेले|पैसे गमावले|ठगी हो गई|फ्रॉड हो गया/iu.test(text)) return 'help';
+  if (mentionsFraud(text) || /spot a scam|scams|frauds|phishing|digital arrest|डिजिटल अरेस्ट|ठगी|फसवणूक|स्कैम|स्कॅम/iu.test(text)) return 'safety';
+  return null;
+}

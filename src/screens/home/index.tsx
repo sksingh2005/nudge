@@ -6,6 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { usePrepareWelcome } from '@/audio/use-welcome';
 import { AppText } from '@/components/app-text';
+import { safetyTitle } from '@/companion/safety';
+import { words } from '@/recipe/pay-home';
 import { CompanionStrip } from '@/components/companion-strip';
 import { Mark } from '@/components/mark';
 import { PressLink } from '@/components/press-link';
@@ -80,6 +82,8 @@ export function Home() {
               title={t.upi}
               detail={t.upiDetail}
             />
+            <TaskRow href="/safety" picture="safety" title={safetyTitle[language]}
+              detail={words('फ़ोन, मैसेज और रिफ़ंड', 'फोन, मेसेज आणि परतावा', 'Calls, messages & refunds')[language]} />
             <TaskRow
               href="/practice/shopping"
               picture="shopping"

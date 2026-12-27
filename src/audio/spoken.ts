@@ -1,5 +1,6 @@
 import { address, names, type Name } from '@/companion/address';
 import { hindiWords } from '@/companion/hindi';
+import { safetyLines } from '@/companion/safety';
 import { replies, type ReplyId } from '@/companion/replies';
 import { welcomes, type WelcomeId } from '@/companion/welcomes';
 import type { Language } from '@/i18n/strings';
@@ -110,6 +111,7 @@ const weekdayName = (weekday: number, language: Language) =>
 /** Every recording that the app needs. scripts/make-audio.mjs makes them, and a test checks them. */
 export function allRecordings(recipes: Recipe[]): Recording[] {
   const lines: [clip: string, line: Line][] = [
+    ...safetyLines(),
     ...(Object.keys(replies) as ReplyId[]).map((id): [string, Line] => [replyClip(id), replies[id]]),
     ...(Object.keys(welcomes) as WelcomeId[]).map((id): [string, Line] => [welcomeClip(id), welcomes[id]]),
     ...recipes.flatMap(formsOf).flatMap(({ id, goal, steps, rules }): [string, Line][] => [
