@@ -38,6 +38,7 @@ async function reply(
   if (!heard) return { kind: 'reply', reply: 'notHeard' };
   // A familiar control should never wait for a generated answer.
   const command = voiceCommand(heard);
+  if (command === 'slow' || command === 'normal') return { kind: 'pace', pace: command };
   if (command === 'independent') return { kind: command };
   if (command === 'repeat' && lastSaid) return { kind: command, heard };
   if (command === 'stop') return { kind: 'reply', reply: command, heard };

@@ -7,7 +7,7 @@ jest.mock('@/audio/speaking', () => ({ setSpeaking: jest.fn() }));
 const { speak, stopSpeaking } = jest.requireActual('./voice.ts') as typeof import('./voice');
 
 type Status = { playing?: boolean; didJustFinish?: boolean; error?: string };
-type TestPlayer = { play: jest.Mock; pause: jest.Mock; release: jest.Mock; seekTo: jest.Mock; remove: jest.Mock; emit: (status: Status) => void };
+type TestPlayer = { play: jest.Mock; pause: jest.Mock; release: jest.Mock; setPlaybackRate: jest.Mock; seekTo: jest.Mock; remove: jest.Mock; emit: (status: Status) => void };
 const players: TestPlayer[] = [];
 
 beforeEach(() => {
@@ -18,7 +18,7 @@ beforeEach(() => {
   jest.mocked(createAudioPlayer).mockImplementation(() => {
     let emit = (_status: Status) => {};
     const player: TestPlayer = {
-      play: jest.fn(), pause: jest.fn(), release: jest.fn(), seekTo: jest.fn().mockResolvedValue(undefined),
+      play: jest.fn(), pause: jest.fn(), release: jest.fn(), setPlaybackRate: jest.fn(), seekTo: jest.fn().mockResolvedValue(undefined),
       remove: jest.fn(), emit: status => emit(status),
     };
     players.push(player);
@@ -30,6 +30,17 @@ beforeEach(() => {
 });
 
 afterEach(() => { stopSpeaking(); jest.useRealTimers(); });
+
+it('applies slow speech to a replay and a live answer and restores normal playback', () => {
+  speak('tour');
+  players[0].emit({ didJustFinish: true });
+  speak('tour', undefined, 0.8);
+  expect(players[0].setPlaybackRate).toHaveBeenLastCalledWith(0.8);
+  speak({ uri: 'https://nudge.test/api/speak', headers: {} }, undefined, 0.8);
+  expect(players[1].setPlaybackRate).toHaveBeenCalledWith(0.8);
+  speak('next');
+  expect(players[2].setPlaybackRate).toHaveBeenCalledWith(1);
+});
 
 it('passes a signed remote source to the native player without downloading it first', () => {
   const source = { uri: 'https://nudge.test/api/speak', headers: { 'x-nudge-speech': 'signed-answer' } };

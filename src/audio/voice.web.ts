@@ -14,6 +14,7 @@ let audio: HTMLAudioElement | undefined;
 const fetched = new Set<string>();
 let transfer: AbortController | undefined;
 let startup: ReturnType<typeof setTimeout> | undefined;
+let rate = 1;
 let streamUrl: string | undefined;
 let cached: { source: StreamVoice; url: string } | undefined;
 
@@ -50,7 +51,10 @@ function complete(played: boolean) {
 
 function play(source: string) {
   const voice = getAudio();
+  voice.defaultPlaybackRate = source === SILENCE ? 1 : rate;
   voice.src = source;
+  voice.preservesPitch = true;
+  voice.playbackRate = voice.defaultPlaybackRate;
   // Blocked, offline, or replaced by the next line. The caption is still there.
   const callback = finished;
   voice.play().catch(() => {
@@ -58,8 +62,9 @@ function play(source: string) {
   });
 }
 
-export function speak(clip: VoiceSource, onEnd?: (played: boolean) => void) {
+export function speak(clip: VoiceSource, onEnd?: (played: boolean) => void, playbackRate = 1) {
   stopSpeaking();
+  rate = playbackRate;
   finished = onEnd;
   if (typeof clip === 'object') {
     if (cached?.source === clip) play(cached.url);

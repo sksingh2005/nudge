@@ -17,7 +17,7 @@ import type { Recipe } from '@/recipe/types';
 import { noticeDelay } from '@/motion';
 import { slide, slideArrived } from '@/screens/practice/slide';
 import { useQuestion } from '@/screens/practice/use-question';
-import { practiceReducer, startPractice, type Practice, type PracticeAction } from '@/session/practice';
+import { hintWait, practiceReducer, startPractice, type Practice, type PracticeAction } from '@/session/practice';
 import { needsHint, shouldSpeakUp, unexplainedMistake } from '@/session/session';
 
 type PracticeValue = Practice &
@@ -53,17 +53,18 @@ export function PracticeProvider({ recipe, children }: PropsWithChildren<{ recip
   const quiet = active && (phase === 'idle' || phase === 'listening' || phase === 'rest');
   const speakUp = quiet && phase !== 'listening' && shouldSpeakUp(session, attempt);
   const canNudge =
-    quiet && !paying && !asking.stopped && practice.nudges < 2 && needsHint(session, attempt);
+    quiet && !paying && !asking.stopped && current?.kind !== 'pin' && practice.nudges < 2 && needsHint(session, attempt);
+  const wait = hintWait(practice);
 
   useEffect(() => {
     if (!canNudge) return;
     const timer = setInterval(() => {
-      if (Date.now() - lastActivity.current >= 20_000) {
+      if (Date.now() - lastActivity.current >= wait) {
         dispatch({ type: 'nudge', stage: practice.nudges === 0 ? 1 : 2 });
       }
     }, 250);
     return () => clearInterval(timer);
-  }, [canNudge, practice.nudges, lastActivity]);
+  }, [canNudge, practice.nudges, lastActivity, wait]);
 
   // A new choice starts the wait again, so the learner always gets the full second.
   useEffect(() => {

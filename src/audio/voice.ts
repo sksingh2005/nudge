@@ -55,7 +55,7 @@ function getPlayer(source: VoiceSource) {
 }
 
 /** Plays a recording, or an answer at a file address, from the start, in place of any other. If it fails, the caption is still there. */
-export function speak(clip: VoiceSource, onEnd?: (played: boolean) => void) {
+export function speak(clip: VoiceSource, onEnd?: (played: boolean) => void, rate = 1) {
   const id = ++playbackId;
   finished = onEnd;
   clearTimeout(timeout);
@@ -65,12 +65,14 @@ export function speak(clip: VoiceSource, onEnd?: (played: boolean) => void) {
     setSpeaking(false);
     complete(false);
   };
-  timeout = setTimeout(stalled, 30_000);
+  timeout = setTimeout(stalled, 30_000 / rate);
   clearTimeout(startup);
   if (typeof clip === 'object') startup = setTimeout(stalled, streamStartLimit);
   const replay = player && current === clip && !inFlight;
   try {
     const voice = getPlayer(clip);
+    voice.shouldCorrectPitch = true;
+    voice.setPlaybackRate(rate);
     inFlight = true;
     if (replay) {
       voice.pause();

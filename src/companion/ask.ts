@@ -26,6 +26,7 @@ export type AskContext = {
 };
 
 export type AskResult =
+  | { kind: 'pace'; pace: 'slow' | 'normal' }
   | { kind: 'independent' }
   /** A live answer. `signature` lets /api/speak read out this text and no other. */
   | { kind: 'answer'; heard: string; text: string; signature: string; stream?: boolean }

@@ -56,7 +56,8 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
   }, []));
   const [request, setRequest] = useState<{ replay?: Answer[]; listen?: boolean }>({});
   const history = useRef<Turn[]>([]);
-  const lastSpoken = useRef<Answer | null>(null);
+  const lastSpoken = useRef<(Said & { session: Session }) | null>(null);
+  const pace = useRef(1);
   const quiet = useRef(false);
   const access = useRef<Promise<boolean> | null>(null);
   const enabled = useRef(false);
@@ -157,8 +158,13 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       setPhase('idle');
     }
 
-    function contextForTurn(): AskContext {
+    function lastBeat() {
       const last = lastSpoken.current;
+      return last?.beats[last.at];
+    }
+
+    function contextForTurn(): AskContext {
+      const last = lastBeat();
       const lastSaid: LastSaid | undefined = last?.clip ? { clip: last.clip } :
         last?.signature ? { text: last.text, signature: last.signature } : undefined;
       return { ...askContext(attempt, session, language), name, history: history.current, lastSaid };
@@ -309,7 +315,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       if (signal.aborted) return;
       if (!beats) return listen();
       learnerHasFloor = false;
-      lastSpoken.current = beats[at];
+      lastSpoken.current = { beats, at, session };
       cut = null;
       saying = { beats, at };
       const beat = beats[at];
@@ -336,7 +342,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       speak(source, played => {
         if (!played && beat.fallback && !signal.aborted) return play([beat.fallback]);
         next(!played || Date.now() - began < 300 ? readingTime(beat.text) : breath);
-      });
+      }, pace.current);
     }
 
     async function finish(send: boolean) {
@@ -383,6 +389,13 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       }
       unclear.current = isUnclear ? unclear.current + 1 : 0;
       if (unclear.current > 1) return listen();
+      if (result.kind === 'pace') {
+        pace.current = result.pace === 'slow' ? 0.8 : 1;
+        // A manual interruption creates a new turn. Resume the highlighted
+        // thought there too, unless the learner has since changed the screen.
+        const last = lastSpoken.current;
+        return last?.session === session ? play(last.beats, last.at) : play(prepared);
+      }
       if (result.kind === 'independent') {
         quiet.current = true;
         enabled.current = false;
@@ -391,7 +404,10 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
         setSaid({ beats: [{ text: strings[language].tryAlone }], at: 0 });
         return;
       }
-      if (result.kind === 'repeat') return play(lastSpoken.current ? [lastSpoken.current] : prepared);
+      if (result.kind === 'repeat') {
+        const last = lastBeat();
+        return play(last ? [last] : prepared);
+      }
       if (result.kind === 'hint') {
         setSaid({ beats: [{ text: strings[language].answerRetry, heard: result.heard }], at: 0 });
         return listen();

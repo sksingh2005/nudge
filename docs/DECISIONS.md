@@ -111,3 +111,9 @@ The collaborator approved starting train booking after the working bus flow and 
 ## Android live voice, December 27
 
 Use SDK 58's microphone stream when a relay URL is configured. Wait for a usable PCM frame before showing listening. Fall back to the original recorder on unsupported hardware and keep the same question as WAV if the relay drops. Accept the configured relay origin alongside the browser origin because React Native derives its Origin header from the socket URL.
+
+## Earlier hints and slower speech, December 27
+
+Count repeated attempts locally. Bring the first hint forward to 10 quiet seconds after repeated navigation, unresolved changes, unavailable choices or calendar openings. Leave other waits at 20 seconds. Use the same hint and give the learner time to act. Keep only counters and the previous screen identifier for this attempt.
+
+Use direct spoken pace commands after Sarvam transcription. Slow playback to 80% with pitch correction so prepared recordings, live answers and replay stay consistent without synthesizing the same words again. These timings and the speed are initial choices pending listening tests with learners.

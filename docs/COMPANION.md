@@ -25,8 +25,9 @@ The companion is a patient grown-up child sitting beside the learner. It has tim
 | Mistake | A choice breaks the goal | Follows the support level below |
 | Right date | A date matches the goal, including after an explanation | Confirms Saturday and names **बसें खोजिए** or **बस शोधा** |
 | Self-correction | The learner replaces a wrong choice before the companion speaks | Acknowledges the change and names the next button |
-| Stuck | 20 seconds with no tap, scroll, or typing, and no audio playing | Gives a hint about where to look |
+| Stuck | 20 quiet seconds, or 10 for the first hint after repeated attempts | Gives a hint about where to look |
 | Still stuck | 20 more seconds of the same | Highlights the correct control and says why |
+| Speech pace | The learner asks for slower or normal speech | Repeats the current thought at the requested speed, then keeps that speed for this practice |
 | Question | The learner speaks while the strip says it is listening | Answers about the current screen |
 | Review with a mistake | The learner reaches the review with a wrong date | Asks for one more look and rings **बदलिए** beside the date |
 | Finish | The goal is met | Names one specific thing the learner did well, and what to check on a real ticket |
@@ -36,6 +37,10 @@ The first plain opening explains that today is already selected. Replacing that 
 The date step also has two return invitations and two confirmations. Alternate them in order, including on return visits. Give at most two quiet hints per visit, only while the screen still waits for a choice. Listening is quiet time. Speech, taps and scrolling restart the wait. Close the mic before either hint and resume after playback.
 
 ### Beats
+
+The shorter wait applies after three separate calendar openings, three changes that still leave the choice unresolved, three taps on unavailable options, or moving A → B → A → B without making a new choice. Changing months, ordinary back navigation and tapping the same selected date do not count as repeated changes. Wait for a pause after the last interaction or speech. Use the usual screen hint without suggesting the learner is confused. Keep the limit of two hints per visit. Independent practice and the PIN keypad have no timed hints.
+
+“धीरे बोलो बेटा”, “हळू बोला” and “Speak more slowly” set playback to 80% with pitch correction. “पहले की तरह बोलिए”, “नेहमीप्रमाणे बोला” and “Normal speed” restore 100%. An interrupted tour resumes from the current thought, including when the learner used **Let me speak**. The setting lasts until practice closes. Synthesis settings stay the same.
 
 The aim is to teach, not to get the booking finished. A line is spoken in beats, split by ` | ` in the recipe. The separators divide thoughts for editing only. Synthesize the whole short explanation in one request and display its full caption in the bounded scroll area. Do not stitch separate voices or invent caption timestamps. A short 150 ms breath follows the complete explanation; a new screen settles for 180 ms before its line starts. Punctuation already supplies the sentence pauses. A tap stops the line at once, and the companion moves on to what was tapped. After the last beat it listens. If speech fails, leave the caption up long enough to read, including the final beat.
 

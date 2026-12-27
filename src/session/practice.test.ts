@@ -3,7 +3,7 @@ import { buildAttempt } from '@/recipe/attempt';
 import { captionBeats } from '@/companion/caption-text';
 import { bus } from '@/recipe/bus';
 import { describe as read, fill, fillGoal, formatDate } from '@/recipe/describe';
-import { practiceReducer, startPractice, type Practice, type PracticeAction } from '@/session/practice';
+import { hintWait, practiceReducer, startPractice, type Practice, type PracticeAction } from '@/session/practice';
 import { canOpen, findMistakes, shouldSpeakUp, totalInr, unexplainedMistake } from '@/session/session';
 
 const friday = new Date(2026, 11, 25);
@@ -18,6 +18,44 @@ const choose = (field: string, value: string | number): PracticeAction => ({ typ
 const explain: PracticeAction = { type: 'explain' };
 const waiting = ({ session, attempt }: Practice) => unexplainedMistake(session, attempt)?.mistakeId;
 const speaksUp = ({ session, attempt }: Practice) => shouldSpeakUp(session, attempt);
+
+describe('quiet hints', () => {
+  const open: PracticeAction = { type: 'calendar', month: 0 };
+  const close: PracticeAction = { type: 'calendar' };
+  const buses: PracticeAction = { type: 'arrive', screen: 'bus' };
+  const date: PracticeAction = { type: 'arrive', screen: 'date' };
+
+  it('counts calendar openings, not month changes, and leaves the second hint alone', () => {
+    const browse = run(onDate(), open, { type: 'calendar', month: 1 }, open, close, open);
+    expect(hintWait(browse)).toBe(20000);
+    const hesitant = run(browse, close, open);
+    expect(hintWait(hesitant)).toBe(10000);
+    expect(hintWait(run(hesitant, { type: 'nudge', stage: 1 }))).toBe(20000);
+    expect(hintWait(run(hesitant, choose('date', SATURDAY)))).toBe(20000);
+    expect(hintWait(run(hesitant, { type: 'startNext' }))).toBe(20000);
+  });
+
+  it('allows an ordinary back visit and ignores duplicate arrivals', () => {
+    const back = run(onDate(), buses, date, date);
+    expect(hintWait(back)).toBe(20000);
+    expect(hintWait(run(back, buses))).toBe(10000);
+    expect(hintWait(run(back, choose('date', SATURDAY), buses))).toBe(20000);
+  });
+
+  it('counts unresolved changes, not tapping the same date or solving the task', () => {
+    const first = choose('date', SUNDAY);
+    const repeated = run(onDate(), first, first, first);
+    expect(hintWait(repeated)).toBe(20000);
+    const unsure = run(repeated, choose('date', 3), first);
+    expect(hintWait(unsure)).toBe(10000);
+    expect(hintWait(run(unsure, choose('date', SATURDAY)))).toBe(20000);
+  });
+
+  it('offers the bus hint sooner after several unavailable choices', () => {
+    const full: PracticeAction = { type: 'unavailable' };
+    expect(hintWait(run(onDate(), buses, full, full, full))).toBe(10000);
+  });
+});
 
 describe('dates', () => {
   it.each([0, 1, 2, 3, 4, 5, 6])('finds a Saturday 1 to 7 days ahead, starting %i days later', (shift) => {

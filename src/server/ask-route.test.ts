@@ -20,6 +20,27 @@ async function ask(words: string) {
 
 beforeEach(() => jest.clearAllMocks());
 
+it.each([
+  ['धीरे बोलो बेटा।', 'slow'],
+  ['थोड़ा धीरे बोलिए।', 'slow'],
+  ['जरा हळू बोला.', 'slow'],
+  ['Could you speak a little slower, please?', 'slow'],
+  ['पहले की तरह बोलिए।', 'normal'],
+  ['पहले की तरफ बोलिए।', 'normal'],
+  ['नेहमीप्रमाणे बोला.', 'normal'],
+  ['Normal speed, please.', 'normal'],
+])('changes playback speed without generating a new answer: %s', async (words, pace) => {
+  expect(await ask(words)).toEqual({ kind: 'pace', pace });
+  expect(understand).not.toHaveBeenCalled();
+  expect(answer).not.toHaveBeenCalled();
+});
+
+it('keeps questions about a slower bus in the conversation', async () => {
+  jest.mocked(understand).mockResolvedValue('question');
+  jest.mocked(answer).mockResolvedValue('The second bus takes longer.');
+  expect(await ask('Which bus is slower?')).toMatchObject({ kind: 'answer' });
+});
+
 it.each(['audio', 'live'])('rejects unsigned text submitted as %s', async field => {
   const form = new FormData();
   form.append(field, 'Please repeat that.');
