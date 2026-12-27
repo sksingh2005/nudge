@@ -4,6 +4,8 @@ import type { Rule, Value } from '@/recipe/types';
 
 type ShoppingBag = { colour: 'blue' | 'rose'; quantity: '1' | '2' };
 
+const shoppingCheckoutScreens = new Set(['quantity', 'delivery', 'method', 'confirm', 'pin', 'receipt', 'what-if']);
+
 export type Session = {
   /** The screen the learner is on. Navigation owns it, and `arrive` reports it here. */
   screen: string;
@@ -27,7 +29,6 @@ export type SessionAction =
   | { type: 'arrive'; screen: string }
   | { type: 'placeOrder' }
   | { type: 'addShoppingItem' }
-  | { type: 'openShoppingBag' }
   | { type: 'removeShoppingItem' }
   | { type: 'choose'; field: string; value: Value }
   /** A tap on something taken. It chooses nothing, and the companion says why. */
@@ -52,8 +53,17 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
     case 'calendar':
       return { ...session, calendar: action.month };
 
-    case 'arrive':
-      return session.screen === action.screen ? session : { ...session, calendar: undefined, screen: action.screen };
+    case 'arrive': {
+      if (session.screen === action.screen) return session;
+      const next = { ...session, calendar: undefined, screen: action.screen };
+      if (attempt.recipe.picture !== 'shopping' || !shoppingCheckoutScreens.has(action.screen)) return next;
+      // Browser history can reopen checkout without going through the cart button.
+      const choices = shoppingBagChoices(session);
+      if (choices === session.choices) return next;
+      const changedRules = attempt.recipe.rules.filter(rule => choices[rule.field] !== session.choices[rule.field]);
+      return { ...next, choices,
+        explained: session.explained.filter(id => !changedRules.some(rule => rule.mistakeId === id)) };
+    }
 
     case 'placeOrder':
       return shoppingOrderResult(session, attempt) === 'receipt' ? { ...session, orderPlaced: true } : session;
@@ -65,13 +75,6 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
       const quantity = session.shoppingBag?.quantity ?? '1';
       const shoppingBag: ShoppingBag = { colour, quantity };
       return { ...session, shoppingBag, orderPlaced: false, choices: { ...session.choices, quantity } };
-    }
-
-    case 'openShoppingBag': {
-      if (attempt.recipe.picture !== 'shopping' || !session.shoppingBag) return session;
-      const choices: Session['choices'] = { ...session.choices, product: 'cotton', ...session.shoppingBag };
-      const changed = attempt.recipe.rules.filter(rule => choices[rule.field] !== session.choices[rule.field]);
-      return { ...session, choices, explained: session.explained.filter(id => !changed.some(rule => rule.mistakeId === id)) };
     }
 
     case 'removeShoppingItem': {
@@ -138,6 +141,12 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
   }
 }
 
+function shoppingBagChoices({ choices, shoppingBag }: Session): Session['choices'] {
+  if (!shoppingBag || (choices.product === 'cotton' && choices.colour === shoppingBag.colour &&
+      choices.quantity === shoppingBag.quantity)) return choices;
+  return { ...choices, product: 'cotton', ...shoppingBag };
+}
+
 /** Every choice that breaks the goal. A field without a choice is not a mistake. */
 export function findMistakes(session: Session, attempt: Attempt): Rule[] {
   return attempt.recipe.rules.filter((rule) => isBroken(rule, session, attempt));
@@ -196,15 +205,17 @@ export function timesMade(mistakeId: string, { events }: Session) {
 /** False when a link opens a step before the choices it needs. */
 export function canOpen(stepId: string, session: Session, { recipe }: Attempt) {
   const index = recipe.steps.findIndex(({ id }) => id === stepId);
-  if (recipe.picture === 'shopping') {
+  let choices = session.choices;
+  if (recipe.picture === 'shopping' && shoppingCheckoutScreens.has(stepId)) {
     if (stepId === 'quantity') return true;
+    if (!session.shoppingBag) return false;
     if (stepId === 'receipt' && !session.orderPlaced) return false;
-    if ((stepId === 'confirm' || stepId === 'pin') && session.choices.method !== 'upi') return false;
-    if (index > 1 && (!session.shoppingBag || session.choices.product !== 'cotton')) return false;
+    if ((stepId === 'confirm' || stepId === 'pin') && choices.method !== 'upi') return false;
+    choices = shoppingBagChoices(session);
   }
   return (
     index >= 0 &&
-    recipe.steps.slice(0, index).every((step) => !isChoice(step) || step.field in session.choices)
+    recipe.steps.slice(0, index).every((step) => !isChoice(step) || step.field in choices)
   );
 }
 
