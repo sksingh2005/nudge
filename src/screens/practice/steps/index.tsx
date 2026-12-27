@@ -1,3 +1,4 @@
+import { FoodScreen } from './food';
 import { RecipientScreen } from '@/screens/practice/steps/recipient';
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
@@ -41,6 +42,7 @@ function RecipeStep({ stepId }: { stepId: string }) {
 /** A new kind of step needs one case here. */
 function StepView({ step }: { step: Step }) {
   const { attempt } = usePractice();
+  if (attempt.recipe.id === 'food' && (step.kind === 'choose' || step.kind === 'review')) return <FoodScreen step={step} />;
   switch (step.kind) {
     case 'choose':
       return attempt.recipe.picture === 'shopping' ? <ShoppingChooseScreen step={step} /> : <ChooseScreen step={step} />;

@@ -34,7 +34,7 @@ export function Goal() {
       id="goal"
       title={appName[language]}
       canGoBack={false}
-      footer={<Button label={t.start} onPress={begin} />}>
+      footer={<Button testID="practice-start" label={t.start} onPress={begin} />}>
       <View style={styles.heading}>
         <AppText variant="display" accessibilityRole="header" style={styles.title}>
           {t.todaysTask}

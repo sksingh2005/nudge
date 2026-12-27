@@ -1,3 +1,4 @@
+import { FoodSummary } from './food';
 import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import { SymbolView } from 'expo-symbols';
@@ -32,8 +33,9 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
   // Starting over must not empty the receipt as it slides away.
   const [ended] = useState({ session, attempt });
   const shopping = ended.attempt.recipe.picture === 'shopping';
-  const inlineActions = shopping && fontScale >= 1.5;
-  const exit = shopping ? homeRoute : '/upi';
+  const food = ended.attempt.recipe.id === 'food';
+  const inlineActions = (shopping || food) && fontScale >= 1.5;
+  const exit = shopping || food ? homeRoute : '/upi';
 
   // The payment is over, so Android's back button leaves instead of returning to the PIN.
   useFocusEffect(
@@ -52,8 +54,8 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
 
   const actions = (
     <View style={styles.actions}>
-      <Button label={t.onceMore} onPress={onceMore} />
-      <Button secondary label={t.enough} onPress={() => router.dismissTo(exit)} />
+      <Button testID="practice-again" label={t.onceMore} onPress={onceMore} />
+      <Button testID="practice-exit" secondary label={t.enough} onPress={() => router.dismissTo(exit)} />
     </View>
   );
   return (
@@ -81,7 +83,7 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
           </Animated.View>
         </Pointed>
       )}
-      {shopping ? (
+      {food ? <FoodSummary session={ended.session} /> : shopping ? (
         <>
           <ShopOrderSummary order={ended} />
           <AppText variant="small">{shop.noOrder[language]}</AppText>

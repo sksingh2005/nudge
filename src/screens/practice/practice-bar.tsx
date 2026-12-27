@@ -18,7 +18,7 @@ export function PracticeBar() {
   const router = useRouter();
   const t = useStrings();
   const { attempt, session, language, inPayApp: upi } = usePractice();
-  const shopping = attempt.recipe.picture === 'shopping' && !upi;
+  const shopping = ['shopping', 'food'].includes(attempt.recipe.picture) && !upi;
   const words = (
     <>
       <View style={styles.notice}>

@@ -7,11 +7,13 @@ import { colors, layout, radius, spacing } from '@/theme';
 
 export function Button({
   label,
+  testID,
   onPress,
   secondary = false,
   disabled,
 }: {
   label: string;
+  testID?: string;
   onPress: () => void;
   secondary?: boolean;
   disabled?: boolean;
@@ -20,6 +22,7 @@ export function Button({
   return (
     <Press
       label={label}
+      testID={testID}
       onPress={onPress}
       disabled={disabled}
       style={[styles.button, { backgroundColor: accent }, secondary && styles.secondary]}>
