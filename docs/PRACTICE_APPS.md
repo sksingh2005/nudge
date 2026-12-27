@@ -108,7 +108,7 @@ If a search has no matches, tap the speaker to hear how to clear the search or u
 
 Order one blue cotton saree for ₹500 or less to the saved practice Home address. Search by product name or tap a suggestion, compare the cotton and silk listings, then open the product details. The companion explains the fabric and length, average rating and rating count, current price, delivery, cash eligibility and return conditions. The silk listing can be inspected for comparison.
 
-The shopper chooses a colour and quantity, confirms a saved fictional address, and reviews the total. Cash on delivery leads to a practice order confirmation with the amount due at delivery. UPI opens Seekho Pay with the shop and amount filled in, then returns to the order confirmation after the practice PIN. The microphone is off on the keypad. Wrong choices have recorded explanations, and prepared speech covers each screen in Hindi, Marathi and English.
+The shopper chooses a colour and adds one practice item to the cart. Viewing another product preserves the cart, which supports one or two units and can be emptied. The shopper chooses a saved fictional address and reviews the total. Cash on delivery leads to a practice order confirmation with the amount due at delivery. UPI opens Seekho Pay with the shop and amount filled in, then returns to the order confirmation after the practice PIN. The microphone is off on the keypad. Wrong choices have recorded explanations, and prepared speech covers each screen in Hindi, Marathi and English.
 
 ## Food ordering: "Ghar Ka Khana"
 

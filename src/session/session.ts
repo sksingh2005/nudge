@@ -2,12 +2,15 @@ import { isChoice, isPossible, stepFor, type Attempt } from '@/recipe/attempt';
 import { selectedRail, waitlistPosition } from '@/recipe/rail';
 import type { Rule, Value } from '@/recipe/types';
 
+type ShoppingBag = { colour: 'blue' | 'rose'; quantity: '1' | '2' };
+
 export type Session = {
   /** The screen the learner is on. Navigation owns it, and `arrive` reports it here. */
   screen: string;
   /** Month relative to today, only while the date sheet is open. */
   calendar?: number;
   choices: Record<string, Value>;
+  shoppingBag?: ShoppingBag;
   orderPlaced?: boolean;
   /** Mistakes already explained for the value chosen now. */
   explained: string[];
@@ -23,6 +26,9 @@ export type SessionAction =
   | { type: 'calendar'; month?: number }
   | { type: 'arrive'; screen: string }
   | { type: 'placeOrder' }
+  | { type: 'addShoppingItem' }
+  | { type: 'openShoppingBag' }
+  | { type: 'removeShoppingItem' }
   | { type: 'choose'; field: string; value: Value }
   /** A tap on something taken. It chooses nothing, and the companion says why. */
   | { type: 'editRecipient' }
@@ -52,6 +58,32 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
     case 'placeOrder':
       return shoppingOrderResult(session, attempt) === 'receipt' ? { ...session, orderPlaced: true } : session;
 
+    case 'addShoppingItem': {
+      const { product, colour } = session.choices;
+      if (attempt.recipe.picture !== 'shopping' || session.screen !== 'colour' || product !== 'cotton' ||
+          (colour !== 'blue' && colour !== 'rose')) return session;
+      const quantity = session.shoppingBag?.quantity ?? '1';
+      const shoppingBag: ShoppingBag = { colour, quantity };
+      return { ...session, shoppingBag, orderPlaced: false, choices: { ...session.choices, quantity } };
+    }
+
+    case 'openShoppingBag': {
+      if (attempt.recipe.picture !== 'shopping' || !session.shoppingBag) return session;
+      const choices: Session['choices'] = { ...session.choices, product: 'cotton', ...session.shoppingBag };
+      const changed = attempt.recipe.rules.filter(rule => choices[rule.field] !== session.choices[rule.field]);
+      return { ...session, choices, explained: session.explained.filter(id => !changed.some(rule => rule.mistakeId === id)) };
+    }
+
+    case 'removeShoppingItem': {
+      if (attempt.recipe.picture !== 'shopping' || session.screen !== 'quantity' || !session.shoppingBag) return session;
+      const choices = { ...session.choices };
+      const clearedFields = ['quantity', 'delivery', 'method'];
+      for (const field of clearedFields) delete choices[field];
+      const cleared = attempt.recipe.rules.filter(rule => clearedFields.includes(rule.field));
+      return { ...session, choices, shoppingBag: undefined, orderPlaced: false,
+        explained: session.explained.filter(id => !cleared.some(rule => rule.mistakeId === id)) };
+    }
+
     case 'editRecipient': {
       const choices = { ...session.choices };
       delete choices.recipient;
@@ -69,6 +101,9 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
       const events: SessionEvent[] = [...session.events, { type: 'chose', field, value }];
       const next = { ...session, calendar: undefined, choices: { ...session.choices, [field]: value } };
       if (attempt.recipe.picture === 'shopping') delete next.orderPlaced;
+      if (field === 'quantity' && next.shoppingBag && (value === '1' || value === '2')) {
+        next.shoppingBag = { ...next.shoppingBag, quantity: value };
+      }
       const rules = attempt.recipe.rules.filter((rule) => rule.field === field);
       const fixed = rules.every(rule => !isBroken(rule, next, attempt));
       for (const rule of rules) {
@@ -119,6 +154,8 @@ export function visibleMistakes(session: Session, attempt: Attempt): Rule[] {
 
 /** A mistake on this screen that the learner has not been told about. Continue waits for it. */
 export function unexplainedMistake(session: Session, attempt: Attempt): Rule | undefined {
+  // The comparison page has no colour picker to correct.
+  if (attempt.recipe.picture === 'shopping' && session.screen === 'colour' && session.choices.product === 'silk') return undefined;
   return findMistakes(session, attempt).find(
     ({ field, mistakeId }) =>
       stepFor(field, attempt).id === session.screen && !session.explained.includes(mistakeId),
@@ -144,6 +181,7 @@ export function needsHint(session: Session, attempt: Attempt): boolean {
   if (attempt.recipe.id === 'shopping' && session.screen === 'colour' && session.choices.product === 'silk') return false;
   const step = attempt.recipe.steps.find(({ id }) => id === session.screen);
   if (!step?.guidance?.stuck) return false;
+  if (attempt.recipe.picture === 'shopping' && step.id === 'quantity' && !session.shoppingBag) return false;
   if (!('field' in step)) return findMistakes(session, attempt).length === 0;
   if (step.kind === 'rail') return !(step.field in session.choices) ||
     findMistakes(session, attempt).some(rule => rule.field === step.field);
@@ -159,9 +197,10 @@ export function timesMade(mistakeId: string, { events }: Session) {
 export function canOpen(stepId: string, session: Session, { recipe }: Attempt) {
   const index = recipe.steps.findIndex(({ id }) => id === stepId);
   if (recipe.picture === 'shopping') {
+    if (stepId === 'quantity') return true;
     if (stepId === 'receipt' && !session.orderPlaced) return false;
     if ((stepId === 'confirm' || stepId === 'pin') && session.choices.method !== 'upi') return false;
-    if (index > 1 && session.choices.product !== 'cotton') return false;
+    if (index > 1 && (!session.shoppingBag || session.choices.product !== 'cotton')) return false;
   }
   return (
     index >= 0 &&
