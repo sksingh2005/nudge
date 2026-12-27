@@ -18,6 +18,7 @@ export function PracticeBar() {
   const router = useRouter();
   const t = useStrings();
   const { attempt, session, language, inPayApp: upi } = usePractice();
+  const shopping = attempt.recipe.picture === 'shopping' && !upi;
   const words = (
     <>
       <View style={styles.notice}>
@@ -33,7 +34,8 @@ export function PracticeBar() {
       </View>
       {/* The goal screen already says all of this in large type. */}
       {session.screen !== 'goal' && session.screen !== 'pin' && (
-        <AppText variant="control" maxFontSizeMultiplier={layout.pinnedTextScale} style={!upi && styles.goal}>
+        <AppText variant={shopping ? 'small' : 'control'} maxFontSizeMultiplier={layout.pinnedTextScale}
+          style={[!upi && styles.goal, shopping && styles.shopGoal]}>
           {fillGoal(attempt.recipe.goal.short, attempt, language)}
         </AppText>
       )}
@@ -46,11 +48,11 @@ export function PracticeBar() {
           <ScrollView
             alwaysBounceVertical={false}
             style={[styles.words, { maxHeight: Math.max(layout.touch, height * 0.24 - insets.top) }]}
-            contentContainerStyle={styles.wordsPadding}>
+            contentContainerStyle={[styles.wordsPadding, shopping && styles.shopWords]}>
             {words}
           </ScrollView>
         ) : (
-          <View style={[styles.words, styles.wordsPadding, upi && styles.upiWords]}>{words}</View>
+          <View style={[styles.words, styles.wordsPadding, upi && styles.upiWords, shopping && styles.shopWords]}>{words}</View>
         )}
         <Press label={t.leave} onPress={() => router.dismissTo(attempt.recipe.picture === 'upi' ? '/upi' : homeRoute)} style={styles.close}>
           <SymbolView
@@ -88,6 +90,8 @@ const styles = StyleSheet.create({
   notice: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   note: { flex: 1, color: colors.ink },
   goal: { marginTop: spacing.xs },
+  shopGoal: { color: colors.ink, marginTop: 0 },
+  shopWords: { paddingVertical: spacing.xs },
   close: {
     width: layout.touch,
     height: layout.touch,

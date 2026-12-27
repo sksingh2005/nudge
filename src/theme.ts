@@ -14,6 +14,12 @@ export const colors = {
   paySoft: '#DCE9FA',
   payHill: '#A9C9EE',
   shopRating: '#8C521C',
+  shopInk: '#352532',
+  shopAction: '#703451',
+  shopAccent: '#F2E0E9',
+  shopPaper: '#FAF7F3',
+  shopRule: '#D9CDD1',
+  shopCream: '#F0E4D5',
   /** Behind the first letter of a person's name. */
   faces: ['#8A5A4A', '#6A5195', '#2C6E73', '#99485F'],
   companion: '#FFC53D',
@@ -38,6 +44,7 @@ export const layout = {
   icon: 24,
   pictogram: 32,
   shopThumbnail: 84,
+  shopBannerMinHeight: 116,
   pinnedTextScale: 2,
 } as const;
 
