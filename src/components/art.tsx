@@ -7,6 +7,20 @@ const { action, actionSoft, card, ink } = colors;
 
 /** Small pictures of each task. They are decoration, so screen readers skip them. */
 const pictures = {
+  doctor: (
+    <G>
+      <Rect x={10} y={13} width={60} height={57} rx={12} fill={action} />
+      <Path d="M40 25V57M24 41H56" stroke={card} strokeWidth={10} strokeLinecap="round" />
+    </G>
+  ),
+  gas: (
+    <G>
+      <Rect x={27} y={7} width={26} height={18} rx={5} stroke={ink} strokeWidth={5} fill="none" />
+      <Rect x={23} y={62} width={34} height={11} rx={3} fill={ink} />
+      <Rect x={16} y={19} width={48} height={47} rx={14} fill={action} />
+      <Path d="M17 41H63" stroke={card} strokeWidth={5} />
+    </G>
+  ),
   cab: (
     <G>
       <Rect x={14} y={48} width={12} height={22} rx={5} fill={ink} />

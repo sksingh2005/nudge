@@ -69,7 +69,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 - [ ] 5.1 Build `/api/recipe` with validation and one repair. Needs 1.2 and 1.4. Done when an invalid recipe is repaired once, then declined.
 - [ ] 5.2 Build the voice request, confirmation, and waiting screens. Needs 3.7. Done when a spoken task opens a practice app on a phone. Home now offers a voice request, transcription confirmation and generation. The phone check remains.
-- [ ] 5.3 Try gas booking, recharge, electricity bill, cab, and doctor appointment. Done when at least four of five can be finished, and the result is written down.
+- [x] 5.3 Try gas booking, recharge, electricity bill, cab, and doctor appointment. Done when at least four of five can be finished, and the result is written down. On December 28, [automated booking tests](../src/session/bookings.test.ts) reached the receipt for all five through the practice reducer and checked simulated payment amounts. Separate tests cover the cash refill. Recorded Hindi, Marathi and English requests for the two new tasks each returned the intended lesson through the live API. Phone testing remains under 5.2.
 - [ ] 5.4 Try an unsupported and a harmful request. Done when both are declined politely.
 
 ## Phase 6: second language (December 28 to 29)

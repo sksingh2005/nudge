@@ -74,6 +74,7 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
       return { ...session, choices: { ...choices, quantity: '1' }, orderPlaced: false, explained: [] };
     }
     case 'placeOrder':
+      if (attempt.recipe.id === 'gas') return bookingResult(session, attempt) === 'receipt' ? { ...session, orderPlaced: true } : session;
       if (attempt.recipe.picture === 'food') return foodOrderResult(session, attempt) === 'receipt' ? { ...session, orderPlaced: true } : session;
       return shoppingOrderResult(session, attempt) === 'receipt' ? { ...session, orderPlaced: true } : session;
 
@@ -112,7 +113,7 @@ export function reduce(session: Session, action: SessionAction, attempt: Attempt
       // A second tap is a fresh turn, even on the same day.
       const events: SessionEvent[] = [...session.events, { type: 'chose', field, value }];
       const next = { ...session, calendar: undefined, choices: { ...session.choices, [field]: value } };
-      if (attempt.recipe.picture === 'shopping' || attempt.recipe.picture === 'food') delete next.orderPlaced;
+      if (attempt.recipe.picture === 'shopping' || attempt.recipe.picture === 'food' || attempt.recipe.id === 'gas') delete next.orderPlaced;
       if (attempt.recipe.picture === 'food' && field === 'restaurant' && session.choices.restaurant && session.choices.restaurant !== value) {
         delete next.choices.dish;
         next.choices.quantity = '1';
@@ -220,6 +221,10 @@ export function timesMade(mistakeId: string, { events }: Session) {
 export function canOpen(stepId: string, session: Session, { recipe }: Attempt) {
   const index = recipe.steps.findIndex(({ id }) => id === stepId);
   let choices = session.choices;
+  if (recipe.id === 'gas') {
+    if (['pay', 'confirm', 'pin'].includes(stepId) && choices.method !== 'upi') return false;
+    if (stepId === 'receipt' && choices.method === 'cod' && !session.orderPlaced) return false;
+  }
   if (recipe.picture === 'food' && stepId === 'receipt' && !session.orderPlaced) return false;
   if (recipe.picture === 'shopping' && shoppingCheckoutScreens.has(stepId)) {
     if (stepId === 'quantity') return true;
@@ -232,6 +237,15 @@ export function canOpen(stepId: string, session: Session, { recipe }: Attempt) {
     index >= 0 &&
     recipe.steps.slice(0, index).every((step) => !isChoice(step) || step.field in choices)
   );
+}
+
+/** Only an explicitly confirmed cash refill can bypass the payment app. */
+export function bookingResult(session: Session, attempt: Attempt) {
+  const { id } = attempt.recipe;
+  if ((id !== 'gas' && id !== 'doctor') || session.screen !== 'review' || !canOpen('review', session, attempt)) return undefined;
+  if (findMistakes(session, attempt).length) return 'what-if';
+  if (id === 'gas' && session.choices.method === 'cod') return 'receipt';
+  return undefined;
 }
 
 export function foodOrderResult(session: Session, attempt: Attempt) {

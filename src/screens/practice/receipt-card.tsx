@@ -7,6 +7,7 @@ import { useStrings } from '@/i18n/language';
 import type { Attempt } from '@/recipe/attempt';
 import { formatInr, payee, purchaseDetails } from '@/recipe/describe';
 import { usePractice } from '@/screens/practice/provider';
+import { shop } from '@/recipe/shopping';
 import { totalInr, type Session } from '@/session/session';
 import { colors, radius, spacing } from '@/theme';
 
@@ -75,7 +76,9 @@ export function ReceiptCard({
       <AppText variant="display" style={styles.amount}>
         {formatInr(declined ? 0 : totalInr(session, attempt))}
       </AppText>
-      <AppText style={styles.centred}>{declined ? t.declined : paid ? t.paid : t.willLeave}</AppText>
+      <AppText style={styles.centred}>{attempt.recipe.id === 'gas' && session.choices.method === 'cod'
+        ? shop.cashDue[language].replace('{total}', formatInr(totalInr(session, attempt)))
+        : declined ? t.declined : paid ? t.paid : t.willLeave}</AppText>
       <View style={styles.row}>
         <AppText style={styles.label}>{request ? t.from : t.to}</AppText>
         <AppText variant="control" style={styles.value}>

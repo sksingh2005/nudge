@@ -35,7 +35,7 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
   const shopping = ended.attempt.recipe.picture === 'shopping';
   const food = ended.attempt.recipe.picture === 'food';
   const inlineActions = (shopping || food) && fontScale >= 1.5;
-  const exit = shopping || food || ended.attempt.recipe.picture === 'cab' ? homeRoute : '/upi';
+  const exit = ended.attempt.recipe.picture === 'upi' ? '/upi' : homeRoute;
 
   // The payment is over, so Android's back button leaves instead of returning to the PIN.
   useFocusEffect(

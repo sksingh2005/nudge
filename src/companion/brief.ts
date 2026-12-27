@@ -232,6 +232,9 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
   }
   if (step.kind === 'review') {
     const choices = steps(attempt, session, language);
+    if (attempt.recipe.id === 'gas' && session.choices.method === 'cod') {
+      return `Review this practice refill: ${choices}. Nothing due now. Pay ${total} in cash on delivery. Tap "${shop.place[language]}" to book. No PIN.`;
+    }
     if (attempt.recipe.picture === 'train') {
       const booking = selectedRail(attempt, session.choices);
       const position = waitlistPosition(attempt, booking?.travelClass.id);
@@ -259,6 +262,8 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
         : 'This would send ' + total + ' to ' + (attempt.recipe.steps.find(item => item.kind === 'request')?.from[language] ?? name) + '.') +
         ' A PIN is used to send money or check a balance. You never enter a PIN to RECEIVE money. Use only the printed practice PIN. Never disclose or request a PIN.';
     case 'receipt':
+      if (attempt.recipe.id === 'gas' && session.choices.method === 'cod') return `Practice refill booked. No money paid. ${total} would be due in cash on delivery. No PIN. No real delivery.`;
+      if (attempt.recipe.id === 'doctor') return `Practice visit confirmed: ${steps(attempt, session, language)}. Fee ${total} paid in practice. No real appointment.`;
       if (step.balanceInr !== undefined) return 'The practice balance is ' + formatInr(step.balanceInr) + '. No money moved. Keep the PIN and balance private. Buttons: ' + t.onceMore + ', ' + t.enough + '.';
       return attempt.recipe.steps.some(({ kind }) => kind === 'request')
         ? `The request was declined and no money was lost. Buttons: "${t.onceMore}" and "${t.enough}".`

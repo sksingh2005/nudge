@@ -6,7 +6,9 @@ import { Press } from '@/components/press';
 import { useStrings } from '@/i18n/language';
 import { railStrings } from '@/i18n/strings';
 import { isChoice } from '@/recipe/attempt';
-import { describe, describeRoute } from '@/recipe/describe';
+import { shop } from '@/recipe/shopping';
+import { totalInr } from '@/session/session';
+import { describe, describeRoute, formatInr } from '@/recipe/describe';
 import { selectedRail, waitlistPosition } from '@/recipe/rail';
 import type { ReviewStep } from '@/recipe/types';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
@@ -19,6 +21,7 @@ export function ReviewScreen({ step }: { step: ReviewStep }) {
   const { attempt, session, language, caption } = usePractice();
   const { goOn, returnTo } = usePracticeNav();
   const { steps } = attempt.recipe;
+  const cash = attempt.recipe.id === 'gas' && session.choices.method === 'cod';
   const route = describeRoute(attempt, session.choices, language);
   const rail = railStrings[language];
   const booking = selectedRail(attempt, session.choices);
@@ -29,10 +32,10 @@ export function ReviewScreen({ step }: { step: ReviewStep }) {
     <StepScreen
       id={step.id}
       title={step.title[language]}
-      footer={<Button label={rail.toPayment} onPress={() => goOn(step.id)} />}>
+      footer={<Button label={cash ? shop.place[language] : rail.toPayment} onPress={() => goOn(step.id)} />}>
       <View>
         <View style={styles.route}>
-          <AppText variant="title">{route.from} → {route.to}</AppText>
+          <AppText variant="title">{attempt.recipe.purchase ? attempt.recipe.appName[language] : route.from + ' → ' + route.to}</AppText>
           {route.fromCode && <AppText variant="small">{route.fromCode} → {route.toCode}</AppText>}
         </View>
         {steps.filter(isChoice).map(choice => {
@@ -56,6 +59,7 @@ export function ReviewScreen({ step }: { step: ReviewStep }) {
           );
         })}
         <FareBreakdown />
+        {cash && <AppText variant="control">{shop.cashDue[language].replace('{total}', formatInr(totalInr(session, attempt)))}</AppText>}
       </View>
     </StepScreen>
   );

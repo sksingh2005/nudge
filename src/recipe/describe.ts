@@ -42,6 +42,10 @@ export function describe(field: string, value: Value, attempt: Attempt, language
     case 'trip':
       return step.trips.find(({ id }) => id === value)?.name[language] ?? '';
     case 'choose':
+      if (attempt.recipe.id === 'doctor' && field === 'day' && (value === 'tomorrow' || value === 'later')) {
+        const label = step.options.find(option => option.id === value)?.label[language];
+        return label + ' · ' + formatDate(addDays(attempt.today, value === 'tomorrow' ? 1 : 2), language);
+      }
       return step.options.find(({ id }) => id === value)?.label[language] ?? '';
     case 'rail': {
       const picked = railChoice(step, value);
@@ -90,7 +94,7 @@ export function purchaseDetails(attempt: Attempt, choices: Record<string, Value>
     return picked ? [{
       id: step.id,
       label: step.label[language],
-      value: picked.label[language],
+      value: describe(step.field, picked.id, attempt, language),
       detail: picked.detail?.[language],
     }] : [];
   });

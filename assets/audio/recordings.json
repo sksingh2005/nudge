@@ -6659,6 +6659,2256 @@
       "speech_sample_rate": 24000
     }
   },
+  "doctor/check-day/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s a day later. Let’s choose tomorrow.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-day/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये एक दिन आगे है। कल चुन लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-day/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा एक दिवस पुढचा आहे. उद्या निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-day/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s a day later. Let’s choose tomorrow.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-day/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये एक दिन आगे है। कल चुन लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-day/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा एक दिवस पुढचा आहे. उद्या निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-day/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s a day later. Let’s choose tomorrow.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-day/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये एक दिन आगे है। कल चुन लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-day/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा एक दिवस पुढचा आहे. उद्या निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-day/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-day/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-day/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-doctor/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s Dr Neha. Look for Dr Neelam.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-doctor/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये डॉक्टर नेहा हैं। डॉक्टर नीलम का नाम देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-doctor/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "या डॉक्टर नेहा आहेत. डॉक्टर नीलम निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-doctor/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s Dr Neha. Look for Dr Neelam.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-doctor/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये डॉक्टर नेहा हैं। डॉक्टर नीलम का नाम देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-doctor/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "या डॉक्टर नेहा आहेत. डॉक्टर नीलम निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-doctor/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s Dr Neha. Look for Dr Neelam.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-doctor/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये डॉक्टर नेहा हैं। डॉक्टर नीलम का नाम देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-doctor/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "या डॉक्टर नेहा आहेत. डॉक्टर नीलम निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-doctor/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-doctor/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-doctor/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-patient/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s for a family member. Choose Myself for your own visit.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-patient/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये परिवार के लिए है। अपने लिए वाला चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-patient/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हे कुटुंबासाठी आहे. स्वतःसाठी निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-patient/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s for a family member. Choose Myself for your own visit.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-patient/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये परिवार के लिए है। अपने लिए वाला चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-patient/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हे कुटुंबासाठी आहे. स्वतःसाठी निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-patient/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s for a family member. Choose Myself for your own visit.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-patient/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये परिवार के लिए है। अपने लिए वाला चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-patient/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हे कुटुंबासाठी आहे. स्वतःसाठी निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-patient/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-patient/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-patient/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-slot/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s the evening slot. Look for ten thirty in the morning.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-slot/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये शाम का समय है। सुबह साढ़े दस देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-slot/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "ही संध्याकाळची वेळ आहे. सकाळी साडेदहा पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-slot/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s the evening slot. Look for ten thirty in the morning.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-slot/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये शाम का समय है। सुबह साढ़े दस देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-slot/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "ही संध्याकाळची वेळ आहे. सकाळी साडेदहा पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-slot/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s the evening slot. Look for ten thirty in the morning.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-slot/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये शाम का समय है। सुबह साढ़े दस देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-slot/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "ही संध्याकाळची वेळ आहे. सकाळी साडेदहा पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-slot/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-slot/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/check-slot/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/confirm/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "If both match, tap below. On the next screen use only the practice पिन shown there.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/confirm/welcome/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सही है तो नीचे दबाइए। आगे सिर्फ़ दिखाया हुआ अभ्यास पिन डालिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/confirm/welcome/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "बरोबर असेल तर खाली दाबा. पुढे फक्त दाखवलेला सराव पिन वापरा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/confirm/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the provider, the amount and the details you selected. You can change them here before paying.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/confirm/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कंपनी का नाम, रकम और चुनी हुई जानकारी मिलाइए। यहीं से उन्हें बदल भी सकते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/confirm/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "कंपनीचं नाव, रक्कम आणि निवडलेली माहिती तपासा. इथून ती बदलताही येते.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/day/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Choose tomorrow and we’ll see the available times.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/day/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कल की तारीख चुन लीजिए। फिर खाली समय दिखेंगे।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/day/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "उद्या निवडा. मग मोकळ्या वेळा दिसतील.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/day/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Choose tomorrow and we’ll see the available times.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/day/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कल की तारीख चुन लीजिए। फिर खाली समय दिखेंगे।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/day/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "उद्या निवडा. मग मोकळ्या वेळा दिसतील.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/doctor/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The names look similar. We want Dr Neelam.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/doctor/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "दोनों नाम मिलते हैं। हमें डॉक्टर नीलम से मिलना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/doctor/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "नावं सारखी वाटतात. डॉक्टर नीलम निवडूया.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/doctor/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The names look similar. We want Dr Neelam.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/doctor/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "दोनों नाम मिलते हैं। हमें डॉक्टर नीलम से मिलना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/doctor/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "नावं सारखी वाटतात. डॉक्टर नीलम निवडूया.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/goal.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Let’s book tomorrow at half past ten for you. First, look for Dr Neelam.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/goal.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "चलिए, अपने लिए कल सुबह साढ़े दस की अपॉइंटमेंट लें। पहले डॉक्टर नीलम का नाम देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/goal.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आपल्यासाठी उद्या सकाळी साडेदहाची वेळ घेऊया. आधी डॉक्टर नीलम यांचं नाव पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/confirm-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "If both match, tap below. On the next screen use only the practice पिन shown there.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/confirm-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सही है तो नीचे दबाइए। आगे सिर्फ़ दिखाया हुआ अभ्यास पिन डालिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/confirm-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "बरोबर असेल तर खाली दाबा. पुढे फक्त दाखवलेला सराव पिन वापरा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/confirm.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the provider, the amount and the details you selected. You can change them here before paying.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/confirm.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कंपनी का नाम, रकम और चुनी हुई जानकारी मिलाइए। यहीं से उन्हें बदल भी सकते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/confirm.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "कंपनीचं नाव, रक्कम आणि निवडलेली माहिती तपासा. इथून ती बदलताही येते.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/day.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Choose tomorrow and we’ll see the available times.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/day.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कल की तारीख चुन लीजिए। फिर खाली समय दिखेंगे।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/day.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "उद्या निवडा. मग मोकळ्या वेळा दिसतील.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/doctor.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The names look similar. We want Dr Neelam.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/doctor.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "दोनों नाम मिलते हैं। हमें डॉक्टर नीलम से मिलना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/doctor.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "नावं सारखी वाटतात. डॉक्टर नीलम निवडूया.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/patient.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This visit is for you. There’s no need to type your name.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/patient.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये अपॉइंटमेंट आपके लिए है। अपना नाम लिखने की ज़रूरत नहीं है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/patient.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "ही वेळ तुमच्यासाठी आहे. नाव लिहायची गरज नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/pay-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Tap Seekho Pay. We’ll check the name and amount there.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/pay-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सीखो पे दबाएँ, फिर नाम और रकम मिलाएँगे।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/pay-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "शिका पे दाबा, मग नाव आणि रक्कम पाहूया.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/pay.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the total.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/pay.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कुल रकम देख लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/pay.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "एकूण रक्कम पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/pin.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Press the practice पिन written above, then the green tick. Do not type your real पिन.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/pin.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ऊपर लिखा अभ्यास वाला पिन दबाइए, फिर हरा निशान। अपना असली पिन मत डालिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/pin.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वर लिहिलेला सरावाचा पिन दाबा, मग हिरवी खूण. तुमचा खरा पिन टाकू नका.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/receipt.en": {
+    "speaker": "aparna_en_companion",
+    "text": "There’s your time on the confirmation. This was practice. No real appointment was booked.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/receipt.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "देखिए, बुकिंग का समय यहीं है। ये अभ्यास था, असली अपॉइंटमेंट नहीं बनी है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/receipt.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वेळ इथेच दिसतेय. हा सराव होता. खरी वेळ घेतलेली नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the doctor, day and time. The fee should be three hundred and fifty rupees. Take your time.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "डॉक्टर का नाम, दिन और समय मिला लीजिए। फीस साढ़े तीन सौ रुपये है। सही है तो आगे बढ़िए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "डॉक्टरांचं नाव, दिवस आणि वेळ तपासा. फी साडेतीनशे रुपये आहे. बरोबर असेल तर पुढे जा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/slot.en": {
+    "speaker": "aparna_en_companion",
+    "text": "There’s a morning slot and an evening one. We want half past ten in the morning.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/slot.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सुबह और शाम दोनों समय हैं। हमें सुबह साढ़े दस चाहिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/hint/slot.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सकाळ आणि संध्याकाळ दोन्ही वेळा आहेत. सकाळी साडेदहा निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/patient/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This visit is for you. There’s no need to type your name.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/patient/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये अपॉइंटमेंट आपके लिए है। अपना नाम लिखने की ज़रूरत नहीं है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/patient/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "ही वेळ तुमच्यासाठी आहे. नाव लिहायची गरज नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/patient/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This visit is for you. There’s no need to type your name.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/patient/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये अपॉइंटमेंट आपके लिए है। अपना नाम लिखने की ज़रूरत नहीं है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/patient/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "ही वेळ तुमच्यासाठी आहे. नाव लिहायची गरज नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pay/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Tap Seekho Pay. We’ll check the name and amount there.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pay/welcome/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सीखो पे दबाएँ, फिर नाम और रकम मिलाएँगे।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pay/welcome/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "शिका पे दाबा, मग नाव आणि रक्कम पाहूया.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pay/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the total.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pay/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कुल रकम देख लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pay/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "एकूण रक्कम पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/says/wrongPin-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look at the पिन above and press it again. In a real app, if it keeps failing, stop for a while.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/says/wrongPin-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ऊपर लिखा पिन देखकर फिर से दबाइए। असली ऐप में बार-बार गलत हो, तो थोड़ी देर रुक जाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/says/wrongPin-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वर लिहिलेला पिन बघून पुन्हा दाबा. खऱ्या ॲपमध्ये सारखं चुकलं, तर थोडा वेळ थांबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/says/wrongPin.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That पिन did not match, so no money went either. There is nothing to worry about.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/says/wrongPin.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह पिन नहीं मिला, इसलिए पैसे भी नहीं गए। घबराने की बात नहीं है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/says/wrongPin.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा पिन जुळला नाही, म्हणून पैसेही गेले नाहीत. घाबरायचं कारण नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/stuck/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "If you change your mind, the arrow at the top takes you back. No money will go.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/stuck/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "मन न हो, तो ऊपर वाले तीर से लौट भी सकते हैं। पैसे नहीं जाएँगे।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/stuck/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "नको वाटलं, तर वरच्या बाणाने मागेही जाता येतं. पैसे जाणार नाहीत.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Press the four numbers written above, one at a time.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ऊपर जो चार अंक लिखे हैं, उन्हें एक-एक करके दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वर जे चार आकडे लिहिले आहेत, ते एक-एक करून दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Never tell anyone your real पिन. Even the bank never asks for it.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/welcome/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "असली पिन कभी किसी को मत बताइए। बैंक वाले भी कभी नहीं पूछते।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/welcome/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "खरा पिन कधीच कोणाला सांगू नका. बँकेतले लोकही कधी विचारत नाहीत.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/welcome/0-2.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Do not type your real पिन here. The practice पिन is written above. Press that one, then the green tick.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/welcome/0-2.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यहाँ अपना असली पिन मत डालिए। ऊपर अभ्यास वाला पिन लिखा है, वही दबाइए। फिर हरा निशान।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/welcome/0-2.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "इथे तुमचा खरा पिन टाकू नका. वर सरावाचा पिन लिहिला आहे, तोच दाबा. मग हिरवी खूण.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This पिन is the key to your money. Once you enter it, the money goes.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह पिन आपके पैसों की चाबी है। इसे डालते ही पैसे चले जाते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा पिन म्हणजे तुमच्या पैशांची चावी आहे. तो टाकला की पैसे जातात.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/welcome/1-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Press those four numbers, then the green tick.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/welcome/1-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "वही चार अंक दबाइए, फिर हरा निशान।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/welcome/1-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तेच चार आकडे दाबा, मग हिरवी खूण.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/welcome/1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The practice पिन is written above. Do not type your real one.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/welcome/1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ऊपर अभ्यास वाला पिन लिखा है। अपना असली पिन मत डालिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/pin/welcome/1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वर सरावाचा पिन लिहिला आहे. तुमचा खरा पिन टाकू नका.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/receipt/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "There’s your time on the confirmation. This was practice. No real appointment was booked.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/receipt/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "देखिए, बुकिंग का समय यहीं है। ये अभ्यास था, असली अपॉइंटमेंट नहीं बनी है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/receipt/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वेळ इथेच दिसतेय. हा सराव होता. खरी वेळ घेतलेली नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/slot/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "There’s a morning slot and an evening one. We want half past ten in the morning.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/slot/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सुबह और शाम दोनों समय हैं। हमें सुबह साढ़े दस चाहिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/slot/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सकाळ आणि संध्याकाळ दोन्ही वेळा आहेत. सकाळी साडेदहा निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/slot/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "There’s a morning slot and an evening one. We want half past ten in the morning.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/slot/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सुबह और शाम दोनों समय हैं। हमें सुबह साढ़े दस चाहिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "doctor/slot/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सकाळ आणि संध्याकाळ दोन्ही वेळा आहेत. सकाळी साडेदहा निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "electricity/check-consumer/consequence.en": {
     "speaker": "aparna_en_companion",
     "text": "That’s the office connection. Home is consumer eighty-one.",
@@ -15377,6 +17627,2076 @@
   "food/tip/welcome/0.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "टीप देणं गरजेचं नाही. टीप नको निवडू शकता.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/address/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This is where the cylinder would arrive. Look for Gulab Apartments.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/address/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सिलेंडर इसी पते पर आएगा। गुलाब अपार्टमेंट देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/address/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सिलिंडर याच पत्त्यावर येईल. गुलाब अपार्टमेंट पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/address/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This is where the cylinder would arrive. Look for Gulab Apartments.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/address/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सिलेंडर इसी पते पर आएगा। गुलाब अपार्टमेंट देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/address/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सिलिंडर याच पत्त्यावर येईल. गुलाब अपार्टमेंट पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-address/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s the old address. Let’s choose Gulab Apartments.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-address/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये पुराना पता है। गुलाब अपार्टमेंट चुन लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-address/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा जुना पत्ता आहे. गुलाब अपार्टमेंट निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-address/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s the old address. Let’s choose Gulab Apartments.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-address/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये पुराना पता है। गुलाब अपार्टमेंट चुन लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-address/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा जुना पत्ता आहे. गुलाब अपार्टमेंट निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-address/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s the old address. Let’s choose Gulab Apartments.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-address/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये पुराना पता है। गुलाब अपार्टमेंट चुन लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-address/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा जुना पत्ता आहे. गुलाब अपार्टमेंट निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-address/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-address/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-address/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-connection/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s the old connection. The home one ends in four, two.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-connection/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये पुराना कनेक्शन है। घर वाले के आखिर में चार, दो है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-connection/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "ही जुनी जोडणी आहे. घरच्या जोडणीच्या शेवटी चार, दोन आहेत.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-connection/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s the old connection. The home one ends in four, two.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-connection/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये पुराना कनेक्शन है। घर वाले के आखिर में चार, दो है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-connection/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "ही जुनी जोडणी आहे. घरच्या जोडणीच्या शेवटी चार, दोन आहेत.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-connection/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s the old connection. The home one ends in four, two.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-connection/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये पुराना कनेक्शन है। घर वाले के आखिर में चार, दो है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-connection/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "ही जुनी जोडणी आहे. घरच्या जोडणीच्या शेवटी चार, दोन आहेत.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-connection/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-connection/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-connection/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-refill/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Two would double the bill. We only need one.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-refill/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "दो से रकम दुगुनी हो रही है। एक चुन लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-refill/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "दोन घेतल्यास दुप्पट पैसे होतील. एक निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-refill/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Two would double the bill. We only need one.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-refill/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "दो से रकम दुगुनी हो रही है। एक चुन लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-refill/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "दोन घेतल्यास दुप्पट पैसे होतील. एक निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-refill/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Two would double the bill. We only need one.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-refill/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "दो से रकम दुगुनी हो रही है। एक चुन लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-refill/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "दोन घेतल्यास दुप्पट पैसे होतील. एक निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-refill/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-refill/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/check-refill/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/confirm/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "If both match, tap below. On the next screen use only the practice पिन shown there.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/confirm/welcome/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सही है तो नीचे दबाइए। आगे सिर्फ़ दिखाया हुआ अभ्यास पिन डालिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/confirm/welcome/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "बरोबर असेल तर खाली दाबा. पुढे फक्त दाखवलेला सराव पिन वापरा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/confirm/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the provider, the amount and the details you selected. You can change them here before paying.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/confirm/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कंपनी का नाम, रकम और चुनी हुई जानकारी मिलाइए। यहीं से उन्हें बदल भी सकते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/confirm/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "कंपनीचं नाव, रक्कम आणि निवडलेली माहिती तपासा. इथून ती बदलताही येते.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/connection/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Just match the last two digits. Four, two.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/connection/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "बस आखिरी दो अंक मिलाइए। चार, दो।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/connection/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "शेवटचे दोन अंक पाहा. चार, दोन.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/connection/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Just match the last two digits. Four, two.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/connection/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "बस आखिरी दो अंक मिलाइए। चार, दो।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/connection/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "शेवटचे दोन अंक पाहा. चार, दोन.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/goal.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Let’s book one refill for home. Look for the connection ending in four, two.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/goal.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "घर का एक सिलेंडर बुक करते हैं। पहले वो कनेक्शन देखिए जिसके आखिर में चार, दो है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/goal.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "घरचा एक सिलिंडर बुक करूया. आधी शेवटी चार, दोन असलेली जोडणी पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/address.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This is where the cylinder would arrive. Look for Gulab Apartments.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/address.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सिलेंडर इसी पते पर आएगा। गुलाब अपार्टमेंट देखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/address.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सिलिंडर याच पत्त्यावर येईल. गुलाब अपार्टमेंट पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/confirm-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "If both match, tap below. On the next screen use only the practice पिन shown there.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/confirm-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सही है तो नीचे दबाइए। आगे सिर्फ़ दिखाया हुआ अभ्यास पिन डालिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/confirm-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "बरोबर असेल तर खाली दाबा. पुढे फक्त दाखवलेला सराव पिन वापरा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/confirm.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the provider, the amount and the details you selected. You can change them here before paying.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/confirm.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कंपनी का नाम, रकम और चुनी हुई जानकारी मिलाइए। यहीं से उन्हें बदल भी सकते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/confirm.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "कंपनीचं नाव, रक्कम आणि निवडलेली माहिती तपासा. इथून ती बदलताही येते.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/connection.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Just match the last two digits. Four, two.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/connection.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "बस आखिरी दो अंक मिलाइए। चार, दो।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/connection.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "शेवटचे दोन अंक पाहा. चार, दोन.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/method.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You can pay by UPI now or in cash when it arrives. Pick whichever suits you.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/method.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "चाहें तो अभी यूपीआई से दीजिए, या सिलेंडर आए तब नकद। जो ठीक लगे चुन लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/method.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आत्ता यूपीआयने किंवा सिलिंडर आल्यावर रोख. तुम्हाला सोयीचं ते निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/pay-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Tap Seekho Pay. We’ll check the name and amount there.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/pay-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सीखो पे दबाएँ, फिर नाम और रकम मिलाएँगे।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/pay-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "शिका पे दाबा, मग नाव आणि रक्कम पाहूया.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/pay.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the total.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/pay.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कुल रकम देख लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/pay.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "एकूण रक्कम पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/pin.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Press the practice पिन written above, then the green tick. Do not type your real पिन.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/pin.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ऊपर लिखा अभ्यास वाला पिन दबाइए, फिर हरा निशान। अपना असली पिन मत डालिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/pin.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वर लिहिलेला सरावाचा पिन दाबा, मग हिरवी खूण. तुमचा खरा पिन टाकू नका.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/receipt.en": {
+    "speaker": "aparna_en_companion",
+    "text": "There’s your booking. Check the payment method on the slip. This was only practice.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/receipt.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "बुकिंग हो गई। पर्ची पर भुगतान का तरीका देख लीजिए। ये सिर्फ़ अभ्यास था।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/receipt.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "बुकिंग झाली. पावतीवर पैसे कसे द्यायचे ते पाहा. हा फक्त सराव होता.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/refill.en": {
+    "speaker": "aparna_en_companion",
+    "text": "We need one refill. Have a look at the amount beside it.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/refill.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "एक सिलेंडर चाहिए। साथ में रकम भी देख लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/refill.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "एक सिलिंडर हवा आहे. रक्कमही पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the address and total. You can also see when you’ll pay.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "पता और रकम मिला लीजिए। भुगतान कब करना है, वो भी यहीं दिखेगा।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/hint/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "पत्ता आणि रक्कम तपासा. पैसे कधी द्यायचे तेही इथे दिसेल.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/method/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You can pay by UPI now or in cash when it arrives. Pick whichever suits you.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/method/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "चाहें तो अभी यूपीआई से दीजिए, या सिलेंडर आए तब नकद। जो ठीक लगे चुन लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/method/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आत्ता यूपीआयने किंवा सिलिंडर आल्यावर रोख. तुम्हाला सोयीचं ते निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/method/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You can pay by UPI now or in cash when it arrives. Pick whichever suits you.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/method/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "चाहें तो अभी यूपीआई से दीजिए, या सिलेंडर आए तब नकद। जो ठीक लगे चुन लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/method/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आत्ता यूपीआयने किंवा सिलिंडर आल्यावर रोख. तुम्हाला सोयीचं ते निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pay/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Tap Seekho Pay. We’ll check the name and amount there.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pay/welcome/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "सीखो पे दबाएँ, फिर नाम और रकम मिलाएँगे।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pay/welcome/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "शिका पे दाबा, मग नाव आणि रक्कम पाहूया.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pay/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the total.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pay/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कुल रकम देख लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pay/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "एकूण रक्कम पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/says/wrongPin-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look at the पिन above and press it again. In a real app, if it keeps failing, stop for a while.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/says/wrongPin-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ऊपर लिखा पिन देखकर फिर से दबाइए। असली ऐप में बार-बार गलत हो, तो थोड़ी देर रुक जाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/says/wrongPin-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वर लिहिलेला पिन बघून पुन्हा दाबा. खऱ्या ॲपमध्ये सारखं चुकलं, तर थोडा वेळ थांबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/says/wrongPin.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That पिन did not match, so no money went either. There is nothing to worry about.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/says/wrongPin.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह पिन नहीं मिला, इसलिए पैसे भी नहीं गए। घबराने की बात नहीं है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/says/wrongPin.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा पिन जुळला नाही, म्हणून पैसेही गेले नाहीत. घाबरायचं कारण नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/stuck/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "If you change your mind, the arrow at the top takes you back. No money will go.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/stuck/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "मन न हो, तो ऊपर वाले तीर से लौट भी सकते हैं। पैसे नहीं जाएँगे।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/stuck/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "नको वाटलं, तर वरच्या बाणाने मागेही जाता येतं. पैसे जाणार नाहीत.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Press the four numbers written above, one at a time.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ऊपर जो चार अंक लिखे हैं, उन्हें एक-एक करके दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वर जे चार आकडे लिहिले आहेत, ते एक-एक करून दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Never tell anyone your real पिन. Even the bank never asks for it.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/welcome/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "असली पिन कभी किसी को मत बताइए। बैंक वाले भी कभी नहीं पूछते।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/welcome/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "खरा पिन कधीच कोणाला सांगू नका. बँकेतले लोकही कधी विचारत नाहीत.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/welcome/0-2.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Do not type your real पिन here. The practice पिन is written above. Press that one, then the green tick.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/welcome/0-2.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यहाँ अपना असली पिन मत डालिए। ऊपर अभ्यास वाला पिन लिखा है, वही दबाइए। फिर हरा निशान।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/welcome/0-2.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "इथे तुमचा खरा पिन टाकू नका. वर सरावाचा पिन लिहिला आहे, तोच दाबा. मग हिरवी खूण.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This पिन is the key to your money. Once you enter it, the money goes.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह पिन आपके पैसों की चाबी है। इसे डालते ही पैसे चले जाते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा पिन म्हणजे तुमच्या पैशांची चावी आहे. तो टाकला की पैसे जातात.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/welcome/1-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Press those four numbers, then the green tick.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/welcome/1-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "वही चार अंक दबाइए, फिर हरा निशान।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/welcome/1-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तेच चार आकडे दाबा, मग हिरवी खूण.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/welcome/1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The practice पिन is written above. Do not type your real one.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/welcome/1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ऊपर अभ्यास वाला पिन लिखा है। अपना असली पिन मत डालिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/pin/welcome/1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वर सरावाचा पिन लिहिला आहे. तुमचा खरा पिन टाकू नका.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/receipt/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "There’s your booking. Check the payment method on the slip. This was only practice.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/receipt/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "बुकिंग हो गई। पर्ची पर भुगतान का तरीका देख लीजिए। ये सिर्फ़ अभ्यास था।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/receipt/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "बुकिंग झाली. पावतीवर पैसे कसे द्यायचे ते पाहा. हा फक्त सराव होता.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/refill/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "We need one refill. Have a look at the amount beside it.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/refill/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "एक सिलेंडर चाहिए। साथ में रकम भी देख लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/refill/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "एक सिलिंडर हवा आहे. रक्कमही पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/refill/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "We need one refill. Have a look at the amount beside it.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/refill/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "एक सिलेंडर चाहिए। साथ में रकम भी देख लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "gas/refill/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "एक सिलिंडर हवा आहे. रक्कमही पाहा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",

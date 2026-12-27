@@ -147,3 +147,9 @@ The learner should experience the complete [UPI checkout](PRACTICE_APPS.md#full-
 Home asks for a short recording only after a tap. Saaras transcribes it and the learner confirms the words before Sarvam 105B proposes a lesson. The first generator varies fictional cab fares within a fixed route and budget. Code validates the proposal, allows one repair and builds the screens locally. Other supported requests open ready lessons. Keep the last generated cab ID locally so a learner can revisit it. Do not retain the voice request or transcript in app storage.
 
 Each lesson keeps its latest simulated transaction on the device, with a fictional reference, selected practice choices and status. A pending payment resumes in the same lesson. Practice PIN digits are never part of this record. The result selector on the confirmation page lets learners practise a delay, a refund or a failed payment without making the first attempt unexpectedly fail.
+
+## December 28 — Clinic appointments and LPG refills
+
+Offer both as ready lessons and by confirmed voice request. Keep all names, prices, connections and addresses fictional. The clinic lesson collects a simulated ₹350 fee after review and before confirmation. The refill lesson offers ₹850 by UPI now or cash at delivery. Cash orders require review and show zero due now. They cannot open the payment app or PIN screen.
+
+The clinic uses an invented patient profile, with no symptoms or personal forms. The refill uses saved example connections. Both include a plain attempt and two variations with a preselected detail to check. Only the cab generator varies fares.

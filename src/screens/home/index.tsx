@@ -14,6 +14,7 @@ import { TaskRow } from '@/components/task-row';
 import { useLanguage, useStrings } from '@/i18n/language';
 import { languages } from '@/i18n/strings';
 import { useName, useSavedName } from '@/learner';
+import { appointment, doctorTitle, gas, gasTitle } from '@/recipe/bookings';
 import { cab, cabTitle } from '@/recipe/cab';
 import { shop } from '@/recipe/shopping';
 import { Welcome } from '@/screens/welcome';
@@ -92,6 +93,8 @@ export function Home() {
               detail={t.foodDetail}
             />
             <TaskRow href="/practice/cab" picture="cab" title={cabTitle[language]} detail={cab.goal.short[language]} />
+            <TaskRow href="/practice/doctor" picture="doctor" title={doctorTitle[language]} detail={appointment.goal.short[language]} />
+            <TaskRow href="/practice/gas" picture="gas" title={gasTitle[language]} detail={gas.goal.short[language]} />
             <TaskRow href="/practice/food-upi" picture="food" title={t.food + ' · UPI'} detail={shop.online[language]} />
           </View>
         </View>

@@ -27,6 +27,8 @@ export async function POST(request: Request) {
 }
 
 function safeRequest(text: string) {
+  // Saaras writes spoken times such as half past ten as 10:30.
+  const checked = text.replace(/(?<!\p{N})(?:[01]?\d|2[0-3]):[0-5]\d(?!\p{N})/gu, ' time ');
   return text.trim().length > 1 && text.length <= 180 &&
-    !/[@:/]|(?:\p{N}[\s-]*){4}|\b(?:pin|otp|password)\b|पिन|ओटीपी|पासवर्ड/iu.test(text);
+    !/[@:/]|(?:\p{N}[\s-]*){4}|\b(?:pin|otp|password)\b|पिन|ओटीपी|पासवर्ड/iu.test(checked);
 }

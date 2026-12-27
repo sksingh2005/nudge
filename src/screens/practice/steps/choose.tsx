@@ -88,7 +88,7 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
           <Highlight key={option.id} on={target === option.id}>
             <Press
               accessibilityState={{ selected: option.id === picked }}
-              label={[option.label[language], option.code, option.detail?.[language]].filter(Boolean).join(', ')}
+              label={[describe(step.field, option.id, attempt, language), option.code, option.detail?.[language]].filter(Boolean).join(', ')}
               selected={option.id === picked}
               style={[styles.option, payment && styles.payOption, picked === option.id && {
                 borderColor: accent, backgroundColor: payment ? colors.paySoft : colors.actionSoft,
@@ -99,7 +99,7 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
                 dispatch({ type: 'choose', field: step.field, value: option.id });
               }}>
               <View style={styles.words}>
-                <AppText variant="lead">{option.label[language]}</AppText>
+                <AppText variant="lead">{describe(step.field, option.id, attempt, language)}</AppText>
                 {option.detail && <AppText variant="small">{option.detail[language]}</AppText>}
               </View>
               {option.code && <AppText variant="control" style={styles.code}>{option.code}</AppText>}
