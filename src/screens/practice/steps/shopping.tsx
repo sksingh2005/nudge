@@ -220,6 +220,7 @@ export function ShopOrderSummary({ reviewing, cart, order }: {
   const { session, attempt } = order ?? current;
   const { language, caption } = current;
   const { returnTo } = usePracticeNav();
+  const largeText = useWindowDimensions().fontScale >= 1.5;
   const t = useStrings();
   const summary = purchaseDetails(attempt, session.choices, language);
   const productId = currentProduct(session.choices.product);
@@ -228,15 +229,16 @@ export function ShopOrderSummary({ reviewing, cart, order }: {
   const colour = summary.find(row => row.id === 'colour');
   return (
     <Pointed at="details" style={[styles.card, styles.section]}>
-      <View style={styles.product}>
+      <View style={[styles.product, largeText && styles.stacked]}>
         <SareePhoto id={productId} style={styles.thumbnail} rose={session.choices.colour === 'rose'} />
-        <View style={styles.words}>
+        <View style={!largeText && styles.words}>
           <AppText variant="lead" style={styles.ink}>{item.name[language]}</AppText>
           {cart && colour && <AppText variant="small">{shop.selectedColour[language]} · {colour.value}</AppText>}
           <AppText variant="control" style={styles.price}>{formatInr(item.price)}</AppText>
         </View>
         {reviewing && (
-          <Press label={`${item.name[language]}, ${t.change}`} style={styles.edit} onPress={() => returnTo('product')}>
+          <Press label={`${item.name[language]}, ${t.change}`}
+            style={[styles.edit, largeText && styles.stackedEdit]} onPress={() => returnTo('product')}>
             <AppText variant="control" style={styles.editText}>{t.change}</AppText>
           </Press>
         )}
@@ -248,14 +250,15 @@ export function ShopOrderSummary({ reviewing, cart, order }: {
               : id === 'quantity' ? shop.selectedQuantity[language] : label;
             return (
               <Highlight key={id} on={!!reviewing && caption?.highlight?.field === id}>
-                <View style={styles.summaryRow}>
-                  <View style={styles.words}>
+                <View style={[styles.summaryRow, largeText && styles.stacked]}>
+                  <View style={!largeText && styles.words}>
                     <AppText variant="small">{displayLabel}</AppText>
                     <AppText variant="control" style={styles.ink}>{value}</AppText>
                     {detail && <AppText variant="small">{detail}</AppText>}
                   </View>
                   {reviewing && (
-                    <Press label={`${displayLabel}, ${t.change}`} style={styles.edit} onPress={() => returnTo(id)}>
+                    <Press label={`${displayLabel}, ${t.change}`}
+                      style={[styles.edit, largeText && styles.stackedEdit]} onPress={() => returnTo(id)}>
                       <AppText variant="control" style={styles.editText}>{t.change}</AppText>
                     </Press>
                   )}
@@ -280,19 +283,20 @@ function OrderTotal({ order }: { order?: { attempt: Attempt; session: Session } 
   const current = usePractice();
   const { session, attempt } = order ?? current;
   const { language } = current;
+  const largeText = useWindowDimensions().fontScale >= 1.5;
   const amount = formatInr(totalInr(session, attempt));
   return (
     <Pointed at="price" room={4} style={styles.section}>
-      <View style={styles.priceLine}>
-        <AppText style={styles.words}>{shop.itemsTotal[language]}</AppText>
+      <View style={[styles.priceLine, largeText && styles.stacked]}>
+        <AppText style={!largeText && styles.words}>{shop.itemsTotal[language]}</AppText>
         <AppText variant="control" style={styles.price}>{amount}</AppText>
       </View>
-      <View style={styles.priceLine}>
-        <AppText style={styles.words}>{shop.deliveryFee[language]}</AppText>
+      <View style={[styles.priceLine, largeText && styles.stacked]}>
+        <AppText style={!largeText && styles.words}>{shop.deliveryFee[language]}</AppText>
         <AppText variant="control" style={styles.free}>{shop.free[language]}</AppText>
       </View>
-      <View style={[styles.priceLine, styles.summaryRow]}>
-        <AppText variant="control" style={styles.words}>{shop.total[language]}</AppText>
+      <View style={[styles.priceLine, styles.summaryRow, largeText && styles.stacked]}>
+        <AppText variant="control" style={!largeText && styles.words}>{shop.total[language]}</AppText>
         <AppText variant="title" style={styles.price}>{amount}</AppText>
       </View>
     </Pointed>
@@ -322,6 +326,7 @@ const styles = StyleSheet.create({
   product: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md },
   thumbnail: { width: layout.shopThumbnail, height: layout.shopThumbnail, borderRadius: radius.control },
   words: { flexGrow: 1, flexShrink: 1, flexBasis: 100 },
+  stacked: { flexDirection: 'column', alignItems: 'stretch', flexWrap: 'nowrap', gap: spacing.xs },
   price: { color: colors.shopInk, fontVariant: ['tabular-nums'] },
   free: { color: colors.shopAction },
   priceLine: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', alignItems: 'baseline', gap: spacing.sm },
@@ -334,6 +339,7 @@ const styles = StyleSheet.create({
   quantityButton: { minHeight: layout.touch, minWidth: layout.touch, alignItems: 'center', justifyContent: 'center' },
   quantity: { minWidth: spacing.xl, textAlign: 'center', color: colors.shopInk, fontVariant: ['tabular-nums'] },
   edit: { minHeight: layout.touch, justifyContent: 'center', paddingHorizontal: spacing.sm },
+  stackedEdit: { alignSelf: 'flex-start', paddingHorizontal: 0 },
   keepBrowsing: { minHeight: layout.touch, alignItems: 'center', justifyContent: 'center' },
   editText: { color: colors.shopAction, textDecorationLine: 'underline' },
   checkoutBar: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },

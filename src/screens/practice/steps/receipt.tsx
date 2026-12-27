@@ -24,7 +24,7 @@ import { colors, layout, radius, spacing } from '@/theme';
 /** The end of a right payment, or of a request that was declined. */
 export function ReceiptScreen({ step }: { step: ReceiptStep }) {
   const t = useStrings();
-  const short = useWindowDimensions().height < 700;
+  const { height, fontScale } = useWindowDimensions();
   const router = useRouter();
   const reducedMotion = useReducedMotion();
   const { onceMore } = usePracticeNav();
@@ -32,6 +32,7 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
   // Starting over must not empty the receipt as it slides away.
   const [ended] = useState({ session, attempt });
   const shopping = ended.attempt.recipe.picture === 'shopping';
+  const inlineActions = shopping && fontScale >= 1.5;
   const exit = shopping ? homeRoute : '/upi';
 
   // The payment is over, so Android's back button leaves instead of returning to the PIN.
@@ -49,17 +50,18 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
     return <Redirect href={`/practice/${attempt.recipe.id}/what-if`} />;
   }
 
+  const actions = (
+    <View style={styles.actions}>
+      <Button label={t.onceMore} onPress={onceMore} />
+      <Button secondary label={t.enough} onPress={() => router.dismissTo(exit)} />
+    </View>
+  );
   return (
     <StepScreen
       id={step.id}
       title={step.title[language]}
       canGoBack={false}
-      footer={
-        <View style={styles.footer}>
-          <Button label={t.onceMore} onPress={onceMore} />
-          <Button secondary label={t.enough} onPress={() => router.dismissTo(exit)} />
-        </View>
-      }>
+      footer={inlineActions ? undefined : actions}>
       <Stack.Screen options={{ gestureEnabled: false }} />
       {step.balanceInr === undefined && (
         <Pointed at="tick" corner={radius.full} style={styles.tick}>
@@ -73,7 +75,7 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
             ]}>
             <SymbolView
               name={{ ios: 'checkmark.circle.fill', android: 'check_circle', web: 'check_circle' }}
-              size={short ? spacing.xxl : layout.mic}
+              size={height < 700 ? spacing.xxl : layout.mic}
               tintColor={colors.action}
             />
           </Animated.View>
@@ -85,11 +87,12 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
           <AppText variant="small">{shop.noOrder[language]}</AppText>
         </>
       ) : <ReceiptCard paid {...ended} />}
+      {inlineActions && actions}
     </StepScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  footer: { gap: spacing.sm },
+  actions: { gap: spacing.sm },
   tick: { alignSelf: 'center' },
 });
