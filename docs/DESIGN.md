@@ -156,7 +156,7 @@ On `/upi`, **Recharge & bills** has its own card below the balance row. Keep the
 
 ### Apni Dukaan
 
-Place search and suggestions above the product photos, names, prices and ratings. Put the larger product photo above the fabric, ratings, price, delivery, cash eligibility and return policy. Each cotton saree detail row can replay its explanation. Keep the cart total below the selections, and place the address and payment choices in the order flow. Use Service Desk colours for shopping and the Seekho Pay colours once UPI opens.
+Pin the Apni Dukaan search header above the scrolling catalog. Use a two-column grid with photos, names, current and previous prices, and ratings. Switch to one column at large text sizes. On the product page, put the name and rating above the large photo. Use photo tiles for colour choices, a large current price, and ruled sections for delivery, cash eligibility, returns and fabric details. Each cotton saree detail row can replay its explanation. Keep the cart total below the selections, and place the address and payment choices in the order flow. Use Service Desk greens for shopping and the Seekho Pay colours once UPI opens.
 
 ### Journey date sheet
 

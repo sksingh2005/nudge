@@ -8731,7 +8731,7 @@
   },
   "shopping/colour/says/fabric.en": {
     "speaker": "aparna_en_companion",
-    "text": "Under the picture, check the fabric and length. This is cotton, five and a half metres long.",
+    "text": "In Product details, look for the fabric and length. This is cotton, five and a half metres long.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -8746,7 +8746,7 @@
   },
   "shopping/colour/says/fabric.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "तस्वीर के नीचे कपड़ा और लंबाई है। ये साढ़े पाँच मीटर की सूती साड़ी है।",
+    "text": "साड़ी के विवरण में कपड़ा और लंबाई देखिए। ये साढ़े पाँच मीटर की सूती साड़ी है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -8761,7 +8761,7 @@
   },
   "shopping/colour/says/fabric.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "चित्राखाली कापड आणि लांबी आहे. ही साडेपाच मीटरची सुती साडी आहे.",
+    "text": "साडीच्या तपशिलात कापड आणि लांबी पाहा. ही साडेपाच मीटरची सुती साडी आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -8911,7 +8911,7 @@
   },
   "shopping/colour/stuck/0-1.en": {
     "speaker": "aparna_en_companion",
-    "text": "Four point four is the average out of five. One hundred and twenty-eight people gave a rating. You can read reviews for more detail in a real shop.",
+    "text": "The crossed-out price is the previous one. This saree costs four hundred and ninety-nine rupees.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -8926,7 +8926,7 @@
   },
   "shopping/colour/stuck/0-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पाँच में से चार दशमलव चार औसत है। पास में एक सौ अट्ठाईस लोगों की राय है।",
+    "text": "दाम चार सौ निन्यानवे रुपये है। कटा हुआ दाम पहले का है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -8941,7 +8941,7 @@
   },
   "shopping/colour/stuck/0-1.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "पाचपैकी चार पूर्णांक चार ही सरासरी आहे. शेजारी एकशे अठ्ठावीस जणांनी गुण दिले आहेत.",
+    "text": "किंमत चारशे नव्याण्णव रुपये. काट मारलेली किंमत आधीची आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -8956,7 +8956,7 @@
   },
   "shopping/colour/stuck/0-2.en": {
     "speaker": "aparna_en_companion",
-    "text": "The crossed-out price is the previous one. This saree costs four hundred and ninety-nine rupees.",
+    "text": "Delivery is free in three days. COD means you can pay cash when it arrives. Check whether this option is available for your address.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -8971,7 +8971,7 @@
   },
   "shopping/colour/stuck/0-2.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "दाम चार सौ निन्यानवे रुपये है। कटा हुआ दाम पहले का है।",
+    "text": "तीन दिन में मुफ़्त डिलीवरी है। सी ओ डी यानी सामान मिलने पर नकद दे सकते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -8986,7 +8986,7 @@
   },
   "shopping/colour/stuck/0-2.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "किंमत चारशे नव्याण्णव रुपये. काट मारलेली किंमत आधीची आहे.",
+    "text": "तीन दिवसांत मोफत घरपोच. सी ओ डी म्हणजे साडी आल्यावर रोख देता येतील.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -9001,7 +9001,7 @@
   },
   "shopping/colour/stuck/0-3.en": {
     "speaker": "aparna_en_companion",
-    "text": "Delivery is free in three days. COD means you can pay cash when it arrives. Check whether this option is available for your address.",
+    "text": "For this saree, you have seven days after delivery to return it. Keep it unworn with the tags on.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -9016,7 +9016,7 @@
   },
   "shopping/colour/stuck/0-3.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "तीन दिन में मुफ़्त डिलीवरी है। सी ओ डी यानी सामान मिलने पर नकद दे सकते हैं।",
+    "text": "मिलने के सात दिन तक इसे लौटा सकते हैं। तब तक पहनिए मत और टैग लगा रहने दीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -9031,7 +9031,7 @@
   },
   "shopping/colour/stuck/0-3.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "तीन दिवसांत मोफत घरपोच. सी ओ डी म्हणजे साडी आल्यावर रोख देता येतील.",
+    "text": "मिळाल्यावर सात दिवसांत परत करता येईल. तोवर वापरू नका, टॅग तसाच ठेवा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -9046,7 +9046,7 @@
   },
   "shopping/colour/stuck/0-4.en": {
     "speaker": "aparna_en_companion",
-    "text": "For this saree, you have seven days after delivery to return it. Keep it unworn with the tags on.",
+    "text": "In Product details, look for the fabric and length. This is cotton, five and a half metres long.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -9061,7 +9061,7 @@
   },
   "shopping/colour/stuck/0-4.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "मिलने के सात दिन तक इसे लौटा सकते हैं। तब तक पहनिए मत और टैग लगा रहने दीजिए।",
+    "text": "साड़ी के विवरण में कपड़ा और लंबाई देखिए। ये साढ़े पाँच मीटर की सूती साड़ी है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -9076,7 +9076,7 @@
   },
   "shopping/colour/stuck/0-4.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "मिळाल्यावर सात दिवसांत परत करता येईल. तोवर वापरू नका, टॅग तसाच ठेवा.",
+    "text": "साडीच्या तपशिलात कापड आणि लांबी पाहा. ही साडेपाच मीटरची सुती साडी आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -9181,7 +9181,7 @@
   },
   "shopping/colour/stuck/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Under the picture, check the fabric and length. This is cotton, five and a half metres long.",
+    "text": "Four point four is the average out of five. One hundred and twenty-eight people gave a rating. You can read reviews for more detail in a real shop.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -9196,7 +9196,7 @@
   },
   "shopping/colour/stuck/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "तस्वीर के नीचे कपड़ा और लंबाई है। ये साढ़े पाँच मीटर की सूती साड़ी है।",
+    "text": "पाँच में से चार दशमलव चार औसत है। पास में एक सौ अट्ठाईस लोगों की राय है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -9211,7 +9211,7 @@
   },
   "shopping/colour/stuck/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "चित्राखाली कापड आणि लांबी आहे. ही साडेपाच मीटरची सुती साडी आहे.",
+    "text": "पाचपैकी चार पूर्णांक चार ही सरासरी आहे. शेजारी एकशे अठ्ठावीस जणांनी गुण दिले आहेत.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -9271,7 +9271,7 @@
   },
   "shopping/colour/welcome/0-1.en": {
     "speaker": "aparna_en_companion",
-    "text": "Four point four is the average out of five. One hundred and twenty-eight people gave a rating. You can read reviews for more detail in a real shop.",
+    "text": "The crossed-out price is the previous one. This saree costs four hundred and ninety-nine rupees.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -9286,7 +9286,7 @@
   },
   "shopping/colour/welcome/0-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पाँच में से चार दशमलव चार औसत है। पास में एक सौ अट्ठाईस लोगों की राय है।",
+    "text": "दाम चार सौ निन्यानवे रुपये है। कटा हुआ दाम पहले का है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -9301,7 +9301,7 @@
   },
   "shopping/colour/welcome/0-1.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "पाचपैकी चार पूर्णांक चार ही सरासरी आहे. शेजारी एकशे अठ्ठावीस जणांनी गुण दिले आहेत.",
+    "text": "किंमत चारशे नव्याण्णव रुपये. काट मारलेली किंमत आधीची आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -9316,7 +9316,7 @@
   },
   "shopping/colour/welcome/0-2.en": {
     "speaker": "aparna_en_companion",
-    "text": "The crossed-out price is the previous one. This saree costs four hundred and ninety-nine rupees.",
+    "text": "Delivery is free in three days. COD means you can pay cash when it arrives. Check whether this option is available for your address.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -9331,7 +9331,7 @@
   },
   "shopping/colour/welcome/0-2.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "दाम चार सौ निन्यानवे रुपये है। कटा हुआ दाम पहले का है।",
+    "text": "तीन दिन में मुफ़्त डिलीवरी है। सी ओ डी यानी सामान मिलने पर नकद दे सकते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -9346,7 +9346,7 @@
   },
   "shopping/colour/welcome/0-2.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "किंमत चारशे नव्याण्णव रुपये. काट मारलेली किंमत आधीची आहे.",
+    "text": "तीन दिवसांत मोफत घरपोच. सी ओ डी म्हणजे साडी आल्यावर रोख देता येतील.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -9361,7 +9361,7 @@
   },
   "shopping/colour/welcome/0-3.en": {
     "speaker": "aparna_en_companion",
-    "text": "Delivery is free in three days. COD means you can pay cash when it arrives. Check whether this option is available for your address.",
+    "text": "For this saree, you have seven days after delivery to return it. Keep it unworn with the tags on.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -9376,7 +9376,7 @@
   },
   "shopping/colour/welcome/0-3.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "तीन दिन में मुफ़्त डिलीवरी है। सी ओ डी यानी सामान मिलने पर नकद दे सकते हैं।",
+    "text": "मिलने के सात दिन तक इसे लौटा सकते हैं। तब तक पहनिए मत और टैग लगा रहने दीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -9391,7 +9391,7 @@
   },
   "shopping/colour/welcome/0-3.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "तीन दिवसांत मोफत घरपोच. सी ओ डी म्हणजे साडी आल्यावर रोख देता येतील.",
+    "text": "मिळाल्यावर सात दिवसांत परत करता येईल. तोवर वापरू नका, टॅग तसाच ठेवा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -9406,7 +9406,7 @@
   },
   "shopping/colour/welcome/0-4.en": {
     "speaker": "aparna_en_companion",
-    "text": "For this saree, you have seven days after delivery to return it. Keep it unworn with the tags on.",
+    "text": "In Product details, look for the fabric and length. This is cotton, five and a half metres long.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -9421,7 +9421,7 @@
   },
   "shopping/colour/welcome/0-4.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "मिलने के सात दिन तक इसे लौटा सकते हैं। तब तक पहनिए मत और टैग लगा रहने दीजिए।",
+    "text": "साड़ी के विवरण में कपड़ा और लंबाई देखिए। ये साढ़े पाँच मीटर की सूती साड़ी है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -9436,7 +9436,7 @@
   },
   "shopping/colour/welcome/0-4.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "मिळाल्यावर सात दिवसांत परत करता येईल. तोवर वापरू नका, टॅग तसाच ठेवा.",
+    "text": "साडीच्या तपशिलात कापड आणि लांबी पाहा. ही साडेपाच मीटरची सुती साडी आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -9541,7 +9541,7 @@
   },
   "shopping/colour/welcome/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Under the picture, check the fabric and length. This is cotton, five and a half metres long.",
+    "text": "Four point four is the average out of five. One hundred and twenty-eight people gave a rating. You can read reviews for more detail in a real shop.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -9556,7 +9556,7 @@
   },
   "shopping/colour/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "तस्वीर के नीचे कपड़ा और लंबाई है। ये साढ़े पाँच मीटर की सूती साड़ी है।",
+    "text": "पाँच में से चार दशमलव चार औसत है। पास में एक सौ अट्ठाईस लोगों की राय है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -9571,7 +9571,7 @@
   },
   "shopping/colour/welcome/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "चित्राखाली कापड आणि लांबी आहे. ही साडेपाच मीटरची सुती साडी आहे.",
+    "text": "पाचपैकी चार पूर्णांक चार ही सरासरी आहे. शेजारी एकशे अठ्ठावीस जणांनी गुण दिले आहेत.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -9901,7 +9901,7 @@
   },
   "shopping/hint/colour-1.en": {
     "speaker": "aparna_en_companion",
-    "text": "Four point four is the average out of five. One hundred and twenty-eight people gave a rating. You can read reviews for more detail in a real shop.",
+    "text": "The crossed-out price is the previous one. This saree costs four hundred and ninety-nine rupees.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -9916,7 +9916,7 @@
   },
   "shopping/hint/colour-1.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पाँच में से चार दशमलव चार औसत है। पास में एक सौ अट्ठाईस लोगों की राय है।",
+    "text": "दाम चार सौ निन्यानवे रुपये है। कटा हुआ दाम पहले का है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -9931,7 +9931,7 @@
   },
   "shopping/hint/colour-1.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "पाचपैकी चार पूर्णांक चार ही सरासरी आहे. शेजारी एकशे अठ्ठावीस जणांनी गुण दिले आहेत.",
+    "text": "किंमत चारशे नव्याण्णव रुपये. काट मारलेली किंमत आधीची आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -9946,7 +9946,7 @@
   },
   "shopping/hint/colour-2.en": {
     "speaker": "aparna_en_companion",
-    "text": "The crossed-out price is the previous one. This saree costs four hundred and ninety-nine rupees.",
+    "text": "Delivery is free in three days. COD means you can pay cash when it arrives. Check whether this option is available for your address.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -9961,7 +9961,7 @@
   },
   "shopping/hint/colour-2.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "दाम चार सौ निन्यानवे रुपये है। कटा हुआ दाम पहले का है।",
+    "text": "तीन दिन में मुफ़्त डिलीवरी है। सी ओ डी यानी सामान मिलने पर नकद दे सकते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -9976,7 +9976,7 @@
   },
   "shopping/hint/colour-2.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "किंमत चारशे नव्याण्णव रुपये. काट मारलेली किंमत आधीची आहे.",
+    "text": "तीन दिवसांत मोफत घरपोच. सी ओ डी म्हणजे साडी आल्यावर रोख देता येतील.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -9991,7 +9991,7 @@
   },
   "shopping/hint/colour-3.en": {
     "speaker": "aparna_en_companion",
-    "text": "Delivery is free in three days. COD means you can pay cash when it arrives. Check whether this option is available for your address.",
+    "text": "For this saree, you have seven days after delivery to return it. Keep it unworn with the tags on.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -10006,7 +10006,7 @@
   },
   "shopping/hint/colour-3.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "तीन दिन में मुफ़्त डिलीवरी है। सी ओ डी यानी सामान मिलने पर नकद दे सकते हैं।",
+    "text": "मिलने के सात दिन तक इसे लौटा सकते हैं। तब तक पहनिए मत और टैग लगा रहने दीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -10021,7 +10021,7 @@
   },
   "shopping/hint/colour-3.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "तीन दिवसांत मोफत घरपोच. सी ओ डी म्हणजे साडी आल्यावर रोख देता येतील.",
+    "text": "मिळाल्यावर सात दिवसांत परत करता येईल. तोवर वापरू नका, टॅग तसाच ठेवा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -10036,7 +10036,7 @@
   },
   "shopping/hint/colour-4.en": {
     "speaker": "aparna_en_companion",
-    "text": "For this saree, you have seven days after delivery to return it. Keep it unworn with the tags on.",
+    "text": "In Product details, look for the fabric and length. This is cotton, five and a half metres long.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -10051,7 +10051,7 @@
   },
   "shopping/hint/colour-4.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "मिलने के सात दिन तक इसे लौटा सकते हैं। तब तक पहनिए मत और टैग लगा रहने दीजिए।",
+    "text": "साड़ी के विवरण में कपड़ा और लंबाई देखिए। ये साढ़े पाँच मीटर की सूती साड़ी है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -10066,7 +10066,7 @@
   },
   "shopping/hint/colour-4.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "मिळाल्यावर सात दिवसांत परत करता येईल. तोवर वापरू नका, टॅग तसाच ठेवा.",
+    "text": "साडीच्या तपशिलात कापड आणि लांबी पाहा. ही साडेपाच मीटरची सुती साडी आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -10171,7 +10171,7 @@
   },
   "shopping/hint/colour.en": {
     "speaker": "aparna_en_companion",
-    "text": "Under the picture, check the fabric and length. This is cotton, five and a half metres long.",
+    "text": "Four point four is the average out of five. One hundred and twenty-eight people gave a rating. You can read reviews for more detail in a real shop.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -10186,7 +10186,7 @@
   },
   "shopping/hint/colour.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "तस्वीर के नीचे कपड़ा और लंबाई है। ये साढ़े पाँच मीटर की सूती साड़ी है।",
+    "text": "पाँच में से चार दशमलव चार औसत है। पास में एक सौ अट्ठाईस लोगों की राय है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -10201,7 +10201,7 @@
   },
   "shopping/hint/colour.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "चित्राखाली कापड आणि लांबी आहे. ही साडेपाच मीटरची सुती साडी आहे.",
+    "text": "पाचपैकी चार पूर्णांक चार ही सरासरी आहे. शेजारी एकशे अठ्ठावीस जणांनी गुण दिले आहेत.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",

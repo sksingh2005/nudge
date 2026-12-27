@@ -15,6 +15,7 @@ export const shop = {
   view: t('विवरण देखिए', 'तपशील पाहा', 'View details'),
   back: t('साड़ियाँ फिर देखिए', 'साड्या पुन्हा पाहा', 'Back to sarees'),
   fabric: t('कपड़ा और लंबाई', 'कापड आणि लांबी', 'Fabric and length'),
+  productDetails: t('साड़ी का विवरण', 'साडीचा तपशील', 'Product details'),
   rating: t('रेटिंग', 'रेटिंग', 'Ratings'),
   price: t('कीमत', 'किंमत', 'Price'),
   oldPrice: t('पहले की कीमत', 'आधीची किंमत', 'Previous price'),
@@ -81,11 +82,11 @@ export function matchingProducts(query: string) {
 }
 
 export const shopDetails = [
-  ['details', 'fabric', t('तस्वीर के नीचे कपड़ा और लंबाई है। ये साढ़े पाँच मीटर की सूती साड़ी है।', 'चित्राखाली कापड आणि लांबी आहे. ही साडेपाच मीटरची सुती साडी आहे.', 'Under the picture, check the fabric and length. This is cotton, five and a half metres long.')],
   ['rating', 'rating', t('पाँच में से चार दशमलव चार औसत है। पास में एक सौ अट्ठाईस लोगों की राय है।', 'पाचपैकी चार पूर्णांक चार ही सरासरी आहे. शेजारी एकशे अठ्ठावीस जणांनी गुण दिले आहेत.', 'Four point four is the average out of five. One hundred and twenty-eight people gave a rating. You can read reviews for more detail in a real shop.')],
   ['price', 'price', t('दाम चार सौ निन्यानवे रुपये है। कटा हुआ दाम पहले का है।', 'किंमत चारशे नव्याण्णव रुपये. काट मारलेली किंमत आधीची आहे.', 'The crossed-out price is the previous one. This saree costs four hundred and ninety-nine rupees.')],
   ['delivery', 'delivery', t('तीन दिन में मुफ़्त डिलीवरी है। सी ओ डी यानी सामान मिलने पर नकद दे सकते हैं।', 'तीन दिवसांत मोफत घरपोच. सी ओ डी म्हणजे साडी आल्यावर रोख देता येतील.', 'Delivery is free in three days. COD means you can pay cash when it arrives. Check whether this option is available for your address.')],
   ['returns', 'returns', t('मिलने के सात दिन तक इसे लौटा सकते हैं। तब तक पहनिए मत और टैग लगा रहने दीजिए।', 'मिळाल्यावर सात दिवसांत परत करता येईल. तोवर वापरू नका, टॅग तसाच ठेवा.', 'For this saree, you have seven days after delivery to return it. Keep it unworn with the tags on.')],
+  ['details', 'fabric', t('साड़ी के विवरण में कपड़ा और लंबाई देखिए। ये साढ़े पाँच मीटर की सूती साड़ी है।', 'साडीच्या तपशिलात कापड आणि लांबी पाहा. ही साडेपाच मीटरची सुती साडी आहे.', 'In Product details, look for the fabric and length. This is cotton, five and a half metres long.')],
 ] as const satisfies readonly (readonly [Point, keyof typeof shop, Text])[];
 
 const comparison = at(t('ये रेशमी साड़ी पाँच सौ से महँगी है। यहाँ नकद नहीं दे सकते। अपनी सूती साड़ी के लिए सूची में लौटिए।', 'ही रेशमी साडी पाचशेपेक्षा महाग आहे. इथे रोख देता येत नाही. सुती साडीसाठी यादीत परत जा.', 'This silk saree is over budget and takes UPI only. Go back to the sarees to find the cotton one for our order.'), 'details');

@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
-import { Keyboard, StyleSheet, TextInput, View } from 'react-native';
+import { Keyboard, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
@@ -40,6 +40,7 @@ export function ShoppingChooseScreen({ step }: { step: ChooseStep }) {
     <StepScreen
       id={step.id}
       title={detail ? products[product].name[language] : step.title[language]}
+      header={catalog || detail ? <ShopHeader query={query} setQuery={catalog ? setQuery : undefined} /> : undefined}
       footer={
         <Pointed at="done">
           <Button
@@ -49,7 +50,7 @@ export function ShoppingChooseScreen({ step }: { step: ChooseStep }) {
           />
         </Pointed>
       }>
-      {catalog ? <Catalog query={query} setQuery={setQuery} results={results} /> : detail ? (
+      {catalog ? <Catalog setQuery={setQuery} results={results} /> : detail ? (
         <ProductDetails id={product} step={step} />
       ) : (
         <>
@@ -65,15 +66,22 @@ export function ShoppingChooseScreen({ step }: { step: ChooseStep }) {
   );
 }
 
-function Catalog({ query, setQuery, results }: {
-  query: string; setQuery: (value: string) => void; results: ProductId[];
-}) {
-  const { session, caption, dispatch, language, activity } = usePractice();
+function ShopHeader({ query, setQuery }: { query: string; setQuery?: (value: string) => void }) {
+  const { language, activity } = usePractice();
+  const { back } = usePracticeNav();
+  const t = useStrings();
+  const icon = <SymbolView name={{ ios: 'magnifyingglass', android: 'search', web: 'search' }} size={layout.icon} tintColor={colors.action} />;
   return (
-    <>
-      <Pointed at="search" style={styles.section}>
-        <View style={styles.search}>
-          <SymbolView name={{ ios: 'magnifyingglass', android: 'search', web: 'search' }} size={layout.icon} tintColor={colors.action} />
+    <View style={styles.masthead}>
+      <View style={styles.headerRow}>
+        <Press label={t.back} onPress={back} style={styles.clear}>
+          <SymbolView name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }} size={layout.icon} tintColor={colors.action} />
+        </Press>
+        <AppText variant="control" accessibilityRole="header" style={styles.shrink}>{shop.name[language]}</AppText>
+      </View>
+      <Pointed at="search" corner={radius.full} room={3}>
+        {setQuery ? <View style={styles.search}>
+          {icon}
           <TextInput
             accessibilityLabel={shop.search[language]}
             placeholder={shop.search[language]}
@@ -91,7 +99,25 @@ function Catalog({ query, setQuery, results }: {
               <SymbolView name={{ ios: 'xmark', android: 'close', web: 'close' }} size={layout.icon} tintColor={colors.ink} />
             </Press>
           )}
-        </View>
+        </View> : (
+          <Press label={shop.back[language]} onPress={back} style={styles.search}>
+            {icon}
+            <AppText style={styles.shrink}>{shop.search[language]}</AppText>
+          </Press>
+        )}
+      </Pointed>
+    </View>
+  );
+}
+
+function Catalog({ setQuery, results }: {
+  setQuery: (value: string) => void; results: ProductId[];
+}) {
+  const { session, caption, dispatch, language, activity } = usePractice();
+  const large = useWindowDimensions().fontScale >= 1.5;
+  return (
+    <>
+      <View style={styles.section}>
         <AppText variant="small">{shop.suggestions[language]}</AppText>
         <View style={styles.chips}>
           {productIds.map(id => (
@@ -104,78 +130,108 @@ function Catalog({ query, setQuery, results }: {
             </Press>
           ))}
         </View>
-      </Pointed>
+      </View>
       <Pointed at="choices" style={styles.section}>
         <AppText variant="lead" accessibilityRole="header">{shop.results[language]}</AppText>
         {results.length === 0 && <AppText aria-live="polite">{shop.noResults[language]}</AppText>}
-        {results.map(id => {
-          const item = products[id];
-          const selected = session.choices.product === id;
-          return (
-            <Highlight key={id} on={caption?.highlight?.field === 'product' && caption.highlight.value === id}>
-              <Press
-                selected={selected}
-                label={[item.name[language], formatInr(item.price), item.rating[language]].join(', ')}
-                style={[styles.card, styles.product, selected && styles.selected]}
-                onPress={() => {
-                  Keyboard.dismiss();
-                  dispatch({ type: 'choose', field: 'product', value: id });
-                }}>
-                <ProductPhoto id={id} small />
-                <View style={styles.words}>
-                  <AppText variant="lead">{item.name[language]}</AppText>
-                  <AppText variant="control">{formatInr(item.price)}</AppText>
-                  <AppText variant="small">★ {item.rating[language]}</AppText>
-                </View>
-                <Radio selected={selected} />
-              </Press>
-            </Highlight>
-          );
-        })}
+        <View style={styles.grid}>
+          {results.map(id => {
+            const item = products[id];
+            const selected = session.choices.product === id;
+            return (
+              <Highlight key={id} style={large ? styles.fullTile : styles.gridTile} on={caption?.highlight?.field === 'product' && caption.highlight.value === id}>
+                <Press
+                  selected={selected}
+                  label={[item.name[language], formatInr(item.price), item.rating[language]].join(', ')}
+                  style={[styles.catalogCard, selected && styles.selected]}
+                  onPress={() => {
+                    Keyboard.dismiss();
+                    dispatch({ type: 'choose', field: 'product', value: id });
+                  }}>
+                  <ProductPhoto id={id} tile />
+                  <View style={styles.catalogWords}>
+                    <View style={styles.catalogTitle}>
+                      <AppText variant="control" style={styles.shrink}>{item.name[language]}</AppText>
+                      <Radio selected={selected} />
+                    </View>
+                    <AppText variant="title">{formatInr(item.price)}</AppText>
+                    <AppText variant="small" style={styles.crossedOut}>{formatInr(item.previous)}</AppText>
+                    <Rating text={item.rating[language]} />
+                  </View>
+                </Press>
+              </Highlight>
+            );
+          })}
+        </View>
       </Pointed>
     </>
   );
 }
 
 function ProductDetails({ id, step }: { id: ProductId; step: ChooseStep }) {
-  const { session, language, dispatch } = usePractice();
+  const { session, language, caption, dispatch } = usePractice();
   const item = products[id];
+  function fact(key: typeof shopDetails[number][1]) {
+    const value = key === 'price' ? formatInr(item.price) : item[key][language];
+    const words = (
+      <View style={styles.words}>
+        {key !== 'rating' && <AppText variant="control">{shop[key][language]}</AppText>}
+        {key === 'rating' ? <Rating text={value} /> : <AppText variant={key === 'price' ? 'display' : 'body'}>{value}</AppText>}
+        {key === 'price' && <AppText variant="small">
+          {shop.oldPrice[language]} <AppText variant="small" style={styles.crossedOut}>{formatInr(item.previous)}</AppText>
+        </AppText>}
+      </View>
+    );
+    return (
+      <Pointed at={key === 'fabric' ? 'details' : key} room={3}>
+        {id === 'cotton' ? (
+          <Press
+            label={`${shop.explain[language].replace('{part}', shop[key][language])}, ${value}`}
+            style={styles.fact}
+            onPress={() => dispatch({ type: 'say', about: key })}>
+            {words}
+            <SymbolView name={{ ios: 'speaker.wave.2', android: 'volume_up', web: 'volume_up' }} size={layout.icon} tintColor={colors.action} />
+          </Press>
+        ) : <View style={styles.fact}>{words}</View>}
+      </Pointed>
+    );
+  }
   return (
     <>
-      <ProductPhoto id={id} rose={session.choices.colour === 'rose'} />
-      <View style={styles.section}>
-        {shopDetails.map(([point, key]) => {
-          const value = key === 'price' ? formatInr(item.price) : item[key][language];
-          const words = (
-            <View style={styles.words}>
-              <AppText variant="control">{shop[key][language]}</AppText>
-              <AppText>{key === 'rating' ? '★ ' : ''}{value}</AppText>
-              {key === 'price' && <AppText variant="small" style={styles.crossedOut}>
-                {shop.oldPrice[language]} {formatInr(item.previous)}
-              </AppText>}
-            </View>
-          );
-          return (
-            <Pointed key={key} at={point} room={3}>
-              {id === 'cotton' ? (
-                <Press
-                  label={`${shop.explain[language].replace('{part}', shop[key][language])}, ${value}`}
-                  style={[styles.card, styles.explanation]}
-                  onPress={() => dispatch({ type: 'say', about: key })}>
-                  {words}
-                  <SymbolView name={{ ios: 'speaker.wave.2', android: 'volume_up', web: 'volume_up' }} size={layout.icon} tintColor={colors.action} />
-                </Press>
-              ) : <View style={styles.card}>{words}</View>}
-            </Pointed>
-          );
-        })}
+      <View>
+        <AppText variant="title" accessibilityRole="header">{item.name[language]}</AppText>
+        {fact('rating')}
       </View>
+      <ProductPhoto id={id} rose={session.choices.colour === 'rose'} />
       {id === 'cotton' && (
         <Pointed at="choices" style={styles.section}>
           <AppText variant="lead" accessibilityRole="header">{shop.colour[language]}</AppText>
-          <Options step={step} />
+          <View style={styles.grid}>
+            {step.options.map(option => {
+              const selected = session.choices.colour === option.id;
+              return (
+                <Highlight key={option.id} style={styles.variantTile} on={caption?.highlight?.field === 'colour' && caption.highlight.value === option.id}>
+                  <Press label={option.label[language]} selected={selected} style={[styles.variant, selected && styles.selected]}
+                    onPress={() => dispatch({ type: 'choose', field: step.field, value: option.id })}>
+                    <ProductPhoto id={id} swatch rose={option.id === 'rose'} />
+                    <AppText variant="control" style={styles.shrink}>{option.label[language]}</AppText>
+                    <Radio selected={selected} />
+                  </Press>
+                </Highlight>
+              );
+            })}
+          </View>
         </Pointed>
       )}
+      <View style={styles.facts}>
+        {fact('price')}
+        {fact('delivery')}
+        {fact('returns')}
+      </View>
+      <View style={styles.facts}>
+        <AppText variant="lead" accessibilityRole="header">{shop.productDetails[language]}</AppText>
+        {fact('fabric')}
+      </View>
     </>
   );
 }
@@ -197,9 +253,6 @@ function Options({ step }: { step: ChooseStep }) {
             selected={selected}
             style={[styles.card, styles.option, selected && styles.selected]}
             onPress={() => dispatch({ type: 'choose', field: step.field, value: option.id })}>
-            {step.id === 'colour' && (
-              <View aria-hidden style={[styles.swatch, { backgroundColor: option.id === 'rose' ? colors.shopRose : colors.shopBlue }]} />
-            )}
             <View style={styles.words}>
               <AppText variant="control">{option.label[language]}</AppText>
               {detail && <AppText variant="small">{detail}</AppText>}
@@ -279,15 +332,21 @@ function OrderTotal({ order }: { order?: { attempt: Attempt; session: Session } 
   );
 }
 
-function ProductPhoto({ id, small, rose }: { id: ProductId; small?: boolean; rose?: boolean }) {
+function ProductPhoto({ id, small, rose, tile, swatch }: {
+  id: ProductId; small?: boolean; rose?: boolean; tile?: boolean; swatch?: boolean;
+}) {
   return (
     <Image
       accessible={false}
       source={photos[id === 'silk' ? 'silk' : rose ? 'rose' : 'blue']}
       contentFit="cover"
-      style={small ? styles.thumbnail : styles.photo}
+      style={small ? styles.thumbnail : swatch ? styles.variantPhoto : tile ? styles.tilePhoto : styles.photo}
     />
   );
+}
+
+function Rating({ text }: { text: string }) {
+  return <AppText variant="small"><AppText variant="control" style={styles.star}>★ </AppText>{text}</AppText>;
 }
 
 function Radio({ selected }: { selected: boolean }) {
@@ -296,9 +355,12 @@ function Radio({ selected }: { selected: boolean }) {
 
 const styles = StyleSheet.create({
   section: { gap: spacing.sm },
+  masthead: { backgroundColor: colors.actionSoft, borderRadius: radius.tile, padding: spacing.sm },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  shrink: { flexShrink: 1 },
   search: {
     flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.md,
-    backgroundColor: colors.page, borderWidth: 1, borderColor: colors.line, borderRadius: radius.control,
+    minHeight: layout.touch, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.line, borderRadius: radius.full,
   },
   input: { ...type.body, flex: 1, minWidth: 0, minHeight: layout.touch },
   clear: { minHeight: layout.touch, minWidth: layout.touch, alignItems: 'center', justifyContent: 'center' },
@@ -312,14 +374,31 @@ const styles = StyleSheet.create({
     borderRadius: radius.card, borderCurve: 'continuous', padding: spacing.md,
   },
   product: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.md },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  gridTile: { flexGrow: 1, flexBasis: '44%', maxWidth: '50%', minWidth: 0 },
+  fullTile: { width: '100%' },
+  catalogCard: {
+    flex: 1, overflow: 'hidden', backgroundColor: colors.page,
+    borderWidth: 1, borderColor: colors.page, borderRadius: radius.card,
+  },
+  catalogWords: { padding: spacing.sm },
+  catalogTitle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.xs },
+  star: { color: colors.shopRating },
   thumbnail: { width: layout.shopThumbnail, height: layout.shopThumbnail, borderRadius: radius.control, backgroundColor: colors.page },
-  photo: { width: '100%', aspectRatio: 1.25, borderRadius: radius.card, backgroundColor: colors.page },
+  photo: { width: '100%', aspectRatio: 1, borderRadius: radius.tile, backgroundColor: colors.page },
+  tilePhoto: { width: '100%', aspectRatio: 1, backgroundColor: colors.page },
+  variantTile: { flexGrow: 1, flexBasis: '44%' },
+  variant: {
+    flex: 1, minHeight: layout.touch, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm,
+    padding: spacing.sm, borderRadius: radius.control, borderWidth: 1, borderColor: colors.line,
+  },
+  variantPhoto: { width: layout.touch, height: layout.touch, borderRadius: radius.control, backgroundColor: colors.page },
   selected: { backgroundColor: colors.actionSoft, borderColor: colors.action },
   words: { flexGrow: 1, flexShrink: 1, flexBasis: 100 },
-  explanation: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  facts: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingTop: spacing.sm },
+  fact: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: layout.touch, paddingVertical: spacing.sm },
   crossedOut: { textDecorationLine: 'line-through' },
   option: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.md, minHeight: layout.touch },
-  swatch: { height: layout.icon, width: layout.icon, borderRadius: radius.full },
   radio: { width: 20, height: 20, borderWidth: 1, borderColor: colors.line, borderRadius: radius.full },
   radioSelected: { borderWidth: 6, borderColor: colors.action },
   summaryRow: {

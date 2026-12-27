@@ -13,8 +13,7 @@ export const colors = {
   pay: '#0F56B3',
   paySoft: '#DCE9FA',
   payHill: '#A9C9EE',
-  shopBlue: '#24456C',
-  shopRose: '#AD6475',
+  shopRating: '#8C521C',
   /** Behind the first letter of a person's name. */
   faces: ['#8A5A4A', '#6A5195', '#2C6E73', '#99485F'],
   companion: '#FFC53D',
