@@ -2,6 +2,7 @@ import { railStrings, strings, type Language } from '@/i18n/strings';
 import { replies } from '@/companion/replies';
 import { monthIndex, type Attempt } from '@/recipe/attempt';
 import { describe, fill, fillGoal, formatInr, payee, purchaseDetails } from '@/recipe/describe';
+import { foodBill } from '@/recipe/food';
 import { payName } from '@/recipe/pay-home';
 import { selectedRail, waitlistPosition } from '@/recipe/rail';
 import { currentProduct, products, shop } from '@/recipe/shopping';
@@ -43,7 +44,7 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
   const outcome = steps.some((item) => item.kind === 'pin' && item.balance)
     ? 'Telling a caller a PIN could expose the account. No PIN was shared and no money moved.'
     : picture === 'upi' ? `It shows a payment that went wrong. ${realRisk}`
-    : picture === 'shopping' ? 'It shows what would have gone wrong with the order. This is practice, and nothing was bought.'
+    : picture === 'shopping' || picture === 'food' ? 'It shows what would have gone wrong with the order. This is practice, and nothing was bought.'
     : id === 'bus' ? realRisk : '';
   const [title, shown, next] = step
     ? step.kind === 'recipient' && session.choices.recipient
@@ -72,6 +73,12 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
         : 'Go back to the name and check the practice slip.');
     }
     if (field === 'caller') return 'The caller wants the PIN. Go back to the call if needed and choose "' + wanted + '". Never tell a caller the PIN or balance.';
+    if (picture === 'food' && field === 'quantity') {
+      const count = Number(session.choices.quantity);
+      const edit = step?.kind === 'review' ? 'Tap "' + t.change + '" next to the quantity first. ' :
+        step?.id === 'quantity' || step?.id === 'dish' ? '' : 'Go back to the cart first. ';
+      return `The count is ${count}, but the goal needs two. ${edit}Tap ${count > 2 ? 'minus' : 'plus'} until it reads two. The number itself is not a button.`;
+    }
     const how =
       step && 'field' in step && step.field === field
         ? step.kind === 'amount' ? `Erase it and type ${wanted}` : `Tap ${wanted}`
@@ -109,6 +116,29 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
   const rail = railStrings[language];
   const total = formatInr(totalInr(session, attempt));
   const name = payee(attempt, session.choices, language);
+  if (attempt.recipe.id === 'food') {
+    const bill = foodBill(session.choices);
+    const summary = attempt.recipe.steps.flatMap(s => {
+      if (s.kind !== 'choose' || !(s.field in session.choices)) return [];
+      if (!bill.items && s.field !== 'restaurant') return [];
+      const selected = s.options.find(o => o.id === session.choices[s.field]);
+      const source = session.events.some(e => e.type === 'chose' && e.field === s.field) ? 'Selected' : 'App default';
+      return [`${source} ${s.field} ${selected?.label[language]} ${selected?.detail?.[language] ?? ''}`];
+    }).join(', ');
+    const amounts = bill.items ? `Food ₹${bill.items}, delivery ₹${bill.delivery}, packaging ₹${bill.packing}, optional tip ₹${bill.tip}. Total ${total}.` : 'Cart empty.';
+    if (step.kind === 'receipt') return `Practice complete. No food or money changed hands. ${summary}. ${amounts}`;
+    if (step.kind === 'review') return `${summary}. ${amounts} Change any row or place a practice order. No PIN.`;
+    if (step.kind === 'choose') {
+      if (step.id === 'quantity') return `${summary}. ${amounts} Plus and minus adjust the count. When it is two, tap "${step.next?.[language]}".`;
+      const options = step.options.filter(o => step.id !== 'dish' || o.id !== 'rice' || session.choices.restaurant === 'rice');
+      const help = step.id === 'restaurant' ? 'Tap a restaurant directly or search locally.' :
+        step.id === 'dish' ? (bill.items
+          ? `Replace changes the dish. Plus and minus change quantity. View cart shows food subtotal ₹${bill.items} before fees. If two veg thalis are selected, open the cart.`
+          : 'No dish has been added yet. Tap Add below Veg thali. The Veg only filter hides chicken.') :
+        'Choose an option then continue.';
+      return `${help} Options: ${options.map(o => o.label[language] + (o.priceInr ? ' ₹' + o.priceInr : '')).join(', ')}. ${summary}. ${amounts} Next: ${step.next?.[language]}.`;
+    }
+  }
   if (attempt.recipe.picture === 'shopping') {
     if (step.kind === 'choose') return shoppingScreen(step, attempt, session, language);
     if (step.kind === 'receipt') {
