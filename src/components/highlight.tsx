@@ -44,7 +44,8 @@ export function useReveal() {
       target.measureLayout(content.current, (_x, y, _width, height) => {
         const seen = y >= offset.current && y + height <= offset.current + viewHeight.current;
         if (onlyIfHidden && seen) return;
-        const centred = y - (viewHeight.current - height) / 2;
+        // Start tall sections at the first row so large text never hides the beginning.
+        const centred = y - Math.max(8, (viewHeight.current - height) / 2);
         scroll.current?.scrollTo({ y: Math.max(0, centred), animated: !reducedMotion });
       });
     },

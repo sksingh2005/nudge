@@ -48,6 +48,7 @@ export function StepScreen({
   const { attempt, activity, wake, session, line } = usePractice();
   const kind = attempt.recipe.steps.find(step => step.id === id)?.kind;
   const upi = attempt.recipe.picture === 'upi' || kind === 'confirm' || kind === 'pin';
+  const food = attempt.recipe.id === 'food' && !whatIf;
   const shopping = attempt.recipe.picture === 'shopping' && !upi && !whatIf;
   const { back } = usePracticeNav();
   const { height, fontScale } = useWindowDimensions();
@@ -72,9 +73,9 @@ export function StepScreen({
   const titlePadding = [styles.titlePadding, !canGoBack && styles.titlesAlone];
 
   return (
-    <AccentContext value={upi ? colors.pay : shopping ? colors.shopAction : colors.action}>
+    <AccentContext value={food ? '#B63717' : upi ? colors.pay : shopping ? colors.shopAction : colors.action}>
     <PointContext value={point}>
-    <View onPointerDown={wake} onTouchStart={wake} style={[styles.screen, upi && styles.upi, shopping && styles.shopping, whatIf && styles.whatIf]}>
+    <View onPointerDown={wake} onTouchStart={wake} style={[styles.screen, food && styles.food, upi && styles.upi, shopping && styles.shopping, whatIf && styles.whatIf]}>
       <Head>
         <title>{`${title} - Nudge`}</title>
       </Head>
@@ -157,6 +158,7 @@ export function StepScreen({
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.card },
   /** Seekho Pay has white cards on grey, as payment apps do. */
+  food: { backgroundColor: '#F7F7F9' },
   upi: { backgroundColor: colors.page },
   shopping: { backgroundColor: colors.shopPaper },
   whatIf: { backgroundColor: colors.whatIf },

@@ -1,3 +1,5 @@
+import type { Attempt } from '@/recipe/attempt';
+import type { Session } from '@/session/session';
 import type { Name } from '@/companion/address';
 import type { ReplyId } from '@/companion/replies';
 import type { Language } from '@/i18n/strings';
@@ -39,3 +41,22 @@ export type AskResult =
 /** Refresh quiet recordings after 24 seconds. Allow speech up to 28 seconds. */
 export const quietLimit = 24_000;
 export const recordingLimit = 28_000;
+
+export function askContext({ recipe, variationId, today }: Attempt, session: Session, language: Language): AskContext {
+  const two = (part: number) => String(part).padStart(2, '0');
+  // History survives removal and replacement. Only send choices still shown on the screen.
+  const chosen = new Set<string>();
+  for (const event of session.events) {
+    if (event.type === 'chose' && session.choices[event.field] === event.value) chosen.add(event.field);
+  }
+  return {
+    recipeId: recipe.id,
+    variationId,
+    language,
+    today: `${today.getFullYear()}-${two(today.getMonth() + 1)}-${two(today.getDate())}`,
+    screen: session.screen,
+    calendar: session.calendar,
+    choices: session.choices,
+    learnerChoices: [...chosen],
+  };
+}

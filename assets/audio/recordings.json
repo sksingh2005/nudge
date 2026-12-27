@@ -5984,6 +5984,2886 @@
       "speech_sample_rate": 24000
     }
   },
+  "food/check-delivery/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That would send lunch to the office. Choose Home.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-delivery/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "खाना दफ़्तर जाएगा। घर का पता चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-delivery/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "जेवण ऑफिसला जाईल. घरचा पत्ता निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-delivery/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That would send lunch to the office. Choose Home.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-delivery/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "खाना दफ़्तर जाएगा। घर का पता चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-delivery/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "जेवण ऑफिसला जाईल. घरचा पत्ता निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-delivery/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That would send lunch to the office. Choose Home.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-delivery/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "खाना दफ़्तर जाएगा। घर का पता चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-delivery/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "जेवण ऑफिसला जाईल. घरचा पत्ता निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-delivery/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-delivery/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-delivery/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-dish/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That would bring a different dish. Choose Veg thali with the green dot.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-dish/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इससे दूसरी डिश आएगी। हरे बिंदु वाली शाकाहारी थाली चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-dish/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "यामुळे वेगळा पदार्थ येईल. हिरव्या ठिपक्याची शाकाहारी थाळी निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-dish/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That would bring a different dish. Choose Veg thali with the green dot.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-dish/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इससे दूसरी डिश आएगी। हरे बिंदु वाली शाकाहारी थाली चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-dish/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "यामुळे वेगळा पदार्थ येईल. हिरव्या ठिपक्याची शाकाहारी थाळी निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-dish/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That would bring a different dish. Choose Veg thali with the green dot.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-dish/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इससे दूसरी डिश आएगी। हरे बिंदु वाली शाकाहारी थाली चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-dish/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "यामुळे वेगळा पदार्थ येईल. हिरव्या ठिपक्याची शाकाहारी थाळी निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-dish/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-dish/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-dish/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-method/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "UPI would mean paying now. Choose cash on delivery to pay when the food arrives.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-method/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यूपीआई से अभी पैसे देने होंगे। मिलने पर नकद चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-method/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "यूपीआयने आत्ताच पैसे द्यावे लागतील. आल्यावर रोख निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-method/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "UPI would mean paying now. Choose cash on delivery to pay when the food arrives.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-method/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यूपीआई से अभी पैसे देने होंगे। मिलने पर नकद चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-method/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "यूपीआयने आत्ताच पैसे द्यावे लागतील. आल्यावर रोख निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-method/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "UPI would mean paying now. Choose cash on delivery to pay when the food arrives.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-method/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यूपीआई से अभी पैसे देने होंगे। मिलने पर नकद चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-method/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "यूपीआयने आत्ताच पैसे द्यावे लागतील. आल्यावर रोख निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-method/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-method/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-method/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-quantity/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That count won’t give us two meals. Use plus or minus to reach two.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-quantity/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इस गिनती से दो थालियाँ नहीं आएँगी। प्लस या माइनस से दो करिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-quantity/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "या संख्येने दोन थाळ्या येणार नाहीत. अधिक किंवा वजा दाबून दोन करा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-quantity/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That count won’t give us two meals. Use plus or minus to reach two.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-quantity/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इस गिनती से दो थालियाँ नहीं आएँगी। प्लस या माइनस से दो करिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-quantity/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "या संख्येने दोन थाळ्या येणार नाहीत. अधिक किंवा वजा दाबून दोन करा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-quantity/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That count won’t give us two meals. Use plus or minus to reach two.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-quantity/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "इस गिनती से दो थालियाँ नहीं आएँगी। प्लस या माइनस से दो करिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-quantity/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "या संख्येने दोन थाळ्या येणार नाहीत. अधिक किंवा वजा दाबून दोन करा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-quantity/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-quantity/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-quantity/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-tip/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "With two veg thalis the tip takes us over budget. Choose No tip.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-tip/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "दो थालियों के साथ टिप से बजट पार होगा। बिना टिप चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-tip/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "दोन थाळ्यांसोबत टीप दिल्यास बजेट वाढेल. टीप नको निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-tip/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "With two veg thalis the tip takes us over budget. Choose No tip.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-tip/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "दो थालियों के साथ टिप से बजट पार होगा। बिना टिप चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-tip/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "दोन थाळ्यांसोबत टीप दिल्यास बजेट वाढेल. टीप नको निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-tip/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "With two veg thalis the tip takes us over budget. Choose No tip.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-tip/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "दो थालियों के साथ टिप से बजट पार होगा। बिना टिप चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-tip/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "दोन थाळ्यांसोबत टीप दिल्यास बजेट वाढेल. टीप नको निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-tip/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-tip/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/check-tip/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/delivery/right/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Now tap the button below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/delivery/right/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अब नीचे वाला बटन दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/delivery/right/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आता खालचं बटण दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/delivery/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Even a saved address needs a check. Today we want delivery to Home.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/delivery/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "पहले से चुना पता भी जाँचिए। आज खाना घर पर चाहिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/delivery/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निवडलेला पत्ताही तपासा. आज जेवण घरी हवं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/delivery/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Even a saved address needs a check. Today we want delivery to Home.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/delivery/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "पहले से चुना पता भी जाँचिए। आज खाना घर पर चाहिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/delivery/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निवडलेला पत्ताही तपासा. आज जेवण घरी हवं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/right/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Now tap the button below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/right/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अब नीचे वाला बटन दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/right/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आता खालचं बटण दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/says/extra.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s more than two. Tap minus until the count is two.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/says/extra.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "दो से ज़्यादा हैं। माइनस दबाकर दो करिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/says/extra.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "दोनपेक्षा जास्त आहेत. वजा दाबून दोन करा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/says/one.en": {
+    "speaker": "aparna_en_companion",
+    "text": "There is one meal. Tap plus once for two.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/says/one.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "एक थाली है। प्लस दबाकर दो करिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/says/one.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "एक थाळी आहे. अधिक दाबून दोन करा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/says/two.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That’s two. Tap View cart below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/says/two.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अब दो हैं। नीचे कार्ट देखें दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/says/two.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आता दोन आहेत. खाली कार्ट पाहा दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/stuck/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Tap the button below the veg thali photo.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/stuck/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "थाली की तस्वीर के नीचे बटन दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/stuck/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "थाळीच्या चित्राखालचं बटण दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look for the green dot and read the name, Veg thali.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हरे बिंदु के साथ शाकाहारी थाली पढ़िए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हिरव्या ठिपक्याजवळ शाकाहारी थाळी वाचा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Tap the button below the veg thali photo.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/welcome/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "थाली की तस्वीर के नीचे बटन दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/welcome/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "थाळीच्या चित्राखालचं बटण दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look for the green dot and read the name, Veg thali.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हरे बिंदु के साथ शाकाहारी थाली पढ़िए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/dish/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हिरव्या ठिपक्याजवळ शाकाहारी थाळी वाचा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/goal-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Compare ratings and delivery times. Tap a restaurant to open its menu.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/goal-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "तारे और समय देखिए। मेन्यू खोलने के लिए रेस्तराँ पर दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/goal-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तारे आणि वेळ पाहा. मेनूसाठी हॉटेलवर दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/goal.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Search for thali, or browse below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/goal.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "थाली खोज सकते हैं या नीचे देख सकते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/goal.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "थाळी शोधा किंवा खाली पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/delivery.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Even a saved address needs a check. Today we want delivery to Home.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/delivery.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "पहले से चुना पता भी जाँचिए। आज खाना घर पर चाहिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/delivery.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निवडलेला पत्ताही तपासा. आज जेवण घरी हवं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/dish-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Tap the button below the veg thali photo.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/dish-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "थाली की तस्वीर के नीचे बटन दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/dish-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "थाळीच्या चित्राखालचं बटण दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/dish.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Look for the green dot and read the name, Veg thali.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/dish.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हरे बिंदु के साथ शाकाहारी थाली पढ़िए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/dish.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हिरव्या ठिपक्याजवळ शाकाहारी थाळी वाचा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/method.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Cash on delivery means paying when the food arrives. Choose that for today.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/method.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नकद में खाना मिलने पर पैसे देते हैं। आज यही चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/method.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "रोख निवडल्यास जेवण आल्यावर पैसे द्यायचे. आज ते निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/quantity.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the count. Plus adds one and minus takes one away. We need two.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/quantity.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "गिनती देखिए। प्लस से बढ़ती है और माइनस से घटती है। हमें दो चाहिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/quantity.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "संख्या पाहा. अधिक दाबल्यावर वाढते, वजा दाबल्यावर कमी होते. आपल्याला दोन हव्यात.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/receipt.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You kept two meals within budget. This was practice. In a real app you can now track the order.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/receipt.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आपने दो थालियाँ बजट में मँगाईं। ये अभ्यास था। असली ऐप में ऑर्डर की स्थिति देख सकते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/receipt.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "दोन थाळ्या बजेटमध्ये मागवल्या. हा सराव होता. खऱ्या ॲपमध्ये ऑर्डर कुठे आहे ते पाहता येतं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/restaurant-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Compare ratings and delivery times. Tap a restaurant to open its menu.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/restaurant-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "तारे और समय देखिए। मेन्यू खोलने के लिए रेस्तराँ पर दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/restaurant-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तारे आणि वेळ पाहा. मेनूसाठी हॉटेलवर दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/restaurant.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Search for thali, or browse below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/restaurant.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "थाली खोज सकते हैं या नीचे देख सकते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/restaurant.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "थाळी शोधा किंवा खाली पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/review-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "If the total looks right, tap Place order for practice.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/review-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कुल सही हो तो अभ्यास का ऑर्डर कीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/review-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "एकूण बरोबर असल्यास सरावाची ऑर्डर द्या.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the meals, address and payment. Tap Change beside anything you want to fix.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "थाली, गिनती, पता और भुगतान फिर देखिए। बदलने के लिए साथ वाला बटन दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "थाळी, संख्या, पत्ता आणि पैसे कसे द्यायचे ते तपासा. शेजारी बदलता येईल.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/tip-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the total including delivery and packaging. Our limit is three hundred rupees.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/tip-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "डिलीवरी और पैकिंग जोड़कर कुल तीन सौ रुपये तक होना चाहिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/tip-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "डिलिव्हरी आणि पॅकिंगसह एकूण तीनशे रुपयांच्या आत पाहिजे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/tip.en": {
+    "speaker": "aparna_en_companion",
+    "text": "A tip is optional. You can choose No tip.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/tip.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "टिप देना ज़रूरी नहीं है। चाहें तो बिना टिप चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/hint/tip.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "टीप देणं गरजेचं नाही. टीप नको निवडू शकता.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/method/right/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Now tap the button below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/method/right/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अब नीचे वाला बटन दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/method/right/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आता खालचं बटण दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/method/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Cash on delivery means paying when the food arrives. Choose that for today.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/method/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नकद में खाना मिलने पर पैसे देते हैं। आज यही चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/method/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "रोख निवडल्यास जेवण आल्यावर पैसे द्यायचे. आज ते निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/method/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Cash on delivery means paying when the food arrives. Choose that for today.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/method/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नकद में खाना मिलने पर पैसे देते हैं। आज यही चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/method/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "रोख निवडल्यास जेवण आल्यावर पैसे द्यायचे. आज ते निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/quantity/right/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Now tap the button below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/quantity/right/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अब नीचे वाला बटन दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/quantity/right/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आता खालचं बटण दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/quantity/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the count. Plus adds one and minus takes one away. We need two.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/quantity/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "गिनती देखिए। प्लस से बढ़ती है और माइनस से घटती है। हमें दो चाहिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/quantity/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "संख्या पाहा. अधिक दाबल्यावर वाढते, वजा दाबल्यावर कमी होते. आपल्याला दोन हव्यात.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/quantity/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the count. Plus adds one and minus takes one away. We need two.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/quantity/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "गिनती देखिए। प्लस से बढ़ती है और माइनस से घटती है। हमें दो चाहिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/quantity/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "संख्या पाहा. अधिक दाबल्यावर वाढते, वजा दाबल्यावर कमी होते. आपल्याला दोन हव्यात.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/receipt/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You kept two meals within budget. This was practice. In a real app you can now track the order.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/receipt/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आपने दो थालियाँ बजट में मँगाईं। ये अभ्यास था। असली ऐप में ऑर्डर की स्थिति देख सकते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/receipt/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "दोन थाळ्या बजेटमध्ये मागवल्या. हा सराव होता. खऱ्या ॲपमध्ये ऑर्डर कुठे आहे ते पाहता येतं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/restaurant/right/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Now tap the button below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/restaurant/right/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अब नीचे वाला बटन दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/restaurant/right/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आता खालचं बटण दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/restaurant/stuck/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Compare ratings and delivery times. Tap a restaurant to open its menu.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/restaurant/stuck/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "तारे और समय देखिए। मेन्यू खोलने के लिए रेस्तराँ पर दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/restaurant/stuck/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तारे आणि वेळ पाहा. मेनूसाठी हॉटेलवर दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/restaurant/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Search for thali, or browse below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/restaurant/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "थाली खोज सकते हैं या नीचे देख सकते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/restaurant/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "थाळी शोधा किंवा खाली पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/restaurant/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Compare ratings and delivery times. Tap a restaurant to open its menu.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/restaurant/welcome/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "तारे और समय देखिए। मेन्यू खोलने के लिए रेस्तराँ पर दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/restaurant/welcome/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तारे आणि वेळ पाहा. मेनूसाठी हॉटेलवर दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/restaurant/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Search for thali, or browse below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/restaurant/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "थाली खोज सकते हैं या नीचे देख सकते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/restaurant/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "थाळी शोधा किंवा खाली पाहा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/review/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "If the total looks right, tap Place order for practice.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/review/welcome/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "कुल सही हो तो अभ्यास का ऑर्डर कीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/review/welcome/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "एकूण बरोबर असल्यास सरावाची ऑर्डर द्या.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/review/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the meals, address and payment. Tap Change beside anything you want to fix.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/review/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "थाली, गिनती, पता और भुगतान फिर देखिए। बदलने के लिए साथ वाला बटन दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/review/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "थाळी, संख्या, पत्ता आणि पैसे कसे द्यायचे ते तपासा. शेजारी बदलता येईल.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/tip/right/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Now tap the button below.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/tip/right/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अब नीचे वाला बटन दबाइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/tip/right/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आता खालचं बटण दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/tip/stuck/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the total including delivery and packaging. Our limit is three hundred rupees.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/tip/stuck/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "डिलीवरी और पैकिंग जोड़कर कुल तीन सौ रुपये तक होना चाहिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/tip/stuck/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "डिलिव्हरी आणि पॅकिंगसह एकूण तीनशे रुपयांच्या आत पाहिजे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/tip/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "A tip is optional. You can choose No tip.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/tip/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "टिप देना ज़रूरी नहीं है। चाहें तो बिना टिप चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/tip/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "टीप देणं गरजेचं नाही. टीप नको निवडू शकता.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/tip/welcome/0-1.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the total including delivery and packaging. Our limit is three hundred rupees.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/tip/welcome/0-1.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "डिलीवरी और पैकिंग जोड़कर कुल तीन सौ रुपये तक होना चाहिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/tip/welcome/0-1.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "डिलिव्हरी आणि पॅकिंगसह एकूण तीनशे रुपयांच्या आत पाहिजे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/tip/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "A tip is optional. You can choose No tip.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/tip/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "टिप देना ज़रूरी नहीं है। चाहें तो बिना टिप चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "food/tip/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "टीप देणं गरजेचं नाही. टीप नको निवडू शकता.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "recharge/check-number/consequence.en": {
     "speaker": "aparna_en_companion",
     "text": "That ends in two, four. It would recharge someone else’s phone. Look for four, two.",

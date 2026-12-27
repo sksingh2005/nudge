@@ -123,3 +123,7 @@ Use SDK 58's microphone stream when a relay URL is configured. Wait for a usable
 Count repeated attempts locally. Bring the first hint forward to 10 quiet seconds after repeated navigation, unresolved changes, unavailable choices or calendar openings. Leave other waits at 20 seconds. Use the same hint and give the learner time to act. Keep only counters and the previous screen identifier for this attempt.
 
 Use direct spoken pace commands after Sarvam transcription. Slow playback to 80% with pitch correction so prepared recordings, live answers and replay stay consistent without synthesizing the same words again. These timings and the speed are initial choices pending listening tests with learners.
+
+## December 27 · Food ordering
+
+Ghar Ka Khana uses the shopping lesson’s prepared speech and live question path. The menu holds one dish type, with one to four portions. Replace switches dishes and keeps the count. Changing restaurants clears the dish. Only the final review can place the simulated order. The lesson specifies cash, so choosing online payment demonstrates the consequence without opening a PIN screen. [Research and rationale](FOOD_RESEARCH.md).

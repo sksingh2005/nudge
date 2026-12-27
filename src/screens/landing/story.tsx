@@ -100,7 +100,7 @@ function Choices({ picture }: Pick<Chapter, 'picture'>) {
         <div className={s.skill}><Art picture="upi" size={48} />यूपीआई से पैसे भेजना</div>
         <div className={s.skill}><Art picture="train" size={48} />ट्रेन का टिकट लेना</div>
         <div className={s.skill}><Art picture="bus" size={48} />बस का टिकट लेना</div>
-        <div className={s.skill}><Art picture="food" size={48} /><div>खाना मँगवाना<small>जल्द आ रहा है</small></div></div>
+        <div className={s.skill}><Art picture="food" size={48} /><div>खाना मँगवाना</div></div>
       </>
     );
   }
@@ -229,7 +229,7 @@ export function LearnNext({ children }: { children: ReactNode }) {
       <div className={s.copy}>
         <h2 id="next-heading">{overview.heading}</h2>
         <p>{overview.story}</p>
-        <p className={s.future}>Food ordering is planned, too. Our goal is to let you name any everyday task and have Nudge build a practice version for you.</p>
+        <p className={s.future}>You can also practise ordering two veg thalis within a budget. Our goal is to let you name any everyday task and have Nudge build a practice version for you.</p>
         {children}
       </div>
       <Phone task={overview} />

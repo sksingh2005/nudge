@@ -12,7 +12,7 @@ import { replyClip, voices } from '@/audio/spoken';
 import { afterReply, enoughToStop, listenForSpeech, listenOver } from '@/audio/turn';
 import { sourceOf, useVoice, type Said as VoiceSource } from '@/audio/use-voice';
 import { speak, stopSpeaking } from '@/audio/voice';
-import type { AskContext, LastSaid, Turn } from '@/companion/ask';
+import { askContext, type AskContext, type LastSaid, type Turn } from '@/companion/ask';
 import { fetchAnswerVoice, fetchGuidance, sendQuestion } from '@/companion/ask-companion';
 import { captionBeats } from '@/companion/caption-text';
 import { withoutEcho } from '@/companion/echo';
@@ -21,7 +21,6 @@ import { tapHaptic } from '@/haptics';
 import { useName } from '@/learner';
 import { strings, type Language } from '@/i18n/strings';
 import { breath, readingTime, settle } from '@/motion';
-import type { Attempt } from '@/recipe/attempt';
 import type { Point } from '@/recipe/types';
 import type { Practice } from '@/session/practice';
 import { shouldSpeakUp, type Session } from '@/session/session';
@@ -469,17 +468,3 @@ const reply = (id: ReplyId, language: Language): Answer => ({
   text: replies[id][language],
   clip: replyClip(id),
 });
-
-function askContext({ recipe, variationId, today }: Attempt, session: Session, language: Language): AskContext {
-  const two = (part: number) => String(part).padStart(2, '0');
-  return {
-    recipeId: recipe.id,
-    variationId,
-    language,
-    today: `${today.getFullYear()}-${two(today.getMonth() + 1)}-${two(today.getDate())}`,
-    screen: session.screen,
-    calendar: session.calendar,
-    choices: session.choices,
-    learnerChoices: [...new Set(session.events.filter(event => event.type === 'chose').map(event => event.field))],
-  };
-}

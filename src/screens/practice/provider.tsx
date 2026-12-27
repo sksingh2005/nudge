@@ -18,7 +18,7 @@ import { noticeDelay } from '@/motion';
 import { slide, slideArrived } from '@/screens/practice/slide';
 import { useQuestion } from '@/screens/practice/use-question';
 import { hintWait, practiceReducer, startPractice, type Practice, type PracticeAction } from '@/session/practice';
-import { needsHint, shoppingOrderResult, shouldSpeakUp, unexplainedMistake } from '@/session/session';
+import { foodOrderResult, needsHint, shoppingOrderResult, shouldSpeakUp, unexplainedMistake } from '@/session/session';
 
 type PracticeValue = Practice &
   ReturnType<typeof useQuestion> & {
@@ -111,7 +111,7 @@ export function usePracticeNav() {
     goOn: (from: string) => {
       if (session.screen !== from) return;
       if (unexplainedMistake(session, attempt)) return dispatch({ type: 'explain' });
-      const order = shoppingOrderResult(session, attempt);
+      const order = foodOrderResult(session, attempt) ?? shoppingOrderResult(session, attempt);
       if (order) {
         slide('forward', () => {
           if (order === 'receipt') dispatch({ type: 'placeOrder' });

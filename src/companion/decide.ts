@@ -68,6 +68,7 @@ export function decide(
     case 'addShoppingItem':
       return current;
 
+    case 'removeMeal':
     case 'removeShoppingItem':
       return null;
 
@@ -87,6 +88,13 @@ export function decide(
     }
 
     case 'choose': {
+      // The menu changes in place. Speak about the actual cart, including a restored quantity.
+      if (recipeId === 'food' && step?.kind === 'choose' && step.id === 'dish' && step.says) {
+        if (session.choices.dish !== 'veg') return null;
+        const count = session.choices.quantity;
+        const key = count === '1' ? 'one' : count === '2' ? 'two' : 'extra';
+        return { line: step.says[key], clip: saysClip(recipeId, step.id, key) };
+      }
       if (previous.choices[action.field] === action.value &&
         previous.events.some(event => event.type === 'chose' && event.field === action.field) &&
         !findMistakes(session, attempt).some(rule => rule.field === action.field)) return null;
@@ -134,6 +142,7 @@ export function decide(
       if (wrong && isLastLook) {
         return { ...say(wrong, 'review'), highlight: { field: wrong.field, value: attempt.wants[wrong.field] } };
       }
+      if (recipeId === 'food' && step?.kind === 'choose' && !counts[step.id + '/welcome']) return guidance('welcome');
       if (step?.guidance) {
         const visited = ['welcome', 'right', 'today', 'kept'].some(cue => counts[`${step.id}/${cue}`]);
         if (visited && 'field' in step && session.choices[step.field] !== undefined &&

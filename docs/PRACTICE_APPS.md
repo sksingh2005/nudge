@@ -114,7 +114,7 @@ The shopper chooses a colour and adds one practice item to the cart. Viewing ano
 
 **Goal:** Order two veg thalis to Home for up to ₹300. Pay cash on delivery.
 
-**Screens:** restaurant, menu, cart, address, payment choice, review, order placed.
+**Screens:** restaurant search, menu, cart, itemised bill and optional tip, address, payment choice, review, order placed. See [food research](FOOD_RESEARCH.md).
 
 | Variation | What changes | Correct action | If missed |
 |---|---|---|---|

@@ -1,3 +1,4 @@
+import { FoodSummary } from './steps/food';
 import { Redirect } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -24,7 +25,7 @@ export function WhatIf() {
   const [ended] = useState(session);
   const [rule] = findMistakes(ended, attempt);
   const { steps, picture } = attempt.recipe;
-  const checkoutReady = picture === 'shopping'
+  const checkoutReady = picture === 'food' ? canOpen('review', ended, attempt) : picture === 'shopping'
     ? !!ended.choices.method && canOpen('method', ended, attempt)
     : canOpen(steps[steps.length - 1].id, ended, attempt);
   if (!rule || !checkoutReady) {
@@ -39,7 +40,7 @@ export function WhatIf() {
       canGoBack={false}
       whatIf
       footer={
-        <Button label={t.goBack} onPress={() => rewindTo(stepFor(field, attempt).id, mistakeId)} />
+        <Button testID="practice-rewind" label={t.goBack} onPress={() => rewindTo(stepFor(field, attempt).id, mistakeId)} />
       }>
         <AppText variant="lead" style={styles.words}>
           {fill(whatIf, language, {
@@ -48,7 +49,7 @@ export function WhatIf() {
             total: formatInr(totalInr(ended, attempt)),
           })}
         </AppText>
-        {picture === 'shopping' ? (
+        {picture === 'food' ? <FoodSummary session={ended} /> : picture === 'shopping' ? (
           <ShopOrderSummary order={{ attempt, session: ended }} />
         ) : steps.some(({ kind }) => kind === 'ticket') ? (
           <TicketCard session={ended} attempt={attempt} behind={colors.whatIf} />
