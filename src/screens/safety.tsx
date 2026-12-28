@@ -106,8 +106,10 @@ export function Safety() {
   const [journey, go] = useReducer(navigate, help === '1', initialJourney);
   const { page, previous } = journey;
   const voice = useNarration(journey, language === undefined ? undefined : l);
-  const { fontScale, height } = useWindowDimensions();
+  const { fontScale, height, width } = useWindowDimensions();
   const pin = fontScale < layout.listScale && height > layout.shortCheckoutHeight;
+  // Leave room for two readable columns only on short, wide screens.
+  const split = page.kind === 'scene' && height <= layout.shortCheckoutHeight && width >= 600 && fontScale < layout.listScale;
   const heading = useRef<ComponentRef<typeof View>>(null);
   const scene = page.kind === 'scene' ? page.scene : undefined;
   const stage = page.kind === 'scene' ? page.stage : undefined;
@@ -136,7 +138,7 @@ export function Safety() {
   }, [key]);
 
   const bar = (
-    <View style={styles.bar}>
+    <View style={[styles.bar, split && styles.wide]}>
       <Press testID="safety-back" label={strings.back} onPress={back} style={styles.back}><Icon name="back" /></Press>
       {page.kind !== 'help' && (
         <Press testID="safety-help" label={labels.help[l]} style={styles.help} onPress={() => go('help')}>
@@ -158,104 +160,108 @@ export function Safety() {
       {pin && bar}
       <ScrollView key={key} contentContainerStyle={styles.scroll}>
         {!pin && bar}
-        <View style={styles.content}>
-          <View>
-            {scene && <AppText variant="small">{labels.practice[l]}</AppText>}
-            <View ref={heading} accessible accessibilityRole="header" accessibilityLabel={title} tabIndex={-1}>
-              <AppText variant="title">{title}</AppText>
-            </View>
-          </View>
-          {page.kind === 'menu' && <>
-            <View style={styles.inline}>
-              <LessonArt picture="safety" compact />
-              <View style={styles.grow}>
-                <AppText variant="control">{labels.refund[l]}</AppText>
-                <AppText variant="small">{channels.pay[l]}</AppText>
-              </View>
-            </View>
-            <Button testID="safety-start" label={labels.start[l]} onPress={() => go({ start: scenes[0] })} />
-            <View style={styles.topics}>
-              <AppText variant="lead">{labels.topic[l]}</AppText>
-              {(Object.keys(groups) as Group[]).map(group => (
-                <Row testID={'topic-' + group} key={group} title={groups[group][l]} selected={page.selected === group} onPress={() => go({ group })} />
-              ))}
-            </View>
-          </>}
-          {page.kind === 'group' && (
+        <View style={[styles.content, split && styles.wide, split && styles.split]}>
+          <View style={[styles.intro, split && styles.grow]}>
             <View>
-              {scenes.filter(item => item.group === page.group).map(item => (
-                <Row testID={'example-' + item.id} key={item.id} title={item.title[l]} channel={channels[item.channel][l]}
-                  selected={item === page.selected} onPress={() => go({ start: item })} />
-              ))}
-            </View>
-          )}
-          {page.kind === 'help' && <ImmediateHelp />}
-          {page.kind === 'scene' && <>
-            <Request scene={page.scene} />
-            {stage === 'message' ? (
-              <View style={styles.answers}>
-                <AppText variant="lead">{labels.question[l]}</AppText>
-                {actionsFor(page.scene).map(action => {
-                  const chosen = page.selected === action.stage;
-                  return (
-                    <Press testID={'answer-' + action.stage} key={action.stage} selected={chosen} style={[styles.answer, chosen && styles.selected]}
-                      label={action.label[l]} onPress={() => go(action.stage)}>
-                      {chosen && <Icon name="check" />}
-                      <AppText variant="lead" style={styles.answerText}>{action.label[l]}</AppText>
-                    </Press>
-                  );
-                })}
+              {scene && <AppText variant="small">{labels.practice[l]}</AppText>}
+              <View ref={heading} accessible accessibilityRole="header" accessibilityLabel={title} tabIndex={-1}>
+                <AppText variant="title">{title}</AppText>
               </View>
-            ) : stage !== 'hint' && (
-              <View style={styles.summary}>
+            </View>
+            {scene && <Request scene={scene} />}
+          </View>
+          <View style={[styles.sections, split && styles.grow]}>
+            {page.kind === 'menu' && <>
+              <View style={styles.inline}>
+                <LessonArt picture="safety" compact />
                 <View style={styles.grow}>
-                  <AppText variant="small">{labels.chosen[l]}</AppText>
-                  <View style={styles.inline}>
-                    {safe && <Icon name="check" />}
-                    <AppText variant="lead" style={styles.shrink}>{(safe ? page.scene.safe : page.scene.risky)[l]}</AppText>
-                  </View>
+                  <AppText variant="control">{labels.refund[l]}</AppText>
+                  <AppText variant="small">{channels.pay[l]}</AppText>
                 </View>
-                <Link testID="safety-edit" label={labels.edit[l]} onPress={() => go('edit')} />
+              </View>
+              <Button testID="safety-start" label={labels.start[l]} onPress={() => go({ start: scenes[0] })} />
+              <View style={styles.topics}>
+                <AppText variant="lead">{labels.topic[l]}</AppText>
+                {(Object.keys(groups) as Group[]).map(group => (
+                  <Row testID={'topic-' + group} key={group} title={groups[group][l]} selected={page.selected === group} onPress={() => go({ group })} />
+                ))}
+              </View>
+            </>}
+            {page.kind === 'group' && (
+              <View>
+                {scenes.filter(item => item.group === page.group).map(item => (
+                  <Row testID={'example-' + item.id} key={item.id} title={item.title[l]} channel={channels[item.channel][l]}
+                    selected={item === page.selected} onPress={() => go({ start: item })} />
+                ))}
               </View>
             )}
-          </>}
-          {(scene || page.kind === 'help') && (
-            <View style={styles.guide}>
-              <View style={styles.tools}>
-                <AppText variant="control">{labels.guide[l]}</AppText>
-                {stage === 'message' && <Link testID="safety-clue" label={labels.clue[l]} onPress={() => go('hint')} />}
-              </View>
-              {page.kind === 'help' && <AppText>{replies.realFraud[l]}</AppText>}
-              {scene && stage !== 'message' && (
-                <AppText variant="lead" accessibilityLiveRegion="polite">
-                  {(safe ? prompts.safe[l] + ' ' : '') + scene.lesson[l]}
-                </AppText>
+            {page.kind === 'help' && <ImmediateHelp />}
+            {page.kind === 'scene' && <>
+              {stage === 'message' ? (
+                <View style={styles.answers}>
+                  <AppText variant="lead">{labels.question[l]}</AppText>
+                  {actionsFor(page.scene).map(action => {
+                    const chosen = page.selected === action.stage;
+                    return (
+                      <Press testID={'answer-' + action.stage} key={action.stage} selected={chosen} style={[styles.answer, chosen && styles.selected]}
+                        label={action.label[l]} onPress={() => go(action.stage)}>
+                        {chosen && <Icon name="check" />}
+                        <AppText variant="lead" style={styles.answerText}>{action.label[l]}</AppText>
+                      </Press>
+                    );
+                  })}
+                </View>
+              ) : stage !== 'hint' && (
+                <View style={styles.summary}>
+                  <View style={styles.grow}>
+                    <AppText variant="small">{labels.chosen[l]}</AppText>
+                    <View style={styles.inline}>
+                      {safe && <Icon name="check" />}
+                      <AppText variant="lead" style={styles.shrink}>{(safe ? page.scene.safe : page.scene.risky)[l]}</AppText>
+                    </View>
+                  </View>
+                  <Link testID="safety-edit" label={labels.edit[l]} onPress={() => go('edit')} />
+                </View>
               )}
-              {voice.status === 'unavailable' && <AppText variant="small">{labels.textOnly[l]}</AppText>}
-              <View style={styles.audio}>
-                <Link testID="safety-play" icon={playing ? 'pause' : 'play'} onPress={voice.toggle}
-                  label={(playing ? labels.pause : voice.status === 'paused' ? labels.resume : labels.listen)[l]} />
-                <Link testID="safety-replay" icon="replay" label={labels.replay[l]} onPress={voice.replay} />
-                <Link testID="safety-quiet" label={(voice.quiet ? labels.unmute : labels.mute)[l]} onPress={voice.toggleQuiet} />
+            </>}
+            {(scene || page.kind === 'help') && (
+              <View style={styles.guide}>
+                <View style={styles.tools}>
+                  <AppText variant="control">{labels.guide[l]}</AppText>
+                  {stage === 'message' && <Link testID="safety-clue" label={labels.clue[l]} onPress={() => go('hint')} />}
+                </View>
+                {page.kind === 'help' && <AppText>{replies.realFraud[l]}</AppText>}
+                {scene && stage !== 'message' && (
+                  <AppText variant="lead" accessibilityLiveRegion="polite">
+                    {(safe ? prompts.safe[l] + ' ' : '') + scene.lesson[l]}
+                  </AppText>
+                )}
+                {voice.status === 'unavailable' && <AppText variant="small">{labels.textOnly[l]}</AppText>}
+                <View style={styles.audio}>
+                  <Link testID="safety-play" icon={playing ? 'pause' : 'play'} onPress={voice.toggle}
+                    label={(playing ? labels.pause : voice.status === 'paused' ? labels.resume : labels.listen)[l]} />
+                  <Link testID="safety-replay" icon="replay" label={labels.replay[l]} onPress={voice.replay} />
+                  <Link testID="safety-quiet" label={(voice.quiet ? labels.unmute : labels.mute)[l]} onPress={voice.toggleQuiet} />
+                </View>
+                {stage === 'message' && <>
+                  <Link label={(expanded ? labels.less : labels.read)[l]} accessibilityState={{ expanded }} onPress={() => go('expand')} />
+                  {expanded && <AppText>{narration(page).split(',').map(id => lines.get(id)?.[l]).join(' ')}</AppText>}
+                </>}
               </View>
-              {stage === 'message' && <>
-                <Link label={(expanded ? labels.less : labels.read)[l]} accessibilityState={{ expanded }} onPress={() => go('expand')} />
-                {expanded && <AppText>{narration(page).split(',').map(id => lines.get(id)?.[l]).join(' ')}</AppText>}
-              </>}
-            </View>
-          )}
-          {scene && (safe ? (
-            <Button testID="safety-next" label={next ? labels.next[l] + ' · ' + next.title[l] : labels.all[l]} onPress={() => go('next')} />
-          ) : stage !== 'message' && <>
-            <Button testID="safety-correct" label={scene.safe[l]} onPress={() => go('safe')} />
-            <Button secondary testID="safety-retry" label={labels.again[l]} onPress={() => go('retry')} />
-          </>)}
-          {page.kind !== 'menu' && (
-            <View style={styles.tools}>
-              {scene && <Link label={groups[scene.group][l]} onPress={() => go({ group: scene.group })} />}
-              {(!safe || !!next) && <Link testID="safety-all" label={labels.all[l]} onPress={() => go('menu')} />}
-            </View>
-          )}
+            )}
+            {scene && (safe ? (
+              <Button testID="safety-next" label={next ? labels.next[l] + ' · ' + next.title[l] : labels.all[l]} onPress={() => go('next')} />
+            ) : stage !== 'message' && <>
+              <Button testID="safety-correct" label={scene.safe[l]} onPress={() => go('safe')} />
+              <Button secondary testID="safety-retry" label={labels.again[l]} onPress={() => go('retry')} />
+            </>)}
+            {page.kind !== 'menu' && (
+              <View style={styles.tools}>
+                {scene && <Link label={groups[scene.group][l]} onPress={() => go({ group: scene.group })} />}
+                {(!safe || !!next) && <Link testID="safety-all" label={labels.all[l]} onPress={() => go('menu')} />}
+              </View>
+            )}
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -270,6 +276,10 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.paper },
   scroll: { paddingBottom: spacing.xl },
   content: { ...column, padding: spacing.lg, gap: spacing.lg },
+  wide: { maxWidth: layout.wideMaxWidth },
+  split: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: spacing.sm },
+  intro: { gap: spacing.lg },
+  sections: { gap: spacing.lg },
   grow: { flex: 1 },
   shrink: { flexShrink: 1 },
   green: { color: colors.voice },
@@ -277,8 +287,8 @@ const styles = StyleSheet.create({
   violet: { color: colors.whatIf, textAlign: 'center' },
   bar: { ...column, ...inline, ...rule, justifyContent: 'space-between', flexWrap: 'wrap', paddingVertical: spacing.xs, paddingHorizontal: spacing.sm },
   back: center,
-  help: { ...center, paddingHorizontal: spacing.md, backgroundColor: lessonColors.violet[0], borderRadius: radius.control },
-  close: { ...center, paddingHorizontal: spacing.sm },
+  help: { ...center, marginLeft: 'auto', paddingVertical: spacing.xs, paddingHorizontal: spacing.md, backgroundColor: lessonColors.violet[0], borderRadius: radius.control },
+  close: { ...center, paddingVertical: spacing.xs, paddingHorizontal: spacing.sm, marginLeft: 'auto' },
   inline,
   topics: { paddingTop: spacing.xs },
   row: { ...inline, ...rule, minHeight: layout.rowTouch, paddingHorizontal: spacing.xs, paddingVertical: spacing.sm },
@@ -295,6 +305,6 @@ const styles = StyleSheet.create({
     paddingTop: spacing.md, paddingBottom: spacing.xs, gap: spacing.xs },
   tools: { ...inline, flexWrap: 'wrap', justifyContent: 'space-between' },
   audio: { ...inline, flexWrap: 'wrap', columnGap: spacing.lg },
-  link: { ...center, ...inline, alignSelf: 'flex-start', flexShrink: 1, gap: spacing.xs },
+  link: { ...center, ...inline, paddingVertical: spacing.xs, alignSelf: 'flex-start', flexShrink: 1, gap: spacing.xs },
   linkText: { flexShrink: 1, color: colors.voice, textDecorationLine: 'underline' },
 });
