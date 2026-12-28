@@ -14,11 +14,13 @@ import { useLanguage, useStrings } from '@/i18n/language';
 import { useName } from '@/learner';
 import { meena, tiles } from '@/recipe/pay-home';
 import { upi } from '@/recipe/upi';
+import { PayBanner } from '@/screens/practice/pay-banner';
 import { PayHomeView, PaySearch, PayServices, type PaySpot } from '@/screens/practice/pay-home-view';
 import { SayAgain } from '@/screens/practice/say-again';
 import { colors, layout, radius, spacing, type } from '@/theme';
 
 const lessons: Partial<Record<PaySpot, Href>> = {
+  history: '/upi-history',
   scan: '/practice/upi',
   mobile: '/practice/upi-mobile',
   search: '/practice/upi-mobile',
@@ -53,6 +55,7 @@ export function Upi() {
       <Screen payment title={t.upi} footer={<Strip {...welcome} />}>
         <View style={styles.content}>
           <PaySearch tap={tap} label={t.upiLessonSearch} />
+          <PayBanner />
           <PayHomeView
             tap={tap}
             history={false}
@@ -67,7 +70,7 @@ export function Upi() {
             services={<PayServices tap={tap} />}
             peopleTitle={t.upiRecipients}
             people={[
-              { name: meena[language], tap: tap('mobile') },
+              { name: meena[language], tap: tap('history') },
               { name: upi.route.to[language], tap: tap('scan') },
             ]}
           />
@@ -87,7 +90,7 @@ function Strip({ beat, canHear, sayAgain }: ReturnType<typeof useWelcome>) {
     <View style={[styles.strip, { paddingBottom: insets.bottom + spacing.sm }]}>
       <View style={styles.column}>
         <View aria-live="polite">
-          <ScrollView key={beat.text} nestedScrollEnabled style={{ height: captionHeight }}>
+          <ScrollView key={beat.text} nestedScrollEnabled style={{ maxHeight: captionHeight }}>
             <AppText variant="caption" maxFontSizeMultiplier={layout.pinnedTextScale}>
               {beat.text}
             </AppText>
@@ -110,7 +113,7 @@ function Strip({ beat, canHear, sayAgain }: ReturnType<typeof useWelcome>) {
 }
 
 const styles = StyleSheet.create({
-  content: { gap: spacing.lg },
+  content: { gap: spacing.md },
   strip: {
     alignItems: 'center',
     paddingTop: spacing.sm,

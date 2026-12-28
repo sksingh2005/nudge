@@ -8,9 +8,10 @@ import { Pointed } from '@/components/highlight';
 import { Press } from '@/components/press';
 import { PressLink } from '@/components/press-link';
 import { useLanguage, useStrings } from '@/i18n/language';
-import { bills, powerName, rechargeName } from '@/recipe/purchases';
+import { words } from '@/recipe/pay-home';
+import { powerName, rechargeName } from '@/recipe/purchases';
 import { firstLetter } from '@/screens/practice/shop-row';
-import { colors, layout, radius, spacing } from '@/theme';
+import { colors, payTheme, layout, radius, spacing } from '@/theme';
 
 export type PaySpot = 'scan' | 'mobile' | 'bank' | 'address' | 'balance' | 'history' | 'search' | 'people' | 'you' | 'recharge' | 'electricity';
 /** What a tap does: open a lesson, or tell the practice screen. */
@@ -54,7 +55,7 @@ export function PaySearch({ tap, label }: { tap: PayTap; label?: string }) {
   return (
     <Pointed at="search" corner={radius.full}>
       <Spot tap={tap('search')} label={searchLabel} style={styles.search}>
-        <SymbolView name={icons.search} size={layout.icon} tintColor={colors.pay} />
+        <SymbolView name={icons.search} size={layout.icon} tintColor={payTheme.link} />
         <AppText style={styles.searchWords}>
           {searchLabel}
         </AppText>
@@ -80,51 +81,49 @@ export function PayHomeView({
   services?: ReactNode;
 }) {
   const t = useStrings();
-  const large = useWindowDimensions().fontScale > 1.3;
+  const language = useLanguage() ?? 'hi';
+  const { width, fontScale } = useWindowDimensions();
+  const large = fontScale > 1.3 || width < 350;
+  const shortcuts = history ? ['scan', 'mobile', 'bank', 'address'] as const : ['scan', 'mobile', 'bank', 'recharge'] as const;
+  const names = { ...labels, history: history ? labels.history : words('मीना के लेनदेन', 'मीनाचे व्यवहार', 'Meena’s payments')[language], recharge: rechargeName[language] };
   return (
     <>
       <Pointed at="tiles" corner={radius.tile} style={styles.tiles}>
-        {(['scan', 'mobile', 'bank', 'address'] as const).map((id) => (
-          <Pointed key={id} at={id} room={5} corner={radius.tile} style={[styles.box, large && styles.boxLarge]}>
-            <Spot tap={tap(id)} label={labels[id]} style={styles.tile}>
+        {shortcuts.map((id) => (
+          <Pointed key={id} at={id === 'recharge' ? 'services' : id} room={5} corner={radius.tile} style={[styles.box, large && styles.boxLarge]}>
+            <Spot tap={tap(id)} label={names[id]} style={styles.tile}>
               <View style={styles.square}>
                 <SymbolView name={icons[id]} size={30} tintColor={colors.onAction} />
               </View>
               <AppText variant="small" style={styles.tileLabel}>
-                {labels[id]}
+                {names[id]}
               </AppText>
             </Spot>
           </Pointed>
         ))}
       </Pointed>
       <Pointed at="pills" corner={radius.sheet} style={styles.pills}>
-        {(history ? (['balance', 'history'] as const) : (['balance'] as const)).map((id) => (
-          <Pointed key={id} at={id} room={5} corner={radius.full} style={styles.pillBox}>
-            <Spot tap={tap(id)} label={labels[id]} style={styles.pill}>
+        {(['balance', 'history'] as const).map((id) => (
+          <Pointed key={id} at={id} room={5} corner={radius.full} style={[styles.pillBox, large && { flexBasis: '100%' }]}>
+            <Spot tap={tap(id)} label={names[id]} style={styles.pill}>
               <View style={styles.pillIcon}>
-                <SymbolView name={icons[id]} size={22} tintColor={id === 'history' ? colors.action : colors.pay} />
+                <SymbolView name={icons[id]} size={22} tintColor={id === 'history' ? payTheme.success : payTheme.link} />
               </View>
               <AppText variant="small" style={styles.pillLabel}>
-                {labels[id]}
+                {names[id]}
               </AppText>
-              {!history && <SymbolView
-                name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }}
-                size={layout.icon}
-                tintColor={colors.pay}
-              />}
             </Spot>
           </Pointed>
         ))}
       </Pointed>
-      {services}
-      <Pointed at="people" style={[styles.people, peopleTitle && styles.peopleCard]}>
-        <AppText variant="lead" accessibilityRole="header">
+      <Pointed at="people" style={styles.people}>
+        <AppText variant="lead" style={styles.hereLabel} accessibilityRole="header">
           {peopleTitle ?? t.sendMoney}
         </AppText>
         <View style={styles.tiles}>
           {people.map(({ name, tap: open }, index) => (
             <Spot key={name} tap={open} label={name} style={[styles.tile, styles.box, large && styles.boxLarge]}>
-              <View style={[styles.face, { backgroundColor: colors.faces[index % colors.faces.length] }]}>
+              <View style={[styles.face, { backgroundColor: payTheme.faces[index % payTheme.faces.length] }]}>
                 <AppText variant="title" maxFontSizeMultiplier={1.2} style={styles.letter}>
                   {firstLetter(name)}
                 </AppText>
@@ -136,6 +135,7 @@ export function PayHomeView({
           ))}
         </View>
       </Pointed>
+      {services}
     </>
   );
 }
@@ -144,16 +144,16 @@ export function PayServices({ tap }: { tap: PayTap }) {
   const language = useLanguage() ?? 'hi';
   return (
     <Pointed at="services" corner={radius.card} style={[styles.people, styles.peopleCard]}>
-      <AppText variant="lead" accessibilityRole="header">{bills[language]}</AppText>
+      <AppText variant="lead" style={styles.hereLabel} accessibilityRole="header">{words('अन्य सेवाएँ', 'इतर सेवा', 'More services')[language]}</AppText>
       <View style={styles.pills}>
         {([
-          ['recharge', rechargeName],
+          ['address', words('यूपीआई आईडी', 'यूपीआय आयडी', 'UPI ID')],
           ['electricity', powerName],
         ] as const).map(([id, label]) => (
           <View key={id} style={styles.pillBox}>
             <Spot tap={tap(id)} label={label[language]} style={styles.service}>
               <View style={styles.pillIcon}>
-                <SymbolView name={icons[id]} size={22} tintColor={colors.pay} />
+                <SymbolView name={icons[id]} size={22} tintColor={payTheme.link} />
               </View>
               <AppText variant="small" style={styles.pillLabel}>{label[language]}</AppText>
             </Spot>
@@ -171,7 +171,7 @@ export function PayTabs({ tap, scan }: { tap: PayTap; scan: string }) {
     <View style={styles.tabs}>
       <View style={styles.tab}>
         <View style={styles.here}>
-          <SymbolView name={{ ios: 'house.fill', android: 'home', web: 'home' }} size={24} tintColor={colors.pay} />
+          <SymbolView name={{ ios: 'house.fill', android: 'home', web: 'home' }} size={24} tintColor={payTheme.link} />
         </View>
         <AppText variant="small" maxFontSizeMultiplier={1.3} style={styles.hereLabel}>
           {t.payHomeTab}
@@ -179,16 +179,16 @@ export function PayTabs({ tap, scan }: { tap: PayTap; scan: string }) {
       </View>
       <Spot tap={tap('scan')} label={scan} style={styles.scan}>
         <SymbolView name={icons.scan} size={26} tintColor={colors.onAction} />
-        <AppText variant="control" maxFontSizeMultiplier={1.3} style={styles.scanLabel}>
+        <AppText variant="control" maxFontSizeMultiplier={1.3} style={[styles.scanLabel, { flexShrink: 1 }]}>
           {scan}
         </AppText>
       </Spot>
       <Pointed at="you" room={4} style={styles.youBox}>
         <Spot tap={tap('you')} label={t.payYouTab} style={styles.you}>
           <View style={styles.tabIcon}>
-            <SymbolView name={icons.you} size={24} tintColor={colors.muted} />
+            <SymbolView name={icons.you} size={24} tintColor={payTheme.muted} />
           </View>
-          <AppText variant="small" maxFontSizeMultiplier={1.3}>
+          <AppText variant="small" style={styles.hereLabel} maxFontSizeMultiplier={1.3}>
             {t.payYouTab}
           </AppText>
         </Spot>
@@ -206,9 +206,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.xs,
     borderRadius: radius.full,
-    backgroundColor: colors.card,
+    backgroundColor: payTheme.bar,
   },
-  searchWords: { flex: 1, color: colors.muted },
+  searchWords: { flex: 1, color: payTheme.muted },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   box: { flexGrow: 1, flexBasis: '20%' },
   boxLarge: { flexBasis: '40%' },
@@ -220,9 +220,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: radius.tile,
     borderCurve: 'continuous',
-    backgroundColor: colors.pay,
+    backgroundColor: payTheme.tile,
   },
-  tileLabel: { textAlign: 'center', color: colors.ink, lineHeight: 21 },
+  tileLabel: { textAlign: 'center', color: payTheme.text, lineHeight: 21 },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   pillBox: { flexGrow: 1, flexBasis: '45%' },
   pill: {
@@ -232,9 +232,9 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingHorizontal: spacing.sm,
     borderWidth: 1,
-    borderColor: colors.line,
+    borderColor: payTheme.line,
     borderRadius: radius.full,
-    backgroundColor: colors.card,
+    backgroundColor: payTheme.bar,
   },
   pillIcon: {
     width: 36,
@@ -242,9 +242,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.full,
-    backgroundColor: colors.page,
+    backgroundColor: payTheme.card,
   },
-  pillLabel: { flex: 1, color: colors.ink },
+  pillLabel: { flex: 1, color: payTheme.text },
   service: {
     minHeight: layout.touch,
     flexDirection: 'row',
@@ -254,7 +254,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.control,
   },
   people: { gap: spacing.sm },
-  peopleCard: { padding: spacing.md, borderRadius: radius.card, backgroundColor: colors.card },
+  peopleCard: { padding: spacing.md, borderRadius: radius.card, backgroundColor: payTheme.bar },
   face: { width: 56, height: 56, alignItems: 'center', justifyContent: 'center', borderRadius: radius.full },
   letter: { color: colors.onAction },
   tabs: {
@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.xs,
-    backgroundColor: colors.card,
+    backgroundColor: payTheme.bar,
   },
   tab: {
     flexGrow: 1,
@@ -281,9 +281,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     justifyContent: 'center',
     borderRadius: radius.full,
-    backgroundColor: colors.paySoft,
+    backgroundColor: payTheme.selected,
   },
-  hereLabel: { color: colors.ink },
+  hereLabel: { color: payTheme.text },
   scan: {
     minHeight: layout.touch,
     flexDirection: 'row',
@@ -293,7 +293,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     borderRadius: radius.tile,
     borderCurve: 'continuous',
-    backgroundColor: colors.pay,
+    backgroundColor: payTheme.tile,
   },
   scanLabel: { color: colors.onAction },
 });

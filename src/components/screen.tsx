@@ -9,7 +9,7 @@ import { AppText } from '@/components/app-text';
 import { RevealContext, useReveal } from '@/components/highlight';
 import { homeRoute } from '@/home-route';
 import { useStrings } from '@/i18n/language';
-import { colors, layout, spacing } from '@/theme';
+import { colors, payTheme, layout, spacing } from '@/theme';
 
 const isWeb = process.env.EXPO_OS === 'web';
 
@@ -27,7 +27,7 @@ export function Screen({
 }: PropsWithChildren<{
   title: string;
   footer?: ReactNode;
-  /** Seekho Pay has white cards on grey, as payment apps do. */
+  /** Seekho Pay has a dark surface, as payment apps do. */
   payment?: boolean;
 }>) {
   const insets = useSafeAreaInsets();
@@ -36,7 +36,7 @@ export function Screen({
   const bottom = footer || process.env.EXPO_OS === 'ios' ? 0 : insets.bottom;
   return (
     <>
-      <Stack.Screen options={{ title, headerShown: !isWeb }} />
+      <Stack.Screen options={{ title, headerShown: !isWeb, ...(payment ? { headerStyle: { backgroundColor: payTheme.page }, headerTintColor: payTheme.text } : {}) }} />
       <Head>
         <title>{`${title} - Nudge`}</title>
       </Head>
@@ -48,7 +48,7 @@ export function Screen({
         contentInsetAdjustmentBehavior="automatic"
         style={[styles.page, payment && styles.payment]}
         contentContainerStyle={[styles.content, { paddingBottom: spacing.xl + bottom }]}>
-        <View ref={content} collapsable={false} style={styles.column}>
+        <View ref={content} collapsable={false} style={[styles.column, payment && { gap: spacing.sm }]}>
           {isWeb && <WebHeader title={title} payment={payment} />}
           <RevealContext value={reveal}>{children}</RevealContext>
         </View>
@@ -68,9 +68,9 @@ function WebHeader({ title, payment }: { title: string; payment: boolean }) {
         accessibilityLabel={t.back}
         onPress={() => (router.canGoBack() ? router.back() : router.replace(homeRoute))}
         style={({ pressed }) => [styles.back, pressed && styles.pressed]}>
-        <SymbolView name={{ web: 'arrow_back' }} size={28} tintColor={colors.ink} />
+        <SymbolView name={{ web: 'arrow_back' }} size={28} tintColor={payment ? payTheme.text : colors.ink} />
       </Pressable>
-      <AppText variant="lead" accessibilityRole="header" style={styles.title}>
+      <AppText variant="lead" accessibilityRole="header" style={[styles.title, payment && { color: payTheme.text }]}>
         {title}
       </AppText>
     </View>
@@ -79,7 +79,7 @@ function WebHeader({ title, payment }: { title: string; payment: boolean }) {
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.card },
-  payment: { backgroundColor: colors.page },
+  payment: { backgroundColor: payTheme.page },
   paymentHeader: { borderBottomWidth: 0 },
   content: { alignItems: 'center', paddingTop: spacing.sm, paddingHorizontal: spacing.lg },
   column: { width: '100%', maxWidth: layout.maxWidth, gap: spacing.xl },

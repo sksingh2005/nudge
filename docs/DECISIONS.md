@@ -226,3 +226,7 @@ Keep the order together in one cart. Quantity stays editable beside the dish. De
 Show the full cost on the menu with fees separate from the food subtotal. Explicitly warn before a restaurant switch clears the meal. Cash places the practice order at review. The phone lesson hands the same amount to Seekho Pay and only shows the food receipt after settlement. Never describe the order as placed on payment confirmation.
 
 On short screens, food and shopping share a scrolling header and actions so the meal, delivery options and practice PIN remain reachable. When there is enough width, the companion sits alongside the lesson.
+
+## Seekho Pay · Direction D
+
+Use the dark payment dashboard, blue shortcuts, illustrative goal and a conversation with Meena. Only fictional examples and the validated latest mobile practice payment appear there. Replies are local preset choices. Keep the short service labels matched to the recorded tour, the UPI ID shortcut in the lesson, and all existing task rules. An unsafe refund choice explains on the first tap and advances on the second. Decline ends safely.
