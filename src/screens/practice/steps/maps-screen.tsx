@@ -1,3 +1,4 @@
+import { SymbolView } from 'expo-symbols';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Keyboard, ScrollView, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import { AppText } from '@/components/app-text';
@@ -10,6 +11,11 @@ import { useArrive, usePractice, usePracticeNav } from '@/screens/practice/provi
 import { colors, layout, type } from '@/theme';
 import { MapView, market, park, station } from './map-view';
 
+const travelIcons = {
+  car: { ios: 'car.fill', android: 'directions_car', web: 'directions_car' },
+  walk: { ios: 'figure.walk', android: 'directions_walk', web: 'directions_walk' },
+  bus: { ios: 'bus.fill', android: 'directions_bus', web: 'directions_bus' },
+} as const;
 const places = { here: park, market, station };
 const sharing = t('लोकेशन शेयरिंग', 'लोकेशन शेअरिंग', 'Location sharing');
 const profile = t('प्रोफ़ाइल', 'प्रोफाइल', 'Profile');
@@ -49,7 +55,7 @@ function Action({
 function Sheet({ children }: { children: ReactNode }) {
   return (
     <View style={s.sheet}>
-
+      <View style={s.grip} />
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
         {children}
       </ScrollView>
@@ -64,8 +70,8 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
   const { back, goOn, returnTo } = usePracticeNav();
   const strings = useStrings();
   const reduced = useReducedMotion();
-  const { fontScale, height } = useWindowDimensions();
-  const compact = fontScale >= 1.5 || height < 740;
+  const { fontScale, width } = useWindowDimensions();
+  const stacked = fontScale >= 1.4 || width < 335;
   const picked = session.choices[step.field];
   const current = options.find((o) => o.id === picked);
   const [previewMode, setPreviewMode] = useState<string>();
@@ -185,7 +191,7 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
   );
   return (
     <View style={s.screen} onTouchStart={wake} onPointerDown={wake}>
-      <View style={[s.map, compact && s.smallMap]}>
+      <View style={s.map}>
         <MapView
           key={cameraKey}
           l={l}
@@ -255,10 +261,16 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
                   <AppText variant="control">⌖ {name[l]}</AppText>
                 </Press>
               ))}
-              {!matches.length && <>
-                <AppText style={s.result}>{t('जगह नहीं मिली', 'जागा सापडली नाही', 'No places found')[l]}</AppText>
-                <Action secondary label={t('खोज हटाएँ', 'शोध पुसा', 'Clear search')[l]} onPress={() => setQuery('')} />
-              </>}
+              {!matches.length && (
+                <>
+                  <AppText style={s.result}>{t('जगह नहीं मिली', 'जागा सापडली नाही', 'No places found')[l]}</AppText>
+                  <Action
+                    secondary
+                    label={t('खोज हटाएँ', 'शोध पुसा', 'Clear search')[l]}
+                    onPress={() => setQuery('')}
+                  />
+                </>
+              )}
             </ScrollView>
           )}
         </View>
@@ -305,23 +317,48 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
           </Sheet>
         ) : browsing ? (
           <Sheet>
-            {Object.entries(places).filter(([key]) => id === 'place' || key === 'here').map(([key, name]) => (
-              <Press key={key} label={name[l]} onPress={() => pick(key)} style={s.option}>
-                <AppText variant="control">{name[l]}　›</AppText>
-                {key === 'here' && <AppText variant="small">{location[l]}</AppText>}
-              </Press>
-            ))}
+            <AppText variant="lead">{id === 'place' ? step.label[l] : location[l]}</AppText>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.modes}>
+              {Object.entries(places)
+                .filter(([key]) => id === 'place' || key === 'here')
+                .map(([key, name]) => (
+                  <Press key={key} label={name[l]} onPress={() => pick(key)} style={[s.row, s.chip]}>
+                    <SymbolView
+                      aria-hidden
+                      name={{ ios: 'mappin', android: 'location_on', web: 'location_on' }}
+                      tintColor={colors.pay}
+                      size={20}
+                    />
+                    <AppText variant="control" style={s.blue}>
+                      {name[l]}
+                    </AppText>
+                  </Press>
+                ))}
+            </ScrollView>
           </Sheet>
         ) : id === 'staticPin' ? (
           <Sheet>
             <AppText variant="title">{park[l]}</AppText>
             {options.map((o) => (
-              <Press key={o.id} label={o.label[l] + '. ' + o.detail?.[l]} selected={picked === o.id}
-                style={[s.row, s.option, picked === o.id && s.light]} onPress={() => choose(o.id, true)}>
-                <AppText variant="title" style={s.blue}>{o.id === 'once' ? '⌖' : '◎'}</AppText>
-                <View style={s.flex}><AppText variant="control" style={s.blue}>{o.label[l]}</AppText>
-                  <AppText variant="small">{o.detail?.[l]}</AppText></View>
-                <AppText variant="lead" style={s.blue}>{picked === o.id ? '✓' : '›'}</AppText>
+              <Press
+                key={o.id}
+                label={o.label[l] + '. ' + o.detail?.[l]}
+                selected={picked === o.id}
+                style={[s.row, s.option, picked === o.id && s.light]}
+                onPress={() => choose(o.id, true)}
+              >
+                <AppText variant="title" style={s.blue}>
+                  {o.id === 'once' ? '⌖' : '◎'}
+                </AppText>
+                <View style={s.flex}>
+                  <AppText variant="control" style={s.blue}>
+                    {o.label[l]}
+                  </AppText>
+                  <AppText variant="small">{o.detail?.[l]}</AppText>
+                </View>
+                <AppText variant="lead" style={s.blue}>
+                  {picked === o.id ? '✓' : '›'}
+                </AppText>
               </Press>
             ))}
           </Sheet>
@@ -333,11 +370,20 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
         ) : contact || id === 'duration' ? (
           <Sheet>
             {heading}
-            {contact && <View style={s.row}><AppText variant="control" style={s.flex}>
-              {id === 'liveContact' ? step.title[l] : park[l]}</AppText>
-              <Press label={t('बदलें', 'बदला', 'Edit')[l]} style={s.icon} onPress={() => returnTo(id === 'liveContact' ? 'duration' : 'staticPin')}>
-                <AppText style={s.blue}>{t('बदलें', 'बदला', 'Edit')[l]}</AppText>
-              </Press></View>}
+            {contact && (
+              <View style={s.row}>
+                <AppText variant="control" style={s.flex}>
+                  {id === 'liveContact' ? step.title[l] : park[l]}
+                </AppText>
+                <Press
+                  label={t('बदलें', 'बदला', 'Edit')[l]}
+                  style={s.icon}
+                  onPress={() => returnTo(id === 'liveContact' ? 'duration' : 'staticPin')}
+                >
+                  <AppText style={s.blue}>{t('बदलें', 'बदला', 'Edit')[l]}</AppText>
+                </Press>
+              </View>
+            )}
             {id === 'liveContact' && (
               <AppText variant="small">
                 {step.title[l]} · {t('15 मिनट', '15 मिनिटे', '15 min')[l]}
@@ -348,12 +394,12 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
           </Sheet>
         ) : travel ? (
           <Sheet>
-            <View>
+            <View style={!stacked && s.modes}>
               {options.map((o) => (
                 <Press
                   key={o.id}
                   label={o.label[l] + ' ' + o.detail?.[l]}
-                  style={[s.row, s.option, mode.id === o.id && s.light]}
+                  style={[stacked ? [s.row, s.option] : s.mode, mode.id === o.id && s.light]}
                   selected={mode.id === o.id}
                   onPress={() => {
                     activity();
@@ -361,9 +407,18 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
                     if (current) choose(o.id);
                   }}
                 >
-                  <View style={s.flex}><AppText variant="control">{o.label[l]}</AppText>
-                    <AppText variant="small">{o.detail?.[l]}</AppText></View>
-                  <AppText style={s.blue}>{mode.id === o.id ? '✓' : '○'}</AppText>
+                  <SymbolView
+                    aria-hidden
+                    name={travelIcons[o.id as keyof typeof travelIcons]}
+                    size={23}
+                    tintColor={mode.id === o.id ? colors.pay : colors.muted}
+                  />
+                  <AppText variant="control" style={mode.id === o.id && s.blue}>
+                    {o.label[l]}
+                  </AppText>
+                  <AppText variant="small" style={s.center}>
+                    {o.detail?.[l].split(' · ').join(stacked ? ' · ' : '\n')}
+                  </AppText>
                 </Press>
               ))}
             </View>
@@ -371,8 +426,8 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
               <AppText variant="lead" style={s.flex}>
                 {mode.detail?.[l]}
               </AppText>
+              <Action label={start[l]} icon="➤" onPress={() => (current ? next() : choose(mode.id, true))} />
             </View>
-            <Action label={start[l]} icon="➤" onPress={() => (current ? next() : choose(mode.id, true))} />
           </Sheet>
         ) : navigating ? (
           <Sheet>
@@ -405,14 +460,24 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.card },
   flex: { flex: 1 },
-  map: { flex: 1, minHeight: 170 },
-  smallMap: { flex: 0, height: 170 },
-  profile: { minHeight: layout.touch, padding: 8, justifyContent: 'center', flexShrink: 1 },
-  top: { position: 'absolute', top: 4, left: 4, right: 4, maxHeight: '94%' },
+  map: { flex: 1, minHeight: 140 },
+  chip: { borderRadius: 26, backgroundColor: colors.paySoft, minHeight: layout.touch, paddingHorizontal: 14 },
+  modes: { flexDirection: 'row', gap: 4 },
+  center: { textAlign: 'center' },
+  grip: { height: 4, width: 40, alignSelf: 'center', borderRadius: 4, backgroundColor: colors.line, marginTop: 9 },
+  profile: {
+    minHeight: layout.touch,
+    paddingHorizontal: 12,
+    justifyContent: 'center',
+    flexShrink: 1,
+    backgroundColor: colors.paySoft,
+    borderRadius: 26,
+  },
+  top: { position: 'absolute', top: 9, left: 10, right: 10, maxHeight: '94%' },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
   card: {
     backgroundColor: 'white',
-    borderRadius: 10,
+    borderRadius: 26,
     paddingRight: 6,
     paddingVertical: 3,
     boxShadow: '0 2px 8px #16242838',
@@ -429,17 +494,24 @@ const s = StyleSheet.create({
   input: { ...type.body, flex: 1, minWidth: 0, height: layout.touch },
   results: { marginTop: 4, backgroundColor: 'white', borderRadius: 18 },
   result: { padding: 14, minHeight: 52 },
-  sheet: { flexShrink: 1, maxHeight: '68%', backgroundColor: colors.paper, borderTopWidth: 1, borderColor: colors.line },
-  content: { padding: 16, gap: 8 },
+  sheet: {
+    flexShrink: 1,
+    maxHeight: '60%',
+    backgroundColor: colors.card,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    boxShadow: '0 -3px 10px #12284320',
+  },
+  content: { padding: 12, gap: 8 },
   option: { borderTopWidth: 1, borderColor: colors.line, padding: 12, minHeight: layout.rowTouch },
   action: {
     backgroundColor: colors.pay,
-    borderRadius: 10,
+    borderRadius: 30,
     paddingHorizontal: 18,
     paddingVertical: 10,
     minHeight: layout.touch,
     justifyContent: 'center',
-    width: '100%',
+    minWidth: 108,
   },
   light: { backgroundColor: colors.paySoft },
   disabled: { backgroundColor: colors.line },

@@ -4,7 +4,7 @@ import type { Recipe, Step, Text } from '@/recipe/types';
 
 export const mapName = t('रास्ता · नक्शा', 'वाट · नकाशा', 'Raasta Maps');
 export const mapDetail = t('लोकेशन भेजें या दूरी देखें', 'लोकेशन पाठवा किंवा अंतर पाहा', 'Share location or check distance');
-export const mapNotice = t('अभ्यास · असली लोकेशन नहीं ली जाती', 'सराव · खरं लोकेशन घेतलं जात नाही', 'Practice · No real location used');
+export const mapNotice = t('अभ्यास · जगह शेयर नहीं होती', 'सराव · जागा शेअर होत नाही', 'Practice · No location shared');
 export const here = t('आप यहाँ हैं · गुलाब पार्क', 'तुम्ही इथे आहात · गुलाब उद्यान', 'You are here · Gulab Park');
 const station = t('नयन रेलवे स्टेशन', 'नयन रेल्वे स्टेशन', 'Nayan Railway Station');
 const market = t('फूल बाज़ार', 'फूल बाजार', 'Flower Market');

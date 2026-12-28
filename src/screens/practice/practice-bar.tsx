@@ -26,7 +26,7 @@ export function PracticeBar() {
   const maps = attempt.recipe.id === 'maps';
   const words = (
     <>
-      {maps && session.screen === 'goal' && (
+      {maps && (
         <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>
           {mapNotice[language]}
         </AppText>

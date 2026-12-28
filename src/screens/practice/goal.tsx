@@ -1,5 +1,4 @@
-import { MapView } from './steps/map-view';
-import { mapLessons } from '@/recipe/maps';
+import { MapsHome } from './maps-home';
 import { BusModes } from './bus-modes';
 import { PaymentSummary } from './steps/payment-status';
 import { words } from '@/recipe/pay-home';
@@ -20,7 +19,7 @@ import { colors, layout, spacing } from '@/theme';
 
 export function Goal() {
   const t = useStrings();
-  const { attempt, language, start, checkout, setPaying, support, changeSupport, dispatch } = usePractice();
+  const { attempt, language, start, checkout, setPaying, support, changeSupport } = usePractice();
   const { open } = usePracticeNav();
   const { goal, steps, appName, picture, id } = attempt.recipe;
   const router = useRouter();
@@ -42,6 +41,8 @@ export function Goal() {
     open(steps[0].id);
   }
 
+  if (id === 'maps') return <MapsHome />;
+
   return (
     <StepScreen
       id="goal"
@@ -56,12 +57,6 @@ export function Goal() {
         </AppText>
         {id === 'train' ? <TravelArt rail /> : id === 'shopping' || picture === 'cab' ? <LessonArt picture={picture === 'cab' ? 'cab' : 'shopping'} compact /> : <Art picture={picture} size={layout.pictogram} />}
       </View>
-      {id === 'maps' && <View style={styles.support}>
-        <MapView l={language} preview mode={attempt.variationId === 'route' ? 'walk' : undefined} />
-        {mapLessons.map(item => <Button key={item.id} label={item.label[language]}
-          secondary={attempt.variationId !== item.id}
-          onPress={() => dispatch({ type: 'startNext', variation: item.id, support })} />)}
-      </View>}
       <View style={styles.note}>
         {goal.facts.map(({ label, value }) => (
           <View key={label.en} style={styles.fact}>

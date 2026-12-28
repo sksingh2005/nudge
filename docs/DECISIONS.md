@@ -246,3 +246,11 @@ The user approved compact inline Maps B and requested push and merge. Sharing ch
 ## Book a Cab · Direction B
 
 The user approved compact direction B. Preserve the ready and generated cab rules and payment checkout. Use editable endpoint rows, aligned pickup and fare columns, the existing cab illustration and a green service header. At enlarged text sizes disclose the route and stack fare with pickup time. Keep colour and number together for vehicle matching. Production speech and mistake timing remain controlled by the existing companion.
+
+## December 29 — Optional real location preview
+
+The learner can request a one-time foreground fix from the Maps goal screen. Explain the area visible to OpenStreetMap before asking. Keep the preview separate from the companion, practice state, contacts and simulated routes. The practice bar keeps a sharing reminder visible. Show route modes with their times and distances over a larger map.
+
+## December 29 — Maps opening screen
+
+Open Maps on an interactive neighbourhood with local search. One tap on a lesson starts it. Show the person, time limit or destination under the lesson title. Keep the optional real-location preview on the map, separate from the three practice tasks.

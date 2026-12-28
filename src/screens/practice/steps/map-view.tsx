@@ -52,10 +52,13 @@ const Neighbourhood = memo(function Neighbourhood({ l }: { l: Language }) {
       <Rect x={49} y={178} width={108} height={88} rx={16} fill="#b9e4bd" />
       <Rect x={287} y={18} width={102} height={68} rx={14} fill="#c7ebc5" />
       <Rect x={-93} y={-40} width={130} height={105} rx={14} fill="#c7ebc5" />
+      <Path d="M-20 242Q45 211 88 240T188 239L274 162Q304 141 354 165L460 205 M220 360L267 312Q289 291 320 314L402 372 M-30 20L105 87Q148 106 175 67L238 -10" fill="none" stroke="#fff" strokeWidth={5}/>
+      <Path d="M53 198Q75 172 115 192T146 235Q112 268 73 249T53 198Z" fill="none" stroke="#ebf8df" strokeWidth={3}/>
+      <Path d="M66 230Q55 246 92 248T100 227Q77 214 66 230Z" fill="#95d4ee"/>
       <Path d={roads} stroke="white" strokeWidth={4} fill="none" />
-      <Path d={city} stroke="#a7d8fa" strokeWidth={25} fill="none" />
+      <Path d={city} stroke="#98d5f8" strokeWidth={29} fill="none" />
       <Path d={main} stroke="#d0cdbe" strokeWidth={12} fill="none" />
-      <Path d={main} stroke="#fffdf4" strokeWidth={10} fill="none" />
+      <Path d={main} stroke="#fff7da" strokeWidth={10} fill="none" />
       <Path d="M120 -220V215H280V-220 M120 215V275" stroke="white" strokeWidth={7} fill="none" />
       <Path d="M80 -120L250 55L600 55" stroke="#a9adb0" strokeWidth={4} fill="none" />
       <Path d="M80 -120L250 55L600 55" stroke="white" strokeWidth={2} strokeDasharray="6 4" fill="none" />
@@ -95,17 +98,19 @@ type Props = {
   selected?: string;
   mode?: string;
   progress?: number;
-  preview?: boolean;
+  overview?: boolean;
 };
-export function MapView({ l, onPick, selected, mode, progress = 0, preview }: Props) {
+export function MapView({ l, onPick, selected, mode, progress = 0, overview }: Props) {
   const [size, setSize] = useState({ w: 360, h: 340 });
   const [camera, setCamera] = useState({ x: 200, y: 175, z: 1 });
   const [pin, setPin] = useState<{ x: number; y: number }>();
   const [measure, setMeasure] = useState(false);
 
-  const scale = (preview ? 0.85 : Math.max(0.63, Math.min(size.w / 390, size.h / 310, 1.25))) * camera.z;
+  const scale = Math.max(0.63, Math.min(size.w / 390, size.h / 310, 1.25)) * camera.z;
+  // Reserve space for the floating search and direction cards.
+  const inset = measure ? 0 : overview ? 22 : Math.min(58, Math.max(0, size.h / 2 - 51));
   const left = camera.x - size.w / scale / 2,
-    top = camera.y - size.h / scale / 2;
+    top = camera.y - (size.h / 2 + inset) / scale;
   const position = (x: number, y: number) => ({ left: (x - left) * scale, top: (y - top) * scale });
   // Keep the same responder throughout a drag, even when a frame changes the camera.
   const latest = useRef({ camera, scale });
@@ -153,9 +158,9 @@ export function MapView({ l, onPick, selected, mode, progress = 0, preview }: Pr
   );
   return (
     <View
-      style={[styles.canvas, preview && { height: 164, minHeight: 164, maxHeight: 164, flex: 0, borderRadius: radius.tile }]}
+      style={styles.canvas}
       onLayout={({ nativeEvent: { layout } }) => setSize({ w: layout.width, h: layout.height })}
-      {...(preview ? {} : gesture.panHandlers)}
+      {...gesture.panHandlers}
     >
       <Svg
         width="100%"
@@ -203,7 +208,7 @@ export function MapView({ l, onPick, selected, mode, progress = 0, preview }: Pr
           />
         )}
       </Svg>
-      {onPick && !measure && (
+      {onPick && !overview && !measure && (
         <Pressable
           accessible={false}
           style={StyleSheet.absoluteFill}
@@ -222,7 +227,7 @@ export function MapView({ l, onPick, selected, mode, progress = 0, preview }: Pr
       )}
       {stops.map((p) => {
         const active = selected === p.id;
-        if (measure || ((mode || preview) && p.id === 'market')) return null;
+        if (measure || (mode && p.id === 'market')) return null;
         const label = p.title[l];
         const content = (
           <>
@@ -259,7 +264,7 @@ export function MapView({ l, onPick, selected, mode, progress = 0, preview }: Pr
           </View>
         );
       })}
-      {!preview && (
+      {!overview && (
         <>
           <View style={styles.tools}>
             {control(t('पास देखें', 'जवळ पाहा', 'Zoom in')[l], '+', () =>
@@ -312,9 +317,9 @@ const styles = StyleSheet.create({
   canvas: { flex: 1, overflow: 'hidden', backgroundColor: '#ebeae6', touchAction: 'none', userSelect: 'none' },
   marker: {
     position: 'absolute',
-    width: 148,
-    height: 54,
-    marginLeft: -74,
+    width: 158,
+    minHeight: 54,
+    marginLeft: -79,
     marginTop: -47,
     alignItems: 'center',
     justifyContent: 'flex-start',

@@ -156,6 +156,8 @@ The shopper chooses a colour and adds one practice item to the cart. Viewing ano
 
 ## Raasta Maps
 
+The optional **Use my location** preview requests a foreground position only after **Show once**. OpenStreetMap receives area tile requests. The preview cannot send a location to a contact. Closing it discards the position from the view. The lessons work without permission or a network connection.
+
 Choose a one-time location pin, live sharing, or distance and directions. The blue dot, park, contacts, routes and travel times are fictional. Search filters the supplied places on the device. A one-time pin stays put. Live sharing shows a change of position and lets the learner stop early. The route lesson compares walking, driving and taking a bus before walking to the station.
 
 Drag and zoom the local street map or recenter on the blue dot. Hold an empty spot to drop a pin. The ruler measures straight-line distance from that pin or, by default, from the park to the crosshair. Directions show the distance along the selected route. Live sharing opens through Profile, Location sharing and New share. To stop, reopen Location sharing and choose the person. Navigation moves in two simulated legs and supports pause, resume and exit. Generated practice apps still cannot request maps, device location, contacts or external sharing.

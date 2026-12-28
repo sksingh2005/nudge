@@ -39,6 +39,12 @@
           "enableBackgroundPlayback": false
         }
       ],
+      ["expo-location", {
+        "locationWhenInUsePermission": "Show your position once on a separate map when you ask. Practice sharing uses fictional places.",
+        "isIosBackgroundLocationEnabled": false,
+        "isAndroidBackgroundLocationEnabled": false,
+        "isAndroidForegroundServiceEnabled": false
+      }],
       "expo-asset"
     ],
     "experiments": {
