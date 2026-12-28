@@ -20,13 +20,13 @@ export function PracticeBar() {
   const router = useRouter();
   const t = useStrings();
   const { attempt, session, language, inPayApp: upi } = usePractice();
-  const compact = ['shopping', 'food', 'train', 'bus', 'cab'].includes(attempt.recipe.picture) && !upi;
+  const compact = ['shopping', 'food', 'train', 'bus', 'cab', 'maps'].includes(attempt.recipe.picture) && !upi;
   const showGoal = !['goal', 'pin', 'ticket'].includes(session.screen) &&
     !(attempt.recipe.id === 'shopping' && ['receipt', 'pay', 'confirm'].includes(session.screen));
   const maps = attempt.recipe.id === 'maps';
   const words = (
     <>
-      {maps && (
+      {maps && session.screen === 'goal' && (
         <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>
           {mapNotice[language]}
         </AppText>
