@@ -1,4 +1,5 @@
 import { VoiceLesson } from './voice-lesson';
+import { ReturnVisit } from './return-visit';
 import Head from 'expo-router/head';
 import { SymbolView } from 'expo-symbols';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -66,6 +67,7 @@ export function Home() {
               {t.homeTitle}
             </AppText>
             <AppText variant="small" style={styles.promise}>{t.promise}</AppText>
+            <ReturnVisit language={language} />
           </View>
 
           <VoiceLesson language={language} />

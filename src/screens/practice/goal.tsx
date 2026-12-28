@@ -15,7 +15,7 @@ import { colors, layout, spacing } from '@/theme';
 
 export function Goal() {
   const t = useStrings();
-  const { attempt, language, start, checkout, setPaying } = usePractice();
+  const { attempt, language, start, checkout, setPaying, support, changeSupport } = usePractice();
   const { open } = usePracticeNav();
   const { goal, steps, appName, picture, id } = attempt.recipe;
   const router = useRouter();
@@ -58,12 +58,24 @@ export function Goal() {
           </View>
         ))}
       </View>
+      {!checkout.payment && (
+        <View style={styles.support}>
+          <AppText variant="body" accessibilityLiveRegion="polite">
+            {support === 3 ? t.tryAlone : support === 2
+              ? words('पहले आप कोशिश करें। ज़रूरत पड़े तो मैं मदद करूँगा।', 'आधी तुम्ही करून पाहा. गरज पडली तर मी मदत करेन.', 'You go first. I’ll help if you need me.')[language]
+              : words('चलिए, साथ में करते हैं।', 'चला, सोबत करूया.', 'Let’s do this together.')[language]}
+          </AppText>
+          {support !== 1 && <Button secondary label={words('साथ में करें', 'सोबत करूया', 'Guide me')[language]} onPress={() => changeSupport(1)} />}
+          {support !== 3 && <Button secondary label={words('मैं खुद करूँगा', 'मी स्वतः करून पाहीन', 'Let me try on my own')[language]} onPress={() => changeSupport(3)} />}
+        </View>
+      )}
       {!checkout.payment && checkout.latest && <PaymentSummary history payment={checkout.latest} />}
     </StepScreen>
   );
 }
 
 const styles = StyleSheet.create({
+  support: { gap: spacing.sm, paddingVertical: spacing.md },
   heading: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   title: { flex: 1 },
   note: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },

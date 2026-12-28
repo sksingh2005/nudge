@@ -11,6 +11,7 @@ import { Press } from '@/components/press';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { useStrings } from '@/i18n/language';
 import { motion } from '@/motion';
+import { words } from '@/recipe/pay-home';
 import { useArrive, usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { colors, layout, radius, spacing } from '@/theme';
 
@@ -45,7 +46,9 @@ export function StepScreen({
 }>) {
   useArrive(id);
   const t = useStrings();
-  const { attempt, activity, wake, session, line } = usePractice();
+  const { attempt, activity, wake, session, line, language, support, changeSupport, paying } = usePractice();
+  const more = words('ज़्यादा मदद करें', 'जास्त मदत करा', 'Help me more')[language];
+  const less = words('कम मदद करें', 'कमी मदत करा', 'Help me less')[language];
   const kind = attempt.recipe.steps.find(step => step.id === id)?.kind;
   const upi = attempt.recipe.picture === 'upi' || kind === 'confirm' || kind === 'pin';
   const food = attempt.recipe.picture === 'food' && !upi && !whatIf;
@@ -116,6 +119,20 @@ export function StepScreen({
         onLayout={onLayout}>
         <View ref={content} collapsable={false} style={styles.inner}>
           <RevealContext value={reveal}>{children}</RevealContext>
+          {kind && kind !== 'pin' && kind !== 'ticket' && kind !== 'receipt' && !paying && (
+            <View style={styles.support}>
+              {support > 1 && (
+                <Press label={more} style={styles.adjust} onPress={() => changeSupport(support === 3 ? 2 : 1)}>
+                  <AppText variant="small" style={styles.adjustText}>{more}</AppText>
+                </Press>
+              )}
+              {support < 3 && (
+                <Press label={less} style={styles.adjust} onPress={() => changeSupport(support === 1 ? 2 : 3)}>
+                  <AppText variant="small" style={styles.adjustText}>{less}</AppText>
+                </Press>
+              )}
+            </View>
+          )}
         </View>
       </ScrollView>
 
@@ -156,6 +173,9 @@ export function StepScreen({
 }
 
 const styles = StyleSheet.create({
+  support: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: spacing.lg },
+  adjust: { minHeight: layout.touch, justifyContent: 'center' },
+  adjustText: { color: colors.action, textDecorationLine: 'underline' },
   screen: { flex: 1, backgroundColor: colors.card },
   /** Seekho Pay has white cards on grey, as payment apps do. */
   food: { backgroundColor: '#F7F7F9' },

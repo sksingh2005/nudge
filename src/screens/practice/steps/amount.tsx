@@ -7,6 +7,7 @@ import { useStrings } from '@/i18n/language';
 import { formatInr, payee } from '@/recipe/describe';
 import type { AmountStep } from '@/recipe/types';
 import { Keypad } from '@/screens/practice/keypad';
+import { intervene } from '@/session/memory';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { ShopRow } from '@/screens/practice/shop-row';
 import { StepScreen } from '@/screens/practice/step-screen';
@@ -17,7 +18,8 @@ const LONGEST = 5;
 /** Typing is never interrupted. The amount is looked at when the learner taps the tick. */
 export function AmountScreen({ step }: { step: AmountStep }) {
   const t = useStrings();
-  const { attempt, session, caption, language, dispatch, activity } = usePractice();
+  const practice = usePractice();
+  const { attempt, session, caption, language, dispatch, activity } = practice;
   const { goOn, open } = usePracticeNav();
   const { steps } = attempt.recipe;
   const short = useWindowDimensions().height < 700;
@@ -29,7 +31,7 @@ export function AmountScreen({ step }: { step: AmountStep }) {
     // The same amount again: the companion explains it once, and then lets the learner go on.
     if (amount === saved) return goOn(step.id);
     dispatch({ type: 'choose', field: step.field, value: amount });
-    if (amount !== attempt.wants[step.field]) return dispatch({ type: 'explain' });
+    if (intervene(practice) && amount !== attempt.wants[step.field]) return dispatch({ type: 'explain' });
     open(steps[steps.indexOf(step) + 1].id);
   }
 

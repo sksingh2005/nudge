@@ -8,6 +8,7 @@ import { useStrings } from '@/i18n/language';
 import { payee } from '@/recipe/describe';
 import type { RecipientStep } from '@/recipe/types';
 import { Keypad } from '@/screens/practice/keypad';
+import { intervene } from '@/session/memory';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { ShopRow } from '@/screens/practice/shop-row';
 import { Highlight, StepScreen } from '@/screens/practice/step-screen';
@@ -27,7 +28,8 @@ function group(value: string, size: number) {
 /** Only the two invented outcomes cross the screen boundary. Never echo the entry in a caption. */
 export function RecipientScreen({ step }: { step: RecipientStep }) {
   const t = useStrings();
-  const { attempt, session, language, dispatch, activity, caption } = usePractice();
+  const practice = usePractice();
+  const { attempt, session, language, dispatch, activity, caption } = practice;
   const { goOn } = usePracticeNav();
   const { method, field } = step;
   const slip = slips[method];
@@ -50,7 +52,7 @@ export function RecipientScreen({ step }: { step: RecipientStep }) {
     Keyboard.dismiss();
     const matches = entry.toLowerCase() === slip.correct && (!bank || code === branch);
     dispatch({ type: 'choose', field, value: matches ? 'meena' : 'other' });
-    if (!matches) dispatch({ type: 'explain' });
+    if (!matches && intervene(practice)) dispatch({ type: 'explain' });
   }
 
   if (session.choices[field]) {

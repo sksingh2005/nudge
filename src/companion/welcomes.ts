@@ -2,6 +2,26 @@ import type { Line } from '@/recipe/types';
 
 /** Said on a page that is outside any lesson. */
 export const welcomes = {
+  returnBus: {
+    hi: 'पिछली बार आपने बस का टिकट बुक किया था। आज फिर से करें या कुछ नया सीखें?',
+    mr: 'मागच्या वेळी तुम्ही बसचं तिकीट काढलं होतं. आज पुन्हा करूया की काही नवीन शिकूया?',
+    en: 'Last time you booked a bus ticket. Shall we try again or learn something new?',
+  },
+  returnSolo: {
+    hi: 'पिछली बार आपने खुद किया था। एक बार फिर करें?',
+    mr: 'मागच्या वेळी तुम्ही स्वतः केलं होतं. पुन्हा करून पाहूया?',
+    en: 'You did this on your own last time. Try again?',
+  },
+  returnDone: {
+    hi: 'पिछली बार आपने यह पूरा किया था। फिर से अभ्यास करें?',
+    mr: 'मागच्या वेळी तुम्ही हे पूर्ण केलं होतं. पुन्हा सराव करूया?',
+    en: 'You finished this last time. Practise again?',
+  },
+  returnTry: {
+    hi: 'एक बार फिर साथ में करें?',
+    mr: 'पुन्हा एकदा सोबत करूया?',
+    en: 'Shall we try this together again?',
+  },
   /** The UPI page, once each time the app is opened. */
   upi: {
     hi: '{name}, चलिए, पहले देख लेते हैं। यहाँ असली पैसे नहीं जाएँगे। | पैसे भेजने के लिए ये नीले बटन हैं। | खाते में कितने पैसे हैं, वो यहाँ दिखेगा। | और यहाँ से रिचार्ज या बिजली का बिल भर सकते हैं। | आज जो मन हो, वही करके देखते हैं।',

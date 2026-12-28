@@ -46,7 +46,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 - [ ] 3.7a Add Prism intents to `/api/ask`. Needs 3.7. Done when 20 recorded Hindi sentences are tested, the result is written down, and every fraud sentence is caught. Built. Six such sentences were tested, three of them about fraud, all correct.
 - [ ] 3.7b Review natural companion delivery on physical phones. The collaborator approved this focus after testing Hindi on iPhone Expo Go. Shorter prepared lines, bounded conversation across taps, reliable replay, streamed live speech and English recordings are built. See [voice plan](VOICE_PLAN.md). Done when real Hindi and Marathi conversations, repeat, stop, background recovery and failed-network fallback work on a phone and the new wording has been heard and approved. Simulator playback and synthetic API checks do not complete this task.
 - [ ] 3.8 Add new wording for repeated mistakes. Done when a failed call still plays the prewritten line. The date step alternates local recordings without making a call.
-- [ ] 3.9 Add learner memory, level changes, and next-variation choice. Done when a missed date brings `bus-date` next.
+- [x] 3.9 Add learner memory, level changes, and next-variation choice. A missed date brings `bus-date` next, including after a reload. Covered in `src/session/memory.test.ts`.
 - [ ] 3.10 Add rate limits, input limits, and fallbacks. Needs 3.7 and 3.8. Done when a ready session works with the Sarvam key removed. Limits and fallbacks are built for questions. Task 3.8 is open.
 
 **Check here:** give the bus app to one person who has not seen it. Fix what confuses them before continuing.

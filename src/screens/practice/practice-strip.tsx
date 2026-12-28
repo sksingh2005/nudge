@@ -21,7 +21,7 @@ export function PracticeStrip() {
   const largeText = fontScale >= 1.5;
   const reducedMotion = useReducedMotion();
   const t = useStrings();
-  const { attempt, session, paying, phase, mode, partial, line, longest, dictating, sayAgain, toggle, interrupt, finish, activity } = usePractice();
+  const { attempt, session, support, paying, phase, mode, partial, line, longest, dictating, sayAgain, toggle, interrupt, finish, activity } = usePractice();
   const listening = phase === 'listening';
   const micLabel = mode === 'independent' ? t.resumeHelp : mode === 'on' ? t.stopMic : t.unmute;
   const canInterrupt = phase === 'speaking' || phase === 'preparing' || phase === 'thinking';
@@ -35,7 +35,7 @@ export function PracticeStrip() {
     session.choices[field] === attempt.wants[field];
 
   function words() {
-    if (session.screen === 'goal') return t.micReason;
+    if (session.screen === 'goal') return support === 3 ? t.tryAlone : t.micReason;
     if (paying) return t.quiet;
     if (phase === 'opening') return t.micOpening;
     if (phase === 'thinking') return t.thinking;

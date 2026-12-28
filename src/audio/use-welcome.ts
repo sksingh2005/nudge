@@ -22,7 +22,7 @@ export function usePrepareWelcome(id: WelcomeId, language: Language, name?: Name
 }
 
 /** Says a welcome when the page comes into view, one beat after another, and stops when it leaves. */
-export function useWelcome(id: WelcomeId, language: Language, name?: Name) {
+export function useWelcome(id: WelcomeId, language: Language, name?: Name, rate = 1) {
   const [at, setAt] = useState(0);
   const [round, setRound] = useState(0);
   const beats = beatsOfWelcome(id, language, name);
@@ -42,7 +42,7 @@ export function useWelcome(id: WelcomeId, language: Language, name?: Name) {
         if (source === undefined) return next(readingTime(beat.text));
         const began = Date.now();
         // A browser may block sound before the first tap. Then leave time to read instead.
-        speak(source, (played) => next(!played || Date.now() - began < 300 ? readingTime(beat.text) : breath));
+        speak(source, (played) => next(!played || Date.now() - began < 300 ? readingTime(beat.text) : breath), rate);
       }
       const stop = () => {
         over = true;
@@ -58,7 +58,7 @@ export function useWelcome(id: WelcomeId, language: Language, name?: Name) {
       };
       // A new round says it again.
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [id, language, name, round]),
+    }, [id, language, name, round, rate]),
   );
 
   return {

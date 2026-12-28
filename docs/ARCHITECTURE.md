@@ -254,7 +254,7 @@ type CompanionMove =
 
 type Memory = Record<string, {             // key is recipeId
 	level: Level;
-	recent: { variationId: string; mistakeIds: string[] }[]; // last five attempts
+	recent: { variationId: string; mistakeIds: string[]; completed: boolean; independent: boolean }[]; // last five attempts
 }>;
 
 type Settings = { learnerName: string; language: string };  // from first launch

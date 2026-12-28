@@ -161,3 +161,9 @@ The home screen opens Spot a scam, with 28 fictional situations in six groups. E
 Keep real help separate from practice. A fixed help page is reachable from any example. Recognised reports of actual loss or sharing a secret go straight to help from the voice request. Detection is a fallback and cannot recognise every report. Never delay help behind a quiz.
 
 Reference guidance for this version includes [NPCI on QR and payment fraud](https://www.npci.org.in/fraud-awareness), [I4C on digital arrest](https://cybercrime.gov.in/Webform/theme/resources/advisories/ADVISORYTAU-ADV-003DigitalArrest06.03.2025.pdf), [CERT-In on remote access](https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2020-0003&pageid=PUBVLNOTES02) and [the national reporting portal](https://cybercrime.gov.in/).
+
+## December 28 - Companion memory on this device
+
+Keep the last five outcomes per built-in recipe, the current support level, the most recent recipe ID and the learner's requested speech pace in local storage. Save only variation IDs, up to twelve rule IDs per attempt and flags for completion and independent success. Do not retain spoken turns, tap values, generated requests or Spot a scam answers in companion memory. Forget my progress clears this record. Language, form of address and simulated transaction history remain separate.
+
+A consequence and a subsequent correction count as one attempt. Prefer a variation that exercises the missed rule, then an unseen variation, then rotate. Offer more or less help during practice and let the learner choose independent practice from the goal. Preserve explicit safety teaching in payment requests. A return greeting may mention independent success only when the learner started alone, finished without mistakes and did not request guidance or replay. Home uses prepared Bulbul clips with captions in all three languages.

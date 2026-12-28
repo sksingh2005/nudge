@@ -6,11 +6,14 @@ import {
   useCallback,
   useEffect,
   useReducer,
+  useRef,
   useState,
   type Dispatch,
   type PropsWithChildren,
 } from 'react';
 
+import { useMemory, saveProgress } from '@/companion/memory';
+import { intervene, nextLesson, remember, type Progress } from '@/session/memory';
 import { useLanguage } from '@/i18n/language';
 import type { Language } from '@/i18n/strings';
 import { homeTour } from '@/recipe/pay-home';
@@ -38,9 +41,19 @@ let homeToured = false;
 const PracticeContext = createContext<PracticeValue | null>(null);
 
 export function PracticeProvider({ recipe, children }: PropsWithChildren<{ recipe: Recipe }>) {
+  const memory = useMemory();
+  if (!memory) return null;
+  return <ReadyPractice key={recipe.id} recipe={recipe} progress={memory.progress[recipe.id]}>{children}</ReadyPractice>;
+}
+
+function ReadyPractice({ recipe, progress, children }: PropsWithChildren<{ recipe: Recipe; progress?: Progress }>) {
   const [practice, dispatch] = useReducer(practiceReducer, null, () => ({
-    ...startPractice(recipe, recipe.variations[0].id, new Date()),
-    counts: (homeToured ? { [homeTour]: 1 } : {}) as Record<string, number>,
+    ...startPractice(recipe, nextLesson(recipe, progress), new Date(), progress?.level),
+    counts: {
+      ...Object.fromEntries(recipe.steps.filter(step => progress && (step.guidance?.welcome?.length ?? 0) > 1)
+        .map(step => [step.id + '/welcome', 1])),
+      ...(homeToured ? { [homeTour]: 1 } : {}),
+    } as Record<string, number>,
   }));
   const { session, attempt, counts } = practice;
   useEffect(() => {
@@ -50,13 +63,26 @@ export function PracticeProvider({ recipe, children }: PropsWithChildren<{ recip
   const [paying, setPaying] = useState(false);
   const checkout = usePayment(practice, dispatch);
   const current = attempt.recipe.steps.find(step => step.id === session.screen);
+  // A rewind and the resulting ticket belong to one attempt.
+  const recorded = useRef<{ attempt: Practice['attempt']; before?: Progress; completed: boolean } | null>(null);
+  useEffect(() => {
+    const completed = current?.kind === 'ticket' || current?.kind === 'receipt';
+    if (!completed && session.screen !== 'what-if') return;
+    if (completed && findMistakes(session, attempt).length) return;
+    const prior = recorded.current;
+    const same = prior?.attempt === attempt;
+    if (same && (prior.completed || !completed)) return;
+    const before = same ? prior.before : progress;
+    recorded.current = { attempt, before, completed };
+    saveProgress(recipe.id, remember(before, practice));
+  }, [attempt, current, session, practice, progress, recipe.id]);
   const inPayApp = recipe.picture === 'upi' || current?.kind === 'confirm' || current?.kind === 'pin';
-  const asking = useQuestion(practice, language, paying);
+  const asking = useQuestion(practice, language, paying, dispatch);
   const { phase, active, lastActivity } = asking;
   const quiet = active && !asking.dictating && (phase === 'idle' || phase === 'listening' || phase === 'rest');
-  const speakUp = quiet && phase !== 'listening' && shouldSpeakUp(session, attempt);
+  const speakUp = intervene(practice) && quiet && phase !== 'listening' && shouldSpeakUp(session, attempt);
   const canNudge =
-    quiet && !paying && !asking.stopped && current?.kind !== 'pin' && practice.nudges < 2 && needsHint(session, attempt);
+    practice.support !== 3 && quiet && !paying && !asking.stopped && current?.kind !== 'pin' && practice.nudges < 2 && needsHint(session, attempt);
   const wait = hintWait(practice);
 
   useEffect(() => {
@@ -118,7 +144,9 @@ export function useArrive(screen: string) {
 /** Moves between the screens of this practice app. */
 export function usePracticeNav() {
   const router = useRouter();
-  const { attempt, session, dispatch, checkout } = usePractice();
+  const practice = usePractice();
+  const { attempt, session, dispatch, checkout } = practice;
+  const progress = useMemory()?.progress[attempt.base.id];
   const { id, steps } = attempt.recipe;
   const base = `/practice/${id}` as const;
 
@@ -128,7 +156,7 @@ export function usePracticeNav() {
     /** Continue. It stays here while there is a mistake to explain. */
     goOn: (from: string) => {
       if (session.screen !== from) return;
-      if (unexplainedMistake(session, attempt)) return dispatch({ type: 'explain' });
+      if (intervene(practice) && unexplainedMistake(session, attempt)) return dispatch({ type: 'explain' });
       if (attempt.recipe.picture === 'cab' && (from === 'method' || from === 'car') && findMistakes(session, attempt).length) {
         slide('forward', () => router.navigate(`${base}/what-if`));
         return;
@@ -159,7 +187,7 @@ export function usePracticeNav() {
     },
     onceMore: () => {
       checkout.reset();
-      dispatch({ type: 'startNext' });
+      dispatch({ type: 'startNext', variation: nextLesson(attempt.base, progress), support: progress?.level });
       slide('back', () => router.dismissTo(base));
     },
   };

@@ -6254,6 +6254,186 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/welcome/returnBus.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Last time you booked a bus ticket. Shall we try again or learn something new?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnBus.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "पिछली बार आपने बस का टिकट बुक किया था। आज फिर से करें या कुछ नया सीखें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnBus.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "मागच्या वेळी तुम्ही बसचं तिकीट काढलं होतं. आज पुन्हा करूया की काही नवीन शिकूया?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnDone.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You finished this last time. Practise again?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnDone.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "पिछली बार आपने यह पूरा किया था। फिर से अभ्यास करें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnDone.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "मागच्या वेळी तुम्ही हे पूर्ण केलं होतं. पुन्हा सराव करूया?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnSolo.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You did this on your own last time. Try again?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnSolo.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "पिछली बार आपने खुद किया था। एक बार फिर करें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnSolo.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "मागच्या वेळी तुम्ही स्वतः केलं होतं. पुन्हा करून पाहूया?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnTry.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Shall we try this together again?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnTry.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "एक बार फिर साथ में करें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnTry.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "पुन्हा एकदा सोबत करूया?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/welcome/upi-1.en": {
     "speaker": "aparna_en_companion",
     "text": "These blue buttons are for sending money.",

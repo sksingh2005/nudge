@@ -23,7 +23,9 @@ import { useName } from '@/learner';
 import { strings, type Language } from '@/i18n/strings';
 import { breath, readingTime, settle } from '@/motion';
 import type { Point } from '@/recipe/types';
-import type { Practice } from '@/session/practice';
+import { savePace, useMemory } from '@/companion/memory';
+import { intervene, type Support } from '@/session/memory';
+import type { Practice, PracticeAction } from '@/session/practice';
 import { shouldSpeakUp, type Session } from '@/session/session';
 
 type Answer = VoiceSource & { text: string; heard?: string; signature?: string; fallback?: Answer; point?: Point };
@@ -33,7 +35,10 @@ type Said = { beats: Answer[]; at: number };
 type Phase = 'idle' | 'opening' | 'listening' | 'thinking' | 'preparing' | 'speaking' | 'rest';
 type Mode = 'off' | 'on' | 'blocked' | 'muted' | 'independent' | 'stopped';
 
-export function useQuestion({ attempt, session, caption }: Practice, language: Language, paying: boolean) {
+export function useQuestion(practice: Practice, language: Language, paying: boolean, dispatch: React.Dispatch<PracticeAction>) {
+  const { attempt, session, caption, support } = practice;
+  const slow = useMemory()?.slow;
+  const immediate = intervene(practice);
   const recorder = useAudioRecorder(questionRecording);
   const name = useName();
   const { id: recipeId, steps, rules } = attempt.recipe;
@@ -94,14 +99,38 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     lastActivity.current = Date.now();
   }, []);
 
+  function changeSupport(level: Support) {
+    dispatch({ type: 'support', level });
+    if (level === 3) {
+      quiet.current = true;
+      enabled.current = false;
+      stopSpeaking();
+      setMode('independent');
+      setRequest({});
+    } else if (mode === 'independent') {
+      if (session.screen !== 'goal') resumeMic();
+      else {
+        quiet.current = false;
+        setMode('off');
+      }
+    }
+  }
+
   function start() {
-    if (mode !== 'off') return;
+    if (support === 3) return changeSupport(3);
+    if (mode !== 'off' && mode !== 'independent') return;
+    quiet.current = false;
     access.current = permission();
     enabled.current = true;
     setMode('on');
   }
 
   function toggle() {
+    if (mode === 'independent' && support === 3) dispatch({ type: 'support', level: 1 });
+    resumeMic();
+  }
+
+  function resumeMic() {
     tapHaptic();
     quiet.current = false;
     if (mode === 'independent' || mode === 'stopped') setSaid(null);
@@ -138,13 +167,16 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
   }, []);
 
   useEffect(() => {
+    pace.current = slow ? 0.8 : 1;
+  }, [slow]);
+
+  useEffect(() => {
     setDeliveryNote(null);
     setDraft(undefined);
     history.current = [];
     lastSpoken.current = null;
     unclear.current = failures.current = 0;
     margin.current = 8;
-    pace.current = 1;
     setSaid(null);
   }, [attempt, language, name]);
 
@@ -330,7 +362,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
     function listen(force = learnerHasFloor) {
       if (signal.aborted) return;
       cut = null;
-      if (privateEntry || (!dictating && !enabled.current) || session.screen === 'goal' || (!force && shouldSpeakUp(session, attempt))) {
+      if (privateEntry || (!dictating && !enabled.current) || session.screen === 'goal' || (!force && immediate && shouldSpeakUp(session, attempt))) {
         drop();
         return setPhase('idle');
       }
@@ -451,6 +483,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
         return listen();
       }
       if (result.kind === 'pace') {
+        savePace(result.pace === 'slow');
         pace.current = result.pace === 'slow' ? 0.8 : 1;
         // A manual interruption creates a new turn. Resume the highlighted
         // thought there too, unless the learner has since changed the screen.
@@ -458,6 +491,7 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
         return last?.session === session ? play(last.beats, last.at) : play(prepared);
       }
       if (result.kind === 'independent') {
+        dispatch({ type: 'support', level: 3 });
         quiet.current = true;
         enabled.current = false;
         setMode('independent');
@@ -511,18 +545,25 @@ export function useQuestion({ attempt, session, caption }: Practice, language: L
       stopSpeaking();
       drop();
     };
-  }, [active, paying, request, dictating, recorder, capture, session, attempt, language, caption, activity, name]);
+  }, [active, paying, request, dictating, recorder, capture, session, attempt, language, caption, activity, name, immediate, dispatch]);
 
-  const beats = said?.beats ?? (caption && captionBeats(caption, attempt, language, name));
+  const showCue = mode !== 'independent' || caption?.about || session.screen === 'what-if' ||
+    steps.some(step => step.id === session.screen && ['pin', 'receipt', 'ticket'].includes(step.kind));
+  const preparedBeats = caption && captionBeats(caption, attempt, language, name);
+  const beats = said?.beats ?? (showCue ? preparedBeats : null);
   const line: Answer | null = beats?.[said?.at ?? 0] ?? null;
   // The strip keeps room for this one, so that no button moves between two beats.
   const longest = beats?.reduce((most, { text }) => (text.length > most.length ? text : most), '') ?? '';
-  const sayAgain = beats && beats.some((beat) => sourceOf(beat, language) !== undefined)
-    ? () => setRequest({ replay: beats }) : undefined;
+  const replayable = said?.beats ?? preparedBeats;
+  const sayAgain = replayable && replayable.some((beat) => sourceOf(beat, language) !== undefined)
+    ? () => {
+        if (support === 3) dispatch({ type: 'replayHelp' });
+        setRequest({ replay: replayable });
+      } : undefined;
   return {
     phase, mode, partial, line, longest, active, stopped: mode === 'stopped' || mode === 'independent',
     deliveryNote, draft, dictating, startNote, chooseNote, cancelNote: () => setRequest({}),
-    start, toggle, interrupt, sayAgain, activity, lastActivity,
+    start, changeSupport, toggle, interrupt, sayAgain, activity, lastActivity,
     finish: () => finishNow.current(),
     wake: () => { activity(); if (phase === 'rest') setRequest({}); },
   };

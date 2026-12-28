@@ -1,7 +1,8 @@
 import { decide, type Caption } from '@/companion/decide';
+import type { Support } from './memory';
 import { buildAttempt, nextVariation, type Attempt } from '@/recipe/attempt';
 import type { Recipe } from '@/recipe/types';
-import { needsHint, reduce, startSession, type Session, type SessionAction } from '@/session/session';
+import { findMistakes, needsHint, reduce, startSession, type Session, type SessionAction } from '@/session/session';
 
 /** Only counters and the preceding screen id, kept on device for this attempt. */
 type Hesitation = {
@@ -14,6 +15,9 @@ type Hesitation = {
 
 /** One attempt, and what the companion is saying about it. */
 export type Practice = {
+  support: Support;
+  solo: boolean;
+  neededHelp: boolean;
   attempt: Attempt;
   session: Session;
   caption: Caption | null;
@@ -22,11 +26,16 @@ export type Practice = {
   hesitation: Hesitation;
 };
 
-export type PracticeAction = SessionAction | { type: 'restorePayment'; practice: Practice } | { type: 'startNext' } | { type: 'nudge'; stage: 1 | 2 };
+export type PracticeAction = SessionAction | { type: 'restorePayment'; practice: Practice }
+  | { type: 'startNext'; variation?: string; support?: Support }
+  | { type: 'support'; level: Support }
+  | { type: 'replayHelp' }
+  | { type: 'nudge'; stage: 1 | 2 };
 
-export function startPractice(recipe: Recipe, variationId: string, today: Date): Practice {
+export function startPractice(recipe: Recipe, variationId: string, today: Date, support: Support = 1): Practice {
   const attempt = buildAttempt(recipe, variationId, today);
-  return { attempt, session: startSession(attempt), caption: null, counts: {}, nudges: 0, hesitation: {} };
+  return { support, solo: support === 3, neededHelp: false,
+    attempt, session: startSession(attempt), caption: null, counts: {}, nudges: 0, hesitation: {} };
 }
 
 function observe({ hesitation: seen, session, attempt }: Practice, next: Session, action: PracticeAction): Hesitation {
@@ -54,17 +63,34 @@ export function hintWait({ hesitation: seen, nudges }: Practice) {
 }
 
 export function practiceReducer(practice: Practice, action: PracticeAction): Practice {
-  if (action.type === 'restorePayment') return action.practice;
+  if (action.type === 'restorePayment') return { ...action.practice, neededHelp: true };
   const { attempt, session, caption } = practice;
+  if (action.type === 'replayHelp') return { ...practice, solo: false, neededHelp: true };
+  if (action.type === 'support') {
+    return { ...practice, support: action.level,
+      solo: action.level === 3 && (practice.solo || session.screen === 'goal'),
+      neededHelp: practice.neededHelp || (session.screen !== 'goal' && action.level < practice.support) };
+  }
   if (action.type === 'startNext') {
-    return { ...startPractice(attempt.base, nextVariation(attempt), attempt.today), counts: practice.counts };
+    return { ...startPractice(attempt.base, action.variation ?? nextVariation(attempt), attempt.today, action.support), counts: practice.counts };
   }
   const nudging = action.type === 'nudge';
   if (nudging && action.stage !== practice.nudges + 1) return practice;
-  const next = nudging ? session : reduce(session, action, attempt);
-  const line = decide(session, next, action, attempt, caption, practice.counts);
+  if (nudging && practice.support === 3) return practice;
+  let next = nudging ? session : reduce(session, action, attempt);
+  const step = attempt.recipe.steps.find(s => s.id === next.screen);
+  const review = step?.kind === 'review' || step?.kind === 'confirm';
+  const deferred = practice.support === 3 && review && action.type === 'arrive';
+  const line = deferred ? null : decide(session, next, action, attempt, caption, practice.counts);
+  if (action.type === 'arrive' && session.screen !== next.screen &&
+      (next.screen === 'what-if' || (review && practice.support === 2))) {
+    const wrong = findMistakes(next, attempt).filter(rule => !next.explained.includes(rule.mistakeId));
+    if (wrong.length) next = { ...next, explained: [...next.explained, ...wrong.map(rule => rule.mistakeId)],
+      events: [...next.events, ...wrong.map(({ mistakeId }) => ({ type: 'mistake' as const, mistakeId }))] };
+  }
   const key = line !== caption && line?.rotation;
   const counts = key ? { ...practice.counts, [key]: (practice.counts[key] ?? 0) + 1 } : practice.counts;
   const nudges = nudging ? action.stage : next.screen !== session.screen ? 0 : practice.nudges;
-  return { attempt, session: next, caption: line, counts, nudges, hesitation: observe(practice, next, action) };
+  return { ...practice, session: next, caption: line, counts, nudges, hesitation: observe(practice, next, action),
+    neededHelp: practice.neededHelp || (nudging && action.stage === 2) };
 }
