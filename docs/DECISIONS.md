@@ -226,3 +226,9 @@ Keep the order together in one cart. Quantity stays editable beside the dish. De
 Show the full cost on the menu with fees separate from the food subtotal. Explicitly warn before a restaurant switch clears the meal. Cash places the practice order at review. The phone lesson hands the same amount to Seekho Pay and only shows the food receipt after settlement. Never describe the order as placed on payment confirmation.
 
 On short screens, food and shopping share a scrolling header and actions so the meal, delivery options and practice PIN remain reachable. When there is enough width, the companion sits alongside the lesson.
+
+## Spot a scam, direction B
+
+The user approved the compact topic list and the ₹850 refund shortcut. Preserve all 28 fictional examples, both response orders and progression within the original six topics. Show the learner's selection beside Edit. Back returns within the activity, including from immediate help, and Close exits. Retry clears the choice and waits quietly. This temporary history is discarded on exit and never enters companion memory.
+
+Use the existing framed request and ordered options, the lesson alone for a clue or risky answer, and the safe acknowledgement plus lesson for success. Omit the repeated menu reassurance. Let the learner pause, resume, replay or turn off automatic voice without losing the caption. No microphone or live generation in this activity. Keep immediate help available even before the first example.
