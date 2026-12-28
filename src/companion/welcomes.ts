@@ -37,3 +37,9 @@ export const welcomes = {
 } satisfies Record<string, Line>;
 
 export type WelcomeId = keyof typeof welcomes;
+
+export function returnGreeting(id: string, visit: { independent: boolean; completed: boolean }): WelcomeId {
+  if (visit.independent) return 'returnSolo';
+  if (!visit.completed) return 'returnTry';
+  return id === 'bus' ? 'returnBus' : 'returnDone';
+}

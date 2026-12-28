@@ -12,6 +12,10 @@ https://nudge-helper.vercel.app
 - English captions can be turned on for judges who do not read Hindi.
 - Everything in this path uses prepared audio.
 
+Open `/demo` directly or use **Try the 1-minute demo** on the landing page, language picker or Home. Leave Sunday selected and tap **Search buses**. The Hindi correction plays with English captions enabled by default. Use **Replay** if the browser blocks autoplay.
+
+Choose **What if I kept Sunday?**, go back and tap Saturday. The demo fills in the bus and seat so the two tickets differ only by date. Select **Simulate a return visit** to hear the greeting, then try the date without hints. The simulated visit uses the outcome of this demo and never reads or writes learner progress.
+
 ## The video, about 90 seconds
 
 | Time | Show | Say |

@@ -11,6 +11,7 @@ import { safetyTitle } from '@/companion/safety';
 import { words } from '@/recipe/pay-home';
 import { CompanionStrip } from '@/components/companion-strip';
 import { Mark } from '@/components/mark';
+import { DemoLink } from '@/components/demo-link';
 import { PressLink } from '@/components/press-link';
 import { serviceList } from '@/components/service-list';
 import { TaskRow } from '@/components/task-row';
@@ -67,6 +68,7 @@ export function Home() {
               {t.homeTitle}
             </AppText>
             <AppText variant="small" style={styles.promise}>{t.promise}</AppText>
+            <DemoLink />
             <ReturnVisit language={language} />
           </View>
 

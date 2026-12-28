@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/app-text';
 import { LanguageList } from '@/components/language-list';
 import { Mark } from '@/components/mark';
+import { DemoLink } from '@/components/demo-link';
 import { NameList } from '@/components/name-list';
 import { useLanguage, useStrings } from '@/i18n/language';
 import { colors, layout, spacing } from '@/theme';
@@ -29,6 +30,7 @@ export function Welcome() {
           <Mark size={layout.pictogram} />
           <AppText variant="title">Nudge</AppText>
         </View>
+        <DemoLink />
         {language ? (
           <>
             <View>

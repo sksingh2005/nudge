@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useWelcome } from '@/audio/use-welcome';
-import type { WelcomeId } from '@/companion/welcomes';
+import { returnGreeting, type WelcomeId } from '@/companion/welcomes';
 import { SayAgain } from '@/screens/practice/say-again';
 import { forgetProgress, useMemory } from '@/companion/memory';
 import { AppText } from '@/components/app-text';
@@ -21,8 +21,7 @@ export function ReturnVisit({ language }: { language: Language }) {
   const visit = id && memory.progress[id]?.recent.at(-1);
   const forget = words('मेरी प्रगति मिटाएँ', 'माझी प्रगती पुसा', 'Forget my progress')[language];
   if (!visit && !memory?.slow) return null;
-  const invitation = visit && (visit.independent ? 'returnSolo' : !visit.completed ? 'returnTry'
-    : id === 'bus' ? 'returnBus' : 'returnDone');
+  const invitation = id && visit && returnGreeting(id, visit);
   return (
     <View style={styles.card}>
       {confirm ? (

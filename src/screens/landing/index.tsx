@@ -34,9 +34,9 @@ function Anchor({ onPress: _onPress, ...props }: ComponentProps<'a'> & { onPress
   return <a {...props} />;
 }
 
-function OpenApp({ label = 'Try Nudge' }: { label?: string }) {
+function OpenApp({ label = 'Try Nudge', href = '/home' }: { label?: string; href?: '/home' | '/demo' }) {
   return (
-    <Link href="/home" asChild>
+    <Link href={href} asChild>
       <Anchor className={styles.button}>
         {label}
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -72,10 +72,7 @@ export function Landing() {
               <h1 lang="hi">“बेटा, तू ही कर दे।<br /><span>गलत हो गया तो?”</span></h1>
               <p className={styles.translation}>“You do it for me. What if I get it wrong?”</p>
               <p>A safe place to practise everyday apps, with a voice companion in Hindi, Marathi or English.</p>
-              <a className={styles.button} href="#examples">Try booking with Maa
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <path d="M12 3v18m-7-7 7 7 7-7" />
-                </svg></a>
+              <OpenApp href="/demo" label="Try the 1-minute demo" />
             </div>
             <img
               src={require('./mum-1402.webp').uri}

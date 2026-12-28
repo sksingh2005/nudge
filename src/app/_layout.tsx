@@ -4,6 +4,7 @@ import { Mukta_600SemiBold } from '@expo-google-fonts/mukta/600SemiBold';
 import { Mukta_700Bold } from '@expo-google-fonts/mukta/700Bold';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router/stack';
+import { usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { getRecordingPermissionsAsync } from 'expo-audio';
@@ -34,6 +35,7 @@ export default function RootLayout() {
   });
   const reducedMotion = useReducedMotion();
   const language = useLanguage();
+  const inDemo = usePathname() === '/demo';
   // The web sends its pages from the server, so it cannot wait for the saved language.
   const ready = (loaded || error !== null) && (isWeb || language !== undefined);
 
@@ -47,7 +49,7 @@ export default function RootLayout() {
   }, [ready]);
 
   useEffect(() => {
-    if (!ready || isWeb || !language) return;
+    if (!ready || isWeb || !language || inDemo) return;
     let cancelled = false;
     getRecordingPermissionsAsync().then(({ status }) => {
       if (cancelled || status !== 'undetermined') return;
@@ -55,7 +57,7 @@ export default function RootLayout() {
       Alert.alert('Nudge', t.micReason, [{ text: t.goOn, onPress: () => void permission(true) }]);
     }).catch(() => {});
     return () => { cancelled = true; };
-  }, [ready, language]);
+  }, [ready, language, inDemo]);
 
   // If a font fails, carry on with the system font rather than a blank screen.
   if (!ready) return null;
@@ -77,6 +79,7 @@ export default function RootLayout() {
         {/* Home shows the logo and the companion instead of a navigation bar. */}
         <Stack.Screen name="index" options={{ title: 'Nudge', headerShown: false }} />
         <Stack.Screen name="home" options={{ title: 'Nudge', headerShown: false }} />
+        <Stack.Screen name="demo" options={{ title: 'Nudge · 1-minute demo', headerShown: false }} />
         {/* A practice app brings its own bar, so that it never looks like the rest of Nudge. */}
         <Stack.Screen name="practice/[recipeId]" options={{ headerShown: false }} />
         <Stack.Screen name="safety" options={{ headerShown: !isWeb }} />
