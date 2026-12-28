@@ -117,9 +117,9 @@ export function StepScreen({
         }}
         scrollEventThrottle={200}
         style={styles.scroll}
-        contentContainerStyle={[styles.content, travel && { paddingVertical: spacing.sm }]}
+        contentContainerStyle={[styles.content, (travel || shopping) && { paddingVertical: spacing.sm }]}
         onLayout={onLayout}>
-        <View ref={content} collapsable={false} style={styles.inner}>
+        <View ref={content} collapsable={false} style={[styles.inner, shopping && { gap: spacing.sm }]}>
           <RevealContext value={reveal}>{children}</RevealContext>
           {kind && kind !== 'pin' && kind !== 'ticket' && kind !== 'receipt' && !paying && (
             <View style={styles.support}>
@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
   /** Seekho Pay has white cards on grey, as payment apps do. */
   food: { backgroundColor: '#F7F7F9' },
   upi: { backgroundColor: colors.page },
-  shopping: { backgroundColor: colors.shopPaper },
+  shopping: { backgroundColor: colors.paper },
   whatIf: { backgroundColor: colors.whatIf },
   onWhatIf: { color: colors.onWhatIf },
   header: {

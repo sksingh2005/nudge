@@ -17,10 +17,11 @@ const photos = {
   silk: require('@/assets/images/shopping/silk.jpg'),
 };
 
-export function SareePhoto({ id, rose = false, detail = false, style }: {
+export function SareePhoto({ id, rose = false, detail = false, fit = false, style }: {
   id: ProductId;
   rose?: boolean;
   detail?: boolean;
+  fit?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
   return (
@@ -28,7 +29,7 @@ export function SareePhoto({ id, rose = false, detail = false, style }: {
       <Image
         accessible={false}
         source={photos[id === 'silk' ? 'silk' : rose ? 'rose' : 'blue']}
-        contentFit="cover"
+        contentFit={fit && !detail ? 'contain' : 'cover'}
         style={[styles.image, detail && styles.closeUp]}
       />
     </View>
@@ -45,7 +46,7 @@ export function ShopHeader({ title, showCart = true, children }: PropsWithChildr
     <View style={styles.masthead}>
       <View style={styles.headerRow}>
         <Press label={t.back} onPress={back} style={styles.iconButton}>
-          <SymbolView name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }} size={layout.icon} tintColor={colors.shopInk} />
+          <SymbolView name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }} size={layout.icon} tintColor={colors.onAction} />
         </Press>
         <AppText variant="lead" accessibilityRole="header" maxFontSizeMultiplier={layout.pinnedTextScale} style={styles.headerName}>
           {title}
@@ -53,8 +54,9 @@ export function ShopHeader({ title, showCart = true, children }: PropsWithChildr
         {showCart && (
           <Press label={cartLabel} style={styles.iconButton}
             onPress={() => open('quantity')}>
-            <SymbolView name={{ ios: 'bag', android: 'shopping_bag', web: 'shopping_bag' }} size={layout.icon} tintColor={colors.shopInk} />
-            {count !== '0' && <AppText variant="small" style={styles.bagCount} aria-hidden>{count}</AppText>}
+            <AppText variant="control" maxFontSizeMultiplier={layout.pinnedTextScale} style={styles.cart}>
+              {shop.cart[language]} ({count})
+            </AppText>
           </Press>
         )}
       </View>
@@ -85,23 +87,19 @@ export function Rating({ text }: { text: string }) {
 }
 
 const styles = StyleSheet.create({
-  masthead: { paddingHorizontal: spacing.md, paddingBottom: spacing.xs, borderBottomWidth: 1, borderColor: colors.shopRule },
-  headerRow: { minHeight: layout.touch, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  headerName: { flex: 1, color: colors.shopInk },
+  masthead: { backgroundColor: colors.paper },
+  headerRow: { paddingHorizontal: spacing.sm, backgroundColor: colors.shopAction, minHeight: layout.touch, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  headerName: { flex: 1, color: colors.onAction },
+  cart: { color: colors.onAction, paddingHorizontal: spacing.xs },
   iconButton: { minHeight: layout.touch, minWidth: layout.touch, alignItems: 'center', justifyContent: 'center', borderRadius: radius.control },
-  bagCount: {
-    position: 'absolute', top: spacing.xs, right: spacing.xs, minWidth: spacing.xl,
-    borderRadius: radius.full, textAlign: 'center', backgroundColor: colors.shopAction, color: colors.onAction,
-  },
   photo: { overflow: 'hidden', backgroundColor: colors.shopCream },
   image: StyleSheet.absoluteFill,
   closeUp: { transform: [{ scale: 2 }] },
   prices: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', columnGap: spacing.sm },
-  amount: { color: colors.shopInk, fontVariant: ['tabular-nums'] },
+  amount: { color: colors.shopAction, fontVariant: ['tabular-nums'] },
   previous: { color: colors.muted, textDecorationLine: 'line-through' },
   rating: {
     flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: spacing.xs,
-    paddingHorizontal: spacing.sm, backgroundColor: colors.shopPaper, borderRadius: radius.control,
   },
   ratingText: { flexShrink: 1, color: colors.shopInk },
 });

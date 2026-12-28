@@ -174,7 +174,7 @@ On `/upi`, **Recharge & bills** has its own card below the balance row. Keep the
 
 ### Apni Dukaan
 
-Use a fabric-led storefront with a pinned search and cart header. The collection opens into searchable, sortable results, with a two-column photo grid showing prices and rating counts. Reflow to one column at large text sizes. Open the product on tap. Lead with the photo and selectable fabric close-up, and follow it with price, ratings, colours and the store’s policy. Detail rows on both sarees can replay their explanations. An empty search offers spoken help and a clear-search action.
+Use Apni Dukaan’s plum header and a pinned search field above a ruled list. Each photo row shows the name, colours, price, ratings, delivery time and payment options. Show suggestions when searching. Open a product directly and toggle the full image and fabric crop on tap. Keep the price, fabric and named swatches near the photo. Retain the five spoken facts on both products. Silk is for comparison only.
 
 Keep the practice cart when the learner returns to browsing. Use a quantity stepper, a remove action, and labelled saved-address cards. The merchant flow names Cart, Delivery, and Payment. Separate the item subtotal, delivery and order total. Keep the total beside the main action at standard text sizes. At large text sizes the total is in the scrollable content and the footer has room for the action label. Editing on review should return to the relevant control. Keep plum inside the shop and switch to Seekho Pay colours for UPI. See [Shopping UI research](SHOPPING_RESEARCH.md).
 

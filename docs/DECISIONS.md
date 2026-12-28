@@ -208,3 +208,7 @@ The user asked to remove the repeated money reminder across all lessons. Keep Cl
 ## December 28 — Map interactions
 
 Use a fictional neighbourhood with interactive streets, place search and a moving position marker. Follow the Android profile menu for live sharing and place cards for a fixed pin. Keep the recorded instructions for map controls so generated narration cannot invent buttons.
+
+## December 28 — Shop online, direction B
+
+The user approved the compact list. This replaces the earlier shopping grid and storefront. Show both sarees immediately with colour names, price, ratings, delivery time and payment eligibility. Keep search and cart pinned. Tap the photo to inspect the fabric. Named swatches and a check mark show the choice. Keep the original companion recordings and lesson rules.
