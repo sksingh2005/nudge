@@ -1,3 +1,4 @@
+import { MapsScreen } from './maps-screen';
 import { FoodScreen } from './food';
 import { RecipientScreen } from '@/screens/practice/steps/recipient';
 import { Redirect, useLocalSearchParams } from 'expo-router';
@@ -48,6 +49,7 @@ function StepView({ step }: { step: Step }) {
   if (attempt.recipe.picture === 'food' && (step.kind === 'choose' || step.kind === 'review')) return <FoodScreen step={step} />;
   switch (step.kind) {
     case 'choose':
+      if (attempt.recipe.id === 'maps') return <MapsScreen key={step.id} step={step} />;
       return attempt.recipe.picture === 'shopping' ? <ShoppingChooseScreen step={step} /> : <ChooseScreen step={step} />;
     case 'date':
       return <DateScreen step={step} />;

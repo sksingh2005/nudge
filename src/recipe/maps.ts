@@ -17,9 +17,9 @@ const who = t('किसके साथ?', 'कोणासोबत?', 'Share 
 const stopResult = t('लाइव शेयरिंग बंद है', 'लाइव्ह शेअरिंग बंद आहे', 'Live sharing stopped');
 const stop = t('शेयर करना बंद करें', 'शेअर करणे थांबवा', 'Stop sharing');
 const directions = t('रास्ता देखें', 'मार्ग पाहा', 'Directions');
-const dot = t('नीला बिंदु आपकी जगह दिखाता है। उसे छूकर लोकेशन भेजने का विकल्प खोलिए।',
-  'निळा ठिपका तुमची जागा दाखवतो. त्यावर टॅप करून लोकेशन पाठवण्याचा पर्याय उघडा.',
-  'The blue dot shows where you are. Tap it to open Share location.');
+const dot = t('नीला बिंदु आपकी जगह है। उसके पास गुलाब पार्क पर टैप करें।', 'निळा ठिपका तुमची जागा आहे. त्याजवळ गुलाब उद्यानावर टॅप करा.', 'The blue dot is you. Tap Gulab Park beside it to open the place card.');
+const profile = t('ऊपर दाईं ओर अपनी तस्वीर दबाएँ, फिर लोकेशन शेयरिंग खोलें।', 'वर उजवीकडे तुमच्या फोटोवर टॅप करा, मग लोकेशन शेअरिंग उघडा.', 'Tap your profile at the top right, then open Location sharing.');
+const newShare = t('नई शेयरिंग', 'नवीन शेअरिंग', 'New share');
 const pinGoal = t('मीना को सिर्फ़ अभी की जगह भेजें', 'मीनाला फक्त आत्ताची जागा पाठवा', 'Send Meena a one-time pin');
 const liveGoal = t('मीना · 15 मिनट लाइव, फिर बंद करें', 'मीना · 15 मिनिटे लाइव्ह, मग थांबवा', 'Meena · Live for 15 min, then stop');
 const routeGoal = t('रेलवे स्टेशन · सबसे छोटा रास्ता', 'रेल्वे स्टेशन · सर्वात छोटा मार्ग', 'Railway station · Shortest distance');
@@ -37,12 +37,12 @@ function sharing(moving: boolean) {
   const mode = moving ? 'updates' : 'staticPin';
   const contact = moving ? 'liveContact' : 'pinContact';
   const steps: Step[] = [
-    choice(moving ? 'liveDot' : 'pinDot', mapName, here, [option('here', here)], at(dot, 'choices'), share),
-    choice(mode, share, here, [
+    choice(moving ? 'liveDot' : 'pinDot', mapName, here, [option('here', here)], at(moving ? profile : dot, 'choices'), share),
+    choice(mode, share, here, moving ? [option('live', newShare)] : [
       option('once', once, t('जगह नहीं बदलेगी', 'जागा बदलणार नाही', 'The pin stays here')),
       option('live', live, t('चलने पर जगह बदलती रहेगी', 'चालताना जागा बदलत राहील', 'Updates as you move')),
     ], at(moving
-      ? t('मीना को रास्ते में आपकी जगह दिखती रहे, इसके लिए लाइव चुनिए।', 'वाटेत मीनाला तुमची जागा दिसत राहावी म्हणून लाइव्ह निवडा.', 'Choose live so Meena can see your position change as you move.')
+      ? t('नई शेयरिंग चुनें। फिर तय करेंगे कि कितनी देर जगह दिखानी है।', 'नवीन शेअरिंग निवडा. मग किती वेळ जागा दाखवायची ते ठरवूया.', 'Tap New share. Next you’ll choose how long to share.')
       : t('मीना को बस मिलने की जगह चाहिए। एक बार भेजना काफ़ी है।', 'मीनाला फक्त भेटायची जागा हवी आहे. एकदा पाठवणं पुरेसं आहे.', 'Meena only needs the meeting point. Sending it once is enough.'), 'choices')),
   ];
   if (moving) steps.push(choice('duration', live, t('कितनी देर?', 'किती वेळ?', 'For how long?'),
@@ -53,18 +53,16 @@ function sharing(moving: boolean) {
   ], at(t('नाम मिलाकर देख लें। सिर्फ़ बेटी मीना को भेजना है।', 'नाव तपासा. फक्त मुलगी मीनाला पाठवायचं आहे.', 'Check the name before sharing. Only your daughter Meena needs this.'), 'choices'),
   t('अभ्यास में भेजें', 'सरावात पाठवा', 'Share in practice')));
   if (moving) steps.push(choice('stop', live, t('अभी शेयर हो रहा है', 'सध्या शेअर होत आहे', 'Sharing now'), [option('meena', meena, duration)],
-    at(t('समय से पहले भी रोक सकते हैं। मीना का नाम चुनकर शेयर करना बंद करिए।', 'वेळ संपण्याआधीही थांबवता येतं. मीनाचं नाव निवडून शेअर करणे थांबवा.', 'You can stop early. Select Meena, then tap Stop sharing.'), 'choices'), stop));
+    at(t('रोकने के लिए ऊपर अपनी तस्वीर, फिर लोकेशन शेयरिंग दबाएँ। मीना चुनकर बंद करें।', 'थांबवण्यासाठी तुमचा फोटो, मग लोकेशन शेअरिंग दाबा. मीना निवडून थांबवा.', 'Open your profile and Location sharing again. Select Meena and tap Stop.'), 'choices'), stop));
   steps.push(moving ? finish('stopped', stopResult, t('अब मीना को नई जगह नहीं दिखेगी। असल में कुछ नहीं भेजा गया।', 'आता मीनाला नवीन जागा दिसणार नाही. प्रत्यक्षात काहीही पाठवलं नाही.', 'Meena would stop seeing updates now. Nothing was actually sent.'))
     : finish('sent', t('मीना को पिन भेजा · अभ्यास', 'मीनाला पिन पाठवला · सराव', 'Practice pin sent to Meena'), t('मीना को पार्क की जगह दिखती, आपकी आगे की चाल नहीं। असल में कुछ नहीं भेजा गया।', 'मीनाला उद्यानाची जागा दिसली असती, पुढचा प्रवास नाही. प्रत्यक्षात काहीही पाठवलं नाही.', 'Meena would see the park, even after you leave. Nothing was actually sent.')));
   return {
-    goal: { short: moving ? liveGoal : pinGoal, line: dot,
+    goal: { short: moving ? liveGoal : pinGoal, line: moving ? profile : dot,
       facts: [{ label: who, value: meena }, { label: share, value: moving ? liveGoal : once }],
       wants: { [mode]: moving ? 'live' : 'once', [contact]: 'meena', ...(moving ? { duration: '15' } : {}) } },
     steps, route: { from: here, to: meena },
     rules: [
-      rule(mode, moving
-        ? t('एक बार भेजा पिन वहीं रहता है। चलती हुई जगह दिखाने के लिए लाइव चुनें।', 'एकदा पाठवलेला पिन तिथेच राहतो. बदलती जागा दाखवण्यासाठी लाइव्ह निवडा.', 'A pin stays in one place. Choose live to share movement.')
-        : t('लाइव से आगे की जगह भी दिखेगी। सिर्फ़ अभी की जगह एक बार भेजें।', 'लाइव्हमुळे पुढची जागाही दिसेल. फक्त आत्ताची जागा एकदा पाठवा.', 'Live would also show where you go next. Send the current location once.')),
+      ...(moving ? [] : [rule(mode, t('लाइव से आगे की जगह भी दिखेगी। सिर्फ़ अभी की जगह एक बार भेजें।', 'लाइव्हमुळे पुढची जागाही दिसेल. फक्त आत्ताची जागा एकदा पाठवा.', 'Live would also show where you go next. Send the current location once.'))]),
       ...(moving ? [rule('duration', t('बंद करना भूल गए तो भी जगह दिखती रहेगी। पंद्रह मिनट चुनें।', 'बंद करायचं विसरल्यास जागा दिसत राहील. पंधरा मिनिटे निवडा.', 'Sharing could continue if you forget to stop. Choose fifteen minutes.'))] : []),
       rule(contact, t('समूह में सभी लोग जगह देख पाएँगे। सिर्फ़ मीना चुनें।', 'गटात सगळ्यांना जागा दिसेल. फक्त मीना निवडा.', 'Everyone in the group could see your location. Choose only Meena.')),
     ],
@@ -88,9 +86,9 @@ export const maps: Recipe = {
         option('walk', walk, distance),
         option('bus', t('बस', 'बस', 'Bus'), t('2 किमी · 12 मिनट', '2 किमी · 12 मिनिटे', '2 km · 12 min')),
       ], at(t('किलोमीटर दूरी बताते हैं और मिनट समय। आज कम दूरी वाला रास्ता चुनें।', 'किलोमीटर म्हणजे अंतर आणि मिनिटे म्हणजे वेळ. आज कमी अंतराचा मार्ग निवडा.', 'Kilometres tell you how far. Minutes tell you how long. Choose the shortest distance.'), 'choices'),
-      t('रास्ता शुरू करें', 'मार्ग सुरू करा', 'Start navigation')),
+      t('शुरू करें', 'सुरू करा', 'Start')),
       choice('navigate', station, distance, [option('turn', t('800 मीटर सीधे, फिर बाएँ', '800 मीटर सरळ, मग डावीकडे', 'Go straight 800 m, then turn left'))],
-        at(t('नीले रास्ते पर चलें। मोड़ तक जाने के लिए निर्देश चुनें।', 'निळ्या मार्गाने चला. वळणापर्यंत जाण्यासाठी सूचना निवडा.', 'Follow the blue line. Select the instruction to practise reaching the turn.'), 'choices')),
+        at(t('नीले रास्ते पर आगे बाएँ मुड़ना है। तीर के साथ रास्ता देखिए।', 'निळ्या मार्गावर पुढे डावीकडे वळायचं आहे. बाणाकडे पाहा.', 'Follow the arrow along the blue route. The next turn is on the left.'), 'choices')),
       choice('turn', station, walk, [option('arrive', t('400 मीटर सीधे स्टेशन तक', '400 मीटर सरळ स्टेशनपर्यंत', 'Continue 400 m to the station'))],
         at(t('नीला बिंदु अब मोड़ पर है। स्टेशन तक चार सौ मीटर बाकी हैं।', 'निळा ठिपका आता वळणावर आहे. स्टेशनपर्यंत चारशे मीटर बाकी आहेत.', 'The blue dot is at the turn. There are four hundred metres left.'), 'choices'), arrive),
       finish('arrived', arrive, t('पैदल रास्ता एक दशमलव दो किलोमीटर था। कार से समय कम लगता, पर दूरी ज़्यादा थी।', 'पायी मार्ग एक पूर्णांक दोन दशांश किलोमीटर होता. कारने वेळ कमी लागला असता, पण अंतर जास्त होतं.', 'The walk was one point two kilometres. Driving was faster but farther.')),

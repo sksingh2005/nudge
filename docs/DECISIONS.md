@@ -190,3 +190,7 @@ Raasta Maps is available under Travel. The learner chooses a one-time pin, limit
 ## Home picture menu, December 28
 
 The user selected the illustrated menu and asked to remove the money reassurance from Home. Keep the in-practice safety bar and payment guidance. Use six direct choices, a grouped catalogue of all lessons, a large-text list and one voice entry with a separate recording action. See [Design](DESIGN.md#home) for the shared rules and research. This replaces the former Home list and paired voice prompts.
+
+## December 28 — Map interactions
+
+Use a fictional neighbourhood with interactive streets, place search and a moving position marker. Follow the Android profile menu for live sharing and place cards for a fixed pin. Keep the recorded instructions for map controls so generated narration cannot invent buttons.
