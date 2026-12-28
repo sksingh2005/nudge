@@ -266,3 +266,9 @@ Let learners revisit booking details, adjust a practice amount and explore deliv
 ## December 29 — Maps place cards and walking directions
 
 Open on Nearby with no route selected. Keep practice shortcuts available. Selecting the park opens its share card. The profile menu separates simulated sharing from an optional real-location preview. The map target button only recentres the simulation. Long-press the map to measure from a pin. Walking instructions advance automatically, with reading time for reduced motion.
+
+## December 29 — Practice app entry points
+
+Use each recipe's fictional inventory on its opening screen. Let learners open a menu or product, choose a saved service or use a payment shortcut directly. Keep the regular browse path, task, practice notice and help settings available. Run the existing mistake checks for shortcuts and preserve sample-only payment flows.
+
+Availability filters change only the displayed results. Menu search works across the three languages. The product comparison uses the existing fabric, payment and return terms. The QR poster never opens a camera.

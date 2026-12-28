@@ -2,7 +2,12 @@
 import type { TextStyle } from 'react-native';
 
 export const colors = {
-  rail: '#703451',
+  rail: '#28447B',
+  bus: '#A52C38',
+  cab: '#192329',
+  clinic: '#006867',
+  gas: '#9A4115',
+  food: '#B63717',
   window: '#598FA7',
   waitlist: '#893E10',
   paper: '#FFFEFA',

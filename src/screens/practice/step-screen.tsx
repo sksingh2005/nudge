@@ -55,11 +55,14 @@ export function StepScreen({
   const kind = attempt.recipe.steps.find(step => step.id === id)?.kind;
   const upi = attempt.recipe.picture === 'upi' || kind === 'confirm' || kind === 'pin';
   const travel = !upi && !whatIf && (attempt.recipe.id === 'bus' || attempt.recipe.id === 'train' || attempt.recipe.picture === 'cab');
-  const serviceColor = attempt.recipe.id === 'train' ? colors.rail : colors.voice;
   const food = attempt.recipe.picture === 'food' && !upi && !whatIf;
   const shopping = attempt.recipe.picture === 'shopping' && !upi && !whatIf;
-  const barColor = travel ? serviceColor : shopping ? colors.shopAction
-    : attempt.recipe.id === 'shopping' && upi ? colors.pay : undefined;
+  const accent = upi ? colors.pay : food ? colors.food : shopping ? colors.shopAction
+    : attempt.recipe.picture === 'cab' ? colors.cab : attempt.recipe.id === 'bus' ? colors.bus
+    : attempt.recipe.id === 'train' ? colors.rail : attempt.recipe.id === 'doctor' ? colors.clinic
+    : attempt.recipe.id === 'gas' ? colors.gas : colors.action;
+  const barColor = !whatIf && (travel || shopping || (!upi && ['gas', 'doctor'].includes(attempt.recipe.id))
+    || (upi && attempt.recipe.id === 'shopping')) ? accent : undefined;
   const { back } = usePracticeNav();
   const { height, fontScale } = useWindowDimensions();
   const largeText = fontScale >= 1.5;
@@ -110,7 +113,7 @@ export function StepScreen({
   );
 
   return (
-    <AccentContext value={food ? '#B63717' : upi ? colors.pay : shopping ? colors.shopAction : colors.action}>
+    <AccentContext value={accent}>
     <PointContext value={point}>
     <View onPointerDown={wake} onTouchStart={wake} style={[styles.screen, food && styles.food, upi && styles.upi, shopping && styles.shopping, whatIf && styles.whatIf]}>
       <Head>

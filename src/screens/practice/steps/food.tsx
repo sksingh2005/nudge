@@ -19,7 +19,7 @@ import { StepScreen } from '@/screens/practice/step-screen';
 import type { Session } from '@/session/session';
 import { colors, layout, type } from '@/theme';
 
-const photo: Record<string, number> = {
+export const photo: Record<string, number> = {
   kitchen: require('@/assets/food/kitchen.jpg'),
   veg: require('@/assets/food/veg.jpg'),
   chicken: require('@/assets/food/chicken.jpg'),
@@ -27,7 +27,7 @@ const photo: Record<string, number> = {
 };
 const spice = '#B63717';
 const green = '#12663C';
-const info = (id: string) => id === 'kitchen' ? ['4.6', '25–30'] : ['4.3', '30–35'];
+export const info = (id: string) => id === 'kitchen' ? ['4.6', '25–30'] : ['4.3', '30–35'];
 
 function Nearby() {
   const { language: l, activity, dispatch, session, attempt } = usePractice();
@@ -145,12 +145,17 @@ function RestaurantHeader() {
 }
 
 function Menu() {
-  const { session, attempt, language: l, dispatch, caption } = usePractice();
+  const { session, attempt, language: l, dispatch, caption, activity } = usePractice();
   const { width, fontScale } = useWindowDimensions();
   const compact = width < 350 || fontScale >= 1.3;
+  const [filter,setFilter]=useState('');
+  const term=filter.trim().toLowerCase().normalize('NFKC');
   const [veg, setVeg] = useState(false);
   const { restaurant, dish } = session.choices;
-  const items = dishes.filter(d => (!veg || d.id !== 'chicken') && (d.id !== 'rice' || restaurant === 'rice'));
+  const items = dishes.filter(d => (d.id !== 'rice' || restaurant === 'rice') &&
+    (caption?.highlight?.value === d.id || ((!veg || d.id !== 'chicken') &&
+      [d.id,...Object.values(d.label),...Object.values(d.detail ?? {})].some(value=>value.toLowerCase().normalize('NFKC').includes(term)))));
+  const search=words('मेन्यू में खोजें','मेनूमध्ये शोधा','Search menu')[l];
   if (attempt.variationId === 'food-type') items.reverse();
   return <>
     <View style={s.row}>
@@ -160,6 +165,12 @@ function Menu() {
         <View style={[s.track, veg && s.trackOn]}><View style={[s.knob, veg && s.knobOn]} /></View>
       </Press>
     </View>
+    <View style={s.search}>
+      <SymbolView name={{ios:'magnifyingglass',android:'search',web:'search'}} size={22} tintColor={spice}/>
+      <TextInput testID="menu-search" placeholder={search} accessibilityLabel={search} placeholderTextColor={colors.muted} value={filter} style={s.input} maxLength={45} onChangeText={text=>{activity();setFilter(text)}} />
+      {!!filter && <Press label={shop.clear[l]} style={s.target} onPress={()=>setFilter('')}><AppText variant="lead">×</AppText></Press>}
+    </View>
+    {!items.length && <AppText accessibilityLiveRegion="polite">{words('ऐसा व्यंजन नहीं मिला','असा पदार्थ सापडला नाही','No matching dishes')[l]}</AppText>}
     {veg && dish === 'chicken' && <Press label={meal.meat[l]} onPress={() => setVeg(false)} style={s.link}>
       <AppText style={s.red}>{describe('dish', dish, attempt, l)} · {meal.swap[l]}</AppText>
     </Press>}

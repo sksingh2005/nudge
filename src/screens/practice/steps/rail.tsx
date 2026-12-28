@@ -1,5 +1,5 @@
 import { sortServices, type Sort } from '@/recipe/travel-sort';
-import { TravelSort } from './travel-sort';
+import { AvailabilityFilter, TravelSort } from './travel-sort';
 import { SymbolView } from 'expo-symbols';
 import { useEffect, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -25,6 +25,7 @@ export function RailScreen({ step }: { step: RailStep }) {
   const { attempt, session, caption, dispatch, language } = usePractice();
   const { goOn } = usePracticeNav();
   const [sort, setSort] = useState<Sort | null>(null);
+  const [confirmed,setConfirmed] = useState(false);
   const [loading, setLoading] = useState(true);
   const { fontScale } = useWindowDimensions();
   const warning = words('सीट पक्की नहीं है', 'जागा निश्चित नाही', 'No confirmed berth')[language];
@@ -33,6 +34,8 @@ export function RailScreen({ step }: { step: RailStep }) {
   const route = describeRoute(attempt, session.choices, language);
   const picked = railChoice(step, session.choices[step.field]);
   const waitlisted = waitlistPosition(attempt, picked?.travelClass.id);
+  const hasWaitlist = step.trains.some(train=>train.classes.some(option=>waitlistPosition(attempt,option.id)!==undefined));
+  const visibleTrains = confirmed ? step.trains.map(train=>({...train, classes: train.classes.filter(option=>waitlistPosition(attempt,option.id)===undefined)})).filter(train=>train.classes.length) : step.trains;
   const total = totalInr(session, attempt);
   const status = waitlisted === undefined ? rail.available.replace('{count}', String(picked?.travelClass.seats)) : `WL ${waitlisted}`;
 
@@ -46,14 +49,14 @@ export function RailScreen({ step }: { step: RailStep }) {
       id={step.id}
       title={step.title[language]}
       subtitle={date}
-      footerShown={!loading && !!picked}
+      footerShown={!loading && !!picked && (!confirmed || waitlisted===undefined)}
       footer={
         <View style={styles.footer}>
           <View style={styles.selectedInfo} aria-live="polite">
             <AppText variant="lead" style={styles.numbers}>{formatInr(total)}</AppText>
             {picked && <AppText variant="small">{status}</AppText>}
           </View>
-          <Button label={step.next[language]} disabled={!picked || loading} onPress={() => goOn(step.id)} />
+          <Button label={step.next[language]} disabled={!picked || loading || (confirmed && waitlisted!==undefined)} onPress={() => goOn(step.id)} />
         </View>
       }>
       <View style={styles.route}>
@@ -62,7 +65,9 @@ export function RailScreen({ step }: { step: RailStep }) {
       {loading ? <Skeletons count={step.trains.length} label={rail.finding} /> : (
         <Animated.View style={[styles.list, fadeIn]}>
           <TravelSort value={sort} change={setSort} />
-          {sortServices(step.trains, sort, id => waitlistPosition(attempt, id) === undefined).map(train => (
+          {hasWaitlist && <AvailabilityFilter label={words('सिर्फ़ पक्की सीटें','फक्त पक्क्या जागा','Confirmed only')[language]} active={confirmed} change={setConfirmed}/>}
+          {!visibleTrains.length && <AppText>{words('पक्की सीट उपलब्ध नहीं','पक्की जागा नाही','No confirmed seats available')[language]}</AppText>}
+          {sortServices(visibleTrains, sort, id => waitlistPosition(attempt, id) === undefined).map(train => (
             <View key={train.number} style={styles.card}>
               <View style={styles.trainName}>
                 <AppText variant="lead" accessibilityRole="header" style={styles.words}>{train.name[language]}</AppText>
@@ -116,7 +121,7 @@ export function RailScreen({ step }: { step: RailStep }) {
 const styles = StyleSheet.create({
   route: { borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingBottom: spacing.sm },
   list: { gap: spacing.sm },
-  card: { paddingBottom: spacing.md, gap: spacing.xs, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
+  card: { padding:spacing.md, gap:spacing.sm, borderWidth:1,borderColor:colors.actionSoft,borderRadius:radius.tile,backgroundColor:colors.card },
   trainName: { flexDirection: 'row', columnGap: spacing.md, alignItems: 'center' },
   words: { flex: 1 },
   classes: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },

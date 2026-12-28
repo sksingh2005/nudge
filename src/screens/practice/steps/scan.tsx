@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Rect } from 'react-native-svg';
 
+import { Press } from '@/components/press';
 import { AppText } from '@/components/app-text';
 import { Pointed } from '@/components/highlight';
 import { Button } from '@/components/button';
@@ -45,9 +46,35 @@ export function ScanScreen({ step }: { step: ScanStep }) {
             onPress={() => setReading(true)}
           />
         </Pointed>
-      }>
+      }
+    >
       <Pointed at="camera" style={styles.camera}>
-        <View style={[styles.poster, reading && styles.near]}>
+        <Press
+          testID="scan-poster"
+          label={step.point[language]}
+          disabled={reading}
+          onPress={() => setReading(true)}
+          style={[styles.poster, (reading || reducedMotion) && styles.near]}
+        >
+          {(['top', 'bottom'] as const).flatMap((y) =>
+            (['left', 'right'] as const).map((x) => (
+              <View
+                key={x + y}
+                aria-hidden
+                style={[
+                  styles.corner,
+                  {
+                    [x]: -8,
+                    [y]: -8,
+                    borderLeftWidth: x === 'left' ? 4 : 0,
+                    borderRightWidth: x === 'right' ? 4 : 0,
+                    borderTopWidth: y === 'top' ? 4 : 0,
+                    borderBottomWidth: y === 'bottom' ? 4 : 0,
+                  },
+                ]}
+              />
+            )),
+          )}
           <AppText variant="control" style={styles.name}>
             {attempt.recipe.route.to[language]}
           </AppText>
@@ -71,7 +98,7 @@ export function ScanScreen({ step }: { step: ScanStep }) {
               />
             )}
           </View>
-        </View>
+        </Press>
       </Pointed>
     </StepScreen>
   );
@@ -101,11 +128,21 @@ function PretendCode() {
   );
 }
 
-const dots = Array.from({ length: CELLS * CELLS }, (_, i) => [i % CELLS, Math.floor(i / CELLS)] as const).filter(
+const dots = Array.from(
+  { length: CELLS * CELLS },
+  (_, i) => [i % CELLS, Math.floor(i / CELLS)] as const,
+).filter(
   ([x, y]) => !(x < 8 && (y < 8 || y > 12)) && !(x > 12 && y < 8) && (x * 7 + y * 13 + x * y * 3) % 5 < 2,
 );
 
 const styles = StyleSheet.create({
+  corner: {
+    position: 'absolute',
+    width: 32,
+    height: 32,
+    borderColor: colors.payHill,
+    borderRadius: radius.control,
+  },
   camera: {
     flexGrow: 1,
     minHeight: 280,
@@ -117,6 +154,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.ink,
   },
   poster: {
+    overflow: 'visible',
     alignItems: 'center',
     gap: spacing.md,
     padding: spacing.lg,

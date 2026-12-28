@@ -5,7 +5,7 @@ import { AppText } from '@/components/app-text';
 import { Pointed } from '@/components/highlight';
 import { Button } from '@/components/button';
 import { useStrings } from '@/i18n/language';
-import { meena } from '@/recipe/pay-home';
+import { meena, words } from '@/recipe/pay-home';
 import { payee } from '@/recipe/describe';
 import type { RecipientStep } from '@/recipe/types';
 import { Keypad } from '@/screens/practice/keypad';
@@ -68,11 +68,20 @@ export function RecipientScreen({ step }: { step: RecipientStep }) {
           </Pointed>
         }>
         <View style={styles.card}>
-          <AppText variant="control">{t.to} · {meena[language]}</AppText>
+          <View style={styles.row}>
+            <AppText variant="small">{words('जिसे भेजना है','ज्यांना पाठवायचे','Intended recipient')[language]}</AppText>
+            <AppText variant="control">{meena[language]}</AppText>
+          </View>
+          <View style={styles.bankRule}/>
+          <AppText variant="small">{words('बैंक से मिला नाम','बँकेकडून मिळालेले नाव','Name returned by the bank')[language]}</AppText>
           <Pointed at="name">
             <ShopRow name={payee(attempt, session.choices, language)} detail={t.bankName} />
           </Pointed>
-          {(entry === slip.correct || entry === slip.other) && <AppText variant="control">{format(entry)}</AppText>}
+          {(entry === slip.correct || entry === slip.other) && <View style={styles.row}>
+            <AppText variant="small">{title}</AppText>
+            <AppText variant="control">{format(entry)}</AppText>
+          </View>}
+          {bank && code===branch && <View style={styles.row}><AppText variant="small">IFSC</AppText><AppText variant="control">{branch}</AppText></View>}
           <Highlight on={caption?.highlight?.field === field}>
             <Button secondary={!mismatch} label={t.change} onPress={() => dispatch({ type: 'editRecipient' })} />
           </Highlight>
@@ -202,6 +211,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     columnGap: spacing.xs,
   },
+  bankRule: { height:StyleSheet.hairlineWidth, backgroundColor:colors.line },
   number: { fontVariant: ['tabular-nums'] },
   mobile: {
     fontVariant: ['tabular-nums'],

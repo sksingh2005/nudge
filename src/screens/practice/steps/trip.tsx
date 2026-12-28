@@ -1,5 +1,5 @@
 import { sortServices, type Sort } from '@/recipe/travel-sort';
-import { TravelSort } from './travel-sort';
+import { AvailabilityFilter, TravelSort } from './travel-sort';
 import { SymbolView } from 'expo-symbols';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -28,6 +28,7 @@ export function TripScreen({ step }: { step: TripStep }) {
   const remindDate = needsBusDateReminder(practice);
   const subtitle = useDateLine();
   const [sort, setSort] = useState<Sort | null>(null);
+  const [available,setAvailable] = useState(false);
   const [loading, setLoading] = useState(true);
   const chosen = step.trips.find(({ id }) => id === session.choices[step.field]);
   const extra = chosen && chosen.priceInr - Math.min(...step.trips.filter(trip => trip.available).map(trip => trip.priceInr));
@@ -67,7 +68,8 @@ export function TripScreen({ step }: { step: TripStep }) {
       ) : (
         <Animated.View style={[styles.list, fadeIn]}>
           <TravelSort value={sort} change={setSort} />
-          {sortServices(step.trips, sort).map((trip) => (
+          {step.trips.some(trip=>!trip.available) && <AvailabilityFilter label={words('खाली सीटों वाली बसें','जागा असलेल्या बस','Seats available')[language]} active={available} change={setAvailable}/>}
+          {sortServices(step.trips, sort).filter(trip=>!available || trip.available).map((trip) => (
             <Highlight
               key={trip.id}
               on={caption?.highlight?.field === step.field && caption.highlight.value === trip.id}>
@@ -169,16 +171,16 @@ const styles = StyleSheet.create({
   change: { color: colors.action, textDecorationLine: 'underline' },
   footer: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   price: { flexGrow: 1, fontVariant: ['tabular-nums'] },
-  list: { gap: spacing.xs },
+  list: { gap: spacing.sm },
   card: {
     minHeight: layout.rowTouch,
     paddingVertical: spacing.sm,
     paddingHorizontal: spacing.sm,
-    borderBottomWidth: StyleSheet.hairlineWidth,
-    borderColor: colors.line,
+    borderWidth: 1, borderRadius:radius.tile, gap:spacing.xs,
+    borderColor: colors.actionSoft,
     backgroundColor: colors.card,
   },
-  chosen: { borderColor: colors.action, backgroundColor: colors.actionSoft },
+  chosen: { borderColor: colors.bus, borderWidth: 2, backgroundColor: colors.paper },
   soldOut: { backgroundColor: colors.page },
   line: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: spacing.md },
   operator: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

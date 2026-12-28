@@ -13,7 +13,7 @@ import { Pointed } from '@/components/highlight';
 import { Press } from '@/components/press';
 import { useStrings } from '@/i18n/language';
 import { railStrings } from '@/i18n/strings';
-import { describe } from '@/recipe/describe';
+import { describe, formatInr } from '@/recipe/describe';
 import { selectedRail } from '@/recipe/rail';
 import type { ChooseStep } from '@/recipe/types';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
@@ -32,6 +32,11 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
   const { fontScale } = useWindowDimensions();
   const [routeOpen, setRouteOpen] = useState(false);
   const large = fontScale >= 1.5;
+  const clinic = attempt.recipe.id === 'doctor' && (step.field === 'day' || step.field === 'slot');
+  const refill = attempt.recipe.id === 'gas' && step.field === 'refill';
+  const plan = attempt.recipe.id === 'recharge' && step.field === 'plan';
+  const period = attempt.recipe.id === 'electricity' && step.field === 'period';
+  const plate = cab && step.field === 'car';
   const comparing = cab && step.field === 'ride';
   const collapseRoute = large || comparing;
   const [query, setQuery] = useState('');
@@ -65,9 +70,14 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
       subtitle={subtitle}
       footer={
         <Pointed at="done">
-          <Button label={step.next?.[language] ?? t.goOn} disabled={picked === undefined || (travelSearch && !!matches && !options.some(o => o.id === picked))} onPress={() => goOn(step.id)} />
+          <Button label={step.next?.[language] ?? t.goOn} disabled={picked === undefined || ((travelSearch || cab) && !!matches && !options.some(o => o.id === picked))} onPress={() => goOn(step.id)} />
         </Pointed>
       }>
+      {cab && step.field === 'destination' && !search && <View style={styles.search}>
+        <SymbolView name={{ios:'magnifyingglass',android:'search',web:'search'}} size={24} tintColor={accent} style={{alignSelf:'center',marginLeft:spacing.md}}/>
+        <TextInput testID="cab-search" accessibilityLabel={step.label[language]} placeholder={step.label[language]} placeholderTextColor={colors.muted} style={styles.input} value={query} onChangeText={value=>{activity();setQuery(value)}} maxLength={50} />
+        {!!query && <Press label={rail.clearSearch} style={styles.clear} onPress={()=>setQuery('')}><AppText variant="title">×</AppText></Press>}
+      </View>}
       {cab && ['destination', 'pickup', 'ride'].includes(step.id) && <CabRoute compact={comparing} />}
       {cab && step.id !== 'destination' && (
         <View style={styles.journey}>
@@ -111,6 +121,13 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
           </Press>}
         </View>
       )}
+      {plate && <View style={styles.arrival}>
+        <Art picture="cab" size={64}/>
+        <View style={styles.words}>
+          <AppText variant="small">{step.title[language]}</AppText>
+          <AppText variant="title" style={styles.plate}>{step.label[language]}</AppText>
+        </View>
+      </View>}
       {step.sample && (
         <Pointed at="slip" corner={radius.card} style={styles.sample}>
           <AppText variant="small">{step.sample.label[language]}</AppText>
@@ -118,32 +135,43 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
         </Pointed>
       )}
       <Pointed at="choices" style={comparing ? styles.rides : payment ? styles.payChoices : styles.choices}>
-        <AppText variant="lead" accessibilityRole="header" style={cab && step.id === 'car' ? styles.vehicle : undefined}>{step.label[language]}</AppText>
+        <AppText variant="lead" accessibilityRole="header" >{plate ? words("गाड़ी का नंबर","गाडीचा क्रमांक","Vehicle number")[language] : step.label[language]}</AppText>
         {cab && step.field === 'ride' && <View style={styles.columns}>
           <AppText variant="small" style={styles.words}>{words('गाड़ी', 'गाडी', 'Cab')[language]}</AppText>
           <AppText variant="small" style={styles.metric}>{words('आएगी', 'येईल', 'Pickup')[language]}</AppText>
           <AppText variant="small" style={styles.metric}>{words('किराया', 'भाडं', 'Fare')[language]}</AppText>
         </View>}
-        {options.length === 0 && <AppText variant="small" aria-live="polite">{step.field === 'city' ? words('शहर नहीं मिला', 'शहर सापडलं नाही', 'No matching city')[language] : rail.noStations}</AppText>}
+        {options.length === 0 && <AppText variant="small" aria-live="polite">{cab ? words('जगह नहीं मिली','जागा सापडली नाही','No places found')[language] : step.field === 'city' ? words('शहर नहीं मिला', 'शहर सापडलं नाही', 'No matching city')[language] : rail.noStations}</AppText>}
+        <View style={clinic ? styles.slots : styles.payChoices}>
         {options.map(option => (
-          <Highlight key={option.id} on={target === option.id}>
+          <Highlight key={option.id} style={clinic && styles.slotWrap} on={target === option.id}>
             <Press
+              testID={step.field+"-"+option.id}
               accessibilityState={{ selected: option.id === picked }}
               label={[describe(step.field, option.id, attempt, language), option.code, option.detail?.[language]].filter(Boolean).join(', ')}
               selected={option.id === picked}
-              style={[styles.option, cab && styles.cabOption, payment && styles.payOption, picked === option.id && {
+              style={[styles.option, cab && styles.cabOption, (payment || clinic || refill || plate) && styles.payOption, clinic && styles.slot, picked === option.id && {
                 borderColor: accent, backgroundColor: payment ? colors.paySoft : colors.actionSoft,
               }]}
               onPress={() => choose(option.id)}>
+              {clinic && <SymbolView aria-hidden name={step.field === 'day' ? {ios:'calendar',android:'calendar_month',web:'calendar_month'} : {ios:'clock',android:'schedule',web:'schedule'}} size={25} tintColor={accent}/>}
+              {refill && <View style={styles.cylinders}>
+                <Art picture="gas" size={36}/>
+                {option.id==='two' && <Art picture="gas" size={36}/>}
+              </View>}
+              {plate && <Art picture="cab" size={40}/>}
               {travelSearch && <SymbolView aria-hidden name={{ ios: 'mappin', android: 'location_on', web: 'location_on' }} size={layout.icon} tintColor={colors.muted} />}
               {passenger && <View aria-hidden style={styles.avatar}>
                 <AppText variant="lead" style={{ color: colors.rail }}>{option.label[language][0]}</AppText>
               </View>}
-              <View style={comparing && !large ? styles.rideName : styles.words}>
+              <View style={clinic ? styles.slotText : comparing && !large ? styles.rideName : styles.words}>
                 {comparing && !large && <Art picture="cab" size={32} />}
-                <AppText variant={comparing ? "control" : "lead"} style={comparing ? { flexShrink: 1 } : undefined}>{comparing ? option.label[language].split(' · ')[0] : describe(step.field, option.id, attempt, language)}</AppText>
+                <AppText variant={comparing || clinic ? "control" : "lead"} style={plate ? styles.plate : comparing ? { flexShrink: 1 } : undefined}>{comparing ? option.label[language].split(' · ')[0] : describe(step.field, option.id, attempt, language)}</AppText>
+                {plan && option.priceInr && <AppText variant="small" style={{color:colors.pay}}>
+                  {words('रोज़ का खर्च','दररोजचा खर्च','Daily cost')[language]} · ₹{(option.priceInr / (option.id === 'week' ? 7 : 28)).toFixed(2)}
+                </AppText>}
                 {passenger && <AppText variant="small">{words('अभ्यास के यात्री', 'सरावातील प्रवासी', 'Practice passenger')[language]}</AppText>}
-                {option.detail && !(cab && step.field === 'ride') && <AppText variant="small">{option.detail[language]}</AppText>}
+                {option.detail && !comparing && <AppText variant="small" style={period && [styles.billStatus, {color:option.id==='nov'?colors.action:colors.waitlist,backgroundColor:option.id==='nov'?colors.voiceHint:colors.companionSoft}]}>{option.detail[language]}</AppText>}
                 {cab && step.field === 'ride' && large && <AppText>{option.detail?.[language]} · ₹{option.priceInr}</AppText>}
               </View>
               {cab && step.field === 'ride' && !large && <>
@@ -155,6 +183,10 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
             </Press>
           </Highlight>
         ))}
+        </View>
+        {refill && picked && <View style={styles.summary}>
+          <AppText variant="control" accessibilityLiveRegion="polite">{picked==='two'?2:1} × {formatInr(step.options[0].priceInr!)} = {formatInr(step.options.find(o=>o.id===picked)!.priceInr!)}</AppText>
+        </View>}
       </Pointed>
       {step.field === 'insurance' && <FareBreakdown />}
     </StepScreen>
@@ -162,7 +194,7 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
 }
 
 const styles = StyleSheet.create({
-  summary: { paddingHorizontal: spacing.md, borderRadius: radius.tile, backgroundColor: colors.page },
+  summary: { paddingVertical:spacing.xs,paddingHorizontal: spacing.md, borderRadius: radius.tile, backgroundColor: colors.page },
   avatar: { minWidth: layout.touch, minHeight: layout.touch, alignItems: 'center', justifyContent: 'center',
     borderRadius: radius.full, backgroundColor: colors.shopAccent },
   journey: { gap: spacing.sm },
@@ -173,7 +205,14 @@ const styles = StyleSheet.create({
   rideName: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   metric: { width: 68, textAlign: 'right', flexShrink: 0 },
   cabOption: { minHeight: layout.rowTouch, flexWrap: 'nowrap', gap: spacing.sm },
-  vehicle: { padding: spacing.md, backgroundColor: colors.companionSoft, borderRadius: radius.control },
+  slots: { flexDirection:'row', flexWrap:'wrap',gap:spacing.sm },
+  slotWrap:{flexBasis:138,flexGrow:1},
+  slot:{flexDirection:'column',alignItems:'flex-start',height:'100%'},
+  slotText:{width:'100%'},
+  billStatus: {alignSelf:"flex-start",borderRadius:radius.control,paddingHorizontal:spacing.sm,paddingVertical:spacing.xs},
+  cylinders:{flexDirection:'row'},
+  arrival:{flexDirection:'row',alignItems:'center',gap:spacing.md,padding:spacing.md,backgroundColor:colors.page,borderRadius:radius.tile},
+  plate:{backgroundColor:colors.companionSoft,color:colors.cab,paddingHorizontal:spacing.sm,borderWidth:1,borderColor:colors.cab,borderRadius:radius.control,fontVariant:['tabular-nums']},
   stop: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   dot: { width: 12, height: 12, borderRadius: radius.full },
   search: {

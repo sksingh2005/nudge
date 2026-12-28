@@ -73,7 +73,7 @@ export const recharge = lesson('recharge', rechargeName, sim, { total: 249, pric
       option('family', t('परिवार · ••24', 'कुटुंब · ••24', 'Family · ••24'), sim), option('mine', myNumber, sim),
     ], tour(
       ['choices', t('रिचार्ज में पहले नंबर के आखिरी अंक मिलाइए। हमारे अभ्यास नंबर के आखिर में चार दो हैं।', 'रिचार्जसाठी शेवटचे अंक तपासा. आपल्या सराव नंबरच्या शेवटी चार दोन आहेत.', 'First check the last digits of the saved number. Ours ends in four, two. You don’t need to enter a real number.')],
-      ['done', t('नंबर के नीचे कंपनी का नाम है। जाँचकर आगे बढ़िए।', 'नंबरखाली कंपनीचं नाव आहे. तपासून पुढे जा.', 'The name below the number is the mobile operator. Check it, then continue.')]), next,
+      ['done', t('नंबर के नीचे कंपनी का नाम है। जाँचकर आगे बढ़िए।', 'नंबरखाली कंपनीचं नाव आहे. तपासून पुढे जा.', 'The name below the number is the mobile operator. Check it, then continue.')]), undefined,
       t('हाँ, आखिर में चार दो हैं। अब प्लान देख लेते हैं।', 'हो, शेवटी चार दोन आहेत. आता प्लान बघूया.', 'That’s the one ending in four two. Let’s look at the plans.')),
     choice('plan', sim, t('प्रीपेड प्लान', 'प्रीपेड प्लॅन', 'Prepaid plans'), [
       option('week', t('₹99 · 7 दिन', '₹99 · 7 दिवस', '₹99 · 7 days'), t('कुल 2 जीबी', 'एकूण 2 जीबी', '2 GB total'), 99),
@@ -110,7 +110,7 @@ export const electricity = lesson('electricity', powerName, power, { total: bill
       option('kiran', power), option('other', t('उजाला बिजली', 'उजाला वीज', 'Ujala Power')),
     ], tour(
       ['slip', t('इस अभ्यास बिल के ऊपर कंपनी का नाम और नीचे ग्राहक नंबर है।', 'या सराव बिलावर वर कंपनीचं नाव आणि खाली ग्राहक क्रमांक आहे.', 'On the sample bill above, find the provider name and the consumer number just below it.')],
-      ['choices', t('नीचे वही कंपनी चुनिए। यहाँ किरण बिजली है।', 'खाली तीच कंपनी निवडा. इथे किरण वीज आहे.', 'Match that name in the list below. This bill is from Kiran Power.')]), next,
+      ['choices', t('नीचे वही कंपनी चुनिए। यहाँ किरण बिजली है।', 'खाली तीच कंपनी निवडा. इथे किरण वीज आहे.', 'Match that name in the list below. This bill is from Kiran Power.')]), undefined,
       t('बिल पर भी किरण बिजली है। अब ग्राहक नंबर मिलाते हैं।', 'बिलावरही किरण वीज आहे. आता ग्राहक क्रमांक बघूया.', 'Kiran Power matches the bill. Now let’s check the consumer number.'), sampleBill),
     choice('consumer', power, t('सहेजे हुए ग्राहक', 'जतन केलेले ग्राहक', 'Saved consumers'), [
       option('work', office, t('ग्राहक 18', 'ग्राहक 18', 'Consumer 18')),

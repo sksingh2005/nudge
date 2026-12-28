@@ -18,7 +18,7 @@ export type PaySpot = 'scan' | 'mobile' | 'bank' | 'address' | 'balance' | 'hist
 export type PayTap = (spot: PaySpot) => { href: Href } | { onPress: () => void };
 export type PayPerson = { name: string; tap: ReturnType<PayTap> };
 
-const icons = {
+export const icons = {
   scan: { ios: 'qrcode.viewfinder', android: 'qr_code_scanner', web: 'qr_code_scanner' },
   mobile: { ios: 'iphone', android: 'smartphone', web: 'smartphone' },
   address: { ios: 'at', android: 'alternate_email', web: 'alternate_email' },

@@ -7,6 +7,7 @@ import { AppText } from '@/components/app-text';
 import { Press } from '@/components/press';
 import { homeRoute } from '@/home-route';
 import { useStrings } from '@/i18n/language';
+import { words as translate } from '@/recipe/pay-home';
 import { shop } from '@/recipe/shopping';
 import { mapNotice } from '@/recipe/maps';
 import { fillGoal } from '@/recipe/describe';
@@ -42,7 +43,9 @@ export function PracticeBar() {
   return (
     <View style={[styles.bar, upi && styles.upiBar, { paddingTop: insets.top }]}>
       <View style={styles.row}>
-        {!(showGoal || maps) ? null : fontScale >= 1.5 ? (
+        {session.screen === 'goal' && !maps ? <AppText variant="small" style={[styles.words, styles.wordsPadding]}>
+          {translate('अभ्यास · कोई असली लेनदेन नहीं', 'सराव · खरा व्यवहार होणार नाही', 'Practice · No real transactions')[language]}
+        </AppText> : !(showGoal || maps) ? null : fontScale >= 1.5 ? (
           <ScrollView
             alwaysBounceVertical={false}
             style={[styles.words, { maxHeight: Math.max(layout.touch, height * 0.24 - insets.top) }]}
