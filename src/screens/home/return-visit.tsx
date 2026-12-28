@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useWelcome } from '@/audio/use-welcome';
 import { returnGreeting, type WelcomeId } from '@/companion/welcomes';
@@ -10,18 +12,46 @@ import { Press } from '@/components/press';
 import { PressLink } from '@/components/press-link';
 import type { Language } from '@/i18n/strings';
 import { recipes } from '@/recipe';
+import { generatedCab } from '@/recipe/lesson';
+import { TaskRow } from '@/components/task-row';
 import { words } from '@/recipe/pay-home';
 import { colors, layout, radius, spacing } from '@/theme';
 
+export const lastCabKey = 'last-practice-cab';
+
+export function SavedCab({ language }: { language: Language }) {
+  const [last, setLast] = useState<string>();
+  useFocusEffect(useCallback(() => {
+    let active = true;
+    AsyncStorage.getItem(lastCabKey).then(id => {
+      if (active) setLast(id && generatedCab(id) ? id : undefined);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, []));
+  if (!last) return null;
+  return <TaskRow picture="cab" href={`/practice/${last}`}
+    title={words('पिछली कैब का अभ्यास', 'मागचा कॅब सराव', 'Reopen last cab lesson')[language]} />;
+}
+
 export function ReturnVisit({ language }: { language: Language }) {
+  const memory = useMemory();
+  const id = memory?.last;
+  const visit = id && memory.progress[id]?.recent.at(-1);
+  const invitation = id && visit && returnGreeting(id, visit);
+  if (!id || !invitation) return null;
+  return (
+    <View style={styles.card}>
+      <Invitation id={id} language={language} welcome={invitation} slow={memory?.slow} />
+    </View>
+  );
+}
+
+export function ProgressSettings({ language }: { language: Language }) {
   const memory = useMemory();
   const [confirm, setConfirm] = useState(false);
   const [failed, setFailed] = useState(false);
-  const id = memory?.last;
-  const visit = id && memory.progress[id]?.recent.at(-1);
   const forget = words('मेरी प्रगति मिटाएँ', 'माझी प्रगती पुसा', 'Forget my progress')[language];
-  if (!visit && !memory?.slow) return null;
-  const invitation = id && visit && returnGreeting(id, visit);
+  if (!memory?.last && !memory?.slow) return null;
   return (
     <View style={styles.card}>
       {confirm ? (
@@ -36,14 +66,9 @@ export function ReturnVisit({ language }: { language: Language }) {
           }} />
         </>
       ) : (
-        <>
-          {id && invitation && (
-            <Invitation id={id} language={language} welcome={invitation} slow={memory.slow} />
-          )}
-          <Press label={forget} onPress={() => setConfirm(true)} style={styles.forget}>
-            <AppText variant="small">{forget}</AppText>
-          </Press>
-        </>
+        <Press label={forget} onPress={() => setConfirm(true)} style={styles.forget}>
+          <AppText variant="small">{forget}</AppText>
+        </Press>
       )}
     </View>
   );

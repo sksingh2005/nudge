@@ -29,6 +29,9 @@ export function decide(
 ): Caption | null {
   const { id: recipeId, goal, rules, steps } = attempt.recipe;
   const step = steps.find(({ id }) => id === session.screen);
+  const busTask = attempt.busMode === 'task';
+  // The guided date clips name Saturday. Other journeys have their own date in the pinned goal.
+  if (step?.kind === 'date' && (busTask || attempt.busMode === 'explore')) return null;
   function guidance(cue: Cue) {
     const lines = step?.guidance?.[cue];
     if (!step || !lines) return null;
@@ -142,6 +145,10 @@ export function decide(
       const isLastLook = step?.kind === 'review' || (step?.kind === 'confirm' && attempt.recipe.picture === 'upi') ||
         (recipeId === 'shopping' && step?.id === 'method') || (step?.kind === 'pin' && (!step.guidance || step.balance));
       if (wrong && isLastLook) {
+        if (busTask) {
+          const check = guidance('welcome');
+          return check && { ...check, highlight: { field: wrong.field, value: attempt.wants[wrong.field] } };
+        }
         return { ...say(wrong, 'review'), highlight: { field: wrong.field, value: attempt.wants[wrong.field] } };
       }
       if ((recipeId === 'food' || recipeId === 'food-upi') && step?.kind === 'choose' && !counts[step.id + '/welcome']) return guidance('welcome');

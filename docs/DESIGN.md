@@ -4,6 +4,8 @@ This is the design reference for Nudge. Apply Service Desk to new screens and pr
 
 ## Service Desk
 
+Design for someone using a smartphone service for the first time. Put their experience first. Assume no knowledge of app icons, payment terms or gestures. Label actions in everyday language, pair icons with words, and show only the choices needed now. Give people a way to practise by tapping without speaking. Keep a clear way back and explain the consequence of a choice before it matters.
+
 Start with a white canvas, a clear heading, and a shared left edge for labels and controls. Group related choices with thin rules. Home uses a slim green masthead rule, a reassurance beside a short green line, and one list of large task rows. Use the same list treatment for language, name, and ticket choices.
 
 Use a light inset for information the learner needs to refer to while making a choice, such as a route, a seat map, or a fare. Give the main action on each step the solid green button. Use outlines for secondary buttons and underlined text for actions such as changing a value on review. Keep dividers and outlines flat. Shadows, gradients, decorative badges, and promotional banners fall outside this visual style.
@@ -122,15 +124,17 @@ next paragraph. On small screens each phone rises gently into view in reading or
 Scrolling back reverses the story. With reduced motion, without JavaScript or when
 the text and screen cannot fit together, show the complete story in reading order.
 
-### Home
+### Home and Practice
 
 - Title: "Aaj kya seekhein?"
 - The chosen language is shown at the top beside a globe. Tapping it opens the list of languages.
-- One large row for each practice entry. Each row has a small drawn picture from `src/components/art.tsx`, a name, a plain line such as "Ghar ka khana mangwana", and a disclosure arrow.
+- Keep two large labelled tabs at the bottom. Home offers one microphone, a return invitation when available, and three starting points for tickets, sending money and spotting scams. **All lessons** opens the full practice list. Keep the saved cab shortcut under Travel. The tabs stay outside lessons.
+- Practice groups all activities by everyday need. Show each as a large row with a picture, a short action label and an arrow. Keep bus and train directly accessible here.
 - The first row is "Ticket book karna". It opens a choice of two large buttons, **Bus** and **Train**. On Android and iOS the choice is a sheet over Home, with **Band kijiye** to close it. On the web it is a full page. Going back from the bus or train practice leads to Home on Android and iOS.
-- The companion strip stays at the bottom with **Kuch aur seekhna hai?** and a microphone. The Bus and Train page on the web shows it too. The sheet does not, because Home and its strip are right behind it.
-- Every row can be opened. Show "Pichli baar yahan the" on the latest one. Do not show percentages, stars, or locks.
-- A small settings row at the bottom holds the name and **Start fresh**. **Start fresh** asks once before it deletes anything.
+- The web ticket page keeps its companion strip. Home explains where audio goes before anyone taps the microphone.
+- Keep voice search within reach above the Practice tabs while the list scrolls. Let learners describe what they want in their own words. Show what was heard for confirmation and offer the list if speaking fails.
+- Every row can be opened. Do not show percentages, stars or locks.
+- Keep **Forget my progress** at the end of Practice and ask once before clearing anything.
 
 ### First launch
 

@@ -4,6 +4,10 @@
 
 | Decision | Reason |
 |---|---|
+| Use one All lessons tab and keep the saved cab under Travel | Avoid duplicate navigation and competing return invitations on Home. |
+| Keep voice search available throughout the Practice list | Beginners may know what they want to do without knowing the name or category of a lesson. |
+| Prioritise people with no prior smartphone experience. Split Home and Practice into two labelled tabs. | A first visit should offer a few familiar tasks and one way to speak. The complete list remains one tap away, with no required onboarding lesson. |
+| Offer Teach me, Give me a task and Let me explore in Bus | The learner can choose how to practise each time. Reuse the booking and pretend payment screens. An available date in Explore is a personal choice. |
 | Keep one interactive bus demo on the landing page | The user wants the page to show the range of skills through an overview while visitors follow one story. |
 | Open the website with Maa’s question, then let visitors correct a practice ticket | The user chose the illustrated conversation, interactive dates and paper ticket for the landing page. The learner screens keep Service Desk. |
 | Removing fear and building confidence is the goal | Fear of a mistake stops people, more than missing knowledge |

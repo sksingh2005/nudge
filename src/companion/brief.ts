@@ -141,7 +141,9 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
     : fillGoal(next, attempt, language);
   return [
     ...(fixes.length > 0 ? [`${alarm} If they ask whether it is right, the answer is no. ${fixes.join(' ')}`] : []),
-    `Goal: ${fillGoal(goal.short, attempt, language)}.`,
+    attempt.busMode === 'explore'
+      ? 'Free bus practice. The learner chose this route. Any available date, bus and seat are fine. Explain tradeoffs when asked.'
+      : `Goal: ${fillGoal(goal.short, attempt, language)}.`,
     ...goal.facts.map(({ label, value }) => `${label[language]}: ${fillGoal(value, attempt, language)}.`),
     `Screen title: "${title[language]}".`,
     ...(attempt.wants.date !== undefined && session.choices.date === attempt.wants.date && step?.kind === 'trip' &&
@@ -227,6 +229,7 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
     const value = session.choices[step.field];
     const button = step.kind === 'date' ? step.search[language] : 'next' in step ? step.next?.[language] ?? t.goOn : t.goOn;
     if (step.kind === 'date' && session.calendar !== undefined) {
+      if (attempt.wants[step.field] === undefined) return 'The calendar is OPEN. Use arrows to change months. Tap any available date to select it and close the calendar.';
       const target = monthIndex(attempt.today, Number(attempt.wants[step.field]));
       const direction = target > session.calendar ? t.nextMonth : t.previousMonth;
       return 'The calendar is OPEN. Only arrows change the month. ' + (target === session.calendar ? 'The goal month is visible.' :

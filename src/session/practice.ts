@@ -63,7 +63,7 @@ export function hintWait({ hesitation: seen, nudges }: Practice) {
 }
 
 export function needsBusDateReminder({ support, session, attempt }: Pick<Practice, 'support' | 'session' | 'attempt'>) {
-  return support === 1 && attempt.recipe.id === 'bus' && session.screen === 'bus' &&
+  return support === 1 && attempt.busMode === 'teach' && session.screen === 'bus' &&
     findMistakes(session, attempt).some(rule => rule.mistakeId === 'wrong-date');
 }
 
@@ -87,7 +87,10 @@ export function practiceReducer(practice: Practice, action: PracticeAction): Pra
   const review = step?.kind === 'review' || step?.kind === 'confirm';
   const deferred = practice.support === 3 && review && action.type === 'arrive';
   const remindDate = session.screen === 'date' && needsBusDateReminder({ ...practice, session: next });
-  const line = deferred ? null : decide(session, next, action, attempt, caption, practice.counts, remindDate);
+  const quietBus = (attempt.busMode === 'task' || attempt.busMode === 'explore') && practice.support > 1 &&
+    (step?.kind === 'date' || step?.kind === 'trip' || step?.kind === 'seat') &&
+    action.type !== 'unavailable' && !nudging;
+  const line = deferred || quietBus ? null : decide(session, next, action, attempt, caption, practice.counts, remindDate);
   if (action.type === 'arrive' && session.screen !== next.screen &&
       (next.screen === 'what-if' || (review && practice.support === 2))) {
     const wrong = findMistakes(next, attempt).filter(rule => !next.explained.includes(rule.mistakeId));

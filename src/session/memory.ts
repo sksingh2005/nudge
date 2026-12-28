@@ -1,3 +1,4 @@
+import { findVariation } from '@/recipe/attempt';
 import type { Recipe } from '@/recipe/types';
 import type { Practice } from './practice';
 import { findMistakes } from './session';
@@ -65,7 +66,7 @@ export function readMemory(raw: string | null, recipes: Record<string, Recipe>):
       if (!item || ![1, 2, 3].includes(item.level) || !Array.isArray(item.recent)) continue;
       const recent: Visit[] = [];
       for (const run of item.recent.slice(-5)) {
-        const variation = recipe.variations.find(v => v.id === run?.variationId);
+        const variation = findVariation(recipe, run?.variationId);
         if (!variation || !Array.isArray(run.mistakeIds) || typeof run.completed !== 'boolean') continue;
         const rules = variation.rules ?? recipe.rules;
         recent.push({ variationId: variation.id, completed: run.completed, independent: run.independent === true,

@@ -10,6 +10,7 @@ import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { useStrings } from '@/i18n/language';
 import { actedWait, motion } from '@/motion';
 import { formatInr } from '@/recipe/describe';
+import { words } from '@/recipe/pay-home';
 import type { Trip, TripStep } from '@/recipe/types';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { Highlight, StepScreen } from '@/screens/practice/step-screen';
@@ -26,6 +27,7 @@ export function TripScreen({ step }: { step: TripStep }) {
   const subtitle = useDateLine();
   const [loading, setLoading] = useState(true);
   const chosen = step.trips.find(({ id }) => id === session.choices[step.field]);
+  const extra = chosen && chosen.priceInr - Math.min(...step.trips.filter(trip => trip.available).map(trip => trip.priceInr));
 
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), actedWait.list);
@@ -40,9 +42,14 @@ export function TripScreen({ step }: { step: TripStep }) {
       footerShown={!loading && chosen !== undefined}
       footer={
         <View style={styles.footer}>
-          <AppText variant="lead" style={styles.price}>
-            {formatInr(chosen?.priceInr ?? 0)}
-          </AppText>
+          <View style={styles.price}>
+            <AppText variant="lead">{formatInr(chosen?.priceInr ?? 0)}</AppText>
+            {practice.attempt.busMode === 'explore' && extra !== undefined && extra > 0 && (
+              <AppText variant="small" accessibilityLiveRegion="polite">
+                {words('एसी के लिए', 'एसीसाठी', 'AC costs')[language]} {formatInr(extra)} {words('ज़्यादा', 'जास्त', 'more')[language]}
+              </AppText>
+            )}
+          </View>
           <Button label={t.goOn} onPress={() => goOn(step.id)} />
         </View>
       }>

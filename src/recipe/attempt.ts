@@ -1,8 +1,10 @@
 import { railChoice } from '@/recipe/rail';
+import { busVariation } from './bus-journeys';
 import type { ChoiceStep, DateRef, Recipe, SeatPlace, Step, Value, Variation } from '@/recipe/types';
 
 /** A recipe with one variation applied and every date worked out for today. */
 export type Attempt = {
+  busMode?: 'teach' | 'task' | 'explore';
   /** With the variation's own goal, steps and rules in place. */
   recipe: Recipe;
   /** As it was written, for building the next attempt. */
@@ -14,11 +16,17 @@ export type Attempt = {
   railWaitlist?: Variation['railWaitlist'];
 };
 
+export function findVariation(recipe: Recipe, id: string) {
+  return recipe.variations.find(v => v.id === id) ?? (recipe.id === 'bus' ? busVariation(recipe, id) : undefined);
+}
+
 export function buildAttempt(recipe: Recipe, variationId: string, today: Date): Attempt {
-  const variation = recipe.variations.find(({ id }) => id === variationId);
+  const variation = findVariation(recipe, variationId);
   if (!variation) throw new Error(`${recipe.id} has no variation "${variationId}"`);
   const applied = { ...recipe, ...parts(variation) };
   return {
+    busMode: recipe.id !== 'bus' ? undefined : variationId.startsWith('task-') ? 'task' :
+      variationId.startsWith('explore-') ? 'explore' : 'teach',
     recipe: applied,
     base: recipe,
     variationId,
@@ -84,13 +92,13 @@ export function isPossible(step: ChoiceStep, value: unknown): value is Value {
     case 'date':
       return isWhole && value >= 0 && value < step.days;
     case 'trip':
-      return step.trips.some(({ id }) => id === value);
+      return step.trips.some(({ id, available }) => available && id === value);
     case 'choose':
       return step.options.some(({ id }) => id === value);
     case 'rail':
       return typeof value === 'string' && railChoice(step, value) !== undefined;
     case 'seat':
-      return isWhole && value >= 1 && value <= step.rows * 4;
+      return isWhole && value >= 1 && value <= step.rows * 4 && !step.taken.includes(value);
     case 'amount':
       return isWhole && value >= 1 && value <= 99_999;
     case 'recipient':

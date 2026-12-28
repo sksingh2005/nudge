@@ -102,7 +102,8 @@ Differences from the plan below:
 - `goal.wants` holds the right values. A rule names a field and its lines, and has no `accepted` list.
 - The session stores the open screen's name in place of `phase` and `stepIndex`. Screens report it with `arrive`, so there is no `continue` or `back` action.
 - `explain` marks a mistake as explained. A one second timer sends it, or **Continue** does.
-- Only support level 1 exists. Totals add up the chosen trip.
+- Support levels 1, 2 and 3 control when help arrives. In Bus, the learner picks a mode that sets the starting level. Changing help during a journey keeps the same route and goal.
+- The bus journey ID identifies a guided variation, a rotating task or a pair of cities for exploration. The app and server rebuild the same route, fares and seats from that ID. Explore has no date rule and does not change lesson progress.
 
 ### Hands-free practice
 

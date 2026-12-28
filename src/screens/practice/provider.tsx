@@ -48,7 +48,7 @@ export function PracticeProvider({ recipe, children }: PropsWithChildren<{ recip
 
 function ReadyPractice({ recipe, progress, children }: PropsWithChildren<{ recipe: Recipe; progress?: Progress }>) {
   const [practice, dispatch] = useReducer(practiceReducer, null, () => ({
-    ...startPractice(recipe, nextLesson(recipe, progress), new Date(), progress?.level),
+    ...startPractice(recipe, nextLesson(recipe, progress), new Date(), recipe.id === 'bus' ? 1 : progress?.level),
     counts: {
       ...Object.fromEntries(recipe.steps.filter(step => progress && (step.guidance?.welcome?.length ?? 0) > 1)
         .map(step => [step.id + '/welcome', 1])),
@@ -66,6 +66,7 @@ function ReadyPractice({ recipe, progress, children }: PropsWithChildren<{ recip
   // A rewind and the resulting ticket belong to one attempt.
   const recorded = useRef<{ attempt: Practice['attempt']; before?: Progress; completed: boolean } | null>(null);
   useEffect(() => {
+    if (attempt.busMode === 'explore') return;
     const completed = current?.kind === 'ticket' || current?.kind === 'receipt';
     if (!completed && session.screen !== 'what-if') return;
     if (completed && findMistakes(session, attempt).length) return;
@@ -191,7 +192,7 @@ export function usePracticeNav() {
     },
     onceMore: () => {
       checkout.reset();
-      dispatch({ type: 'startNext', variation: nextLesson(attempt.base, progress), support: progress?.level });
+      dispatch({ type: 'startNext', variation: nextLesson(attempt.base, progress), support: id === 'bus' ? 1 : progress?.level });
       slide('back', () => router.dismissTo(base));
     },
   };

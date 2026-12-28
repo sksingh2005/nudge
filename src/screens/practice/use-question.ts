@@ -126,7 +126,7 @@ export function useQuestion(practice: Practice, language: Language, paying: bool
   }
 
   function toggle() {
-    if (mode === 'independent' && support === 3) dispatch({ type: 'support', level: 1 });
+    if (mode === 'independent' && support === 3 && attempt.busMode !== 'explore') dispatch({ type: 'support', level: 1 });
     resumeMic();
   }
 
@@ -547,7 +547,7 @@ export function useQuestion(practice: Practice, language: Language, paying: bool
     };
   }, [active, paying, request, dictating, recorder, capture, session, attempt, language, caption, activity, name, immediate, dispatch]);
 
-  const showCue = mode !== 'independent' || caption?.about || session.screen === 'what-if' ||
+  const showCue = mode !== 'independent' || caption?.about || caption?.rotation?.endsWith('/unavailable') || session.screen === 'what-if' ||
     steps.some(step => step.id === session.screen && ['pin', 'receipt', 'ticket'].includes(step.kind));
   const preparedBeats = caption && captionBeats(caption, attempt, language, name);
   const beats = said?.beats ?? (showCue ? preparedBeats : null);

@@ -1,4 +1,6 @@
+import { MapView } from './steps/map-view';
 import { mapLessons } from '@/recipe/maps';
+import { BusModes } from './bus-modes';
 import { PaymentSummary } from './steps/payment-status';
 import { words } from '@/recipe/pay-home';
 import { useRouter } from 'expo-router';
@@ -45,6 +47,7 @@ export function Goal() {
       canGoBack={false}
       footer={<Button testID="practice-start" disabled={!checkout.loaded} label={checkout.payment ? words('पेमेंट देखें', 'पेमेंट पाहा', 'View payment')[language] : t.start} onPress={begin} />}>
       {checkout.payment && <PaymentSummary history payment={checkout.payment} />}
+      {id === 'bus' && !checkout.payment ? <BusModes /> : <>
       <View style={styles.heading}>
         <AppText variant="display" accessibilityRole="header" style={styles.title}>
           {t.todaysTask}
@@ -52,6 +55,7 @@ export function Goal() {
         <Art picture={picture} size={layout.pictogram} />
       </View>
       {id === 'maps' && <View style={styles.support}>
+        <MapView preview l={language} mode={attempt.variationId === 'route' ? 'walk' : undefined} />
         {mapLessons.map(item => <Button key={item.id} label={item.label[language]}
           secondary={attempt.variationId !== item.id}
           onPress={() => dispatch({ type: 'startNext', variation: item.id, support })} />)}
@@ -75,6 +79,7 @@ export function Goal() {
           {support !== 3 && <Button secondary label={words('मैं खुद करूँगा', 'मी स्वतः करून पाहीन', 'Let me try on my own')[language]} onPress={() => changeSupport(3)} />}
         </View>
       )}
+      </>}
       {!checkout.payment && checkout.latest && <PaymentSummary history payment={checkout.latest} />}
     </StepScreen>
   );

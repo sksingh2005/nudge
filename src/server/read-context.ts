@@ -4,7 +4,7 @@ import type { AskContext, Turn } from '@/companion/ask';
 import { isName, type Name } from '@/companion/address';
 import { strings } from '@/i18n/strings';
 import { findRecipe } from '@/recipe';
-import { buildAttempt, isChoice, isPossible, monthIndex, type Attempt } from '@/recipe/attempt';
+import { buildAttempt, findVariation, isChoice, isPossible, monthIndex, type Attempt } from '@/recipe/attempt';
 import type { Value } from '@/recipe/types';
 import { startSession, type Session } from '@/session/session';
 
@@ -21,7 +21,7 @@ export function readContext(
   }
   const { recipeId, variationId, language, today, screen, choices } = sent;
   const recipe = typeof recipeId === 'string' ? findRecipe(recipeId) : undefined;
-  if (!recipe || !recipe.variations.some(({ id }) => id === variationId)) return null;
+  if (!recipe || typeof variationId !== 'string' || !findVariation(recipe, variationId)) return null;
   if (typeof language !== 'string' || !Object.hasOwn(strings, language)) return null;
   let lastSaid: string | undefined;
   if (sent.lastSaid !== undefined) {
@@ -50,7 +50,7 @@ export function readContext(
 
   const attempt = buildAttempt(
     recipe,
-    variationId as string,
+    variationId,
     new Date(Number(date[1]), Number(date[2]) - 1, Number(date[3])),
   );
   const { steps } = attempt.recipe;

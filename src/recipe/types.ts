@@ -153,7 +153,7 @@ export type Variation = {
   id: string;
   initial: Record<string, Value | DateRef>;
   railWaitlist?: { choice: string; position: number };
-} & Partial<Pick<Recipe, 'goal' | 'steps' | 'rules'>>;
+} & Partial<Pick<Recipe, 'goal' | 'steps' | 'rules' | 'route'>>;
 
 export type Recipe = {
   /** A practice checkout with a base price and saved, fictional details. */

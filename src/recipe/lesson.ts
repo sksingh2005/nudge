@@ -1,7 +1,7 @@
 import { cab } from '@/recipe/cab';
 import type { Recipe } from '@/recipe/types';
 
-export const tasks = ['maps', 'doctor', 'gas', 'cab', 'bus', 'train', 'shopping', 'food', 'food-upi', 'upi', 'upi-mobile', 'upi-address', 'recharge', 'electricity', 'unsupported'] as const;
+export const tasks = ['maps', 'doctor', 'gas', 'cab', 'bus', 'train', 'shopping', 'food', 'food-upi', 'upi', 'upi-mobile', 'upi-address', 'upi-bank', 'upi-balance', 'recharge', 'electricity', 'unsupported'] as const;
 
 // Guard obvious mismatches before launching a lesson. A destination isn't a ticket request.
 export function compatibleLesson(request: string, id: string) {
