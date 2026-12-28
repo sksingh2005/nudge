@@ -134,7 +134,8 @@ export function brief(attempt: Attempt, session: Session, language: Language) {
     return `The chosen ${field} is ${describe(field, session.choices[field], attempt, language)}. That is not right for the goal, which needs ${wanted}. ${how}.`;
   });
   // A screen's opening hint often asks for the very choice they just made.
-  const button = travelButton(step, session, language);
+  const button = id === 'maps' && step?.kind === 'choose' && session.choices[step.field] !== undefined
+    ? step.next?.[language] : travelButton(step, session, language);
   const instruction = button
     ? `The selection is complete. The button at the bottom is "${button}". If asked which button, say only its name and location.`
     : fillGoal(next, attempt, language);
@@ -163,6 +164,17 @@ function describeScreen(step: Step, attempt: Attempt, session: Session, language
   const rail = railStrings[language];
   const total = formatInr(totalInr(session, attempt));
   const name = payee(attempt, session.choices, language);
+  if (attempt.recipe.id === 'maps') {
+    const context = 'Fictional map only. No GPS, messages or contacts. Never request a real address or location. ';
+    if (step.kind === 'receipt') return context + step.hint[language];
+    if (step.kind === 'choose') {
+      const selected = session.choices[step.field];
+      return context + [step.title[language], step.label[language], step.hint[language],
+        ...step.options.map(o => [o.label[language], o.detail?.[language]].filter(Boolean).join(' ')),
+        selected === undefined ? 'Choose first' : 'Selected ' + describe(step.field, selected, attempt, language),
+        step.next?.[language]].join('. ');
+    }
+  }
   if (attempt.recipe.picture === 'food') {
     const bill = foodBill(session.choices);
     const summary = attempt.recipe.steps.flatMap(s => {

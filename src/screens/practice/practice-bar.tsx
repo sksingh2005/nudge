@@ -7,6 +7,7 @@ import { AppText } from '@/components/app-text';
 import { Press } from '@/components/press';
 import { homeRoute } from '@/home-route';
 import { useStrings } from '@/i18n/language';
+import { mapNotice } from '@/recipe/maps';
 import { fillGoal } from '@/recipe/describe';
 import { usePractice } from '@/screens/practice/provider';
 import { colors, layout, radius, spacing } from '@/theme';
@@ -29,7 +30,7 @@ export function PracticeBar() {
           tintColor={upi ? colors.pay : colors.action}
         />
         <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale} style={styles.note}>
-          {t.noRealMoney}
+          {attempt.recipe.id === 'maps' ? mapNotice[language] : t.noRealMoney}
         </AppText>
       </View>
       {/* The goal screen already says all of this in large type. */}

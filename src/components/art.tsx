@@ -13,6 +13,13 @@ const pictures = {
       <Path d="M25 39L36 50L56 28" stroke={card} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" fill="none" />
     </G>
   ),
+  maps: (
+    <G>
+      <Path d="M5 24L27 15L53 24L75 15V65L53 74L27 65L5 74Z" fill={actionSoft} />
+      <Path d="M40 60Q17 34 17 25A23 23 0 1 1 63 25Q63 34 40 60Z" fill={action} />
+      <Circle cx={40} cy={25} r={9} fill={card} />
+    </G>
+  ),
   doctor: (
     <G>
       <Rect x={10} y={13} width={60} height={57} rx={12} fill={action} />

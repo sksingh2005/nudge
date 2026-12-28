@@ -83,7 +83,7 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
           </Animated.View>
         </Pointed>
       )}
-      {food ? <FoodSummary session={ended.session} /> : shopping ? (
+      {ended.attempt.recipe.id === 'maps' ? <AppText variant="lead">{step.hint[language]}</AppText> : food ? <FoodSummary session={ended.session} /> : shopping ? (
         <>
           <ShopOrderSummary order={ended} />
           <AppText variant="small">{shop.noOrder[language]}</AppText>

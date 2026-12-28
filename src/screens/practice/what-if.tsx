@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { useStrings } from '@/i18n/language';
+import { mapNotice } from '@/recipe/maps';
 import { stepFor } from '@/recipe/attempt';
 import { describe, fill, formatInr } from '@/recipe/describe';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
@@ -25,7 +26,7 @@ export function WhatIf() {
   const [ended] = useState(session);
   const [rule] = findMistakes(ended, attempt);
   const { steps, picture } = attempt.recipe;
-  const checkoutReady = picture === 'cab' ? canOpen('method', ended, attempt) : picture === 'food' ? canOpen('review', ended, attempt) : picture === 'shopping'
+  const checkoutReady = picture === 'maps' ? true : picture === 'cab' ? canOpen('method', ended, attempt) : picture === 'food' ? canOpen('review', ended, attempt) : picture === 'shopping'
     ? !!ended.choices.method && canOpen('method', ended, attempt)
     : canOpen(steps[steps.length - 1].id, ended, attempt);
   if (!rule || !checkoutReady) {
@@ -49,7 +50,7 @@ export function WhatIf() {
             total: formatInr(totalInr(ended, attempt)),
           })}
         </AppText>
-        {picture === 'food' ? <FoodSummary session={ended} /> : picture === 'shopping' ? (
+        {picture === 'maps' ? null : picture === 'food' ? <FoodSummary session={ended} /> : picture === 'shopping' ? (
           <ShopOrderSummary order={{ attempt, session: ended }} />
         ) : steps.some(({ kind }) => kind === 'ticket') ? (
           <TicketCard session={ended} attempt={attempt} behind={colors.whatIf} />
@@ -57,7 +58,7 @@ export function WhatIf() {
           <ReceiptCard session={ended} attempt={attempt} />
         )}
         <View style={styles.reassurance}>
-          <AppText variant="lead" style={styles.words}>{t.notReal}</AppText>
+          <AppText variant="lead" style={styles.words}>{picture === 'maps' ? mapNotice[language] : t.notReal}</AppText>
         </View>
     </StepScreen>
   );

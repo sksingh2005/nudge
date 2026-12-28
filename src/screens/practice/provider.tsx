@@ -157,6 +157,10 @@ export function usePracticeNav() {
     goOn: (from: string) => {
       if (session.screen !== from) return;
       if (intervene(practice) && unexplainedMistake(session, attempt)) return dispatch({ type: 'explain' });
+      if (id === 'maps' && findMistakes(session, attempt).some(rule => rule.field === from)) {
+        slide('forward', () => router.navigate(`${base}/what-if`));
+        return;
+      }
       if (attempt.recipe.picture === 'cab' && (from === 'method' || from === 'car') && findMistakes(session, attempt).length) {
         slide('forward', () => router.navigate(`${base}/what-if`));
         return;

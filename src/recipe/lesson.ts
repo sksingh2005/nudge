@@ -1,12 +1,13 @@
 import { cab } from '@/recipe/cab';
 import type { Recipe } from '@/recipe/types';
 
-export const tasks = ['doctor', 'gas', 'cab', 'bus', 'train', 'shopping', 'food', 'food-upi', 'upi', 'upi-mobile', 'upi-address', 'recharge', 'electricity', 'unsupported'] as const;
+export const tasks = ['maps', 'doctor', 'gas', 'cab', 'bus', 'train', 'shopping', 'food', 'food-upi', 'upi', 'upi-mobile', 'upi-address', 'recharge', 'electricity', 'unsupported'] as const;
 
 // Guard obvious mismatches before launching a lesson. A destination isn't a ticket request.
 export function compatibleLesson(request: string, id: string) {
   if (/\b(?:hotel|flight)\b|होटल|हॉटेल|फ्लाइट/iu.test(request)) return false;
   if (/\b(?:leak|leakage|emergency|repair|medicine|prescription)\b|लीक|गळती|दवाई|दवा\s|औषध/iu.test(request)) return false;
+  if (id === 'maps') return /\b(?:maps?|directions|distance|location|rasta|raasta)\b|नक्शा|नकाशा|लोकेशन|मैप|मॅप|दूरी|अंतर|रास्ता|मार्ग/iu.test(request);
   if (/\b(?:gas|lpg|cylinder)\b|गैस|गॅस|सिलिंडर|सिलेंडर|एलपीजी/iu.test(request)) return id === 'gas';
   if (/\b(?:doctor|clinic|checkup|hospital)\b|डॉक्टर|क्लिनिक|दवाखान/iu.test(request)) return id === 'doctor';
   const cabRequest = /\b(?:cab|taxi)\b|कैब|कॅब|टैक्सी|टॅक्सी/iu.test(request);

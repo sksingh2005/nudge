@@ -154,6 +154,12 @@ The shopper chooses a colour and adds one practice item to the cart. Viewing ano
 | `food-tip` | A ₹30 tip is preselected and the total passes ₹300 | Remove the tip | The order goes over the ₹300 limit |
 | `food-pay` | Online payment is preselected | Choose cash on delivery | The amount is paid online |
 
+## Raasta Maps
+
+Choose a one-time location pin, live sharing, or distance and directions. The blue dot, park, contacts, routes and travel times are fictional. Search filters the supplied places on the device. A one-time pin stays put. Live sharing shows a change of position and lets the learner stop early. The route lesson compares walking, driving and taking a bus before walking to the station.
+
+This hand-built lesson uses a local illustration. Generated practice apps still cannot request maps, device location, contacts or external sharing.
+
 ## Something else: generated recipes
 
 The learner taps **Kuch aur seekhna hai?** and says a task, such as "Mujhe gas cylinder book karna seekhna hai."

@@ -19934,6 +19934,3201 @@
       "speech_sample_rate": 24000
     }
   },
+  "maps/arrived/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The walk was one point two kilometres. Driving was faster but farther.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/arrived/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "पैदल रास्ता एक दशमलव दो किलोमीटर था। कार से समय कम लगता, पर दूरी ज़्यादा थी।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/arrived/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "पायी मार्ग एक पूर्णांक दोन दशांश किलोमीटर होता. कारने वेळ कमी लागला असता, पण अंतर जास्त होतं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-duration/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Sharing could continue if you forget to stop. Choose fifteen minutes.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-duration/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "बंद करना भूल गए तो भी जगह दिखती रहेगी। पंद्रह मिनट चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-duration/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "बंद करायचं विसरल्यास जागा दिसत राहील. पंधरा मिनिटे निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-duration/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Sharing could continue if you forget to stop. Choose fifteen minutes.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-duration/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "बंद करना भूल गए तो भी जगह दिखती रहेगी। पंद्रह मिनट चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-duration/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "बंद करायचं विसरल्यास जागा दिसत राहील. पंधरा मिनिटे निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-duration/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Sharing could continue if you forget to stop. Choose fifteen minutes.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-duration/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "बंद करना भूल गए तो भी जगह दिखती रहेगी। पंद्रह मिनट चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-duration/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "बंद करायचं विसरल्यास जागा दिसत राहील. पंधरा मिनिटे निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-duration/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-duration/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-duration/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-liveContact/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Everyone in the group could see your location. Choose only Meena.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-liveContact/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "समूह में सभी लोग जगह देख पाएँगे। सिर्फ़ मीना चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-liveContact/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "गटात सगळ्यांना जागा दिसेल. फक्त मीना निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-liveContact/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Everyone in the group could see your location. Choose only Meena.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-liveContact/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "समूह में सभी लोग जगह देख पाएँगे। सिर्फ़ मीना चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-liveContact/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "गटात सगळ्यांना जागा दिसेल. फक्त मीना निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-liveContact/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Everyone in the group could see your location. Choose only Meena.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-liveContact/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "समूह में सभी लोग जगह देख पाएँगे। सिर्फ़ मीना चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-liveContact/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "गटात सगळ्यांना जागा दिसेल. फक्त मीना निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-liveContact/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-liveContact/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-liveContact/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-pinContact/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Everyone in the group could see your location. Choose only Meena.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-pinContact/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "समूह में सभी लोग जगह देख पाएँगे। सिर्फ़ मीना चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-pinContact/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "गटात सगळ्यांना जागा दिसेल. फक्त मीना निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-pinContact/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Everyone in the group could see your location. Choose only Meena.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-pinContact/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "समूह में सभी लोग जगह देख पाएँगे। सिर्फ़ मीना चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-pinContact/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "गटात सगळ्यांना जागा दिसेल. फक्त मीना निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-pinContact/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Everyone in the group could see your location. Choose only Meena.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-pinContact/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "समूह में सभी लोग जगह देख पाएँगे। सिर्फ़ मीना चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-pinContact/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "गटात सगळ्यांना जागा दिसेल. फक्त मीना निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-pinContact/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-pinContact/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-pinContact/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-place/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That pin is the market. Select Nayan Railway Station.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-place/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह फूल बाज़ार है। नयन रेलवे स्टेशन चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-place/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा फूल बाजार आहे. नयन रेल्वे स्टेशन निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-place/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That pin is the market. Select Nayan Railway Station.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-place/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह फूल बाज़ार है। नयन रेलवे स्टेशन चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-place/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा फूल बाजार आहे. नयन रेल्वे स्टेशन निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-place/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That pin is the market. Select Nayan Railway Station.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-place/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह फूल बाज़ार है। नयन रेलवे स्टेशन चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-place/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हा फूल बाजार आहे. नयन रेल्वे स्टेशन निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-place/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-place/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-place/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-staticPin/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Live would also show where you go next. Send the current location once.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-staticPin/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "लाइव से आगे की जगह भी दिखेगी। सिर्फ़ अभी की जगह एक बार भेजें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-staticPin/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "लाइव्हमुळे पुढची जागाही दिसेल. फक्त आत्ताची जागा एकदा पाठवा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-staticPin/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Live would also show where you go next. Send the current location once.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-staticPin/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "लाइव से आगे की जगह भी दिखेगी। सिर्फ़ अभी की जगह एक बार भेजें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-staticPin/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "लाइव्हमुळे पुढची जागाही दिसेल. फक्त आत्ताची जागा एकदा पाठवा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-staticPin/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Live would also show where you go next. Send the current location once.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-staticPin/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "लाइव से आगे की जगह भी दिखेगी। सिर्फ़ अभी की जगह एक बार भेजें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-staticPin/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "लाइव्हमुळे पुढची जागाही दिसेल. फक्त आत्ताची जागा एकदा पाठवा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-staticPin/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-staticPin/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-staticPin/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-travel/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That takes fewer minutes but covers more ground. Walking is only one point two kilometres.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-travel/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "समय कम है, पर दूरी ज़्यादा। पैदल रास्ता सिर्फ़ एक दशमलव दो किलोमीटर है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-travel/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वेळ कमी आहे पण अंतर जास्त. पायी मार्ग फक्त एक पूर्णांक दोन दशांश किलोमीटर आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-travel/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That takes fewer minutes but covers more ground. Walking is only one point two kilometres.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-travel/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "समय कम है, पर दूरी ज़्यादा। पैदल रास्ता सिर्फ़ एक दशमलव दो किलोमीटर है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-travel/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वेळ कमी आहे पण अंतर जास्त. पायी मार्ग फक्त एक पूर्णांक दोन दशांश किलोमीटर आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-travel/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That takes fewer minutes but covers more ground. Walking is only one point two kilometres.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-travel/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "समय कम है, पर दूरी ज़्यादा। पैदल रास्ता सिर्फ़ एक दशमलव दो किलोमीटर है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-travel/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वेळ कमी आहे पण अंतर जास्त. पायी मार्ग फक्त एक पूर्णांक दोन दशांश किलोमीटर आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-travel/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-travel/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-travel/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-updates/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "A pin stays in one place. Choose live to share movement.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-updates/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "एक बार भेजा पिन वहीं रहता है। चलती हुई जगह दिखाने के लिए लाइव चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-updates/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "एकदा पाठवलेला पिन तिथेच राहतो. बदलती जागा दाखवण्यासाठी लाइव्ह निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-updates/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "A pin stays in one place. Choose live to share movement.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-updates/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "एक बार भेजा पिन वहीं रहता है। चलती हुई जगह दिखाने के लिए लाइव चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-updates/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "एकदा पाठवलेला पिन तिथेच राहतो. बदलती जागा दाखवण्यासाठी लाइव्ह निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-updates/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "A pin stays in one place. Choose live to share movement.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-updates/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "एक बार भेजा पिन वहीं रहता है। चलती हुई जगह दिखाने के लिए लाइव चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-updates/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "एकदा पाठवलेला पिन तिथेच राहतो. बदलती जागा दाखवण्यासाठी लाइव्ह निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-updates/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "That matches what we need.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-updates/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "हाँ, अब ये हमारे काम का है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/check-updates/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हो, आता आपल्याला हवं ते निवडलं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/duration/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Limit sharing to the time you need. Today that’s fifteen minutes.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/duration/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "जितनी देर ज़रूरत हो उतना ही समय चुनें। आज पंद्रह मिनट।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/duration/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "गरज असेल तेवढाच वेळ निवडा. आज पंधरा मिनिटे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/duration/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Limit sharing to the time you need. Today that’s fifteen minutes.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/duration/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "जितनी देर ज़रूरत हो उतना ही समय चुनें। आज पंद्रह मिनट।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/duration/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "गरज असेल तेवढाच वेळ निवडा. आज पंधरा मिनिटे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/goal.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The blue dot shows where you are. Tap it to open Share location.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/goal.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नीला बिंदु आपकी जगह दिखाता है। उसे छूकर लोकेशन भेजने का विकल्प खोलिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/goal.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निळा ठिपका तुमची जागा दाखवतो. त्यावर टॅप करून लोकेशन पाठवण्याचा पर्याय उघडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/arrived.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The walk was one point two kilometres. Driving was faster but farther.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/arrived.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "पैदल रास्ता एक दशमलव दो किलोमीटर था। कार से समय कम लगता, पर दूरी ज़्यादा थी।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/arrived.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "पायी मार्ग एक पूर्णांक दोन दशांश किलोमीटर होता. कारने वेळ कमी लागला असता, पण अंतर जास्त होतं.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/duration.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Limit sharing to the time you need. Today that’s fifteen minutes.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/duration.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "जितनी देर ज़रूरत हो उतना ही समय चुनें। आज पंद्रह मिनट।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/duration.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "गरज असेल तेवढाच वेळ निवडा. आज पंधरा मिनिटे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/liveContact.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the name before sharing. Only your daughter Meena needs this.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/liveContact.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नाम मिलाकर देख लें। सिर्फ़ बेटी मीना को भेजना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/liveContact.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "नाव तपासा. फक्त मुलगी मीनाला पाठवायचं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/liveDot.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The blue dot shows where you are. Tap it to open Share location.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/liveDot.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नीला बिंदु आपकी जगह दिखाता है। उसे छूकर लोकेशन भेजने का विकल्प खोलिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/liveDot.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निळा ठिपका तुमची जागा दाखवतो. त्यावर टॅप करून लोकेशन पाठवण्याचा पर्याय उघडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/navigate.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Follow the blue line. Select the instruction to practise reaching the turn.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/navigate.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नीले रास्ते पर चलें। मोड़ तक जाने के लिए निर्देश चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/navigate.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निळ्या मार्गाने चला. वळणापर्यंत जाण्यासाठी सूचना निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/pinContact.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the name before sharing. Only your daughter Meena needs this.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/pinContact.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नाम मिलाकर देख लें। सिर्फ़ बेटी मीना को भेजना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/pinContact.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "नाव तपासा. फक्त मुलगी मीनाला पाठवायचं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/pinDot.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The blue dot shows where you are. Tap it to open Share location.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/pinDot.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नीला बिंदु आपकी जगह दिखाता है। उसे छूकर लोकेशन भेजने का विकल्प खोलिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/pinDot.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निळा ठिपका तुमची जागा दाखवतो. त्यावर टॅप करून लोकेशन पाठवण्याचा पर्याय उघडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/place.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Find Nayan Railway Station. Type its name or tap it on the map.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/place.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नयन रेलवे स्टेशन खोजिए। नाम लिखें या नक्शे पर चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/place.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "नयन रेल्वे स्टेशन शोधा. नाव लिहा किंवा नकाशावर निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/sent.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Meena would see the park, even after you leave. Nothing was actually sent.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/sent.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "मीना को पार्क की जगह दिखती, आपकी आगे की चाल नहीं। असल में कुछ नहीं भेजा गया।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/sent.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "मीनाला उद्यानाची जागा दिसली असती, पुढचा प्रवास नाही. प्रत्यक्षात काहीही पाठवलं नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/staticPin.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Meena only needs the meeting point. Sending it once is enough.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/staticPin.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "मीना को बस मिलने की जगह चाहिए। एक बार भेजना काफ़ी है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/staticPin.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "मीनाला फक्त भेटायची जागा हवी आहे. एकदा पाठवणं पुरेसं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/stop.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You can stop early. Select Meena, then tap Stop sharing.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/stop.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "समय से पहले भी रोक सकते हैं। मीना का नाम चुनकर शेयर करना बंद करिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/stop.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वेळ संपण्याआधीही थांबवता येतं. मीनाचं नाव निवडून शेअर करणे थांबवा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/stopped.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Meena would stop seeing updates now. Nothing was actually sent.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/stopped.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अब मीना को नई जगह नहीं दिखेगी। असल में कुछ नहीं भेजा गया।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/stopped.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आता मीनाला नवीन जागा दिसणार नाही. प्रत्यक्षात काहीही पाठवलं नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/travel.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Kilometres tell you how far. Minutes tell you how long. Choose the shortest distance.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/travel.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "किलोमीटर दूरी बताते हैं और मिनट समय। आज कम दूरी वाला रास्ता चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/travel.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "किलोमीटर म्हणजे अंतर आणि मिनिटे म्हणजे वेळ. आज कमी अंतराचा मार्ग निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/turn.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The blue dot is at the turn. There are four hundred metres left.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/turn.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नीला बिंदु अब मोड़ पर है। स्टेशन तक चार सौ मीटर बाकी हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/turn.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निळा ठिपका आता वळणावर आहे. स्टेशनपर्यंत चारशे मीटर बाकी आहेत.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/updates.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Choose live so Meena can see your position change as you move.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/updates.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "मीना को रास्ते में आपकी जगह दिखती रहे, इसके लिए लाइव चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/hint/updates.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वाटेत मीनाला तुमची जागा दिसत राहावी म्हणून लाइव्ह निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/liveContact/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the name before sharing. Only your daughter Meena needs this.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/liveContact/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नाम मिलाकर देख लें। सिर्फ़ बेटी मीना को भेजना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/liveContact/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "नाव तपासा. फक्त मुलगी मीनाला पाठवायचं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/liveContact/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the name before sharing. Only your daughter Meena needs this.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/liveContact/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नाम मिलाकर देख लें। सिर्फ़ बेटी मीना को भेजना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/liveContact/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "नाव तपासा. फक्त मुलगी मीनाला पाठवायचं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/liveDot/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The blue dot shows where you are. Tap it to open Share location.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/liveDot/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नीला बिंदु आपकी जगह दिखाता है। उसे छूकर लोकेशन भेजने का विकल्प खोलिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/liveDot/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निळा ठिपका तुमची जागा दाखवतो. त्यावर टॅप करून लोकेशन पाठवण्याचा पर्याय उघडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/liveDot/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The blue dot shows where you are. Tap it to open Share location.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/liveDot/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नीला बिंदु आपकी जगह दिखाता है। उसे छूकर लोकेशन भेजने का विकल्प खोलिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/liveDot/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निळा ठिपका तुमची जागा दाखवतो. त्यावर टॅप करून लोकेशन पाठवण्याचा पर्याय उघडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/navigate/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Follow the blue line. Select the instruction to practise reaching the turn.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/navigate/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नीले रास्ते पर चलें। मोड़ तक जाने के लिए निर्देश चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/navigate/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निळ्या मार्गाने चला. वळणापर्यंत जाण्यासाठी सूचना निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/navigate/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Follow the blue line. Select the instruction to practise reaching the turn.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/navigate/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नीले रास्ते पर चलें। मोड़ तक जाने के लिए निर्देश चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/navigate/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निळ्या मार्गाने चला. वळणापर्यंत जाण्यासाठी सूचना निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/pinContact/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the name before sharing. Only your daughter Meena needs this.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/pinContact/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नाम मिलाकर देख लें। सिर्फ़ बेटी मीना को भेजना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/pinContact/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "नाव तपासा. फक्त मुलगी मीनाला पाठवायचं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/pinContact/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the name before sharing. Only your daughter Meena needs this.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/pinContact/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नाम मिलाकर देख लें। सिर्फ़ बेटी मीना को भेजना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/pinContact/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "नाव तपासा. फक्त मुलगी मीनाला पाठवायचं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/pinDot/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The blue dot shows where you are. Tap it to open Share location.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/pinDot/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नीला बिंदु आपकी जगह दिखाता है। उसे छूकर लोकेशन भेजने का विकल्प खोलिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/pinDot/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निळा ठिपका तुमची जागा दाखवतो. त्यावर टॅप करून लोकेशन पाठवण्याचा पर्याय उघडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/pinDot/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The blue dot shows where you are. Tap it to open Share location.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/pinDot/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नीला बिंदु आपकी जगह दिखाता है। उसे छूकर लोकेशन भेजने का विकल्प खोलिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/pinDot/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निळा ठिपका तुमची जागा दाखवतो. त्यावर टॅप करून लोकेशन पाठवण्याचा पर्याय उघडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/place/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Find Nayan Railway Station. Type its name or tap it on the map.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/place/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नयन रेलवे स्टेशन खोजिए। नाम लिखें या नक्शे पर चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/place/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "नयन रेल्वे स्टेशन शोधा. नाव लिहा किंवा नकाशावर निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/place/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Find Nayan Railway Station. Type its name or tap it on the map.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/place/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नयन रेलवे स्टेशन खोजिए। नाम लिखें या नक्शे पर चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/place/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "नयन रेल्वे स्टेशन शोधा. नाव लिहा किंवा नकाशावर निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/sent/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Meena would see the park, even after you leave. Nothing was actually sent.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/sent/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "मीना को पार्क की जगह दिखती, आपकी आगे की चाल नहीं। असल में कुछ नहीं भेजा गया।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/sent/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "मीनाला उद्यानाची जागा दिसली असती, पुढचा प्रवास नाही. प्रत्यक्षात काहीही पाठवलं नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/staticPin/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Meena only needs the meeting point. Sending it once is enough.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/staticPin/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "मीना को बस मिलने की जगह चाहिए। एक बार भेजना काफ़ी है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/staticPin/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "मीनाला फक्त भेटायची जागा हवी आहे. एकदा पाठवणं पुरेसं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/staticPin/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Meena only needs the meeting point. Sending it once is enough.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/staticPin/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "मीना को बस मिलने की जगह चाहिए। एक बार भेजना काफ़ी है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/staticPin/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "मीनाला फक्त भेटायची जागा हवी आहे. एकदा पाठवणं पुरेसं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/stop/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You can stop early. Select Meena, then tap Stop sharing.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/stop/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "समय से पहले भी रोक सकते हैं। मीना का नाम चुनकर शेयर करना बंद करिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/stop/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वेळ संपण्याआधीही थांबवता येतं. मीनाचं नाव निवडून शेअर करणे थांबवा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/stop/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "You can stop early. Select Meena, then tap Stop sharing.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/stop/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "समय से पहले भी रोक सकते हैं। मीना का नाम चुनकर शेयर करना बंद करिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/stop/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वेळ संपण्याआधीही थांबवता येतं. मीनाचं नाव निवडून शेअर करणे थांबवा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/stopped/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Meena would stop seeing updates now. Nothing was actually sent.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/stopped/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अब मीना को नई जगह नहीं दिखेगी। असल में कुछ नहीं भेजा गया।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/stopped/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आता मीनाला नवीन जागा दिसणार नाही. प्रत्यक्षात काहीही पाठवलं नाही.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/travel/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Kilometres tell you how far. Minutes tell you how long. Choose the shortest distance.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/travel/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "किलोमीटर दूरी बताते हैं और मिनट समय। आज कम दूरी वाला रास्ता चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/travel/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "किलोमीटर म्हणजे अंतर आणि मिनिटे म्हणजे वेळ. आज कमी अंतराचा मार्ग निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/travel/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Kilometres tell you how far. Minutes tell you how long. Choose the shortest distance.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/travel/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "किलोमीटर दूरी बताते हैं और मिनट समय। आज कम दूरी वाला रास्ता चुनें।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/travel/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "किलोमीटर म्हणजे अंतर आणि मिनिटे म्हणजे वेळ. आज कमी अंतराचा मार्ग निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/turn/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The blue dot is at the turn. There are four hundred metres left.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/turn/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नीला बिंदु अब मोड़ पर है। स्टेशन तक चार सौ मीटर बाकी हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/turn/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निळा ठिपका आता वळणावर आहे. स्टेशनपर्यंत चारशे मीटर बाकी आहेत.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/turn/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "The blue dot is at the turn. There are four hundred metres left.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/turn/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "नीला बिंदु अब मोड़ पर है। स्टेशन तक चार सौ मीटर बाकी हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/turn/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "निळा ठिपका आता वळणावर आहे. स्टेशनपर्यंत चारशे मीटर बाकी आहेत.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/updates/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Choose live so Meena can see your position change as you move.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/updates/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "मीना को रास्ते में आपकी जगह दिखती रहे, इसके लिए लाइव चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/updates/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वाटेत मीनाला तुमची जागा दिसत राहावी म्हणून लाइव्ह निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/updates/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Choose live so Meena can see your position change as you move.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/updates/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "मीना को रास्ते में आपकी जगह दिखती रहे, इसके लिए लाइव चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "maps/updates/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "वाटेत मीनाला तुमची जागा दिसत राहावी म्हणून लाइव्ह निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "recharge/check-number/consequence.en": {
     "speaker": "aparna_en_companion",
     "text": "That ends in two, four. It would recharge someone else’s phone. Look for four, two.",

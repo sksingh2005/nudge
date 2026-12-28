@@ -1,5 +1,6 @@
 import { appointment, gas } from '@/recipe/bookings';
 import { generatedCab } from '@/recipe/lesson';
+import { maps } from '@/recipe/maps';
 import { cab } from '@/recipe/cab';
 import { food, foodUpi } from '@/recipe/food';
 import { transfers } from '@/recipe/upi-transfer';
@@ -13,7 +14,7 @@ import type { Recipe } from '@/recipe/types';
 
 /** Add a practice app here once its recipe is ready. */
 export const recipes: Record<string, Recipe> = Object.fromEntries(
-  [bus, train, upi, ...transfers, balance, recharge, electricity, shopping, food, foodUpi, cab, appointment, gas].map((recipe) => [recipe.id, recipe]),
+  [bus, train, upi, ...transfers, balance, recharge, electricity, shopping, food, foodUpi, cab, maps, appointment, gas].map((recipe) => [recipe.id, recipe]),
 );
 
 export function findRecipe(id: string): Recipe | undefined {

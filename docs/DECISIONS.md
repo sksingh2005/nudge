@@ -177,3 +177,7 @@ Use a separate /demo route before onboarding and from Home. The bus-date lesson 
 ## December 28 - Bus search reminder
 
 An app-swap tester noticed that after continuing with the wrong date, the next warning came only at checkout. At level 1, give one spoken reminder when search opens those results and let the learner change the date directly. Keep the review safeguard and the later timing at levels 2 and 3.
+
+## December 28 — Maps practice
+
+Raasta Maps is available under Travel. The learner chooses a one-time pin, limited live sharing with an early stop, or a route by distance. All locations, contacts and journeys are simulated locally. Search text stays on the device. No location or contact permission, map service or real message is needed.
