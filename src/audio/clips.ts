@@ -1,5 +1,8 @@
 // Made by scripts/make-audio.mjs. Do not edit.
 export const clips: Record<string, number | undefined> = {
+  'bus/bus/dateReminder/0.en': require('@/assets/audio/bus/bus/dateReminder/0.en.mp3'),
+  'bus/bus/dateReminder/0.hi': require('@/assets/audio/bus/bus/dateReminder/0.hi.mp3'),
+  'bus/bus/dateReminder/0.mr': require('@/assets/audio/bus/bus/dateReminder/0.mr.mp3'),
   'bus/bus/kept/0.en': require('@/assets/audio/bus/bus/kept/0.en.mp3'),
   'bus/bus/kept/0.hi': require('@/assets/audio/bus/bus/kept/0.hi.mp3'),
   'bus/bus/kept/0.mr': require('@/assets/audio/bus/bus/kept/0.mr.mp3'),

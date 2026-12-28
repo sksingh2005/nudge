@@ -1,4 +1,49 @@
 {
+  "bus/bus/dateReminder/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "These buses are for a different day. We want this coming Saturday. You can tap Change beside the date to pick it.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus/dateReminder/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "ये बसें किसी और दिन की हैं। हमें इस शनिवार जाना है। तारीख के पास बदलिए दबाकर सही दिन चुन सकते हैं।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus/dateReminder/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "या बस दुसऱ्या दिवसाच्या आहेत. आपल्याला या शनिवारी जायचं आहे. तारखेजवळ बदला दाबून योग्य दिवस निवडता येईल.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/bus/kept/0.en": {
     "speaker": "aparna_en_companion",
     "text": "The bus you chose is still chosen. To change it, tap another one. If not, tap Continue below.",

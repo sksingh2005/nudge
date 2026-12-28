@@ -14,12 +14,15 @@ import type { Trip, TripStep } from '@/recipe/types';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { Highlight, StepScreen } from '@/screens/practice/step-screen';
 import { useDateLine } from '@/screens/practice/use-date-line';
+import { needsBusDateReminder } from '@/session/practice';
 import { colors, layout, radius, spacing } from '@/theme';
 
 export function TripScreen({ step }: { step: TripStep }) {
   const t = useStrings();
-  const { session, caption, dispatch, language } = usePractice();
-  const { goOn } = usePracticeNav();
+  const practice = usePractice();
+  const { session, caption, dispatch, language } = practice;
+  const { goOn, returnTo } = usePracticeNav();
+  const remindDate = needsBusDateReminder(practice);
   const subtitle = useDateLine();
   const [loading, setLoading] = useState(true);
   const chosen = step.trips.find(({ id }) => id === session.choices[step.field]);
@@ -33,7 +36,7 @@ export function TripScreen({ step }: { step: TripStep }) {
     <StepScreen
       id={step.id}
       title={step.title[language]}
-      subtitle={subtitle}
+      subtitle={remindDate ? undefined : subtitle}
       footerShown={!loading && chosen !== undefined}
       footer={
         <View style={styles.footer}>
@@ -43,6 +46,12 @@ export function TripScreen({ step }: { step: TripStep }) {
           <Button label={t.goOn} onPress={() => goOn(step.id)} />
         </View>
       }>
+      {remindDate && (
+        <Press label={`${t.date}, ${subtitle}, ${t.change}`} onPress={() => returnTo('date')} style={styles.reminder}>
+          <AppText variant="control" style={styles.price}>{subtitle}</AppText>
+          <AppText variant="control" style={styles.change}>{t.change}</AppText>
+        </Press>
+      )}
       {loading ? (
         <Skeletons count={step.trips.length} label={t.findingBuses} />
       ) : (
@@ -138,6 +147,11 @@ export const fadeIn = {
 } as const;
 
 const styles = StyleSheet.create({
+  reminder: {
+    flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.sm,
+    backgroundColor: colors.companionSoft, borderRadius: radius.control, padding: spacing.md,
+  },
+  change: { color: colors.action, textDecorationLine: 'underline' },
   footer: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   price: { flexGrow: 1, fontVariant: ['tabular-nums'] },
   list: { gap: spacing.md },

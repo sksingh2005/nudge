@@ -25,6 +25,7 @@ export function decide(
   attempt: Attempt,
   current: Caption | null,
   counts: Record<string, number>,
+  remindDate: boolean,
 ): Caption | null {
   const { id: recipeId, goal, rules, steps } = attempt.recipe;
   const step = steps.find(({ id }) => id === session.screen);
@@ -125,6 +126,7 @@ export function decide(
     }
 
     case 'arrive': {
+      if (remindDate) return guidance('dateReminder');
       // Start is also the station tour for a recipe that begins with a picker.
       if (previous.screen === 'goal' && step?.kind === 'choose' && step === steps[0]) {
         return { line: goal.line, clip: goalClip(recipeId) };

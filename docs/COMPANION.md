@@ -73,6 +73,7 @@ On the bus search card, **Search buses** serves as **Continue**.
 - **A tap on Continue during the 1 second delay, level 1.** Treat it the same way. Explain, and stay on the step.
 - **Typed numbers and text, level 1.** Explain on **Continue**, never while the learner is typing.
 - **After the explanation, level 1.** A second tap on **Continue** moves on, even if the value is still wrong. The companion never traps the learner.
+- **Bus results, level 1.** If the date is still wrong after search, replace the bus tour with a short reminder. Highlight the date and offer **Change**. Keep the buses selectable and do not count another mistake.
 - **Levels 2 and 3.** **Continue** always moves on, except in the two level 2 cases below.
 - **An extra on the review screen, level 2.** Explain it when the learner taps the button, not on arrival, and stay on the step.
 - **A step with no review after it, level 2.** Explain on the choice, as at level 1. The UPI request is an example.

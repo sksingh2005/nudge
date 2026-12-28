@@ -138,10 +138,14 @@ export function Safety() {
           <View accessibilityLiveRegion="polite" style={styles.guide}>
             <AppText variant="control">{stage === 'hint' ? clue[l] : prompts[stage][l]}</AppText>
             <AppText variant="lead">{scene.lesson[l]}</AppText>
-            <AppText variant="control">{scene.safe[l]}</AppText>
           </View>
-          <Button label={stage === 'safe' ? following ? next[l] : topics[l] : again[l]}
-            onPress={() => stage !== 'safe' ? setPage(show(scene)) : following ? setPage(show(following)) : menu()} />
+          {stage === 'safe' ? (
+            <Button label={following ? next[l] : topics[l]}
+              onPress={() => following ? setPage(show(following)) : menu()} />
+          ) : <>
+            <Button label={scene.safe[l]} onPress={() => setPage(show(scene, 'safe'))} />
+            <Button secondary label={again[l]} onPress={() => setPage(show(scene))} />
+          </>}
         </>}
         <Button secondary label={groups[scene.group][l]} onPress={() => setPage({ kind: 'group', group: scene.group })} />
       </>}

@@ -33,7 +33,7 @@ export type DateRef = { weekday: 0 | 1 | 2 | 3 | 4 | 5 | 6; plusDays?: number };
  * welcome shows the learner around the screen. today does it for the very first one.
  * kept is for coming back with the choice still there, and unavailable for a tap on something taken.
  */
-export type Cue = 'welcome' | 'today' | 'calendar' | 'right' | 'kept' | 'unavailable' | 'stuck' | 'show';
+export type Cue = 'welcome' | 'dateReminder' | 'today' | 'calendar' | 'right' | 'kept' | 'unavailable' | 'stuck' | 'show';
 
 type StepBase = {
   id: string;

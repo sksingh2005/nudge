@@ -158,6 +158,8 @@ The clinic uses an invented patient profile, with no symptoms or personal forms.
 
 The home screen opens Spot a scam, with 28 fictional situations in six groups. Each offers two simulated actions and an optional clue. The learner can try again, skip between topics or stop the voice. The example, choices and explanation use prepared recordings. The page never starts a microphone, launches another app, moves money or saves answers. A voice request from Home still uses Saaras for transcription.
 
+After a clue or a risky choice, offer the safe action as a practice button. An app-swap tester expected to be able to tap Decline under the refund explanation. Give the same reassurance as a correct first choice and keep Try this again available as a separate option.
+
 Keep real help separate from practice. A fixed help page is reachable from any example. Recognised reports of actual loss or sharing a secret go straight to help from the voice request. Detection is a fallback and cannot recognise every report. Never delay help behind a quiz.
 
 Reference guidance for this version includes [NPCI on QR and payment fraud](https://www.npci.org.in/fraud-awareness), [I4C on digital arrest](https://cybercrime.gov.in/Webform/theme/resources/advisories/ADVISORYTAU-ADV-003DigitalArrest06.03.2025.pdf), [CERT-In on remote access](https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2020-0003&pageid=PUBVLNOTES02) and [the national reporting portal](https://cybercrime.gov.in/).
@@ -171,3 +173,7 @@ A consequence and a subsequent correction count as one attempt. Prefer a variati
 ## December 28 - One-minute demo
 
 Use a separate /demo route before onboarding and from Home. The bus-date lesson starts at full support with Sunday selected. Keep the example bus and seat fixed to show the consequence and correction quickly. The return visit is explicitly simulated. It uses the same memory policy as practice, with an isolated in-memory outcome. Reverse the order of the dates for the independent turn. Use prepared Hindi audio with optional English translations and no microphone.
+
+## December 28 - Bus search reminder
+
+An app-swap tester noticed that after continuing with the wrong date, the next warning came only at checkout. At level 1, give one spoken reminder when search opens those results and let the learner change the date directly. Keep the review safeguard and the later timing at levels 2 and 3.

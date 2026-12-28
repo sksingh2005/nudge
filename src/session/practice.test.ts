@@ -247,6 +247,24 @@ describe('the guide', () => {
   const clip = (state: Practice) => state.caption?.clip;
   const booked = () => run(onDate(), choose('date', SATURDAY), arrive('bus'), choose('bus', 'neela'), arrive('seat'), choose('seat', 4));
 
+  it('reminds once on search without counting another mistake or losing the bus when correcting', () => {
+    const warned = run(onDate('bus-date'), explain);
+    const list = run(warned, arrive('bus'));
+    expect(clip(list)).toBe('bus/bus/dateReminder/0');
+    expect(list.session.events).toEqual(warned.session.events);
+    const chosen = run(list, choose('bus', 'neela'));
+    expect(clip(chosen)).toBe('bus/bus/says/neela');
+    expect(clip(run(chosen, arrive('seat'), arrive('bus')))).not.toBe('bus/bus/dateReminder/0');
+    const fixed = run(chosen, arrive('date'), choose('date', SATURDAY), arrive('bus'));
+    expect(fixed.session.choices.bus).toBe('neela');
+    expect(clip(fixed)).not.toBe('bus/bus/dateReminder/0');
+  });
+
+  it.each([2, 3] as const)('defers the date reminder at support level %i', level => {
+    const list = run(onDate('bus-date'), { type: 'support', level }, arrive('bus'));
+    expect(clip(list)).toBe('bus/bus/welcome/0');
+  });
+
   it('shows the learner around every screen, and says something about every choice', () => {
     const buses = run(onDate(), choose('date', SATURDAY), arrive('bus'));
     expect(clip(buses)).toBe('bus/bus/welcome/0');
