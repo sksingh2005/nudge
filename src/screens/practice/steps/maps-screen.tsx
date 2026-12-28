@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react';
-import { Keyboard, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Keyboard, ScrollView, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import { AppText } from '@/components/app-text';
 import { Press } from '@/components/press';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
@@ -49,7 +49,7 @@ function Action({
 function Sheet({ children }: { children: ReactNode }) {
   return (
     <View style={s.sheet}>
-      <View style={s.grip} />
+
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
         {children}
       </ScrollView>
@@ -64,6 +64,8 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
   const { back, goOn, returnTo } = usePracticeNav();
   const strings = useStrings();
   const reduced = useReducedMotion();
+  const { fontScale, height } = useWindowDimensions();
+  const compact = fontScale >= 1.5 || height < 740;
   const picked = session.choices[step.field];
   const current = options.find((o) => o.id === picked);
   const [previewMode, setPreviewMode] = useState<string>();
@@ -137,10 +139,10 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
         setSearching(false);
         setMenu('profile');
       }}
-      style={[s.avatar, { backgroundColor: colors.pay }]}
+      style={s.profile}
     >
-      <AppText variant="lead" style={s.white}>
-        {l === 'en' ? 'A' : 'अ'}
+      <AppText variant="control" style={s.blue}>
+        {profile[l]}
       </AppText>
     </Press>
   );
@@ -183,7 +185,7 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
   );
   return (
     <View style={s.screen} onTouchStart={wake} onPointerDown={wake}>
-      <View style={s.map}>
+      <View style={[s.map, compact && s.smallMap]}>
         <MapView
           key={cameraKey}
           l={l}
@@ -253,9 +255,10 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
                   <AppText variant="control">⌖ {name[l]}</AppText>
                 </Press>
               ))}
-              {!matches.length && (
+              {!matches.length && <>
                 <AppText style={s.result}>{t('जगह नहीं मिली', 'जागा सापडली नाही', 'No places found')[l]}</AppText>
-              )}
+                <Action secondary label={t('खोज हटाएँ', 'शोध पुसा', 'Clear search')[l]} onPress={() => setQuery('')} />
+              </>}
             </ScrollView>
           )}
         </View>
@@ -302,28 +305,24 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
           </Sheet>
         ) : browsing ? (
           <Sheet>
-            <AppText variant="small">
-              {
-                t(
-                  'पिन लगाने के लिए नक्शे पर खाली जगह दबाकर रखें।',
-                  'पिन टाकण्यासाठी नकाशावर रिकामी जागा दाबून ठेवा.',
-                  'Touch and hold an empty spot to drop a pin.',
-                )[l]
-              }
-            </AppText>
+            {Object.entries(places).filter(([key]) => id === 'place' || key === 'here').map(([key, name]) => (
+              <Press key={key} label={name[l]} onPress={() => pick(key)} style={s.option}>
+                <AppText variant="control">{name[l]}　›</AppText>
+                {key === 'here' && <AppText variant="small">{location[l]}</AppText>}
+              </Press>
+            ))}
           </Sheet>
         ) : id === 'staticPin' ? (
           <Sheet>
             <AppText variant="title">{park[l]}</AppText>
-            <AppText variant="small">{location[l]}</AppText>
             {options.map((o) => (
-              <Action
-                key={o.id}
-                label={o.label[l]}
-                icon={o.id === 'once' ? '↗' : '◎'}
-                secondary={o.id === 'live'}
-                onPress={() => choose(o.id, true)}
-              />
+              <Press key={o.id} label={o.label[l] + '. ' + o.detail?.[l]} selected={picked === o.id}
+                style={[s.row, s.option, picked === o.id && s.light]} onPress={() => choose(o.id, true)}>
+                <AppText variant="title" style={s.blue}>{o.id === 'once' ? '⌖' : '◎'}</AppText>
+                <View style={s.flex}><AppText variant="control" style={s.blue}>{o.label[l]}</AppText>
+                  <AppText variant="small">{o.detail?.[l]}</AppText></View>
+                <AppText variant="lead" style={s.blue}>{picked === o.id ? '✓' : '›'}</AppText>
+              </Press>
             ))}
           </Sheet>
         ) : id === 'updates' ? (
@@ -334,6 +333,11 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
         ) : contact || id === 'duration' ? (
           <Sheet>
             {heading}
+            {contact && <View style={s.row}><AppText variant="control" style={s.flex}>
+              {id === 'liveContact' ? step.title[l] : park[l]}</AppText>
+              <Press label={t('बदलें', 'बदला', 'Edit')[l]} style={s.icon} onPress={() => returnTo(id === 'liveContact' ? 'duration' : 'staticPin')}>
+                <AppText style={s.blue}>{t('बदलें', 'बदला', 'Edit')[l]}</AppText>
+              </Press></View>}
             {id === 'liveContact' && (
               <AppText variant="small">
                 {step.title[l]} · {t('15 मिनट', '15 मिनिटे', '15 min')[l]}
@@ -344,12 +348,12 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
           </Sheet>
         ) : travel ? (
           <Sheet>
-            <View style={s.row}>
+            <View>
               {options.map((o) => (
                 <Press
                   key={o.id}
                   label={o.label[l] + ' ' + o.detail?.[l]}
-                  style={[s.mode, mode.id === o.id && s.light]}
+                  style={[s.row, s.option, mode.id === o.id && s.light]}
                   selected={mode.id === o.id}
                   onPress={() => {
                     activity();
@@ -357,10 +361,9 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
                     if (current) choose(o.id);
                   }}
                 >
-                  <AppText variant="control" style={s.blue}>
-                    {o.label[l]}
-                  </AppText>
-                  <AppText variant="small">{o.detail?.[l].split(' · ')[1]}</AppText>
+                  <View style={s.flex}><AppText variant="control">{o.label[l]}</AppText>
+                    <AppText variant="small">{o.detail?.[l]}</AppText></View>
+                  <AppText style={s.blue}>{mode.id === o.id ? '✓' : '○'}</AppText>
                 </Press>
               ))}
             </View>
@@ -368,8 +371,8 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
               <AppText variant="lead" style={s.flex}>
                 {mode.detail?.[l]}
               </AppText>
-              <Action label={start[l]} icon="➤" onPress={() => (current ? next() : choose(mode.id, true))} />
             </View>
+            <Action label={start[l]} icon="➤" onPress={() => (current ? next() : choose(mode.id, true))} />
           </Sheet>
         ) : navigating ? (
           <Sheet>
@@ -402,12 +405,14 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
 const s = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.card },
   flex: { flex: 1 },
-  map: { flex: 1, minHeight: 90 },
-  top: { position: 'absolute', top: 10, left: 10, right: 10, maxHeight: '94%' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  map: { flex: 1, minHeight: 170 },
+  smallMap: { flex: 0, height: 170 },
+  profile: { minHeight: layout.touch, padding: 8, justifyContent: 'center', flexShrink: 1 },
+  top: { position: 'absolute', top: 4, left: 4, right: 4, maxHeight: '94%' },
+  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
   card: {
     backgroundColor: 'white',
-    borderRadius: 28,
+    borderRadius: 10,
     paddingRight: 6,
     paddingVertical: 3,
     boxShadow: '0 2px 8px #16242838',
@@ -424,24 +429,17 @@ const s = StyleSheet.create({
   input: { ...type.body, flex: 1, minWidth: 0, height: layout.touch },
   results: { marginTop: 4, backgroundColor: 'white', borderRadius: 18 },
   result: { padding: 14, minHeight: 52 },
-  sheet: {
-    maxHeight: '62%',
-    borderTopLeftRadius: 22,
-    borderTopRightRadius: 22,
-    backgroundColor: 'white',
-    boxShadow: '0 -2px 8px #11233122',
-  },
-  grip: { alignSelf: 'center', width: 36, height: 4, borderRadius: 2, marginTop: 8, backgroundColor: colors.line },
-  content: { padding: 14, gap: 8 },
-  option: { borderRadius: 18, padding: 8, minHeight: 56 },
+  sheet: { flexShrink: 1, maxHeight: '68%', backgroundColor: colors.paper, borderTopWidth: 1, borderColor: colors.line },
+  content: { padding: 16, gap: 8 },
+  option: { borderTopWidth: 1, borderColor: colors.line, padding: 12, minHeight: layout.rowTouch },
   action: {
     backgroundColor: colors.pay,
-    borderRadius: 28,
+    borderRadius: 10,
     paddingHorizontal: 18,
     paddingVertical: 10,
     minHeight: layout.touch,
     justifyContent: 'center',
-    flexShrink: 1,
+    width: '100%',
   },
   light: { backgroundColor: colors.paySoft },
   disabled: { backgroundColor: colors.line },

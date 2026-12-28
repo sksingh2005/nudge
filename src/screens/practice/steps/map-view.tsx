@@ -226,7 +226,7 @@ export function MapView({ l, onPick, selected, mode, progress = 0, preview }: Pr
         const label = p.title[l];
         const content = (
           <>
-            <AppText numberOfLines={1} maxFontSizeMultiplier={1.2} style={[styles.label, active && styles.active]}>
+            <AppText maxFontSizeMultiplier={1.2} style={[styles.label, active && styles.active]}>
               {label}
             </AppText>
             {p.id !== 'here' && (
