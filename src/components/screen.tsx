@@ -23,11 +23,14 @@ export function Screen({
   title,
   footer,
   payment = false,
+  sky = false,
+  identity,
   children,
 }: PropsWithChildren<{
   title: string;
   footer?: ReactNode;
-  /** Seekho Pay has a dark surface, as payment apps do. */
+  sky?: boolean;
+  identity?: ReactNode;
   payment?: boolean;
 }>) {
   const insets = useSafeAreaInsets();
@@ -36,7 +39,7 @@ export function Screen({
   const bottom = footer || process.env.EXPO_OS === 'ios' ? 0 : insets.bottom;
   return (
     <>
-      <Stack.Screen options={{ title, headerShown: !isWeb, ...(payment ? { headerStyle: { backgroundColor: payTheme.page }, headerTintColor: payTheme.text } : {}) }} />
+      <Stack.Screen options={{ title, headerShown: !isWeb, ...(payment ? { headerStyle: { backgroundColor: sky ? payTheme.sky : payTheme.bar }, ...(identity && {headerTitle: () => identity}), headerTintColor: payTheme.text } : {}) }} />
       <Head>
         <title>{`${title} - Nudge`}</title>
       </Head>
@@ -47,9 +50,9 @@ export function Screen({
         scrollEventThrottle={100}
         contentInsetAdjustmentBehavior="automatic"
         style={[styles.page, payment && styles.payment]}
-        contentContainerStyle={[styles.content, { paddingBottom: spacing.xl + bottom }]}>
-        <View ref={content} collapsable={false} style={[styles.column, payment && { gap: spacing.sm }]}>
-          {isWeb && <WebHeader title={title} payment={payment} />}
+        contentContainerStyle={[styles.content, payment && {paddingTop: 0}, { paddingBottom: spacing.xl + bottom }]}>
+        <View ref={content} collapsable={false} style={[styles.column, payment && { gap: sky ? 0 : spacing.md }]}>
+          {isWeb && <WebHeader title={title} payment={payment} sky={sky} identity={identity} />}
           <RevealContext value={reveal}>{children}</RevealContext>
         </View>
       </ScrollView>
@@ -58,11 +61,11 @@ export function Screen({
   );
 }
 
-function WebHeader({ title, payment }: { title: string; payment: boolean }) {
+function WebHeader({ title, payment, sky, identity }: { title: string; payment: boolean; sky: boolean; identity?: ReactNode }) {
   const router = useRouter();
   const t = useStrings();
   return (
-    <View style={[styles.header, payment && styles.paymentHeader]}>
+    <View style={[styles.header, payment && styles.paymentHeader, sky && {backgroundColor: payTheme.sky}]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t.back}
@@ -70,9 +73,9 @@ function WebHeader({ title, payment }: { title: string; payment: boolean }) {
         style={({ pressed }) => [styles.back, pressed && styles.pressed]}>
         <SymbolView name={{ web: 'arrow_back' }} size={28} tintColor={payment ? payTheme.text : colors.ink} />
       </Pressable>
-      <AppText variant="lead" accessibilityRole="header" style={[styles.title, payment && { color: payTheme.text }]}>
+      {identity ?? <AppText variant="lead" accessibilityRole="header" style={[styles.title, payment && { color: payTheme.text }]}>
         {title}
-      </AppText>
+      </AppText>}
     </View>
   );
 }
@@ -80,7 +83,7 @@ function WebHeader({ title, payment }: { title: string; payment: boolean }) {
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.card },
   payment: { backgroundColor: payTheme.page },
-  paymentHeader: { borderBottomWidth: 0 },
+  paymentHeader: { borderBottomWidth: 0, backgroundColor: payTheme.bar, marginHorizontal: -spacing.lg, paddingHorizontal: spacing.lg, paddingVertical: spacing.xs },
   content: { alignItems: 'center', paddingTop: spacing.sm, paddingHorizontal: spacing.lg },
   column: { width: '100%', maxWidth: layout.maxWidth, gap: spacing.xl },
   header: {

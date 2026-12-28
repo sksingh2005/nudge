@@ -17,7 +17,7 @@ import { upi } from '@/recipe/upi';
 import { PayBanner } from '@/screens/practice/pay-banner';
 import { PayHomeView, PaySearch, PayServices, type PaySpot } from '@/screens/practice/pay-home-view';
 import { SayAgain } from '@/screens/practice/say-again';
-import { colors, layout, radius, spacing, type } from '@/theme';
+import { payTheme, colors, layout, radius, spacing, type } from '@/theme';
 
 const lessons: Partial<Record<PaySpot, Href>> = {
   history: '/upi-history',
@@ -52,10 +52,12 @@ export function Upi() {
   const tap = (spot: PaySpot) => ({ href: lessons[spot]! });
   return (
     <PointContext value={welcome.beat.point}>
-      <Screen payment title={t.upi} footer={<Strip {...welcome} />}>
+      <Screen payment sky title={t.upi} footer={<Strip {...welcome} />}>
         <View style={styles.content}>
-          <PaySearch tap={tap} label={t.upiLessonSearch} />
-          <PayBanner />
+          <View style={styles.hero}>
+            <PaySearch tap={tap} label={t.upiLessonSearch} />
+            <PayBanner />
+          </View>
           <PayHomeView
             tap={tap}
             history={false}
@@ -97,10 +99,10 @@ function Strip({ beat, canHear, sayAgain }: ReturnType<typeof useWelcome>) {
           </ScrollView>
         </View>
         <View style={styles.row}>
-          {canHear && <SayAgain onPress={sayAgain} small={fontScale >= 1.5} />}
+          {canHear && <SayAgain onPress={sayAgain} small={fontScale >= 1.5 || height < 700} />}
           <View style={styles.askButton}>
             <PressLink haptic href="/practice/new" label={t.askOther} style={styles.ask}>
-              <SymbolView name={{ ios: 'mic.fill', android: 'mic', web: 'mic' }} size={layout.icon} tintColor={colors.ink} />
+              <SymbolView name={{ ios: 'mic.fill', android: 'mic', web: 'mic' }} size={layout.icon} tintColor={payTheme.link} />
               <AppText variant="control" maxFontSizeMultiplier={layout.pinnedTextScale} style={styles.askWords}>
                 {t.askOther}
               </AppText>
@@ -113,14 +115,15 @@ function Strip({ beat, canHear, sayAgain }: ReturnType<typeof useWelcome>) {
 }
 
 const styles = StyleSheet.create({
+  hero: { backgroundColor: payTheme.sky, marginHorizontal: -spacing.lg, paddingTop: spacing.sm },
   content: { gap: spacing.md },
   strip: {
     alignItems: 'center',
     paddingTop: spacing.sm,
     paddingHorizontal: spacing.lg,
     borderTopWidth: 1,
-    borderColor: colors.companion,
-    backgroundColor: colors.companionSoft,
+    borderColor: payTheme.line,
+    backgroundColor: payTheme.bar,
   },
   column: { width: '100%', maxWidth: layout.maxWidth - 2 * spacing.lg, gap: spacing.xs },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

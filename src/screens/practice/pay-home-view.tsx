@@ -53,7 +53,8 @@ export function PaySearch({ tap, label }: { tap: PayTap; label?: string }) {
   const t = useStrings();
   const searchLabel = label ?? t.paySearch;
   return (
-    <Pointed at="search" corner={radius.full}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginHorizontal: label ? spacing.lg : 0 }}>
+    <Pointed at="search" corner={radius.full} style={{ flex: 1 }}>
       <Spot tap={tap('search')} label={searchLabel} style={styles.search}>
         <SymbolView name={icons.search} size={layout.icon} tintColor={payTheme.link} />
         <AppText style={styles.searchWords}>
@@ -61,6 +62,10 @@ export function PaySearch({ tap, label }: { tap: PayTap; label?: string }) {
         </AppText>
       </Spot>
     </Pointed>
+    {label && <View aria-hidden style={{ width: 34, height: 34, backgroundColor: payTheme.faces[3], borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' }}>
+      <AppText style={styles.letter}>S</AppText>
+    </View>}
+    </View>
   );
 }
 
@@ -93,7 +98,7 @@ export function PayHomeView({
           <Pointed key={id} at={id === 'recharge' ? 'services' : id} room={5} corner={radius.tile} style={[styles.box, large && styles.boxLarge]}>
             <Spot tap={tap(id)} label={names[id]} style={styles.tile}>
               <View style={styles.square}>
-                <SymbolView name={icons[id]} size={30} tintColor={colors.onAction} />
+                <SymbolView name={icons[id]} size={30} tintColor={payTheme.link} />
               </View>
               <AppText variant="small" style={styles.tileLabel}>
                 {names[id]}
@@ -178,7 +183,7 @@ export function PayTabs({ tap, scan }: { tap: PayTap; scan: string }) {
         </AppText>
       </View>
       <Spot tap={tap('scan')} label={scan} style={styles.scan}>
-        <SymbolView name={icons.scan} size={26} tintColor={colors.onAction} />
+        <SymbolView name={icons.scan} size={26} tintColor={payTheme.link} />
         <AppText variant="control" maxFontSizeMultiplier={1.3} style={[styles.scanLabel, { flexShrink: 1 }]}>
           {scan}
         </AppText>
@@ -207,6 +212,7 @@ const styles = StyleSheet.create({
     paddingVertical: spacing.xs,
     borderRadius: radius.full,
     backgroundColor: payTheme.bar,
+    boxShadow: '0 3px 6px rgba(20, 37, 70, 0.18)',
   },
   searchWords: { flex: 1, color: payTheme.muted },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
@@ -214,8 +220,8 @@ const styles = StyleSheet.create({
   boxLarge: { flexBasis: '40%' },
   tile: { alignItems: 'center', gap: spacing.xs, borderRadius: radius.tile },
   square: {
-    width: 60,
-    height: 60,
+    width: 64,
+    height: 64,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.tile,
@@ -234,7 +240,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: payTheme.line,
     borderRadius: radius.full,
-    backgroundColor: payTheme.bar,
+    backgroundColor: payTheme.page,
   },
   pillIcon: {
     width: 36,
@@ -242,7 +248,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: radius.full,
-    backgroundColor: payTheme.card,
+    backgroundColor: payTheme.bar,
   },
   pillLabel: { flex: 1, color: payTheme.text },
   service: {
@@ -295,5 +301,5 @@ const styles = StyleSheet.create({
     borderCurve: 'continuous',
     backgroundColor: payTheme.tile,
   },
-  scanLabel: { color: colors.onAction },
+  scanLabel: { color: payTheme.link },
 });

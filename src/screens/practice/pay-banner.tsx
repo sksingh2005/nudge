@@ -1,5 +1,5 @@
 import { View, useWindowDimensions } from 'react-native';
-import { SvgXml } from 'react-native-svg';
+import Svg, { Defs, LinearGradient, Rect, Stop, SvgXml } from 'react-native-svg';
 import { AppText } from '@/components/app-text';
 import { PressLink } from '@/components/press-link';
 import { useLanguage } from '@/i18n/language';
@@ -28,13 +28,22 @@ export function PayBanner() {
   const start = words('अभ्यास शुरू करें', 'सराव सुरू करा', 'Start practice')[lang];
   return (
     <PressLink href="/practice/upi-mobile" label={task + ', ' + start}
-      style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: payTheme.selected, borderRadius: 16 }}>
-      <View style={{ flex: 1, padding: spacing.md }}>
+      style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: payTheme.sky, minHeight: 130 }}>
+      <Svg width="100%" height="100%" pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0 }}>
+        <Defs>
+          <LinearGradient id="skyFade" x1="0%" y1="0%" x2="0%" y2="100%">
+            <Stop offset="0%" stopColor={payTheme.sky} />
+            <Stop offset="100%" stopColor="#e1efff" />
+          </LinearGradient>
+        </Defs>
+        <Rect width="100%" height="100%" fill="url(#skyFade)" />
+      </Svg>
+      <View style={{ flex: 1, padding: spacing.lg }}>
         <AppText variant="lead" style={{ color: payTheme.text }}>{task}</AppText>
-        <AppText style={{ color: payTheme.muted }}>{words('मोबाइल नंबर से', 'मोबाइल नंबरने', 'Use her mobile number')[lang]}</AppText>
+        <AppText style={{ color: payTheme.text }}>{words('मोबाइल नंबर से', 'मोबाइल नंबरने', 'Use her mobile number')[lang]}</AppText>
         <AppText variant="control" style={{ color: payTheme.link }}>{start} →</AppText>
       </View>
-      {fontScale < 1.5 && width >= 350 && <SvgXml width={112} height={108} xml={art} />}
+      {fontScale < 1.5 && width >= 350 && <View style={{ alignSelf: 'flex-end' }}><SvgXml width={128} height={126} xml={art} /></View>}
     </PressLink>
   );
 }

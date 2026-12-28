@@ -94,8 +94,8 @@ export const type = {
 } as const satisfies Record<string, TextStyle>;
 
 export const payTheme = {
-  page: '#131314', bar: '#202123', card: '#2C2D30', line: '#63656A',
-  text: '#F1F3F5', muted: '#C5CAD2', link: '#AECFFF', tile: '#20449A',
-  selected: '#263D5D', success: '#90DBA1', caption: '#FFE6AF',
-  faces: ['#275693', '#AE4621', '#455962', '#735386'],
+  page: '#FFFFFF', bar: '#F1F4FB', card: '#FFFFFF', line: '#D6DBE2',
+  text: '#202124', muted: '#444746', link: '#1B429A', tile: '#D5E2FC',
+  selected: '#C5E4FF', success: '#286B36', sky: '#85BBFA', action: '#2754C5',
+  faces: ['#507C32', '#AE4621', '#455962', '#735386'],
 } as const;

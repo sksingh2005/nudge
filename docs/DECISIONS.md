@@ -229,4 +229,4 @@ On short screens, food and shopping share a scrolling header and actions so the 
 
 ## Seekho Pay · Direction D
 
-Use the dark payment dashboard, blue shortcuts, illustrative goal and a conversation with Meena. Only fictional examples and the validated latest mobile practice payment appear there. Replies are local preset choices. Keep the short service labels matched to the recorded tour, the UPI ID shortcut in the lesson, and all existing task rules. An unsafe refund choice explains on the first tap and advances on the second. Decline ends safely.
+Use the light payment dashboard with a sky-blue banner, pale shortcuts and a white payment history with Meena. Only fictional examples and the validated latest mobile practice payment appear there. A blue Pay button starts the mobile lesson. There is no message composer. Keep the short service labels matched to the recorded tour, the UPI ID shortcut in the lesson, and all existing task rules. An unsafe refund choice explains on the first tap and advances on the second. Decline ends safely.

@@ -18,7 +18,7 @@ import { Keypad } from '@/screens/practice/keypad';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { StepScreen } from '@/screens/practice/step-screen';
 import { findMistakes, totalInr } from '@/session/session';
-import { colors, radius, spacing } from '@/theme';
+import { payTheme, colors, radius, spacing } from '@/theme';
 
 /**
  * The digits live in this screen's memory and nowhere else. They are never
@@ -86,13 +86,14 @@ export function PinScreen({ step }: { step: PinStep }) {
               <SymbolView
                 name={{ ios: 'checkmark.circle.fill', android: 'check_circle', web: 'check_circle' }}
                 size={48}
-                tintColor={colors.action}
+                tintColor={payTheme.success}
               />
-            ) : <ActivityIndicator size="large" color={colors.pay} />}
+            ) : <ActivityIndicator size="large" color={payTheme.action} />}
             <AppText variant="control">{progress}</AppText>
           </View>
         ) : (
           <Keypad
+            practiceDigits={PRACTICE_PIN}
             tight={short}
             canFinish={pin.length === PRACTICE_PIN.length}
             onDigit={(digit) => {
@@ -168,14 +169,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     borderRadius: radius.card,
     borderCurve: 'continuous',
-    backgroundColor: colors.card,
+    backgroundColor: payTheme.bar,
   },
-  row: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  words: { flex: 1 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md },
+  words: { flexGrow: 1, flexBasis: 125 },
   total: { fontVariant: ['tabular-nums'] },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: spacing.md },
   dot: { width: 20, height: 20, borderWidth: 2, borderColor: colors.line, borderRadius: radius.full },
-  full: { borderColor: colors.ink, backgroundColor: colors.ink },
+  full: { borderColor: payTheme.text, backgroundColor: payTheme.text },
   note: { alignSelf: 'center', paddingHorizontal: spacing.md },
   centred: { textAlign: 'center' },
   paying: { minHeight: 232, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
