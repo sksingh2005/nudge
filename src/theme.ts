@@ -2,6 +2,9 @@
 import type { TextStyle } from 'react-native';
 
 export const colors = {
+  rail: '#703451',
+  window: '#598FA7',
+  waitlist: '#893E10',
   paper: '#FFFEFA',
   tool: '#F2F5EE',
   voice: '#075747',

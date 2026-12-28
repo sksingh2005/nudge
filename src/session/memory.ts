@@ -18,6 +18,7 @@ export function nextLesson(recipe: Recipe, progress?: Progress) {
   const last = recent.at(-1);
   const mistake = last?.mistakeIds.at(-1);
   const variations = recipe.variations;
+  if (mistake && recipe.id === 'bus' && findVariation(recipe, mistake)) return mistake;
   if (mistake) {
     const field = recipe.rules.find(rule => rule.mistakeId === mistake)?.field;
     const match = variations.find(v => v.id === mistake) ??

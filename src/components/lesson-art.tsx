@@ -122,9 +122,9 @@ export function LessonArt({ picture, compact }: { picture: LessonPicture; compac
   );
 }
 
-export function CompanionSun() {
+export function CompanionSun({ size = layout.sun }: { size?: number } = {}) {
   return (
-    <Svg width={layout.sun} height={layout.sun} viewBox="0 0 100 100" aria-hidden strokeLinecap="round" fill="none">
+    <Svg width={size} height={size} viewBox="0 0 100 100" aria-hidden strokeLinecap="round" fill="none">
       <G stroke="#f4a222" strokeWidth={5}>
         <Path transform="rotate(0 50 50)" d="M50 5v6" />
         <Path transform="rotate(30 50 50)" d="M50 5v6" />

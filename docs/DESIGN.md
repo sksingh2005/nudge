@@ -252,3 +252,9 @@ When reviewing a new screen, check the phone layout and wider web layout. On sup
 - Companion text and our own buttons use the learner's language, and only that language. Write common words such as ticket and train in the script of that language. All text lives in `src/i18n/strings.ts`.
 - A button names what it does. Do not use **OK** or **Submit**.
 - On-screen Hindi uses Devanagari. This doc shows it romanised.
+
+## Compact ticket booking
+
+Use Timetable B from the [ticket comparison](ticket/comparison.png). Pair a sky bus or peach train illustration with a large text row in the sheet. Use white text on the voice green bus header and plum rail header. Keep the practice goal above it. One decision per screen, with the next action immediately above the companion. The payment app keeps its own blue identity.
+
+Use a connected origin and destination, date shortcuts and a calendar sharing one choice. Keep times, prices and availability aligned in ruled rows. Mark selection with a tick or radio as well as colour. In rail results keep fare and availability with each class, wrap to a column at large text, and explain WL beside the affected service. Number seats from the driver's end, mark the windows, separate pairs with an aisle, and explain occupied taps. Keep the specific seat or assigned berth and the practice warning on the final ticket. No live data, ads, timers or new motion effects.

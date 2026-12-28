@@ -1,8 +1,10 @@
+import { useState } from 'react';
+import { busLessons } from '@/recipe/bus-lessons';
 import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/app-text';
 import { Press } from '@/components/press';
 import { useMemory } from '@/companion/memory';
-import { busJourney, cities, exploreId, nextBusTask, type City } from '@/recipe/bus-journeys';
+import { busJourney, exploreId, nextBusTask } from '@/recipe/bus-journeys';
 import { fillGoal } from '@/recipe/describe';
 import { words } from '@/recipe/pay-home';
 import { nextLesson } from '@/session/memory';
@@ -11,7 +13,7 @@ import { usePractice } from './provider';
 
 const modes = [
   { level: 1, title: words('मुझे सिखाइए', 'मला शिकवा', 'Teach me'),
-    detail: words('हम साथ में टिकट बनाएँगे।', 'आपण सोबत तिकीट काढूया.', 'We’ll book a ticket together.') },
+    detail: words('पहली बार? साथ में टिकट बनाएँगे।', 'पहिल्यांदाच? सोबत तिकीट काढूया.', 'First time? We’ll book together.') },
   { level: 2, title: words('मुझे एक काम दीजिए', 'मला एक काम द्या', 'Give me a task'),
     detail: words('मैं कोशिश करूँगा। अंत में साथ जाँचेंगे।', 'मी प्रयत्न करेन. शेवटी सोबत तपासूया.', 'I’ll try a new journey. We’ll check it together.') },
   { level: 3, title: words('मुझे खुद चुनने दीजिए', 'मला स्वतः निवडू द्या', 'Let me explore'),
@@ -21,31 +23,12 @@ const modes = [
 export function BusModes() {
   const { attempt, language, dispatch, checkout } = usePractice();
   const progress = useMemory()?.progress.bus;
+  const [showLessons, setShowLessons] = useState(false);
+  const optional = Object.hasOwn(busLessons, attempt.variationId);
   const journey = busJourney(attempt.variationId);
   const level = !journey ? 1 : 'weekday' in journey ? 2 : 3;
   const choose = (variation: string, support: 1 | 2 | 3) =>
     dispatch({ type: 'startNext', variation, support });
-
-  function cityPicker(field: 'from' | 'to') {
-    if (!journey) return null;
-    const label = field === 'from' ? words('कहाँ से', 'कुठून', 'From') : words('कहाँ तक', 'कुठे', 'To');
-    const other = field === 'from' ? 'to' : 'from';
-    return <View style={styles.group}>
-      <AppText variant="control">{label[language]}</AppText>
-      <View style={styles.cities}>
-        {(Object.keys(cities) as City[]).map(city => {
-          const selected = city === journey[field];
-          const name = cities[city][language];
-          const opposite = city === journey[other] ? journey[field] : journey[other];
-          return <Press key={city} label={label[language] + ' ' + name} selected={selected}
-            style={[styles.city, selected && styles.selected]}
-            onPress={() => choose(field === 'from' ? exploreId(city, opposite) : exploreId(opposite, city), 3)}>
-            <AppText variant="control">{name}</AppText>
-          </Press>;
-        })}
-      </View>
-    </View>;
-  }
 
   return <View style={styles.list}>
     <AppText variant="lead" accessibilityRole="header">
@@ -63,23 +46,40 @@ export function BusModes() {
           <View style={styles.radio}>{selected && <View style={styles.dot} />}</View>
           <AppText variant="lead" style={styles.title}>{title}</AppText>
         </View>
-        <AppText variant="body">{mode.detail[language]}</AppText>
+        <AppText variant="small">{mode.detail[language]}</AppText>
       </Press>;
     })}
-    {level === 3 ? <>{cityPicker('from')}{cityPicker('to')}</> :
-      <AppText variant="control" accessibilityLiveRegion="polite">{fillGoal(attempt.recipe.goal.short, attempt, language)}</AppText>}
+    <AppText variant="control" accessibilityLiveRegion="polite">{fillGoal(attempt.recipe.goal.short, attempt, language)}</AppText>
+    {level === 1 && <>
+      <Press label={words('और अभ्यास', 'आणखी सराव', 'More practice')[language]}
+        accessibilityState={{ expanded: showLessons || optional }} style={styles.more}
+        onPress={() => {
+          if (optional) choose('plain', 1);
+          setShowLessons(!optional && !showLessons);
+        }}>
+        <AppText variant="control" style={styles.link}>
+          {optional ? words('सामान्य यात्रा', 'नेहमीचा प्रवास', 'Standard journey')[language] :
+            words('और अभ्यास', 'आणखी सराव', 'More practice')[language]} {optional || showLessons ? '−' : '+'}
+        </AppText>
+      </Press>
+      {(optional || showLessons) && Object.entries(busLessons).map(([id, label]) =>
+        <Press key={id} label={label[language]} selected={attempt.variationId === id}
+          style={[styles.more, attempt.variationId === id && styles.selected]} onPress={() => choose(id, 1)}>
+          <AppText variant="control">{attempt.variationId === id ? '✓ ' : ''}{label[language]}</AppText>
+        </Press>)}
+    </>}
   </View>;
 }
 
 const styles = StyleSheet.create({
-  list: { gap: spacing.md },
-  group: { gap: spacing.sm },
-  option: { padding: spacing.md, borderRadius: radius.card, borderWidth: 1, borderColor: colors.line, backgroundColor: colors.card },
+  list: { gap: spacing.sm },
+
+  option: { padding: spacing.md, borderBottomWidth: 1, borderColor: colors.line, backgroundColor: colors.card },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   title: { flex: 1 },
   radio: { width: 20, height: 20, borderRadius: radius.full, borderWidth: 2, borderColor: colors.action, alignItems: 'center', justifyContent: 'center' },
   dot: { width: 10, height: 10, borderRadius: radius.full, backgroundColor: colors.action },
-  cities: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  city: { paddingHorizontal: spacing.md, minHeight: layout.touch, justifyContent: 'center', borderRadius: radius.control, borderWidth: 1, borderColor: colors.line },
+  more: { minHeight: layout.touch, justifyContent: 'center', paddingHorizontal: spacing.sm },
+  link: { color: colors.action, textDecorationLine: 'underline' },
   selected: { borderColor: colors.action, backgroundColor: colors.actionSoft },
 });

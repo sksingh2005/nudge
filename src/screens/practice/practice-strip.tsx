@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
 import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { CompanionSun } from '@/components/lesson-art';
 import { AppText } from '@/components/app-text';
 import { Press } from '@/components/press';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
@@ -26,6 +27,8 @@ export function PracticeStrip() {
   const micLabel = mode === 'independent' ? t.resumeHelp : mode === 'on' ? t.stopMic : t.unmute;
   const canInterrupt = phase === 'speaking' || phase === 'preparing' || phase === 'thinking';
   const step = attempt.recipe.steps.find(({ id }) => id === session.screen);
+  const travel = (attempt.recipe.id === 'train' || attempt.recipe.id === 'bus') &&
+    step?.kind !== 'pin' && step?.kind !== 'confirm' && !paying;
   const field = step && 'field' in step ? step.field : undefined;
   const isRight =
     phase === 'idle' &&
@@ -92,8 +95,9 @@ export function PracticeStrip() {
   );
 
   return (
-    <View onPointerDown={activity} onTouchStart={activity} style={[styles.strip, { paddingBottom: Math.max(insets.bottom, spacing.xs) }]}>
+    <View onPointerDown={activity} onTouchStart={activity} style={[styles.strip, travel && { backgroundColor: colors.tool }, { paddingBottom: Math.max(insets.bottom, spacing.xs) }]}>
       <View style={[styles.column, styles.row]}>
+        {travel && !largeText && <CompanionSun size={layout.pictogram} />}
         {/* With very large text the words scroll, so that the ringed control stays in view. */}
         {!paying && step?.kind === 'pin' && sayAgain && <SayAgain small onPress={sayAgain} />}
         <ScrollView

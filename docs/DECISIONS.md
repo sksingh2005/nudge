@@ -190,3 +190,13 @@ Raasta Maps is available under Travel. The learner chooses a one-time pin, limit
 ## Home picture menu, December 28
 
 The user selected the illustrated menu and asked to remove the money reassurance from Home. Keep the in-practice safety bar and payment guidance. Use six direct choices, a grouped catalogue of all lessons, a large-text list and one voice entry with a separate recording action. See [Design](DESIGN.md#home) for the shared rules and research. This replaces the former Home list and paired voice prompts.
+
+## December 28 — Ticket booking, direction B
+
+The user chose the compact Timetable design to reduce cognitive load. Keep Home and Seekho Pay intact. Use illustrated transport rows, compact service headers, a shared journey date and fixed primary action. Keep the goal and companion in their existing safe areas. See [research and comparison](TICKET_UX_RESEARCH.md).
+
+Implementation choices for this direction:
+
+- Preserve the plain and wrong-date rotation. Offer the four additional bus exercises under More practice in Teach me. City and insurance use the existing choice and correction mechanics. Only the extra-cost exercise starts with optional insurance included. Its review links back to the choice, and checkout always uses the same calculated total.
+- Keep fixed goals intact. Only Explore has valid reverse routes. Edit either city or swap there, retaining the day and clearing service and seat. There is no reverse rail inventory or boarding and drop data. Keep those out until the model supports them.
+- Keep the available seat count tied to the active seat layout and show only the two scripted rail classes. Use simulated references only, with no scannable travel credential.

@@ -135,12 +135,12 @@ export function DateSheet({ close, month, days, chosen, target, choose, show }: 
                 reveal();
               } : undefined}>
                 <Highlight on={target === offset}>
-                  <Press label={formatDate(date, language)} selected={selected} disabled={disabled}
+                  <Press label={formatDate(date, language) + (offset === 0 ? ', ' + t.today : '')} selected={selected} disabled={disabled}
                     onPress={() => choose(offset)} style={[styles.day, selected && styles.selected]}>
                     <AppText
                       variant={disabled ? 'body' : 'control'}
                       maxFontSizeMultiplier={layout.pinnedTextScale}
-                      style={[disabled && styles.closed, selected && styles.onAction]}>
+                      style={[offset === 0 && { textDecorationLine: 'underline' }, disabled && styles.closed, selected && styles.onAction]}>
                       {i + 1}
                     </AppText>
                   </Press>

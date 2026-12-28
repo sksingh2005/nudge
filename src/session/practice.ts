@@ -1,6 +1,6 @@
 import { decide, type Caption } from '@/companion/decide';
 import type { Support } from './memory';
-import { buildAttempt, nextVariation, type Attempt } from '@/recipe/attempt';
+import { buildAttempt, findVariation, nextVariation, type Attempt } from '@/recipe/attempt';
 import type { Recipe } from '@/recipe/types';
 import { findMistakes, needsHint, reduce, startSession, type Session, type SessionAction } from '@/session/session';
 
@@ -27,6 +27,7 @@ export type Practice = {
 };
 
 export type PracticeAction = SessionAction | { type: 'restorePayment'; practice: Practice }
+  | { type: 'changeRoute'; variation: string }
   | { type: 'startNext'; variation?: string; support?: Support }
   | { type: 'support'; level: Support }
   | { type: 'replayHelp' }
@@ -75,6 +76,13 @@ export function practiceReducer(practice: Practice, action: PracticeAction): Pra
     return { ...practice, support: action.level,
       solo: action.level === 3 && (practice.solo || session.screen === 'goal'),
       neededHelp: practice.neededHelp || (session.screen !== 'goal' && action.level < practice.support) };
+  }
+  if (action.type === 'changeRoute') {
+    if (attempt.busMode !== 'explore' || session.screen !== 'date' || !action.variation.startsWith('explore-') ||
+        !findVariation(attempt.base, action.variation)) return practice;
+    // A different route has a new inventory. Only the travel day transfers.
+    const fresh = startPractice(attempt.base, action.variation, attempt.today, practice.support);
+    return { ...fresh, counts: practice.counts, session: { ...fresh.session, screen: 'date', choices: { date: session.choices.date } } };
   }
   if (action.type === 'startNext') {
     return { ...startPractice(attempt.base, action.variation ?? nextVariation(attempt), attempt.today, action.support), counts: practice.counts };

@@ -281,6 +281,9 @@ export function totalInr(session: Session, { recipe }: Attempt) {
     }
     if (step.kind === 'amount') return total + Number(session.choices[step.field] ?? 0);
     if (step.kind === 'request') return total + step.amountInr;
+    if (recipe.id === 'bus' && step.kind === 'choose' && step.field === 'insurance') {
+      return total + (step.options.find(item => item.id === session.choices.insurance)?.priceInr ?? 0);
+    }
     if (step.kind !== 'trip') return total;
     const trip = step.trips.find(({ id }) => id === session.choices[step.field]);
     return total + (trip?.priceInr ?? 0);
