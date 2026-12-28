@@ -242,3 +242,7 @@ Use the light payment dashboard with a sky-blue banner, pale shortcuts and a whi
 ## December 28 — Maps direction B
 
 The user approved compact inline Maps B and requested push and merge. Sharing choices show their consequences, the profile entry is labelled, recipients have an Edit action, browsing offers labelled place actions and empty-search recovery, and route comparison shows every distance. The neighbourhood and lesson rules remain unchanged. Completed-app viewport and native checks remain outstanding.
+
+## Book a Cab · Direction B
+
+The user approved compact direction B. Preserve the ready and generated cab rules and payment checkout. Use editable endpoint rows, aligned pickup and fare columns, the existing cab illustration and a green service header. At enlarged text sizes disclose the route and stack fare with pickup time. Keep colour and number together for vehicle matching. Production speech and mistake timing remain controlled by the existing companion.

@@ -54,7 +54,7 @@ export function Goal() {
         <AppText variant={id === 'train' ? 'title' : 'display'} accessibilityRole="header" style={styles.title}>
           {t.todaysTask}
         </AppText>
-        {id === 'train' ? <TravelArt rail /> : id === 'shopping' ? <LessonArt picture="shopping" compact /> : <Art picture={picture} size={layout.pictogram} />}
+        {id === 'train' ? <TravelArt rail /> : id === 'shopping' || picture === 'cab' ? <LessonArt picture={picture === 'cab' ? 'cab' : 'shopping'} compact /> : <Art picture={picture} size={layout.pictogram} />}
       </View>
       {id === 'maps' && <View style={styles.support}>
         <MapView l={language} preview mode={attempt.variationId === 'route' ? 'walk' : undefined} />

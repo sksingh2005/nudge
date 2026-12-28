@@ -2,9 +2,10 @@ import { SymbolView } from 'expo-symbols';
 import { FareBreakdown } from './pay';
 import { words } from '@/recipe/pay-home';
 import { useState } from 'react';
-import { Keyboard, StyleSheet, TextInput, View } from 'react-native';
+import { Keyboard, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 
 import { useAccent } from '@/components/accent';
+import { Art } from '@/components/art';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Pointed } from '@/components/highlight';
@@ -25,7 +26,11 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
   const passenger = attempt.recipe.id === 'train' && step.field === 'passenger';
   const travelSearch = step.field === 'station' || step.field === 'city';
   const payment = attempt.recipe.picture === 'upi';
-  const { goOn } = usePracticeNav();
+  const { goOn, returnTo } = usePracticeNav();
+  const cab = attempt.recipe.picture === 'cab';
+  const { fontScale } = useWindowDimensions();
+  const [routeOpen, setRouteOpen] = useState(false);
+  const large = fontScale >= 1.5;
   const [query, setQuery] = useState('');
   const rail = railStrings[language];
   const search = step.search?.[language];
@@ -55,14 +60,16 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
           <Button label={step.next?.[language] ?? t.goOn} disabled={picked === undefined || (travelSearch && !!matches && !options.some(o => o.id === picked))} onPress={() => goOn(step.id)} />
         </Pointed>
       }>
-      {attempt.recipe.picture === 'cab' && step.id !== 'destination' && (
+      {cab && step.id !== 'destination' && (
         <View style={styles.journey}>
+          {large && <Press label={words("रास्ता देखें या बदलें", "मार्ग पाहा किंवा बदला", "View or edit route")[language]} onPress={() => setRouteOpen(!routeOpen)} style={styles.routeToggle}><AppText variant="control">{words("रास्ता देखें या बदलें", "मार्ग पाहा किंवा बदला", "View or edit route")[language]} {routeOpen ? "−" : "+"}</AppText></Press>}
           {['pickup', 'destination', 'ride'].map(field => {
             const value = session.choices[field];
-            if (field === step.field || value === undefined) return null;
+            if (field === step.field || value === undefined || (large && !routeOpen) || (step.id === 'car' && field !== 'ride')) return null;
             return <View key={field} style={styles.stop}>
               <View style={[styles.dot, { backgroundColor: field === 'pickup' ? colors.action : colors.ink }]} />
               <AppText variant="control" style={styles.words}>{describe(field, value, attempt, language)}</AppText>
+              {step.id !== "car" && <Press label={t.change + ", " + describe(field, value, attempt, language)} onPress={() => returnTo(field)} style={styles.edit}><AppText variant="control" style={{ color: colors.action }}>{t.change}</AppText></Press>}
             </View>;
           })}
         </View>
@@ -92,7 +99,12 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
         </Pointed>
       )}
       <Pointed at="choices" style={payment ? styles.payChoices : styles.choices}>
-        <AppText variant="lead" accessibilityRole="header">{step.label[language]}</AppText>
+        <AppText variant="lead" accessibilityRole="header" style={cab && step.id === 'car' ? styles.vehicle : undefined}>{step.label[language]}</AppText>
+        {cab && step.field === 'ride' && <View style={styles.columns}>
+          <AppText variant="small" style={styles.words}>{words('गाड़ी', 'गाडी', 'Cab')[language]}</AppText>
+          <AppText variant="small" style={styles.metric}>{words('आएगी', 'येईल', 'Pickup')[language]}</AppText>
+          <AppText variant="small" style={styles.metric}>{words('किराया', 'भाडं', 'Fare')[language]}</AppText>
+        </View>}
         {options.length === 0 && <AppText variant="small" aria-live="polite">{step.field === 'city' ? words('शहर नहीं मिला', 'शहर सापडलं नाही', 'No matching city')[language] : rail.noStations}</AppText>}
         {options.map(option => (
           <Highlight key={option.id} on={target === option.id}>
@@ -100,7 +112,7 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
               accessibilityState={{ selected: option.id === picked }}
               label={[describe(step.field, option.id, attempt, language), option.code, option.detail?.[language]].filter(Boolean).join(', ')}
               selected={option.id === picked}
-              style={[styles.option, payment && styles.payOption, picked === option.id && {
+              style={[styles.option, cab && styles.cabOption, payment && styles.payOption, picked === option.id && {
                 borderColor: accent, backgroundColor: payment ? colors.paySoft : colors.actionSoft,
               }]}
               onPress={() => choose(option.id)}>
@@ -109,10 +121,16 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
                 <AppText variant="lead" style={{ color: colors.rail }}>{option.label[language][0]}</AppText>
               </View>}
               <View style={styles.words}>
-                <AppText variant="lead">{describe(step.field, option.id, attempt, language)}</AppText>
+                {cab && step.field === 'ride' && !large && <Art picture="cab" size={52} />}
+                <AppText variant="lead">{cab && step.field === 'ride' ? option.label[language].split(' · ')[0] : describe(step.field, option.id, attempt, language)}</AppText>
                 {passenger && <AppText variant="small">{words('अभ्यास के यात्री', 'सरावातील प्रवासी', 'Practice passenger')[language]}</AppText>}
-                {option.detail && <AppText variant="small">{option.detail[language]}</AppText>}
+                {option.detail && !(cab && step.field === 'ride') && <AppText variant="small">{option.detail[language]}</AppText>}
+                {cab && step.field === 'ride' && large && <AppText>{option.detail?.[language]} · ₹{option.priceInr}</AppText>}
               </View>
+              {cab && step.field === 'ride' && !large && <>
+                <AppText variant="control" style={styles.metric}>{option.detail?.[language].replace(" away", "")}</AppText>
+                <AppText variant="control" style={styles.metric}>₹{option.priceInr}</AppText>
+              </>}
               {option.code && <AppText variant="control" style={styles.code}>{option.code}</AppText>}
               <View aria-hidden style={[styles.radio, option.id === picked && { borderWidth: 6, borderColor: accent }]} />
             </Press>
@@ -127,7 +145,13 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
 const styles = StyleSheet.create({
   avatar: { minWidth: layout.touch, minHeight: layout.touch, alignItems: 'center', justifyContent: 'center',
     borderRadius: radius.full, backgroundColor: colors.shopAccent },
-  journey: { gap: spacing.md, padding: spacing.lg, backgroundColor: colors.card, borderRadius: radius.card },
+  journey: { gap: spacing.sm },
+  routeToggle: { minHeight: layout.touch, justifyContent: 'center' },
+  edit: { minWidth: layout.touch, minHeight: layout.touch, alignItems: 'center', justifyContent: 'center' },
+  columns: { flexDirection: 'row', gap: spacing.sm, padding: spacing.sm, backgroundColor: colors.tool },
+  metric: { width: 76, textAlign: 'right', flexShrink: 0 },
+  cabOption: { minHeight: layout.rowTouch, flexWrap: 'nowrap', gap: spacing.sm },
+  vehicle: { padding: spacing.md, backgroundColor: colors.companionSoft, borderRadius: radius.control },
   stop: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   dot: { width: 12, height: 12, borderRadius: radius.full },
   search: {
@@ -138,7 +162,7 @@ const styles = StyleSheet.create({
   clear: { minWidth: layout.touch, minHeight: layout.touch, justifyContent: 'center', alignItems: 'center' },
   option: {
     flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md, minHeight: layout.touch,
-    paddingHorizontal: spacing.sm, paddingVertical: spacing.md, backgroundColor: colors.card,
+    paddingHorizontal: spacing.sm, paddingVertical: spacing.sm, backgroundColor: colors.card,
     borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line,
   },
   choices: { gap: spacing.md },

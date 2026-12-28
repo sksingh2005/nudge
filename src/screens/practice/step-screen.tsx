@@ -54,7 +54,7 @@ export function StepScreen({
   const less = words('कम मदद करें', 'कमी मदत करा', 'Help me less')[language];
   const kind = attempt.recipe.steps.find(step => step.id === id)?.kind;
   const upi = attempt.recipe.picture === 'upi' || kind === 'confirm' || kind === 'pin';
-  const travel = !upi && !whatIf && (attempt.recipe.id === 'bus' || attempt.recipe.id === 'train');
+  const travel = !upi && !whatIf && (attempt.recipe.id === 'bus' || attempt.recipe.id === 'train' || attempt.recipe.picture === 'cab');
   const serviceColor = attempt.recipe.id === 'train' ? colors.rail : colors.voice;
   const food = attempt.recipe.picture === 'food' && !upi && !whatIf;
   const shopping = attempt.recipe.picture === 'shopping' && !upi && !whatIf;
