@@ -38,15 +38,15 @@ export function MapView({ step, choose, preview }: MapProps) {
       <Rect x={24} y={90} width={101} height={76} rx={9} fill={colors.actionSoft} />
       <Rect x={204} y={49} width={80} height={50} rx={8} fill={colors.paySoft} />
       <Path d="M-10 8Q130 20 142 90T340 113" stroke={colors.payHill} strokeWidth={16} fill="none" />
-      <Path d={roads} stroke={colors.shopRule} strokeWidth={12} />
-      <Path d={roads} stroke={colors.card} strokeWidth={9} />
+      <Path d={roads} fill="none" stroke={colors.shopRule} strokeWidth={12} />
+      <Path d={roads} fill="none" stroke={colors.card} strokeWidth={9} />
       {sharing && <>
         <Path d="M64 139H158" stroke={colors.pay} strokeWidth={4} strokeDasharray="5 5" />
         <Circle cx={64} cy={139} r={7} stroke={colors.pay} strokeWidth={3} fill={colors.card} />
       </>}
       {preview !== 'location' && !locating && !searching && !sharing && <>
         <Path d={path} fill="none" stroke={turned ? colors.line : colors.pay} strokeWidth={6} strokeLinejoin="round" />
-        {turned && <Path d="M240 139V43" stroke={colors.pay} strokeWidth={6} />}
+        {turned && <Path d="M240 139V43" fill="none" stroke={colors.pay} strokeWidth={6} />}
         <Circle cx={240} cy={43} r={9} fill={colors.action} stroke={colors.card} strokeWidth={3} />
       </>}
     </Svg>
