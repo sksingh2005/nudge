@@ -2,7 +2,16 @@
 
 Design review, 28 December 2026 · Baseline c07629f · [Interactive comparison](ticket/index.html)
 
-**Recommendation for approval** — Use A, Picture guide, with both train classes visible together. Keep the same illustrated vehicle from Home through the ticket. Let the learner see what a tap changes before asking them to continue. B, Timetable, trades some of that continuity for more services in view and explicit text rows. Compare how quickly you can find an available Sleeper under ₹400 and identify a window seat without the sound on.
+**Initial recommendation, superseded by the user’s choice of B** — Use A, Picture guide, with both train classes visible together. Keep the same illustrated vehicle from Home through the ticket. Let the learner see what a tap changes before asking them to continue. B, Timetable, trades some of that continuity for more services in view and explicit text rows. Compare how quickly you can find an available Sleeper under ₹400 and identify a window seat without the sound on.
+
+## Implementation and verification
+
+The user selected **B, Timetable** for compactness and lower cognitive load. [Compare actual app screenshots](ticket/compare.html). The remaining sections preserve the pre-implementation findings. The design goal has not been measured in a learner study.
+
+- Web walkthroughs reached both tickets through simulated payment with API routes blocked in English, Hindi and Marathi. I used 390 px for English, 320 px for Hindi and Marathi bus, 360 px for Hindi and Marathi rail, and 1280 px for the two-city exercise.
+- Additional web checks covered wrong city and station, a full bus, occupied window, changing a route, removing insurance, waitlist, over-budget class and passenger correction. Automated tests cover all Explore pairs. These were not 30 device walkthroughs.
+- The native iOS ticket sheet passed the Expo smoke gate. I checked its default and enlarged text screenshots. Android bundled but the emulator was unavailable. A full device accessibility audit, end-to-end native walkthroughs and a listening review with fluent speakers remain open.
+- The optional lessons are under Teach me → More practice. The extra-cost lesson has a separate insurance choice, editable from review. Bus review represents one passenger without requiring a name. Rail uses the existing saved profiles. Fixed routes, separate stops and unsupported reverse rail inventory retain the boundaries below.
 
 ## Evidence and limits
 
@@ -67,6 +76,6 @@ The first column links to actual web captures. The risks are heuristic judgments
 
 [Compare four screens](ticket/comparison.png) or open [the prototype](ticket/index.html) locally in a browser from the installed checkout. The study uses project Mukta files and the captured Home behind the sheet. Both designs share selections. On narrow screens switch between A and B. Jump to Train results and try WL 24, then select Nahar Express Sleeper. Choose Let me explore in Bus to try swapping. The sample clock starts on 28 December 2026.
 
-This English study demonstrates visual decisions and selected recovery paths. It condenses checkout, shows text instead of running Sarvam, uses one task and the waitlist example, and previews the optional insurance control. It does not implement the production session, memory, audio, all variations or native navigation. The production integration and edits to Design and Decisions await approval.
+This English study demonstrates visual decisions and selected recovery paths. It condenses checkout, shows text instead of running Sarvam, uses one task and the waitlist example, and previews the optional insurance control. It does not implement the production session, memory, audio, all variations or native navigation. The separate app implementation follows B. See [the decision](DECISIONS.md#december-28--ticket-booking-direction-b).
 
 In Chrome I checked both designs through simulated tickets, including a month change, sold-out service, occupied seat, insurance and waitlist recovery, plus an Explore swap. I checked main layout widths at 320, 390 and 840 CSS pixels. These checks do not establish usability with learners or native accessibility.

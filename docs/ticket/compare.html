@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nudge · Ticket screenshots</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:860px;background:#f2f5ee;color:#17302b;font:17px/1.4 system-ui,sans-serif;padding:16px}
+header,main,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1{font-size:24px;margin:0}select,button{background:white;color:inherit;font:inherit;min-height:48px;border:1px solid #75877f;border-radius:10px;padding:6px 12px;max-width:100%}
+button{cursor:pointer}button:disabled{opacity:.5}main{align-items:start;justify-content:center;margin:16px auto}
+figure{margin:0;flex:1;max-width:390px;min-width:265px}figcaption{font-weight:650;margin-bottom:8px}
+img{display:block;width:100%;border:1px solid #d5e6e0;border-radius:14px}button:enabled:hover{background:#d5e6e0}
+[hidden]{display:none}nav{justify-content:center}p{text-align:center;font-size:15px}
+</style>
+<header><h1>Nudge · Book a ticket</h1><select aria-label="Screen" id="stage"></select></header>
+<p>Actual app screenshots. Select a step or use the arrow keys. Open a picture for full size.</p>
+<nav><button id="prev">← Previous</button><span aria-live="polite" id="count"></span><button id="next">Next →</button></nav>
+<main></main>
+<script>
+const groups={
+ 'Start':{home:'Home',choice:'Bus or train'},
+ 'Bus':{modes:'Practice modes',search:'Bus search',calendar:'Calendar',buses:'Bus results',seat:'Seat map',review:'Review bus'},
+ 'Train':{goal:'Goal',station:'Station',trainsearch:'Train search',trains:'Train results',passenger:'Passenger',railreview:'Review train'},
+ 'Checkout':{pay:'Payment options',confirm:'Seekho Pay',pin:'Practice keypad',status:'Bus payment',railstatus:'Train payment'},
+ 'Tickets':{busticket:'Bus ticket',trainticket:'Train ticket'},
+ 'Additional views':{ios:'iOS sheet','ios-large':'iOS sheet · large text',city:'Two cities',explore:'Explore',insurance:'Insurance',nowindows:'No window seats',waitlist:'WL 24',hibusresults:'Hindi · Bus',hitrainresults:'Hindi · Train',mrbusresults:'Marathi · Bus',mrtrainresults:'Marathi · Train'}
+}
+const stage=document.querySelector('#stage'),prev=document.querySelector('#prev'),next=document.querySelector('#next')
+for(const [name,options] of Object.entries(groups)){
+ const group=document.createElement('optgroup')
+ group.label=name
+ for(const [key,label] of Object.entries(options))group.append(new Option(label,key))
+ stage.append(group)
+}
+function show(){
+ const key=stage.value
+ const label=stage.selectedOptions[0].text
+ const dirs=key in groups['Additional views']?['after']:['before','after']
+ document.querySelector('main').innerHTML=dirs.map(dir=>`<figure><figcaption>${dir==='before'?'Before':'Timetable B'}</figcaption><a href="${dir}/${key}.png"><img alt="${label} · ${dir}" src="${dir}/${key}.png"></a></figure>`).join('')
+ prev.disabled=stage.selectedIndex===0
+ next.disabled=stage.selectedIndex===stage.length-1
+ document.querySelector('#count').textContent=(stage.selectedIndex+1)+' / '+stage.length
+}
+prev.onclick=()=>{stage.selectedIndex--;show()}
+next.onclick=()=>{stage.selectedIndex++;show()}
+stage.onchange=show
+document.onkeydown=e=>{if(e.target===stage)return;if(e.key==='ArrowRight')next.click();if(e.key==='ArrowLeft')prev.click()}
+stage.value='trains'
+show()
+</script>
+</html>
