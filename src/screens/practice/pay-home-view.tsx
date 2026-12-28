@@ -89,13 +89,13 @@ export function PayHomeView({
   const language = useLanguage() ?? 'hi';
   const { width, fontScale } = useWindowDimensions();
   const large = fontScale > 1.3 || width < 350;
-  const shortcuts = history ? ['scan', 'mobile', 'bank', 'address'] as const : ['scan', 'mobile', 'bank', 'recharge'] as const;
-  const names = { ...labels, history: history ? labels.history : words('मीना के लेनदेन', 'मीनाचे व्यवहार', 'Meena’s payments')[language], recharge: rechargeName[language] };
+  const shortcuts = ['scan', 'mobile', 'bank', 'address'] as const;
+  const names = { ...labels, history: history ? labels.history : words('मीना के लेनदेन', 'मीनाचे व्यवहार', 'Meena’s payments')[language] };
   return (
     <>
       <Pointed at="tiles" corner={radius.tile} style={styles.tiles}>
         {shortcuts.map((id) => (
-          <Pointed key={id} at={id === 'recharge' ? 'services' : id} room={5} corner={radius.tile} style={[styles.box, large && styles.boxLarge]}>
+          <Pointed key={id} at={id} room={5} corner={radius.tile} style={[styles.box, large && styles.boxLarge]}>
             <Spot tap={tap(id)} label={names[id]} style={styles.tile}>
               <View style={styles.square}>
                 <SymbolView name={icons[id]} size={30} tintColor={payTheme.link} />
@@ -152,7 +152,7 @@ export function PayServices({ tap }: { tap: PayTap }) {
       <AppText variant="lead" style={styles.hereLabel} accessibilityRole="header">{words('अन्य सेवाएँ', 'इतर सेवा', 'More services')[language]}</AppText>
       <View style={styles.pills}>
         {([
-          ['address', words('यूपीआई आईडी', 'यूपीआय आयडी', 'UPI ID')],
+          ['recharge', rechargeName],
           ['electricity', powerName],
         ] as const).map(([id, label]) => (
           <View key={id} style={styles.pillBox}>
