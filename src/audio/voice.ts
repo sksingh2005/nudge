@@ -7,6 +7,7 @@ import { streamStartLimit, type VoiceSource } from '@/audio/source';
 let player: AudioPlayer | undefined;
 let current: VoiceSource | undefined;
 let inFlight = false;
+let paused = false;
 let playbackId = 0;
 let timeout: ReturnType<typeof setTimeout> | undefined;
 let startup: ReturnType<typeof setTimeout> | undefined;
@@ -57,6 +58,7 @@ function getPlayer(source: VoiceSource) {
 /** Plays a recording, or an answer at a file address, from the start, in place of any other. If it fails, the caption is still there. */
 export function speak(clip: VoiceSource, onEnd?: (played: boolean) => void, rate = 1) {
   const id = ++playbackId;
+  paused = false;
   finished = onEnd;
   clearTimeout(timeout);
   // A broken player must not leave practice permanently unable to listen.
@@ -77,7 +79,7 @@ export function speak(clip: VoiceSource, onEnd?: (played: boolean) => void, rate
     if (replay) {
       voice.pause();
       void voice.seekTo(0).then(() => {
-        if (id === playbackId && inFlight) voice.play();
+        if (id === playbackId && inFlight && !paused) voice.play();
       }).catch(() => { if (id === playbackId) complete(false); });
     } else voice.play();
   } catch {
@@ -86,6 +88,27 @@ export function speak(clip: VoiceSource, onEnd?: (played: boolean) => void, rate
 }
 
 let finished: ((played: boolean) => void) | undefined;
+
+/** Only the owner of the current prepared clip can pause or resume it. */
+export function pauseRecording(owner: (played: boolean) => void, pause: boolean) {
+  if (!player || !inFlight || typeof current === 'object' || finished !== owner) return;
+  paused = pause;
+  clearTimeout(timeout);
+  try {
+    if (pause) {
+      player.pause();
+      setSpeaking(false);
+    } else {
+      timeout = setTimeout(() => {
+        setSpeaking(false);
+        complete(false);
+      }, 30_000);
+      player.play();
+    }
+  } catch {
+    complete(false);
+  }
+}
 
 export function stopSpeaking() {
   playbackId++;

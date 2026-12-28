@@ -28,3 +28,27 @@ it('keeps the selected pace for web guidance and live replies and resets on a ne
     global.Audio = original;
   }
 });
+
+it('resumes a local recording without replacing the unlocked element or its position', () => {
+  const original = global.Audio;
+  const element = { play: jest.fn(async () => {}), pause: jest.fn(), currentTime: 0 };
+  global.Audio = jest.fn(() => element) as unknown as typeof Audio;
+  try {
+    jest.isolateModules(() => {
+      const { speak, pauseRecording, stopSpeaking } = jest.requireActual<typeof import('./voice.web')>('./voice.web.ts');
+      const owner = jest.fn();
+      speak('request.mp3', owner);
+      element.currentTime = 3;
+      pauseRecording(owner, true);
+      expect(element.pause).toHaveBeenCalled();
+      pauseRecording(owner, false);
+      expect(element.currentTime).toBe(3);
+      expect(element.play).toHaveBeenCalledTimes(2);
+      stopSpeaking();
+      pauseRecording(owner, false);
+      expect(element.play).toHaveBeenCalledTimes(2);
+    });
+  } finally {
+    global.Audio = original;
+  }
+});

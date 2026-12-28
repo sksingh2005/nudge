@@ -120,3 +120,19 @@ it('returns to the caption if the player never finishes', () => {
   expect(done).toHaveBeenCalledWith(false);
   expect(players[0].release).toHaveBeenCalled();
 });
+
+it('holds a prepared line through a long pause and never resumes another lesson', () => {
+  const { pauseRecording } = jest.requireActual<typeof import('./voice')>('./voice.ts');
+  const done = jest.fn();
+  speak('clue', done);
+  pauseRecording(done, true);
+  expect(players[0].pause).toHaveBeenCalled();
+  jest.advanceTimersByTime(60_000);
+  expect(done).not.toHaveBeenCalled();
+  pauseRecording(done, false);
+  expect(players[0].play).toHaveBeenCalledTimes(2);
+  expect(players[0].seekTo).not.toHaveBeenCalled();
+  speak('new lesson');
+  pauseRecording(done, false);
+  expect(players[1].play).toHaveBeenCalledTimes(1);
+});
