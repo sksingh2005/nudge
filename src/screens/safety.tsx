@@ -1,179 +1,300 @@
-import { useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
-import { AppState, StyleSheet, View } from 'react-native';
+import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import Head from 'expo-router/head';
+import { SymbolView } from 'expo-symbols';
+import { useCallback, useEffect, useReducer, useRef, type ComponentProps, type ComponentRef } from 'react';
+import { AccessibilityInfo, BackHandler, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { replyClip } from '@/audio/spoken';
-import { sourceOf } from '@/audio/use-voice';
-import { speak, stopSpeaking } from '@/audio/voice';
 import { replies } from '@/companion/replies';
-import { actionsFor, channels, groups, prompts, safetyTitle, scenes, type Group, type Scene } from '@/companion/safety';
+import { actionsFor, channels, groups, prompts, safetyLines, safetyTitle, scenes, type Group, type Scene } from '@/companion/safety';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
+import { LessonArt } from '@/components/lesson-art';
 import { Press } from '@/components/press';
-import { Screen } from '@/components/screen';
-import { useLanguage } from '@/i18n/language';
-import { words as t } from '@/recipe/pay-home';
-import { colors, layout, radius, spacing } from '@/theme';
+import { homeRoute } from '@/home-route';
+import { useLanguage, useStrings } from '@/i18n/language';
+import { colors, layout, lessonColors, radius, spacing } from '@/theme';
+import { following, initialJourney, navigate, narration } from './safety/journey';
+import { labels } from './safety/labels';
+import { useNarration } from './safety/use-narration';
 
-const topics = t('सभी उदाहरण', 'सगळी उदाहरणं', 'All examples');
-const urgent = t('सच में ठगी हुई है?', 'खरंच फसवणूक झाली?', 'Did this happen to you?');
-const replay = t('फिर सुनें', 'पुन्हा ऐका', 'Hear again');
-const stop = t('आवाज़ रोकें', 'आवाज थांबवा', 'Stop voice');
-const practice = t('सिर्फ़ अभ्यास', 'फक्त सराव', 'Practice only');
-const help = t('अभी मदद लें', 'आता मदत घ्या', 'Get help now');
-const question = t('आप क्या करना चाहेंगे?', 'तुम्ही काय कराल?', 'What would you like to do?');
-const next = t('अगला उदाहरण', 'पुढचं उदाहरण', 'Next example');
-const again = t('एक बार फिर देखें', 'पुन्हा पाहूया', 'Try this again');
-const clue = t('किस बात पर ध्यान दें?', 'कशाकडे लक्ष द्यायचं?', 'What should I notice?');
+const lines = new Map(safetyLines());
+const icons = {
+  call: { ios: 'phone', android: 'call', web: 'call' },
+  video: { ios: 'video', android: 'videocam', web: 'videocam' },
+  chat: { ios: 'message', android: 'chat_bubble', web: 'chat_bubble' },
+  pay: { ios: 'creditcard', android: 'credit_card', web: 'credit_card' },
+  check: { ios: 'checkmark', android: 'check', web: 'check' },
+  next: { ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' },
+  back: { ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' },
+  pause: { ios: 'pause', android: 'pause', web: 'pause' },
+  play: { ios: 'play', android: 'play_arrow', web: 'play_arrow' },
+  replay: { ios: 'arrow.counterclockwise', android: 'replay', web: 'replay' },
+} as const;
 
-type Stage = 'message' | 'safe' | 'pause' | 'hint';
-type Page = { kind: 'menu' | 'help' } | { kind: 'group'; group: Group } |
-  { kind: 'scene'; scene: Scene; stage: Stage };
+function Icon({ name, color = colors.voice }: { name: keyof typeof icons; color?: string }) {
+  return <SymbolView name={icons[name]} tintColor={color} size={layout.icon} aria-hidden />;
+}
 
-function narration(page: Page): string {
-  if (page.kind === 'help') return replyClip('realFraud');
-  if (page.kind === 'menu') return 'safety/start';
-  if (page.kind !== 'scene') return '';
-  const { scene, stage } = page;
-  if (stage === 'message') return 'safety/' + scene.id + '/message,safety/' + scene.id + '/choices';
-  return [stage === 'hint' ? '' : 'safety/' + stage, 'safety/' + scene.id + '/lesson'].filter(Boolean).join(',');
+function Link({ label, icon, ...props }: Pick<ComponentProps<typeof Press>, 'label' | 'onPress' | 'accessibilityState' | 'testID'> & {
+  icon?: keyof typeof icons;
+}) {
+  return (
+    <Press label={label} style={styles.link} {...props}>
+      {icon && <Icon name={icon} />}
+      <AppText variant="control" style={styles.linkText}>{label}</AppText>
+    </Press>
+  );
+}
+
+function Row({ title, channel, selected, onPress, testID }: {
+  testID: string; title: string; channel?: string; selected: boolean; onPress: () => void;
+}) {
+  return (
+    <Press testID={testID} label={channel ? title + '. ' + channel : title} selected={selected} onPress={onPress}
+      style={[styles.row, selected && styles.selected]}>
+      <View style={styles.grow}>
+        <AppText variant="lead">{title}</AppText>
+        {channel && <AppText variant="small">{channel}</AppText>}
+      </View>
+      <Icon name={selected ? 'check' : 'next'} />
+    </Press>
+  );
+}
+
+function Request({ scene }: { scene: Scene }) {
+  const l = useLanguage() ?? 'hi';
+  const pay = scene.channel === 'pay';
+  const amount = pay && scene.message[l].match(/₹[\d,]+/)?.[0];
+  return (
+    <View style={[styles.request, pay ? styles.payment : scene.channel === 'chat' && styles.chat]}>
+      <View style={styles.inline}>
+        <Icon name={scene.channel} color={pay ? colors.pay : colors.ink} />
+        <AppText variant="control" style={[styles.grow, pay && styles.blue]}>{channels[scene.channel][l]}</AppText>
+      </View>
+      {amount && <AppText variant="display" style={styles.blue}>{amount}</AppText>}
+      <AppText variant="lead">“{scene.message[l]}”</AppText>
+    </View>
+  );
+}
+
+function ImmediateHelp() {
+  const l = useLanguage() ?? 'hi';
+  return (
+    <>
+      <AppText>{labels.private[l]}</AppText>
+      {[labels.call, labels.bank, labels.report].map((line, index) => (
+        <View key={index} style={styles.step}>
+          <AppText variant="lead" style={styles.green}>{index + 1}.</AppText>
+          <View style={styles.grow}>
+            <AppText variant={index === 0 ? 'control' : 'body'}>{line[l]}</AppText>
+            {index === 0 && <AppText selectable variant="display" style={styles.green}>1930</AppText>}
+            {index === 2 && <AppText selectable variant="control">cybercrime.gov.in</AppText>}
+          </View>
+        </View>
+      ))}
+    </>
+  );
 }
 
 export function Safety() {
-  const l = useLanguage() ?? 'hi';
-  const params = useLocalSearchParams<{ help?: string }>();
-  const [page, setPage] = useState<Page>(() => params.help === '1' ? { kind: 'help' } : { kind: 'menu' });
-  const [playing, setPlaying] = useState(false);
-  const [quiet, setQuiet] = useState(false);
-  const generation = useRef(0);
-  const clips = narration(page);
-  const cancel = useCallback(() => {
-    generation.current++;
-    stopSpeaking();
-    setPlaying(false);
-  }, []);
-  const play = useCallback(() => {
-    cancel();
-    const current = generation.current;
-    const queue = clips.split(',');
-    function read() {
-      if (generation.current !== current) return;
-      const clip = queue.shift();
-      const source = clip && sourceOf({ clip }, l);
-      if (!source) return setPlaying(false);
-      setPlaying(true);
-      speak(source, read);
-    }
-    read();
-  }, [cancel, clips, l]);
-
-  useFocusEffect(useCallback(() => {
-    if (!quiet && clips && AppState.currentState !== 'background') play();
-    const sub = AppState.addEventListener('change', state => { if (state !== 'active') cancel(); });
-    return () => { sub.remove(); cancel(); };
-  }, [play, cancel, quiet, clips]));
-
-  function show(scene: Scene, stage: Stage = 'message'): Page {
-    return { kind: 'scene', scene, stage };
-  }
-  const menu = () => setPage({ kind: 'menu' });
+  const language = useLanguage();
+  const l = language ?? 'hi';
+  const strings = useStrings();
+  const { help } = useLocalSearchParams<{ help?: string }>();
+  const router = useRouter();
+  const [journey, go] = useReducer(navigate, help === '1', initialJourney);
+  const { page, previous } = journey;
+  const voice = useNarration(journey, language === undefined ? undefined : l);
+  const { fontScale, height } = useWindowDimensions();
+  const pin = fontScale < layout.listScale && height > layout.shortCheckoutHeight;
+  const heading = useRef<ComponentRef<typeof View>>(null);
   const scene = page.kind === 'scene' ? page.scene : undefined;
   const stage = page.kind === 'scene' ? page.stage : undefined;
-  const group = page.kind === 'group' ? page.group : scene?.group;
-  const list = scenes.filter(item => item.group === group);
-  const index = scene ? list.indexOf(scene) : -1;
-  const following = list[index + 1];
-  const title = page.kind === 'help' ? help[l] : scene ? scene.title[l] : group ? groups[group][l] : safetyTitle[l];
-  const controls = clips && (
-    <Press label={playing ? stop[l] : replay[l]} style={styles.link} onPress={() => {
-      if (playing) { setQuiet(true); cancel(); }
-      else if (quiet) setQuiet(false);
-      else play();
-    }}>
-      <AppText variant="control" style={styles.action}>{playing ? stop[l] : replay[l]}</AppText>
-    </Press>
-  );
-  return (
-    <Screen key={title + stage} title={title}>
+  const expanded = page.kind === 'scene' && !!page.expanded;
+  const next = scene && following(scene);
+  const title = page.kind === 'help' ? labels.help[l] : page.kind === 'group' ? groups[page.group][l]
+    : scene ? scene.title[l] : safetyTitle[l];
+  const key = [page.kind, title, stage].join('/');
+  const back = useCallback(() => {
+    if (previous) go('back');
+    else if (router.canGoBack()) router.back();
+    else router.replace(homeRoute);
+  }, [previous, router]);
+
+  useFocusEffect(useCallback(() => {
+    if (process.env.EXPO_OS !== 'android') return;
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => { back(); return true; });
+    return () => sub.remove();
+  }, [back]));
+
+  useEffect(() => {
+    const control = heading.current;
+    if (!control) return;
+    if (process.env.EXPO_OS === 'web') control.focus();
+    else AccessibilityInfo.sendAccessibilityEvent(control, 'focus');
+  }, [key]);
+
+  const bar = (
+    <View style={styles.bar}>
+      <Press testID="safety-back" label={strings.back} onPress={back} style={styles.back}><Icon name="back" /></Press>
       {page.kind !== 'help' && (
-        <View style={styles.tools}>
-          <Press label={urgent[l]} style={styles.link} onPress={() => setPage({ kind: 'help' })}>
-            <AppText variant="control" style={styles.action}>{urgent[l]}</AppText>
-          </Press>
-          {controls}
-        </View>
+        <Press testID="safety-help" label={labels.help[l]} style={styles.help} onPress={() => go('help')}>
+          <AppText variant="control" style={styles.violet}>{labels.help[l]}</AppText>
+        </Press>
       )}
-      {page.kind === 'menu' && <>
-        <AppText variant="lead">{prompts.start[l]}</AppText>
-        <Button label={t('पहला उदाहरण देखें', 'पहिलं उदाहरण पाहा', 'Start with a refund')[l]} onPress={() => setPage(show(scenes[0]))} />
-        {(Object.keys(groups) as Group[]).map(key => {
-          const detail = scenes.filter(item => item.group === key).slice(0, 2).map(item => item.title[l]).join(' · ');
-          return <Press key={key} label={groups[key][l] + '. ' + detail} style={styles.option}
-            onPress={() => setPage({ kind: 'group', group: key })}>
-            <AppText variant="lead">{groups[key][l]}</AppText>
-            <AppText variant="small">{detail}</AppText>
-          </Press>;
-        })}
-      </>}
-      {page.kind === 'group' && <>
-        {list.map(item => <Press key={item.id} label={item.title[l]} style={styles.option} onPress={() => setPage(show(item))}>
-          <AppText variant="small">{channels[item.channel][l]}</AppText>
-          <AppText variant="lead">{item.title[l]}</AppText>
-        </Press>)}
-        <Button secondary label={topics[l]} onPress={menu} />
-      </>}
-      {scene && stage && <>
-        <View style={styles.example}>
-          <AppText variant="small">{practice[l]} · {channels[scene.channel][l]}</AppText>
-          <AppText variant="lead">“{scene.message[l]}”</AppText>
-        </View>
-        {stage === 'message' ? <>
-          <AppText variant="control">{question[l]}</AppText>
-          {actionsFor(scene).map(action => (
-            <Button key={action.stage} secondary label={action.label[l]}
-              onPress={() => setPage(show(scene, action.stage))} />
-          ))}
-          <Button secondary label={clue[l]} onPress={() => setPage(show(scene, 'hint'))} />
-        </> : <>
-          <View accessibilityLiveRegion="polite" style={styles.guide}>
-            <AppText variant="control">{stage === 'hint' ? clue[l] : prompts[stage][l]}</AppText>
-            <AppText variant="lead">{scene.lesson[l]}</AppText>
+      <Press testID="safety-close" label={strings.close} style={styles.close} onPress={() => router.dismissTo(homeRoute)}>
+        <AppText variant="control" style={styles.green}>{strings.close}</AppText>
+      </Press>
+    </View>
+  );
+
+  const playing = voice.status === 'playing';
+  const safe = stage === 'safe';
+  return (
+    <SafeAreaView style={styles.screen}>
+      <Stack.Screen options={{ title, headerShown: false, gestureEnabled: !previous }} />
+      <Head><title>{title + ' - Nudge'}</title></Head>
+      {pin && bar}
+      <ScrollView key={key} contentContainerStyle={styles.scroll}>
+        {!pin && bar}
+        <View style={styles.content}>
+          <View>
+            {scene && <AppText variant="small">{labels.practice[l]}</AppText>}
+            <View ref={heading} accessible accessibilityRole="header" accessibilityLabel={title} tabIndex={-1}>
+              <AppText variant="title">{title}</AppText>
+            </View>
           </View>
-          {stage === 'safe' ? (
-            <Button label={following ? next[l] : topics[l]}
-              onPress={() => following ? setPage(show(following)) : menu()} />
-          ) : <>
-            <Button label={scene.safe[l]} onPress={() => setPage(show(scene, 'safe'))} />
-            <Button secondary label={again[l]} onPress={() => setPage(show(scene))} />
+          {page.kind === 'menu' && <>
+            <View style={styles.inline}>
+              <LessonArt picture="safety" compact />
+              <View style={styles.grow}>
+                <AppText variant="control">{labels.refund[l]}</AppText>
+                <AppText variant="small">{channels.pay[l]}</AppText>
+              </View>
+            </View>
+            <Button testID="safety-start" label={labels.start[l]} onPress={() => go({ start: scenes[0] })} />
+            <View style={styles.topics}>
+              <AppText variant="lead">{labels.topic[l]}</AppText>
+              {(Object.keys(groups) as Group[]).map(group => (
+                <Row testID={'topic-' + group} key={group} title={groups[group][l]} selected={page.selected === group} onPress={() => go({ group })} />
+              ))}
+            </View>
           </>}
-        </>}
-        <Button secondary label={groups[scene.group][l]} onPress={() => setPage({ kind: 'group', group: scene.group })} />
-      </>}
-      {page.kind === 'help' && <>
-        <AppText variant="lead">{t('आप अकेले नहीं हैं। यहाँ अपनी जानकारी मत लिखिए।', 'तुम्ही एकटे नाही. इथे खासगी माहिती लिहू नका.', 'You’re not alone. Keep your details private here.')[l]}</AppText>
-        <View style={styles.guide}>
-          <AppText variant="display" selectable>1930</AppText>
-          <AppText>{replies.realFraud[l]}</AppText>
-          {controls}
+          {page.kind === 'group' && (
+            <View>
+              {scenes.filter(item => item.group === page.group).map(item => (
+                <Row testID={'example-' + item.id} key={item.id} title={item.title[l]} channel={channels[item.channel][l]}
+                  selected={item === page.selected} onPress={() => go({ start: item })} />
+              ))}
+            </View>
+          )}
+          {page.kind === 'help' && <ImmediateHelp />}
+          {page.kind === 'scene' && <>
+            <Request scene={page.scene} />
+            {stage === 'message' ? (
+              <View style={styles.answers}>
+                <AppText variant="lead">{labels.question[l]}</AppText>
+                {actionsFor(page.scene).map(action => {
+                  const chosen = page.selected === action.stage;
+                  return (
+                    <Press testID={'answer-' + action.stage} key={action.stage} selected={chosen} style={[styles.answer, chosen && styles.selected]}
+                      label={action.label[l]} onPress={() => go(action.stage)}>
+                      {chosen && <Icon name="check" />}
+                      <AppText variant="lead" style={styles.answerText}>{action.label[l]}</AppText>
+                    </Press>
+                  );
+                })}
+              </View>
+            ) : stage !== 'hint' && (
+              <View style={styles.summary}>
+                <View style={styles.grow}>
+                  <AppText variant="small">{labels.chosen[l]}</AppText>
+                  <View style={styles.inline}>
+                    {safe && <Icon name="check" />}
+                    <AppText variant="lead" style={styles.shrink}>{(safe ? page.scene.safe : page.scene.risky)[l]}</AppText>
+                  </View>
+                </View>
+                <Link testID="safety-edit" label={labels.edit[l]} onPress={() => go('edit')} />
+              </View>
+            )}
+          </>}
+          {(scene || page.kind === 'help') && (
+            <View style={styles.guide}>
+              <View style={styles.tools}>
+                <AppText variant="control">{labels.guide[l]}</AppText>
+                {stage === 'message' && <Link testID="safety-clue" label={labels.clue[l]} onPress={() => go('hint')} />}
+              </View>
+              {page.kind === 'help' && <AppText>{replies.realFraud[l]}</AppText>}
+              {scene && stage !== 'message' && (
+                <AppText variant="lead" accessibilityLiveRegion="polite">
+                  {(safe ? prompts.safe[l] + ' ' : '') + scene.lesson[l]}
+                </AppText>
+              )}
+              {voice.status === 'unavailable' && <AppText variant="small">{labels.textOnly[l]}</AppText>}
+              <View style={styles.audio}>
+                <Link testID="safety-play" icon={playing ? 'pause' : 'play'} onPress={voice.toggle}
+                  label={(playing ? labels.pause : voice.status === 'paused' ? labels.resume : labels.listen)[l]} />
+                <Link testID="safety-replay" icon="replay" label={labels.replay[l]} onPress={voice.replay} />
+                <Link testID="safety-quiet" label={(voice.quiet ? labels.unmute : labels.mute)[l]} onPress={voice.toggleQuiet} />
+              </View>
+              {stage === 'message' && <>
+                <Link label={(expanded ? labels.less : labels.read)[l]} accessibilityState={{ expanded }} onPress={() => go('expand')} />
+                {expanded && <AppText>{narration(page).split(',').map(id => lines.get(id)?.[l]).join(' ')}</AppText>}
+              </>}
+            </View>
+          )}
+          {scene && (safe ? (
+            <Button testID="safety-next" label={next ? labels.next[l] + ' · ' + next.title[l] : labels.all[l]} onPress={() => go('next')} />
+          ) : stage !== 'message' && <>
+            <Button testID="safety-correct" label={scene.safe[l]} onPress={() => go('safe')} />
+            <Button secondary testID="safety-retry" label={labels.again[l]} onPress={() => go('retry')} />
+          </>)}
+          {page.kind !== 'menu' && (
+            <View style={styles.tools}>
+              {scene && <Link label={groups[scene.group][l]} onPress={() => go({ group: scene.group })} />}
+              {(!safe || !!next) && <Link testID="safety-all" label={labels.all[l]} onPress={() => go('menu')} />}
+            </View>
+          )}
         </View>
-        <AppText>{t('अपने बैंक के ऐप या कार्ड पर दिए नंबर से संपर्क करें। ज़रूरत हो तो खाता या कार्ड सुरक्षित करवाएँ।',
-          'बँकेच्या अ‍ॅपमधून किंवा कार्डवरच्या नंबरवरून संपर्क करा. गरज असल्यास खातं किंवा कार्ड सुरक्षित करून घ्या.',
-          'Use your bank’s own app or the number on your card. Ask the bank to secure the affected account or card.')[l]}</AppText>
-        <AppText variant="lead" selectable>cybercrime.gov.in</AppText>
-        <AppText>{t('मैसेज और लेनदेन का नंबर संभालकर रखें। सरकारी पोर्टल पर शिकायत दर्ज करें।',
-          'मेसेज आणि व्यवहार क्रमांक जपून ठेवा. सरकारी पोर्टलवर तक्रार नोंदवा.',
-          'Keep messages and transaction references. File a report on the government portal.')[l]}</AppText>
-        <Button secondary label={topics[l]} onPress={menu} />
-      </>}
-    </Screen>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
+const column = { width: '100%', maxWidth: layout.maxWidth + 2 * spacing.lg, alignSelf: 'center' } as const;
+const center = { minHeight: layout.touch, justifyContent: 'center', alignItems: 'center', minWidth: layout.touch } as const;
+const inline = { flexDirection: 'row', alignItems: 'center', gap: spacing.sm } as const;
+const rule = { borderBottomWidth: 1, borderBottomColor: colors.actionSoft } as const;
 const styles = StyleSheet.create({
-  tools: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacing.sm },
-  link: { justifyContent: 'center', minHeight: layout.touch },
-  action: { color: colors.action, textDecorationLine: 'underline' },
-  option: { padding: spacing.lg, borderRadius: radius.card, backgroundColor: colors.page, gap: spacing.xs },
-  example: { padding: spacing.lg, borderRadius: radius.card, backgroundColor: colors.page, gap: spacing.md },
-  guide: { padding: spacing.lg, borderRadius: radius.card, backgroundColor: colors.actionSoft, gap: spacing.md },
+  screen: { flex: 1, backgroundColor: colors.paper },
+  scroll: { paddingBottom: spacing.xl },
+  content: { ...column, padding: spacing.lg, gap: spacing.lg },
+  grow: { flex: 1 },
+  shrink: { flexShrink: 1 },
+  green: { color: colors.voice },
+  blue: { color: colors.pay },
+  violet: { color: colors.whatIf, textAlign: 'center' },
+  bar: { ...column, ...inline, ...rule, justifyContent: 'space-between', flexWrap: 'wrap', paddingVertical: spacing.xs, paddingHorizontal: spacing.sm },
+  back: center,
+  help: { ...center, paddingHorizontal: spacing.md, backgroundColor: lessonColors.violet[0], borderRadius: radius.control },
+  close: { ...center, paddingHorizontal: spacing.sm },
+  inline,
+  topics: { paddingTop: spacing.xs },
+  row: { ...inline, ...rule, minHeight: layout.rowTouch, paddingHorizontal: spacing.xs, paddingVertical: spacing.sm },
+  selected: { backgroundColor: colors.voiceHint, borderColor: colors.action },
+  step: { ...inline, alignItems: 'flex-start' },
+  request: { padding: spacing.lg, gap: spacing.sm, backgroundColor: lessonColors.violet[0], borderRadius: radius.card },
+  payment: { backgroundColor: colors.paySoft },
+  chat: { backgroundColor: colors.page, borderBottomLeftRadius: 0 },
+  answers: { gap: spacing.md },
+  answer: { ...center, ...inline, borderWidth: 1, borderColor: colors.line, padding: spacing.md, borderRadius: radius.control, backgroundColor: colors.card },
+  answerText: { flexShrink: 1, textAlign: 'center' },
+  summary: { ...inline, ...rule, paddingBottom: spacing.md },
+  guide: { backgroundColor: colors.companionSoft, borderRadius: radius.card, paddingHorizontal: spacing.lg,
+    paddingTop: spacing.md, paddingBottom: spacing.xs, gap: spacing.xs },
+  tools: { ...inline, flexWrap: 'wrap', justifyContent: 'space-between' },
+  audio: { ...inline, flexWrap: 'wrap', columnGap: spacing.lg },
+  link: { ...center, ...inline, alignSelf: 'flex-start', flexShrink: 1, gap: spacing.xs },
+  linkText: { flexShrink: 1, color: colors.voice, textDecorationLine: 'underline' },
 });
