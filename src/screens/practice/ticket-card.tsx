@@ -1,5 +1,8 @@
 import { StyleSheet, View } from 'react-native';
 
+import { TravelArt } from '@/components/travel-art';
+import { words } from '@/recipe/pay-home';
+import { seatPlace } from '@/recipe/attempt';
 import { AppText } from '@/components/app-text';
 import { useStrings } from '@/i18n/language';
 import { railStrings } from '@/i18n/strings';
@@ -8,7 +11,7 @@ import { describe, describeRoute, formatInr } from '@/recipe/describe';
 import { selectedRail, waitlistPosition } from '@/recipe/rail';
 import { usePractice } from '@/screens/practice/provider';
 import { totalInr, type Session } from '@/session/session';
-import { colors, radius, spacing } from '@/theme';
+import { colors, layout, lessonColors, radius, spacing } from '@/theme';
 
 /** The ticket that these choices lead to, right or wrong. */
 export function TicketCard({
@@ -28,21 +31,28 @@ export function TicketCard({
   const rail = railStrings[language];
   const booking = selectedRail(attempt, session.choices);
   const waitlist = waitlistPosition(attempt, booking?.travelClass.id);
-  const passenger = steps.find(step => step.kind === 'choose' && step.field !== attempt.recipe.route.destinationField);
+  const passenger = steps.find(step => step.kind === 'choose' && step.field === 'passenger');
+  const example = behind === colors.whatIf;
+  const seat = Number(session.choices.seat);
+  const service = steps.find(step => step.kind === 'trip')?.trips.find(trip => trip.id === session.choices.bus);
+  const reference = booking ? 'MR-SIM-' + booking.train.number : 'CB-SIM-' + String(session.choices.bus).toUpperCase() + '-' + seat;
   return (
     <View style={[styles.card, behind === colors.whatIf && styles.counterfactual]}>
-      <View style={styles.top}>
-        <AppText variant="title">
-          {route.from} → {route.to}
-        </AppText>
-        {route.fromCode && <AppText variant="small">{route.fromCode} → {route.toCode}</AppText>}
+      <View style={[styles.top, !example && { backgroundColor: booking ? lessonColors.peach[0] : lessonColors.sky[0] }]}>
+        <View style={{ flex: 1 }}>
+          <AppText variant="small">{attempt.recipe.appName[language]} · {words('अभ्यास', 'सराव', 'Practice')[language]}</AppText>
+          <AppText variant="lead">{route.from} → {route.to}</AppText>
+          {route.fromCode && <AppText variant="small">{route.fromCode} → {route.toCode}</AppText>}
+        </View>
+        <TravelArt rail={!!booking} size={layout.compactArt} />
       </View>
       <View style={styles.body}>
         {steps.map((step) => {
           if (!('field' in step)) return null;
           const value = describe(step.field, session.choices[step.field], attempt, language);
           if (step.kind === 'date') return <Row key={step.id} label={t.date} value={value} strong />;
-          if (step.kind === 'seat') return <Row key={step.id} label={t.seat} value={value} />;
+          if (step.kind === 'seat') return <Row key={step.id} label={rail.passenger}
+            value={words('एक यात्री', 'एक प्रवासी', 'One passenger')[language]} />;
           if (step.kind !== 'trip') return null;
           const trip = step.trips.find(({ id }) => id === session.choices[step.field]);
           return (
@@ -58,10 +68,9 @@ export function TicketCard({
             <Row label={t.time} value={`${booking.train.departs} – ${booking.train.arrives}`} />
             {passenger?.kind === 'choose' && <Row label={rail.passenger} value={describe(passenger.field, session.choices[passenger.field], attempt, language)} />}
             <Row label={rail.bookingStatus} value={waitlist === undefined ? rail.confirmed : `WL ${waitlist} · ${rail.waitlisted}`} strong />
-            {waitlist === undefined && <Row label={rail.coach} value={`${booking.travelClass.coach} · ${rail.berth} ${booking.travelClass.berth}`} />}
-            <Row label={rail.reference} value={`MR-SIM-${booking.train.number}`} />
           </View>
         )}
+        {service && !example && <Row label={rail.bookingStatus} value={rail.confirmed} strong />}
         <Row label={t.total} value={formatInr(totalInr(session, attempt))} />
       </View>
       <View style={styles.tear}>
@@ -69,9 +78,14 @@ export function TicketCard({
         <View style={styles.dashes} />
         <View style={[styles.notch, styles.right, { backgroundColor: behind }]} />
       </View>
-      <AppText variant="small" style={styles.stub}>
-        {booking ? rail.inventedTicket : t.practiceTicket}
-      </AppText>
+      <View style={styles.stub}>
+        {booking && waitlist === undefined && <AppText variant="lead">
+          {rail.coach} {booking.travelClass.coach} · {rail.berth} {booking.travelClass.berth}
+        </AppText>}
+        {service && <AppText variant="lead">{t.seat} {seat} · {t[seatPlace(seat)]}</AppText>}
+        {!example && <AppText variant="small">{booking ? 'PNR' : rail.reference} · {reference}</AppText>}
+        <AppText variant="control">{booking ? rail.inventedTicket : t.practiceTicket}</AppText>
+      </View>
     </View>
   );
 }
@@ -91,18 +105,18 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: radius.card,
     borderCurve: 'continuous',
-    backgroundColor: colors.page,
+    backgroundColor: colors.card, borderWidth: 1, borderColor: colors.actionSoft,
     overflow: 'hidden',
   },
   counterfactual: { backgroundColor: colors.whatIfSoft },
-  top: {
+  top: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm,
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.lg,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderColor: colors.line,
   },
-  body: { gap: spacing.sm, padding: spacing.lg, paddingBottom: spacing.sm },
-  rows: { gap: spacing.sm },
+  body: { gap: spacing.xs, padding: spacing.md, paddingBottom: spacing.sm },
+  rows: { gap: spacing.xs },
   row: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: spacing.lg },
   label: { color: colors.muted },
   value: { flexShrink: 1, textAlign: 'right', fontVariant: ['tabular-nums'] },
@@ -111,5 +125,5 @@ const styles = StyleSheet.create({
   notch: { position: 'absolute', width: 20, height: 20, borderRadius: 10 },
   left: { left: -10 },
   right: { right: -10 },
-  stub: { padding: spacing.lg, paddingTop: spacing.xs },
+  stub: { backgroundColor: colors.tool, padding: spacing.md, gap: spacing.xs },
 });

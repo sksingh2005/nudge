@@ -28,6 +28,7 @@ export function DateScreen({ step }: { step: DateStep }) {
   const explore = attempt.busMode === 'explore' ? busJourney(attempt.variationId) : undefined;
   const destination = attempt.recipe.route.destinationField;
   const swap = words('अदला-बदली', 'अदलाबदल', 'Swap')[language];
+  const [editing, setEditing] = useState<'from' | 'to'>();
   const chosen = Number(session.choices[step.field] ?? 0);
   const wanted = Number(attempt.wants[step.field]);
   const { calendar } = session;
@@ -66,7 +67,8 @@ export function DateScreen({ step }: { step: DateStep }) {
     <View style={styles.screen}>
       <View ref={content} style={styles.screen} aria-hidden={open} pointerEvents={open ? 'none' : 'auto'}>
         <StepScreen id={step.id} title={step.title[language]}
-          footer={<Button label={step.search[language]} onPress={() => goOn(step.id)} />}>
+          footer={editing ? <Button secondary label={t.close} onPress={() => setEditing(undefined)} /> :
+            <Button label={step.search[language]} onPress={() => goOn(step.id)} />}>
           <View style={styles.card}>
             <View style={styles.route}>
               <View style={styles.markers} aria-hidden>
@@ -74,7 +76,7 @@ export function DateScreen({ step }: { step: DateStep }) {
                 <View style={styles.line} />
                 <View style={styles.square} />
               </View>
-              {explore ? <CityFields from={explore.from} to={explore.to} swap={swap} /> :
+              {explore ? <CityFields from={explore.from} to={explore.to} swap={swap} field={editing} setField={setEditing} /> :
               <View style={styles.screen}>
                 <View style={styles.place}>
                   <AppText variant="small">{t.origin}</AppText>
@@ -86,14 +88,14 @@ export function DateScreen({ step }: { step: DateStep }) {
                 </View>
               </View>}
               {!explore && <View style={{ justifyContent: 'center' }}>
-                {destination ? <Press label={t.destination + ', ' + t.change} onPress={() => returnTo(destination)} style={styles.quick}>
+                {destination ? <Press label={t.destination + ', ' + t.change} onPress={() => returnTo(destination)} style={styles.change}>
                   <AppText variant="control" style={styles.link}>{t.change}</AppText>
                 </Press> : <TravelArt rail={false} size={layout.compactArt} />}
               </View>}
             </View>
-            <View style={styles.date}>
+            {!editing && <View style={styles.date}>
               <AppText variant="small">{t.journeyDate}</AppText>
-              <AppText variant="title" aria-live="polite">{formatDate(addDays(attempt.today, chosen), language)}</AppText>
+              <AppText variant="lead" aria-live="polite">{formatDate(addDays(attempt.today, chosen), language)}</AppText>
               <View style={styles.shortcuts}>
                 {[t.today, words('कल', 'उद्या', 'Tomorrow')[language]].map((label, offset) => (
                   <Press key={offset} label={label} selected={chosen === offset}
@@ -110,8 +112,7 @@ export function DateScreen({ step }: { step: DateStep }) {
                 choose={choose}
                 open={month => show(month)}
               />
-            </View>
-
+            </View>}
           </View>
         </StepScreen>
       </View>
@@ -130,7 +131,7 @@ export function DateScreen({ step }: { step: DateStep }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  card: { gap: spacing.md },
+  card: { gap: spacing.sm },
   route: {
     borderWidth: 1, borderColor: colors.line, backgroundColor: colors.card, borderRadius: radius.control, flexDirection: 'row',
     borderCurve: 'continuous', paddingHorizontal: spacing.md, gap: spacing.md,
@@ -138,6 +139,7 @@ const styles = StyleSheet.create({
   shortcuts: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, marginVertical: spacing.xs },
   quick: { minHeight: layout.touch, flexGrow: 1, justifyContent: 'center', alignItems: 'center',
     paddingHorizontal: spacing.sm, borderWidth: 1, borderRadius: radius.control, borderColor: colors.line },
+  change: { minHeight: layout.touch, justifyContent: 'center', paddingHorizontal: spacing.xs },
   active: { backgroundColor: colors.voiceHint, borderColor: colors.action },
   link: { color: colors.action, textDecorationLine: 'underline' },
   search: { ...typography.body, minHeight: layout.touch, borderBottomWidth: 1, borderColor: colors.line },
@@ -145,7 +147,7 @@ const styles = StyleSheet.create({
   dot: { width: 14, height: 14, borderWidth: 4, borderColor: colors.action, borderRadius: radius.full },
   line: { width: 2, flex: 1, backgroundColor: colors.action },
   square: { width: 14, height: 14, borderWidth: 4, borderColor: colors.action },
-  place: { paddingVertical: spacing.sm },
+  place: { paddingVertical: spacing.xs, minHeight: layout.touch },
   destination: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
   date: { gap: spacing.xs },
 });
@@ -156,10 +158,13 @@ const states = {
   lucknow: words('उत्तर प्रदेश', 'उत्तर प्रदेश', 'Uttar Pradesh'), rampur: words('उत्तर प्रदेश', 'उत्तर प्रदेश', 'Uttar Pradesh'),
 };
 
-function CityFields({ from, to, swap }: { from: City; to: City; swap: string }) {
+function CityFields({ from, to, swap, field, setField }: {
+  from: City; to: City; swap: string;
+  field?: 'from' | 'to';
+  setField: (field?: 'from' | 'to') => void;
+}) {
   const { dispatch, language, activity } = usePractice();
   const t = useStrings();
-  const [field, setField] = useState<'from' | 'to'>();
   const [query, setQuery] = useState('');
   function change(a: City, b: City) {
     if (a !== from || b !== to) dispatch({ type: 'changeRoute', variation: exploreId(a, b) });
@@ -172,6 +177,7 @@ function CityFields({ from, to, swap }: { from: City; to: City; swap: string }) 
       [...Object.values(cities[key]), ...Object.values(states[key])].some(value =>
         value.toLowerCase().includes(query.trim().toLowerCase())));
     return <View style={styles.screen}>
+      <AppText variant="lead">{field === 'from' ? t.origin : t.destination}</AppText>
       <TextInput accessibilityLabel={search} placeholder={search} placeholderTextColor={colors.muted}
         value={query} onChangeText={value => { activity(); setQuery(value); }} style={styles.search} maxLength={50} />
       {!matches.length && <AppText>{words('शहर नहीं मिला', 'शहर सापडलं नाही', 'No matching city')[language]}</AppText>}
@@ -184,14 +190,14 @@ function CityFields({ from, to, swap }: { from: City; to: City; swap: string }) 
           <AppText variant="small">{states[key][language]}</AppText>
         </Press>;
       })}
-      <Press label={t.close} onPress={() => change(from, to)} style={styles.quick}><AppText>{t.close}</AppText></Press>
+
     </View>;
   }
   return <View style={styles.screen}>
     {(['from', 'to'] as const).map(key => {
       const name = cities[key === 'from' ? from : to][language];
       const label = key === 'from' ? t.origin : t.destination;
-      return <Press key={key} label={label + ', ' + name + ', ' + t.change} onPress={() => setField(key)}
+      return <Press key={key} label={label + ', ' + name + ', ' + t.change} onPress={() => { setQuery(''); setField(key); }}
         style={[styles.place, key === 'to' && styles.destination]}>
         <AppText variant="small">{label}</AppText>
         <AppText variant="lead" style={styles.link}>{name}</AppText>

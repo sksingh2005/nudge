@@ -27,6 +27,8 @@ export function BusModes() {
   const optional = Object.hasOwn(busLessons, attempt.variationId);
   const journey = busJourney(attempt.variationId);
   const level = !journey ? 1 : 'weekday' in journey ? 2 : 3;
+  const more = optional ? words('सामान्य यात्रा', 'नेहमीचा प्रवास', 'Standard journey')[language] :
+    words('और अभ्यास', 'आणखी सराव', 'More practice')[language];
   const choose = (variation: string, support: 1 | 2 | 3) =>
     dispatch({ type: 'startNext', variation, support });
 
@@ -51,15 +53,14 @@ export function BusModes() {
     })}
     <AppText variant="control" accessibilityLiveRegion="polite">{fillGoal(attempt.recipe.goal.short, attempt, language)}</AppText>
     {level === 1 && <>
-      <Press label={words('और अभ्यास', 'आणखी सराव', 'More practice')[language]}
+      <Press label={more}
         accessibilityState={{ expanded: showLessons || optional }} style={styles.more}
         onPress={() => {
           if (optional) choose('plain', 1);
           setShowLessons(!optional && !showLessons);
         }}>
         <AppText variant="control" style={styles.link}>
-          {optional ? words('सामान्य यात्रा', 'नेहमीचा प्रवास', 'Standard journey')[language] :
-            words('और अभ्यास', 'आणखी सराव', 'More practice')[language]} {optional || showLessons ? '−' : '+'}
+          {more} {optional || showLessons ? '−' : '+'}
         </AppText>
       </Press>
       {(optional || showLessons) && Object.entries(busLessons).map(([id, label]) =>
@@ -73,7 +74,6 @@ export function BusModes() {
 
 const styles = StyleSheet.create({
   list: { gap: spacing.sm },
-
   option: { padding: spacing.md, borderBottomWidth: 1, borderColor: colors.line, backgroundColor: colors.card },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   title: { flex: 1 },

@@ -1,6 +1,5 @@
 import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import { Stack } from 'expo-router/stack';
-import { SymbolView } from 'expo-symbols';
 import { useCallback, useState } from 'react';
 import { BackHandler, StyleSheet, View } from 'react-native';
 import Animated from 'react-native-reanimated';
@@ -16,7 +15,7 @@ import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { StepScreen } from '@/screens/practice/step-screen';
 import { TicketCard } from '@/screens/practice/ticket-card';
 import { findMistakes } from '@/session/session';
-import { colors, layout, spacing } from '@/theme';
+import { spacing } from '@/theme';
 
 /** The end of a right booking. The companion names what went well, and practice can go on. */
 export function TicketScreen({ step }: { step: TicketStep }) {
@@ -57,7 +56,6 @@ export function TicketScreen({ step }: { step: TicketStep }) {
       <Stack.Screen options={{ gestureEnabled: false }} />
       <Animated.View
         style={[
-          styles.tick,
           {
             animationName: {
               from: { opacity: 0, transform: [{ scale: reducedMotion ? 1 : 0.9 }] },
@@ -66,13 +64,8 @@ export function TicketScreen({ step }: { step: TicketStep }) {
             animationTimingFunction: motion.easeOut,
           },
         ]}>
-        <SymbolView
-          name={{ ios: 'checkmark.circle.fill', android: 'check_circle', web: 'check_circle' }}
-          size={layout.pictogram}
-          tintColor={colors.action}
-        />
+        <TicketCard {...booked} />
       </Animated.View>
-      <TicketCard {...booked} />
       {checkout.completed && <AppText variant="small">UPI · {checkout.completed.reference}</AppText>}
     </StepScreen>
   );
@@ -80,5 +73,4 @@ export function TicketScreen({ step }: { step: TicketStep }) {
 
 const styles = StyleSheet.create({
   footer: { gap: spacing.sm },
-  tick: { alignItems: 'flex-start' },
 });

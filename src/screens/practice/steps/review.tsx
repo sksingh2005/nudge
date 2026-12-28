@@ -22,6 +22,8 @@ export function ReviewScreen({ step }: { step: ReviewStep }) {
   const { attempt, session, language, caption } = usePractice();
   const { goOn, returnTo } = usePracticeNav();
   const { steps } = attempt.recipe;
+  const travel = attempt.recipe.id === 'bus' || attempt.recipe.id === 'train';
+  const bus = steps.find(s => s.kind === 'trip')?.trips.find(s => s.id === session.choices.bus);
   const cash = attempt.recipe.id === 'gas' && session.choices.method === 'cod';
   const route = describeRoute(attempt, session.choices, language);
   const rail = railStrings[language];
@@ -33,19 +35,22 @@ export function ReviewScreen({ step }: { step: ReviewStep }) {
     <StepScreen
       id={step.id}
       title={step.title[language]}
-      footer={<Button label={cash ? shop.place[language] : rail.toPayment} onPress={() => goOn(step.id)} />}>
+      footer={<Button label={travel ? rail.toPayment + ' · ' + formatInr(totalInr(session, attempt)) :
+        cash ? shop.place[language] : rail.toPayment} onPress={() => goOn(step.id)} />}>
       <View>
-        <View style={styles.route}>
-          <AppText variant="title">{attempt.recipe.purchase ? attempt.recipe.appName[language] : route.from + ' → ' + route.to}</AppText>
+        <View style={[styles.route, travel && styles.trip]}>
+          <AppText variant={travel ? "lead" : "title"}>{attempt.recipe.purchase ? attempt.recipe.appName[language] : route.from + ' → ' + route.to}</AppText>
           {route.fromCode && <AppText variant="small">{route.fromCode} → {route.toCode}</AppText>}
         </View>
         {steps.filter(isChoice).map(choice => {
           const label = choice.kind === 'choose' ? choice.label[language] : labels[choice.kind];
           return (
-            <View key={choice.id} style={styles.row}>
+            <View key={choice.id} style={[styles.row, travel && { paddingVertical: spacing.xs }]}>
               <View style={styles.words}>
                 <AppText variant="small">{label}</AppText>
-                <AppText variant="lead">{describe(choice.field, session.choices[choice.field], attempt, language)}</AppText>
+                <AppText variant={travel ? "control" : "lead"}>{describe(choice.field, session.choices[choice.field], attempt, language)}</AppText>
+                {choice.kind === 'trip' && bus && <AppText variant="small">{bus.departs} → {bus.arrives} · {bus.detail[language]}</AppText>}
+                {choice.kind === 'seat' && <AppText variant="small">{words('एक यात्री', 'एक प्रवासी', 'One passenger')[language]}</AppText>}
                 {choice.kind === 'date' && attempt.busMode === 'task' && caption?.highlight?.field === choice.field &&
                   <AppText variant="control" accessibilityLiveRegion="polite" style={{ color: colors.action }}>
                     {words('इस काम के लिए तारीख है', 'या सरावासाठी तारीख आहे', 'Your task is for')[language]} {describe(choice.field, attempt.wants[choice.field], attempt, language)}
@@ -71,6 +76,7 @@ export function ReviewScreen({ step }: { step: ReviewStep }) {
 }
 
 const styles = StyleSheet.create({
+  trip: { backgroundColor: colors.card, padding: 0, paddingBottom: spacing.sm, borderBottomWidth: 1, borderColor: colors.actionSoft },
   route: { padding: spacing.md, borderRadius: radius.control, borderCurve: 'continuous', backgroundColor: colors.page },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
   words: { flex: 1 },

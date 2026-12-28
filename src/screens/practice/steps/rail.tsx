@@ -1,6 +1,6 @@
 import { SymbolView } from 'expo-symbols';
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { AppText } from '@/components/app-text';
@@ -9,6 +9,7 @@ import { Press } from '@/components/press';
 import { railStrings } from '@/i18n/strings';
 import { actedWait } from '@/motion';
 import { describeRoute, formatInr } from '@/recipe/describe';
+import { words } from '@/recipe/pay-home';
 import { railChoice, waitlistPosition } from '@/recipe/rail';
 import type { RailStep } from '@/recipe/types';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
@@ -22,6 +23,8 @@ export function RailScreen({ step }: { step: RailStep }) {
   const { attempt, session, caption, dispatch, language } = usePractice();
   const { goOn } = usePracticeNav();
   const [loading, setLoading] = useState(true);
+  const { fontScale } = useWindowDimensions();
+  const warning = words('सीट पक्की नहीं है', 'जागा निश्चित नाही', 'No confirmed berth')[language];
   const date = useDateLine();
   const rail = railStrings[language];
   const route = describeRoute(attempt, session.choices, language);
@@ -61,31 +64,20 @@ export function RailScreen({ step }: { step: RailStep }) {
                 <AppText variant="lead" accessibilityRole="header" style={styles.words}>{train.name[language]}</AppText>
                 <AppText variant="small" style={styles.numbers}>{train.number}</AppText>
               </View>
-              <View style={styles.timetable}>
-                <View>
-                  <AppText variant="lead" style={styles.numbers}>{train.departs}</AppText>
-                  <AppText variant="small">{route.fromCode}</AppText>
-                </View>
-                <View style={styles.duration}>
-                  <AppText variant="small" style={styles.durationText}>{train.duration[language]}</AppText>
-                  <View style={styles.line} aria-hidden />
-                </View>
-                <View style={styles.arrival}>
-                  <AppText variant="lead" style={styles.numbers}>{train.arrives}</AppText>
-                  <AppText variant="small">{route.toCode}</AppText>
-                </View>
-              </View>
+              <AppText style={styles.numbers}>
+                {route.fromCode} {train.departs} → {train.arrives} {route.toCode} · {train.duration[language]}
+              </AppText>
               <View style={styles.classes}>
                 {train.classes.map(option => {
                   const selected = option === picked?.travelClass;
                   const position = waitlistPosition(attempt, option.id);
-                  const availability = position === undefined ? rail.available.replace('{count}', String(option.seats)) : `WL ${position}`;
+                  const availability = position === undefined ? rail.available.replace('{count}', String(option.seats)) : `WL ${position} · ${rail.waitlisted}`;
                   const price = formatInr(option.priceInr + (attempt.recipe.bookingFeeInr ?? 0));
                   return (
-                    <Highlight key={option.id} style={styles.classWrap}
+                    <Highlight key={option.id} style={[styles.classWrap, fontScale >= layout.listScale && { flexBasis: '100%' }]}
                       on={caption?.highlight?.field === step.field && caption.highlight.value === option.id}>
                       <Press
-                        label={[train.name[language], option.label[language], option.code, availability, price].join(', ')}
+                        label={[train.name[language], option.label[language], option.code, availability, price, position === undefined ? null : warning].filter(Boolean).join(', ')}
                         accessibilityState={{ selected }}
                         selected={selected}
                         onPress={() => dispatch({ type: 'choose', field: step.field, value: option.id })}
@@ -101,8 +93,9 @@ export function RailScreen({ step }: { step: RailStep }) {
                             />
                           )}
                         </View>
-                        <AppText variant="control" style={[styles.numbers, position === undefined && styles.available]}>{availability}</AppText>
-                        <AppText variant="small" style={styles.numbers}>{price}</AppText>
+                        <AppText variant="lead" style={styles.numbers}>{price}</AppText>
+                        <AppText variant="small" style={position === undefined ? styles.available : styles.waiting}>{availability}</AppText>
+                        {position !== undefined && <AppText variant="small" style={styles.waiting}>{warning}</AppText>}
                       </Press>
                     </Highlight>
                   );
@@ -117,21 +110,17 @@ export function RailScreen({ step }: { step: RailStep }) {
 }
 
 const styles = StyleSheet.create({
-  route: { backgroundColor: colors.page, paddingVertical: spacing.sm, paddingHorizontal: spacing.md, borderRadius: radius.control, borderCurve: 'continuous' },
-  list: { gap: spacing.md },
-  card: { paddingVertical: spacing.md, gap: spacing.md, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
+  route: { borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line, paddingBottom: spacing.sm },
+  list: { gap: spacing.sm },
+  card: { paddingBottom: spacing.md, gap: spacing.xs, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
   trainName: { flexDirection: 'row', columnGap: spacing.md, alignItems: 'center' },
   words: { flex: 1 },
-  timetable: { flexDirection: 'row', alignItems: 'center', columnGap: spacing.md },
-  duration: { flex: 1, minWidth: 0, gap: spacing.xs },
-  durationText: { textAlign: 'center' },
-  line: { borderTopWidth: 1, borderColor: colors.line },
-  arrival: { alignItems: 'flex-end' },
   classes: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
-  classWrap: { flexBasis: 110, flexGrow: 1 },
+  classWrap: { flexBasis: 132, flexGrow: 1 },
   classOption: { minHeight: layout.touch, height: '100%', borderRadius: radius.control, borderCurve: 'continuous', borderWidth: 1, borderColor: colors.line, padding: spacing.sm },
   classTitle: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: spacing.xs },
   selected: { borderColor: colors.action, backgroundColor: colors.actionSoft },
+  waiting: { color: colors.waitlist },
   available: { color: colors.action },
   numbers: { fontVariant: ['tabular-nums'] },
   footer: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md },

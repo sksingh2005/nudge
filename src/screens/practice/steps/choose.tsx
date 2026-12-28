@@ -1,3 +1,5 @@
+import { SymbolView } from 'expo-symbols';
+import { FareBreakdown } from './pay';
 import { MapView } from './map-view';
 import { words } from '@/recipe/pay-home';
 import { useState } from 'react';
@@ -22,6 +24,8 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
   const accent = useAccent();
   const { attempt, session, caption, dispatch, language, activity } = usePractice();
   const maps = attempt.recipe.picture === 'maps';
+  const passenger = attempt.recipe.id === 'train' && step.field === 'passenger';
+  const travelSearch = step.field === 'station' || step.field === 'city';
   const payment = attempt.recipe.picture === 'upi';
   const { goOn } = usePracticeNav();
   const [query, setQuery] = useState('');
@@ -40,7 +44,7 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
     if (search) setQuery('');
     dispatch({ type: 'choose', field: step.field, value });
   }
-  const subtitle = search && !maps ? `${t.origin} ${route.from[language]} · ${route.fromCode}` : booking &&
+  const subtitle = search && !maps ? [t.origin + ' ' + route.from[language], route.fromCode].filter(Boolean).join(' · ') : booking &&
     `${booking.train.name[language]} · ${booking.travelClass.label[language]}`;
 
   return (
@@ -50,7 +54,7 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
       subtitle={subtitle}
       footer={
         <Pointed at="done">
-          <Button label={step.next?.[language] ?? t.goOn} disabled={picked === undefined || (maps && !!matches && !options.some(o => o.id === picked))} onPress={() => goOn(step.id)} />
+          <Button label={step.next?.[language] ?? t.goOn} disabled={picked === undefined || ((maps || travelSearch) && !!matches && !options.some(o => o.id === picked))} onPress={() => goOn(step.id)} />
         </Pointed>
       }>
       {attempt.recipe.picture === 'cab' && step.id !== 'destination' && (
@@ -93,7 +97,7 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
       )}
       <Pointed at="choices" style={payment ? styles.payChoices : styles.choices}>
         {(!maps || !step.id.endsWith('Dot')) && <AppText variant="lead" accessibilityRole="header">{step.label[language]}</AppText>}
-        {options.length === 0 && <AppText variant="small" aria-live="polite">{maps ? words('यह जगह नहीं मिली। खोज हटाकर फिर देखें।', 'हे ठिकाण सापडलं नाही. शोध पुसून पुन्हा पाहा.', 'No place found. Clear the search to try again.')[language] : rail.noStations}</AppText>}
+        {options.length === 0 && <AppText variant="small" aria-live="polite">{maps ? words('यह जगह नहीं मिली। खोज हटाकर फिर देखें।', 'हे ठिकाण सापडलं नाही. शोध पुसून पुन्हा पाहा.', 'No place found. Clear the search to try again.')[language] : step.field === 'city' ? words('शहर नहीं मिला', 'शहर सापडलं नाही', 'No matching city')[language] : rail.noStations}</AppText>}
         {options.map(option => (
           <Highlight key={option.id} on={target === option.id}>
             <Press
@@ -104,8 +108,13 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
                 borderColor: accent, backgroundColor: payment ? colors.paySoft : colors.actionSoft,
               }]}
               onPress={() => choose(option.id)}>
+              {travelSearch && <SymbolView aria-hidden name={{ ios: 'mappin', android: 'location_on', web: 'location_on' }} size={layout.icon} tintColor={colors.muted} />}
+              {passenger && <View aria-hidden style={styles.avatar}>
+                <AppText variant="lead" style={{ color: colors.rail }}>{option.label[language][0]}</AppText>
+              </View>}
               <View style={styles.words}>
                 <AppText variant="lead">{describe(step.field, option.id, attempt, language)}</AppText>
+                {passenger && <AppText variant="small">{words('अभ्यास के यात्री', 'सरावातील प्रवासी', 'Practice passenger')[language]}</AppText>}
                 {option.detail && <AppText variant="small">{option.detail[language]}</AppText>}
               </View>
               {option.code && <AppText variant="control" style={styles.code}>{option.code}</AppText>}
@@ -114,11 +123,14 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
           </Highlight>
         ))}
       </Pointed>
+      {step.field === 'insurance' && <FareBreakdown />}
     </StepScreen>
   );
 }
 
 const styles = StyleSheet.create({
+  avatar: { minWidth: layout.touch, minHeight: layout.touch, alignItems: 'center', justifyContent: 'center',
+    borderRadius: radius.full, backgroundColor: colors.shopAccent },
   journey: { gap: spacing.md, padding: spacing.lg, backgroundColor: colors.card, borderRadius: radius.card },
   stop: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   dot: { width: 12, height: 12, borderRadius: radius.full },
