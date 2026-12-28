@@ -58,7 +58,7 @@ function play(source: string) {
   // Blocked, offline, or replaced by the next line. The caption is still there.
   const callback = finished;
   voice.play().catch(() => {
-    if (finished === callback) complete(false);
+    if (finished === callback && !pausedOwner) complete(false);
   });
 }
 
@@ -161,7 +161,20 @@ function appendAudio(buffer: SourceBuffer, bytes: Uint8Array<ArrayBuffer>, signa
 
 let finished: ((played: boolean) => void) | undefined;
 
+let pausedOwner: typeof finished;
+
+/** Keep the unlocked element and playhead for an explicit resume. */
+export function pauseRecording(owner: (played: boolean) => void, pause: boolean) {
+  if (!audio || finished !== owner || transfer || streamUrl) return;
+  pausedOwner = pause ? owner : undefined;
+  if (pause) audio.pause();
+  else audio.play().catch(() => {
+    if (finished === owner && !pausedOwner) complete(false);
+  });
+}
+
 export function stopSpeaking() {
+  pausedOwner = undefined;
   clearTimeout(startup);
   finished = undefined;
   transfer?.abort();
