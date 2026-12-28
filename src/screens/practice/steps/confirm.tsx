@@ -9,6 +9,7 @@ import { words } from '@/recipe/pay-home';
 import { outcomes } from '@/session/payment';
 import { useStrings } from '@/i18n/language';
 import { formatInr, payee, purchaseDetails } from '@/recipe/describe';
+import { shop } from '@/recipe/shopping';
 import type { ConfirmStep } from '@/recipe/types';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { ShopRow } from '@/screens/practice/shop-row';
@@ -27,7 +28,9 @@ export function ConfirmScreen({ step }: { step: ConfirmStep }) {
   const payeeField = recipient?.field ?? purchase?.payeeField;
   const payeeStep = recipient?.id ?? purchase?.payeeField;
   const details = purchaseDetails(attempt, session.choices, language);
-  const detail = attempt.recipe.id === 'doctor' || attempt.recipe.id === 'gas' ? t.practicePayment : purchase ? steps.find(item => item.kind === 'receipt')?.title[language] ?? '' : attempt.recipe.picture === 'train' ? t.trainTicket
+  const shopping = attempt.recipe.id === 'shopping';
+  const detail = shopping || attempt.recipe.id === 'doctor' || attempt.recipe.id === 'gas' ? t.practicePayment
+    : purchase ? steps.find(item => item.kind === 'receipt')?.title[language] ?? '' : attempt.recipe.picture === 'train' ? t.trainTicket
     : attempt.recipe.picture === 'bus' ? t.busTicket
     : session.choices.recipient ? t.bankName : t.verified;
   const amount = steps.find((each) => each.kind === 'amount');
@@ -61,7 +64,16 @@ export function ConfirmScreen({ step }: { step: ConfirmStep }) {
           )}
         </View>
         <AppText variant="small">{attempt.recipe.picture === 'cab' ? 'savaari' : attempt.recipe.id}.{session.choices.recipient ?? session.choices[payeeField ?? ''] ?? 'demo'}@practice</AppText>
-        {details.map(({ id, label, value, detail }) => (
+        {shopping ? (
+          <View style={styles.row}>
+            <AppText variant="control" style={styles.words}>
+              {details.filter(row => row.id !== 'method').map(row => row.value).join(' · ')}
+            </AppText>
+            <Press label={`${shop.review[language]}, ${t.change}`} style={styles.change} onPress={() => returnTo('method')}>
+              <AppText variant="control" style={{ color: accent }}>{t.change}</AppText>
+            </Press>
+          </View>
+        ) : details.map(({ id, label, value, detail }) => (
           <View key={id} style={styles.row}>
             <View style={styles.words}>
               <AppText variant="small">{label}</AppText>

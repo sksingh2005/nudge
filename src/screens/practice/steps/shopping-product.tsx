@@ -55,6 +55,7 @@ export function ShoppingProduct({ id, step }: { id: ProductId; step: ChooseStep 
       </Press>
       <View style={styles.panel}>
         <AppText variant="title" accessibilityRole="header" style={styles.ink}>{item.name[language]}</AppText>
+        {fact('rating')}
         {fact('price')}
         {fact('fabric')}
       </View>
@@ -67,7 +68,7 @@ export function ShoppingProduct({ id, step }: { id: ProductId; step: ChooseStep 
               const highlighted = caption?.highlight?.field === 'colour' && caption.highlight.value === option.id;
               return (
                 <Highlight key={option.id} style={fontScale >= 1.5 ? styles.full : styles.variantWrap} on={highlighted}>
-                  <Press label={option.label[language]} selected={selected} style={[styles.variant, selected && styles.selected]}
+                  <Press testID={`shop-${option.id}`} label={option.label[language]} selected={selected} style={[styles.variant, selected && styles.selected]}
                     onPress={() => dispatch({ type: 'choose', field: step.field, value: option.id })}>
                     <View style={[styles.swatch, { backgroundColor: option.id === 'rose' ? colors.shopRose : colors.shopBlue }]} />
                     <AppText variant="control" style={styles.ink}>{option.label[language]}</AppText>
@@ -83,7 +84,6 @@ export function ShoppingProduct({ id, step }: { id: ProductId; step: ChooseStep 
       <View style={styles.panel}>
         {fact('delivery')}
         {fact('returns')}
-        {fact('rating')}
       </View>
     </>
   );

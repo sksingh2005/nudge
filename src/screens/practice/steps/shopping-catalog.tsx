@@ -140,6 +140,7 @@ export function ShoppingCatalog() {
               <Press
                 label={[item.name[language], item.colours[language], formatInr(item.price), item.rating[language],
                   item.fulfilment[language], shop.view[language]].join(', ')}
+                testID={`shop-${id}`}
                 style={styles.card}
                 onPress={() => {
                   Keyboard.dismiss();

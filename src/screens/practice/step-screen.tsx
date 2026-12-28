@@ -55,6 +55,8 @@ export function StepScreen({
   const serviceColor = attempt.recipe.id === 'train' ? colors.rail : colors.voice;
   const food = attempt.recipe.picture === 'food' && !upi && !whatIf;
   const shopping = attempt.recipe.picture === 'shopping' && !upi && !whatIf;
+  const barColor = travel ? serviceColor : shopping ? colors.shopAction
+    : attempt.recipe.id === 'shopping' && upi ? colors.pay : undefined;
   const { back } = usePracticeNav();
   const { height, fontScale } = useWindowDimensions();
   const largeText = fontScale >= 1.5;
@@ -69,10 +71,10 @@ export function StepScreen({
         variant="lead"
         accessibilityRole="header"
         maxFontSizeMultiplier={layout.pinnedTextScale}
-        style={(whatIf || travel) && styles.onWhatIf}>
+        style={(whatIf || barColor) && styles.onWhatIf}>
         {title}
       </AppText>
-      {subtitle && <AppText variant="small" style={travel && styles.onWhatIf} maxFontSizeMultiplier={layout.pinnedTextScale}>{subtitle}</AppText>}
+      {subtitle && <AppText variant="small" style={barColor && styles.onWhatIf} maxFontSizeMultiplier={layout.pinnedTextScale}>{subtitle}</AppText>}
     </>
   );
   const titlePadding = [styles.titlePadding, !canGoBack && styles.titlesAlone];
@@ -85,13 +87,13 @@ export function StepScreen({
         <title>{`${title} - Nudge`}</title>
       </Head>
       {header ? <View style={shopping ? styles.shopHeader : styles.ownHeader}>{header}</View> : (
-      <View style={[styles.header, travel && { backgroundColor: serviceColor }, whatIf && styles.whatIfRule]}>
+      <View style={[styles.header, barColor && { backgroundColor: barColor }, whatIf && styles.whatIfRule]}>
         {canGoBack && (
           <Press label={t.back} onPress={back} style={styles.back}>
             <SymbolView
               name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
               size={26}
-              tintColor={travel ? colors.onAction : colors.ink}
+              tintColor={barColor ? colors.onAction : colors.ink}
             />
           </Press>
         )}

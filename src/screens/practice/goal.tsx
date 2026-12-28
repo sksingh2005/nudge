@@ -8,6 +8,7 @@ import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
+import { LessonArt } from '@/components/lesson-art';
 import { TravelArt } from '@/components/travel-art';
 import { Art } from '@/components/art';
 import { Button } from '@/components/button';
@@ -53,7 +54,7 @@ export function Goal() {
         <AppText variant={id === 'train' ? 'title' : 'display'} accessibilityRole="header" style={styles.title}>
           {t.todaysTask}
         </AppText>
-        {id === 'train' ? <TravelArt rail /> : <Art picture={picture} size={layout.pictogram} />}
+        {id === 'train' ? <TravelArt rail /> : id === 'shopping' ? <LessonArt picture="shopping" compact /> : <Art picture={picture} size={layout.pictogram} />}
       </View>
       {id === 'maps' && <View style={styles.support}>
         <MapView l={language} preview mode={attempt.variationId === 'route' ? 'walk' : undefined} />
@@ -64,7 +65,7 @@ export function Goal() {
       <View style={styles.note}>
         {goal.facts.map(({ label, value }) => (
           <View key={label.en} style={styles.fact}>
-            <AppText variant="small">{label[language]}</AppText>
+            {id !== 'shopping' && <AppText variant="small">{label[language]}</AppText>}
             <AppText variant="lead">{fillGoal(value, attempt, language)}</AppText>
           </View>
         ))}
