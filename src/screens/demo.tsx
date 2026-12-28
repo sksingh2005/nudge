@@ -85,7 +85,7 @@ export function Demo() {
       <ScrollView ref={scroll} contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + spacing.xl }]}>
         <View style={styles.column}>
           <View>
-            <AppText variant="small">{scene === 'return' ? 'Simulated return visit · Three days later' : 'Practice only · No real money'}</AppText>
+            {scene === 'return' && <AppText variant="small">Simulated return visit · Three days later</AppText>}
             <AppText variant="title" accessibilityRole="header">{headings[scene]}</AppText>
           </View>
           {scene !== 'return' && (

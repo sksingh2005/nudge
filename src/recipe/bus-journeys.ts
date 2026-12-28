@@ -1,3 +1,4 @@
+import { busLesson } from './bus-lessons';
 import { words } from './pay-home';
 import type { Recipe, Text, Variation } from './types';
 
@@ -37,7 +38,7 @@ export function busJourney(id: string) {
 
 export function busVariation(recipe: Recipe, id: string): Variation | undefined {
   const journey = busJourney(id);
-  if (!journey) return;
+  if (!journey) return busLesson(recipe, id);
   const from = cities[journey.from];
   const to = cities[journey.to];
   const task = 'weekday' in journey;

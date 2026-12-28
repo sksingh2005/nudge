@@ -10,7 +10,8 @@ import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { useStrings } from '@/i18n/language';
 import { railStrings } from '@/i18n/strings';
 import { formatInr } from '@/recipe/describe';
-import { payName } from '@/recipe/pay-home';
+import { insuranceLabel, insurancePrice } from '@/recipe/bus-lessons';
+import { payName, words } from '@/recipe/pay-home';
 import type { PayStep } from '@/recipe/types';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { ShopRow } from '@/screens/practice/shop-row';
@@ -43,7 +44,6 @@ export function PayScreen({ step }: { step: PayStep }) {
               size={layout.icon} tintColor={colors.pay} />
           </Press>
         </Pointed>
-        <AppText variant="small">{rail.payNote}</AppText>
       </View>
     </StepScreen>
   );
@@ -53,10 +53,20 @@ export function FareBreakdown() {
   const t = useStrings();
   const { attempt, session, language } = usePractice();
   const rail = railStrings[language];
+  const bus = attempt.recipe.id === 'bus';
+  const insurance = bus && session.choices.insurance === 'yes' ? insurancePrice : 0;
   const fee = attempt.recipe.bookingFeeInr ?? 0;
   const total = totalInr(session, attempt);
   return (
     <View style={styles.breakdown}>
+      {bus && <View style={styles.line}>
+        <AppText>{words('किराया', 'भाडं', 'Base fare')[language]}</AppText>
+        <AppText variant="control">{formatInr(total - insurance)}</AppText>
+      </View>}
+      {insurance > 0 && <View style={styles.line}>
+        <AppText>{insuranceLabel[language]}</AppText>
+        <AppText variant="control">+ {formatInr(insurance)}</AppText>
+      </View>}
       {fee > 0 && <>
         <View style={styles.line}>
           <AppText>{rail.fare}</AppText>

@@ -8,6 +8,7 @@ import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
+import { TravelArt } from '@/components/travel-art';
 import { Art } from '@/components/art';
 import { Button } from '@/components/button';
 import { useStrings } from '@/i18n/language';
@@ -49,10 +50,10 @@ export function Goal() {
       {checkout.payment && <PaymentSummary history payment={checkout.payment} />}
       {id === 'bus' && !checkout.payment ? <BusModes /> : <>
       <View style={styles.heading}>
-        <AppText variant="display" accessibilityRole="header" style={styles.title}>
+        <AppText variant={id === 'train' ? 'title' : 'display'} accessibilityRole="header" style={styles.title}>
           {t.todaysTask}
         </AppText>
-        <Art picture={picture} size={layout.pictogram} />
+        {id === 'train' ? <TravelArt rail /> : <Art picture={picture} size={layout.pictogram} />}
       </View>
       {id === 'maps' && <View style={styles.support}>
         <MapView l={language} preview mode={attempt.variationId === 'route' ? 'walk' : undefined} />

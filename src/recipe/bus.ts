@@ -7,7 +7,7 @@ const saturday: DateRef = { weekday: 6 };
  * The companion's lines have editing thoughts split by " | ", spoken as one utterance. {name} is what the
  * learner asked to be called, and only a first beat may hold it.
  *
- * Every bus here is invented, and every one meets the goal. Only the date can go wrong so far.
+ * Every bus here is invented, and every one meets the goal. Optional city, seat and insurance exercises live in bus-lessons.ts.
  */
 export const bus: Recipe = {
   id: 'bus',
@@ -249,9 +249,9 @@ export const bus: Recipe = {
       title: { hi: 'एक बार देख लीजिए', mr: 'एकदा पाहून घ्या', en: 'Check your booking' },
       guidance: {
         welcome: [{
-          hi: '{name}, पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए। | सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए। यहाँ असली पैसे नहीं लगेंगे।',
-          mr: '{name}, पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा. | सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा. इथे खरे पैसे लागणार नाहीत.',
-          en: '{name}, check the date, bus and seat before paying. Tap Change beside anything you want to change. | If it looks right, tap the payment button below. No real money is used here.',
+          hi: '{name}, पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए। | सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए।',
+          mr: '{name}, पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा. | सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा.',
+          en: '{name}, check the date, bus and seat before paying. Tap Change beside anything you want to change. | If it looks right, tap the payment button below.',
         }, {
           hi: 'पैसे देने से पहले, एक बार फिर देख लेते हैं। | तारीख, बस, सीट। सब ठीक है, तो नीचे वाला बटन दबाइए।',
           mr: 'पैसे देण्याआधी, पुन्हा एकदा बघून घेऊया. | तारीख, बस, सीट. सगळं ठीक असेल, तर खालचं बटण दाबा.',

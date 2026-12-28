@@ -84,13 +84,16 @@ export function TripScreen({ step }: { step: TripStep }) {
 
 function TripCard({ trip, selected, onPress }: { trip: Trip; selected: boolean; onPress: () => void }) {
   const t = useStrings();
-  const { language } = usePractice();
+  const { language, attempt } = usePractice();
+  const map = attempt.recipe.steps.find(step => step.kind === 'seat');
+  const free = map && trip.available ? map.rows * 4 - map.taken.length : 0;
+  const availability = words(free + ' सीटें खाली', free + ' जागा मोकळ्या', free + ' seats free')[language];
   const price = trip.available ? formatInr(trip.priceInr) : t.soldOut;
   const name = trip.name[language];
   const times = `${trip.departs} – ${trip.arrives}`;
   return (
     <Press
-      label={[name, times, trip.duration[language], trip.detail[language], price].join(', ')}
+      label={[name, times, trip.duration[language], trip.detail[language], price, trip.available && availability].filter(Boolean).join(', ')}
       selected={selected}
       onPress={onPress}
       style={[styles.card, selected && styles.chosen, !trip.available && styles.soldOut]}>
@@ -113,9 +116,10 @@ function TripCard({ trip, selected, onPress }: { trip: Trip; selected: boolean; 
           />
         )}
       </View>
-      <AppText variant="small">
-        {trip.duration[language]} · {trip.detail[language]}
-      </AppText>
+      <View style={styles.line}>
+        <AppText variant="small">{trip.duration[language]} · {trip.detail[language]}</AppText>
+        {trip.available && <AppText variant="small" style={{ color: colors.action }}>{availability}</AppText>}
+      </View>
     </Press>
   );
 }
@@ -161,10 +165,10 @@ const styles = StyleSheet.create({
   change: { color: colors.action, textDecorationLine: 'underline' },
   footer: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   price: { flexGrow: 1, fontVariant: ['tabular-nums'] },
-  list: { gap: spacing.md },
+  list: { gap: spacing.xs },
   card: {
-    minHeight: 122,
-    paddingVertical: spacing.md,
+    minHeight: layout.rowTouch,
+    paddingVertical: spacing.sm,
     paddingHorizontal: spacing.sm,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderColor: colors.line,

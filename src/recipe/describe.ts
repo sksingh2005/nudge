@@ -29,7 +29,9 @@ export function describeRoute(attempt: Attempt, choices: Record<string, Value>, 
   const station = step?.kind === 'choose' ? step.options.find(({ id }) => id === choices[step.field]) : undefined;
   return {
     from: from[language], fromCode,
-    to: station?.label[language] ?? to[language], toCode: station?.code,
+    to: destinationField === 'city' && station
+      ? station.label[language] + ' · ' + station.detail?.[language]
+      : station?.label[language] ?? to[language], toCode: station?.code,
   };
 }
 

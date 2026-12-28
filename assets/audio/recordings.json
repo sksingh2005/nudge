@@ -1,4 +1,364 @@
 {
+  "bus/bus-extra/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Keeping insurance would cost forty-nine rupees extra.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-extra/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "बीमा रखने से उनचास रुपये ज़्यादा लगते।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-extra/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "विमा घेतल्यास एकोणपन्नास रुपये जास्त लागले असते.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-extra/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Keeping insurance would cost forty-nine rupees extra.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-extra/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "बीमा रखने से उनचास रुपये ज़्यादा लगते।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-extra/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "विमा घेतल्यास एकोणपन्नास रुपये जास्त लागले असते.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-extra/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Keeping insurance would cost forty-nine rupees extra.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-extra/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "बीमा रखने से उनचास रुपये ज़्यादा लगते।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-extra/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "विमा घेतल्यास एकोणपन्नास रुपये जास्त लागले असते.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-extra/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Now you’ll pay just the fare.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-extra/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अब सिर्फ़ किराया लगेगा।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-extra/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आता फक्त भाडं लागेल.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-name/consequence.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This ticket would take you to Himachal Pradesh. We need Uttar Pradesh.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-name/consequence.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह टिकट हिमाचल प्रदेश का होता। हमें उत्तर प्रदेश जाना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-name/consequence.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हे तिकीट हिमाचल प्रदेशचं झालं असतं. आपल्याला उत्तर प्रदेशात जायचं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-name/first.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This ticket would take you to Himachal Pradesh. We need Uttar Pradesh.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-name/first.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह टिकट हिमाचल प्रदेश का होता। हमें उत्तर प्रदेश जाना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-name/first.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हे तिकीट हिमाचल प्रदेशचं झालं असतं. आपल्याला उत्तर प्रदेशात जायचं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-name/review.en": {
+    "speaker": "aparna_en_companion",
+    "text": "This ticket would take you to Himachal Pradesh. We need Uttar Pradesh.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-name/review.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "यह टिकट हिमाचल प्रदेश का होता। हमें उत्तर प्रदेश जाना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-name/review.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "हे तिकीट हिमाचल प्रदेशचं झालं असतं. आपल्याला उत्तर प्रदेशात जायचं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-name/selfCorrected.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Uttar Pradesh is selected now.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-name/selfCorrected.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अब उत्तर प्रदेश चुना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/bus-name/selfCorrected.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आता उत्तर प्रदेश निवडलात.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/bus/dateReminder/0.en": {
     "speaker": "aparna_en_companion",
     "text": "These buses are for a different day. We want this coming Saturday. You can tap Change beside the date to pick it.",
@@ -347,6 +707,96 @@
   "bus/bus/welcome/1.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "बस इथेच आहेत. वेळ आणि भाडं बघा, आणि एक बस निवडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/city/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the state under the city. We need Uttar Pradesh.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/city/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "शहर के नीचे राज्य देखिए। हमें उत्तर प्रदेश जाना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/city/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "शहराखाली राज्य बघा. आपल्याला उत्तर प्रदेशात जायचं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/city/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the state under the city. We need Uttar Pradesh.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/city/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "शहर के नीचे राज्य देखिए। हमें उत्तर प्रदेश जाना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/city/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "शहराखाली राज्य बघा. आपल्याला उत्तर प्रदेशात जायचं आहे.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -899,6 +1349,51 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/hint/city.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Check the state under the city. We need Uttar Pradesh.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/hint/city.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "शहर के नीचे राज्य देखिए। हमें उत्तर प्रदेश जाना है।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/hint/city.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "शहराखाली राज्य बघा. आपल्याला उत्तर प्रदेशात जायचं आहे.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/hint/date.en": {
     "speaker": "aparna_en_companion",
     "text": "Slide the dates or open the calendar to choose our Saturday.",
@@ -932,6 +1427,51 @@
   "bus/hint/date.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "शनिवारची तारीख निवडण्यासाठी तारखा सरकवा किंवा कॅलेंडर उघडा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/hint/insurance.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Insurance is optional. It adds forty-nine rupees to the fare.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/hint/insurance.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "बीमा ज़रूरी नहीं है। इसके लिए उनचास रुपये और लगेंगे।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/hint/insurance.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "विमा ऐच्छिक आहे. त्यासाठी एकोणपन्नास रुपये जास्त लागतील.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1079,6 +1619,96 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/insurance/stuck/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Insurance is optional. It adds forty-nine rupees to the fare.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/insurance/stuck/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "बीमा ज़रूरी नहीं है। इसके लिए उनचास रुपये और लगेंगे।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/insurance/stuck/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "विमा ऐच्छिक आहे. त्यासाठी एकोणपन्नास रुपये जास्त लागतील.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/insurance/welcome/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Insurance is optional. It adds forty-nine rupees to the fare.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/insurance/welcome/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "बीमा ज़रूरी नहीं है। इसके लिए उनचास रुपये और लगेंगे।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/insurance/welcome/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "विमा ऐच्छिक आहे. त्यासाठी एकोणपन्नास रुपये जास्त लागतील.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/review/stuck/0.en": {
     "speaker": "aparna_en_companion",
     "text": "When you have read it all, tap the button below. In a real app it says Pay. Here it is only practice.",
@@ -1126,7 +1756,7 @@
   },
   "bus/review/welcome/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Check the date, bus and seat before paying. Tap Change beside anything you want to change. If it looks right, tap the payment button below. No real money is used here.",
+    "text": "Check the date, bus and seat before paying. Tap Change beside anything you want to change. If it looks right, tap the payment button below.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -1141,7 +1771,7 @@
   },
   "bus/review/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए। सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए। यहाँ असली पैसे नहीं लगेंगे।",
+    "text": "पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए। सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1156,7 +1786,7 @@
   },
   "bus/review/welcome/0.maa.en": {
     "speaker": "aparna_en_companion",
-    "text": "Maa, check the date, bus and seat before paying. Tap Change beside anything you want to change. If it looks right, tap the payment button below. No real money is used here.",
+    "text": "Maa, check the date, bus and seat before paying. Tap Change beside anything you want to change. If it looks right, tap the payment button below.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -1171,7 +1801,7 @@
   },
   "bus/review/welcome/0.maa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "माँ, पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए। सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए। यहाँ असली पैसे नहीं लगेंगे।",
+    "text": "माँ, पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए। सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1186,7 +1816,7 @@
   },
   "bus/review/welcome/0.maa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आई, पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा. सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा. इथे खरे पैसे लागणार नाहीत.",
+    "text": "आई, पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा. सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1201,7 +1831,7 @@
   },
   "bus/review/welcome/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा. सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा. इथे खरे पैसे लागणार नाहीत.",
+    "text": "पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा. सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1216,7 +1846,7 @@
   },
   "bus/review/welcome/0.papa.en": {
     "speaker": "aparna_en_companion",
-    "text": "Papa, check the date, bus and seat before paying. Tap Change beside anything you want to change. If it looks right, tap the payment button below. No real money is used here.",
+    "text": "Papa, check the date, bus and seat before paying. Tap Change beside anything you want to change. If it looks right, tap the payment button below.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -1231,7 +1861,7 @@
   },
   "bus/review/welcome/0.papa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पापा, पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए। सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए। यहाँ असली पैसे नहीं लगेंगे।",
+    "text": "पापा, पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए। सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1246,7 +1876,7 @@
   },
   "bus/review/welcome/0.papa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "बाबा, पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा. सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा. इथे खरे पैसे लागणार नाहीत.",
+    "text": "बाबा, पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा. सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1337,6 +1967,51 @@
   "bus/seat/kept/0.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "सीटही तीच आहे, जी तुम्ही निवडली होती. ठीक वाटली तर खाली पुढे जा दाबा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/seat/no-windows/0.en": {
+    "speaker": "aparna_en_companion",
+    "text": "All window seats are taken. Any free seat is fine.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/seat/no-windows/0.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "खिड़की की सीटें भर गई हैं। कोई भी खाली सीट चुनिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/seat/no-windows/0.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "खिडकीच्या जागा भरल्या आहेत. कोणतीही मोकळी जागा निवडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -6661,7 +7336,7 @@
   },
   "companion/welcome/upi.en": {
     "speaker": "aparna_en_companion",
-    "text": "Let’s have a look around. No real money moves here.",
+    "text": "Let’s have a look around.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -6676,7 +7351,7 @@
   },
   "companion/welcome/upi.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "चलिए, पहले देख लेते हैं। यहाँ असली पैसे नहीं जाएँगे।",
+    "text": "चलिए, पहले देख लेते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -6691,7 +7366,7 @@
   },
   "companion/welcome/upi.maa.en": {
     "speaker": "aparna_en_companion",
-    "text": "Maa, let’s have a look around. No real money moves here.",
+    "text": "Maa, let’s have a look around.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -6706,7 +7381,7 @@
   },
   "companion/welcome/upi.maa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "माँ, चलिए, पहले देख लेते हैं। यहाँ असली पैसे नहीं जाएँगे।",
+    "text": "माँ, चलिए, पहले देख लेते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -6721,7 +7396,7 @@
   },
   "companion/welcome/upi.maa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आई, आधी बघूया. इथे खरे पैसे जात नाहीत.",
+    "text": "आई, आधी बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -6736,7 +7411,7 @@
   },
   "companion/welcome/upi.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आधी बघूया. इथे खरे पैसे जात नाहीत.",
+    "text": "आधी बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -6751,7 +7426,7 @@
   },
   "companion/welcome/upi.papa.en": {
     "speaker": "aparna_en_companion",
-    "text": "Papa, let’s have a look around. No real money moves here.",
+    "text": "Papa, let’s have a look around.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -6766,7 +7441,7 @@
   },
   "companion/welcome/upi.papa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पापा, चलिए, पहले देख लेते हैं। यहाँ असली पैसे नहीं जाएँगे।",
+    "text": "पापा, चलिए, पहले देख लेते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -6781,7 +7456,7 @@
   },
   "companion/welcome/upi.papa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "बाबा, आधी बघूया. इथे खरे पैसे जात नाहीत.",
+    "text": "बाबा, आधी बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",

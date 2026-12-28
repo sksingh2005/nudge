@@ -78,10 +78,9 @@ export function DateRow({ trigger, days, chosen, target, choose, open }: Props) 
         {Array.from({ length: days }, (_, offset) => {
           const day = addDays(today, offset);
           const selected = chosen === offset;
-          const note = offset === 0 ? t.today : day.getDate() === 1 ? datePart(day, language, { month: 'long' }) : '';
+          const note = datePart(day, language, { month: 'short' });
           return (
             <View key={offset} style={{ width, justifyContent: 'flex-end' }}>
-              <AppText variant="small" style={styles.note} numberOfLines={1}>{note}</AppText>
               <Highlight on={target === offset}>
                 <Press
                   label={formatDate(day, language) + (offset === 0 ? ', ' + t.today : '')}
@@ -92,6 +91,7 @@ export function DateRow({ trigger, days, chosen, target, choose, open }: Props) 
                   <AppText variant="small" style={selected && styles.onAction}>
                     {datePart(day, language, { weekday: 'short' })}
                   </AppText>
+                  <AppText variant="small" style={selected && styles.onAction}>{note}</AppText>
                 </Press>
               </Highlight>
             </View>
@@ -103,17 +103,16 @@ export function DateRow({ trigger, days, chosen, target, choose, open }: Props) 
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.xs },
+  row: { flexDirection: 'row', alignItems: 'stretch', gap: spacing.xs },
   month: {
-    width: '36%', minWidth: layout.touch, minHeight: layout.touch,
-    paddingHorizontal: spacing.xs, marginBottom: spacing.xs,
+    width: '29%', minWidth: layout.touch, minHeight: layout.touch,
+    paddingHorizontal: spacing.xs, marginVertical: spacing.xs,
     alignItems: 'center', justifyContent: 'center',
     borderWidth: 1, borderColor: colors.line, borderRadius: radius.control, borderCurve: 'continuous',
   },
   monthName: { color: colors.action, textAlign: 'center' },
   scroll: { flex: 1 },
   dates: { padding: spacing.xs, gap: spacing.sm },
-  note: { textAlign: 'center', color: colors.action },
   chip: {
     minHeight: layout.touch, paddingVertical: spacing.xs, alignItems: 'center', justifyContent: 'center',
     borderRadius: radius.control, borderCurve: 'continuous', backgroundColor: colors.card,

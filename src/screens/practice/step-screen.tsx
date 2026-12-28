@@ -51,6 +51,8 @@ export function StepScreen({
   const less = words('कम मदद करें', 'कमी मदत करा', 'Help me less')[language];
   const kind = attempt.recipe.steps.find(step => step.id === id)?.kind;
   const upi = attempt.recipe.picture === 'upi' || kind === 'confirm' || kind === 'pin';
+  const travel = !upi && !whatIf && (attempt.recipe.id === 'bus' || attempt.recipe.id === 'train');
+  const serviceColor = attempt.recipe.id === 'train' ? colors.rail : colors.voice;
   const food = attempt.recipe.picture === 'food' && !upi && !whatIf;
   const shopping = attempt.recipe.picture === 'shopping' && !upi && !whatIf;
   const { back } = usePracticeNav();
@@ -67,10 +69,10 @@ export function StepScreen({
         variant="lead"
         accessibilityRole="header"
         maxFontSizeMultiplier={layout.pinnedTextScale}
-        style={whatIf && styles.onWhatIf}>
+        style={(whatIf || travel) && styles.onWhatIf}>
         {title}
       </AppText>
-      {subtitle && <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>{subtitle}</AppText>}
+      {subtitle && <AppText variant="small" style={travel && styles.onWhatIf} maxFontSizeMultiplier={layout.pinnedTextScale}>{subtitle}</AppText>}
     </>
   );
   const titlePadding = [styles.titlePadding, !canGoBack && styles.titlesAlone];
@@ -83,13 +85,13 @@ export function StepScreen({
         <title>{`${title} - Nudge`}</title>
       </Head>
       {header ? <View style={shopping ? styles.shopHeader : styles.ownHeader}>{header}</View> : (
-      <View style={[styles.header, whatIf && styles.whatIfRule]}>
+      <View style={[styles.header, travel && { backgroundColor: serviceColor }, whatIf && styles.whatIfRule]}>
         {canGoBack && (
           <Press label={t.back} onPress={back} style={styles.back}>
             <SymbolView
               name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
               size={26}
-              tintColor={colors.ink}
+              tintColor={travel ? colors.onAction : colors.ink}
             />
           </Press>
         )}
@@ -115,7 +117,7 @@ export function StepScreen({
         }}
         scrollEventThrottle={200}
         style={styles.scroll}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, travel && { paddingVertical: spacing.sm }]}
         onLayout={onLayout}>
         <View ref={content} collapsable={false} style={styles.inner}>
           <RevealContext value={reveal}>{children}</RevealContext>

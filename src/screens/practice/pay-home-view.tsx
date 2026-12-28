@@ -2,7 +2,6 @@ import type { Href } from 'expo-router';
 import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import type { PropsWithChildren, ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
-import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { AppText } from '@/components/app-text';
 import { Pointed } from '@/components/highlight';
@@ -70,7 +69,6 @@ export function PayHomeView({
   labels,
   people,
   peopleTitle,
-  banner,
   history = true,
   services,
 }: {
@@ -78,7 +76,6 @@ export function PayHomeView({
   labels: Record<'scan' | 'mobile' | 'bank' | 'address' | 'balance' | 'history', string>;
   people: PayPerson[];
   peopleTitle?: string;
-  banner?: { title: string; detail: string };
   history?: boolean;
   services?: ReactNode;
 }) {
@@ -86,17 +83,6 @@ export function PayHomeView({
   const large = useWindowDimensions().fontScale > 1.3;
   return (
     <>
-      {banner && (
-        <View style={styles.banner}>
-          <View style={styles.bannerWords}>
-            <AppText variant="lead">{banner.title}</AppText>
-            <AppText variant="small" style={styles.bannerDetail}>
-              {banner.detail}
-            </AppText>
-          </View>
-          {!large && <Scene />}
-        </View>
-      )}
       <Pointed at="tiles" corner={radius.tile} style={styles.tiles}>
         {(['scan', 'mobile', 'bank', 'address'] as const).map((id) => (
           <Pointed key={id} at={id} room={5} corner={radius.tile} style={[styles.box, large && styles.boxLarge]}>
@@ -211,36 +197,6 @@ export function PayTabs({ tap, scan }: { tap: PayTap; scan: string }) {
   );
 }
 
-/** A shop, a coin and a happy customer. */
-function Scene() {
-  const { pay, card, ink, companion, action, faces } = colors;
-  return (
-    <Svg width={132} height={84} viewBox="0 0 132 84" aria-hidden>
-      <Path d="M0 84V68c24-16 52-14 74-8s40 2 58-6v30z" fill={colors.payHill} />
-      <Rect x={62} y={32} width={48} height={38} rx={2} fill={card} />
-      <Rect x={68} y={46} width={15} height={24} rx={2} fill={pay} />
-      <Rect x={88} y={46} width={17} height={13} rx={2} fill={colors.payHill} />
-      <Path d="M58 20h56l4 14H54z" fill={pay} />
-      <Path d="M54 34h16a8 8 0 0 1-16 0zM86 34h16a8 8 0 0 1-16 0z" fill={pay} />
-      <Path d="M70 34h16a8 8 0 0 1-16 0zM102 34h16a8 8 0 0 1-16 0z" fill={card} />
-      <Path d="M26 48l-9-11M38 48l9-11" stroke={faces[0]} strokeWidth={4} strokeLinecap="round" />
-      <Circle cx={32} cy={35} r={6.5} fill={faces[0]} />
-      <Path d="M25.5 35a6.5 6.5 0 0 1 13 0c-3-3-9-3-13 0z" fill={ink} />
-      <Path d="M25 45h14l4 26H21z" fill={action} />
-      <Path d="M28 71v7M36 71v7" stroke={ink} strokeWidth={4} strokeLinecap="round" />
-      <Circle cx={46} cy={16} r={10} fill={companion} />
-      <Path
-        d="M42 11.5h8M42 15h8M44.5 11.5c5 0 5 7 0 7h-2l6 4"
-        stroke={ink}
-        strokeWidth={1.6}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        fill="none"
-      />
-    </Svg>
-  );
-}
-
 const styles = StyleSheet.create({
   search: {
     minHeight: layout.touch,
@@ -253,17 +209,6 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
   },
   searchWords: { flex: 1, color: colors.muted },
-  banner: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    paddingLeft: spacing.lg,
-    borderRadius: radius.tile,
-    borderCurve: 'continuous',
-    overflow: 'hidden',
-    backgroundColor: colors.paySoft,
-  },
-  bannerWords: { flex: 1, alignSelf: 'center', paddingVertical: spacing.sm, paddingRight: spacing.xs },
-  bannerDetail: { color: colors.ink },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   box: { flexGrow: 1, flexBasis: '20%' },
   boxLarge: { flexBasis: '40%' },

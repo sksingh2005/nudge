@@ -5,10 +5,9 @@ import { AppText } from '@/components/app-text';
 import { CompanionStrip } from '@/components/companion-strip';
 import { PressLink } from '@/components/press-link';
 import { Screen } from '@/components/screen';
-import { serviceList } from '@/components/service-list';
-import { TaskRow } from '@/components/task-row';
+import { TravelArt } from '@/components/travel-art';
 import { useStrings } from '@/i18n/language';
-import { colors, layout, radius, spacing } from '@/theme';
+import { colors, layout, lessonColors, radius, spacing } from '@/theme';
 
 const isWeb = process.env.EXPO_OS === 'web';
 
@@ -65,15 +64,28 @@ function TicketSheet() {
 function TicketChoices() {
   const t = useStrings();
   return (
-    <View style={serviceList.group}>
-      {/* On native, practice takes the sheet's place, so going back leads to Home. */}
-      <TaskRow href="/practice/bus" replace={!isWeb} picture="bus" title={t.bus} label={t.busTicket} />
-      <TaskRow href="/practice/train" replace={!isWeb} picture="train" title={t.train} label={t.trainTicket} />
+    <View style={styles.routes}>
+      {(['bus', 'train'] as const).map(service => {
+        const rail = service === 'train';
+        const [surface, edge] = rail ? lessonColors.peach : lessonColors.sky;
+        return (
+          <PressLink key={service} href={`/practice/${service}`} replace={!isWeb} haptic
+            label={rail ? t.trainTicket : t.busTicket}
+            style={[styles.route, { backgroundColor: surface, borderColor: edge }]}>
+            <TravelArt rail={rail} />
+            <AppText variant="lead" style={{ flex: 1 }}>{t[service]}</AppText>
+            <AppText variant="title" aria-hidden>→</AppText>
+          </PressLink>
+        );
+      })}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  routes: { gap: spacing.md },
+  route: { flexDirection: 'row', alignItems: 'center', gap: spacing.lg, minHeight: layout.lessonArt,
+    padding: spacing.md, borderBottomWidth: layout.lessonEdge, borderRadius: radius.tile },
   sheet: { gap: spacing.lg, paddingTop: spacing.xl, paddingHorizontal: spacing.lg, backgroundColor: colors.card },
   choices: { flexGrow: 0, flexShrink: 1 },
   close: {
