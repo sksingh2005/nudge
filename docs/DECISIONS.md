@@ -238,3 +238,5 @@ For short landscape scenarios, place the request beside the response controls so
 ## Seekho Pay · Direction D
 
 Use the light payment dashboard with a sky-blue banner, pale shortcuts and a white payment history with Meena. Only fictional examples and the validated latest mobile practice payment appear there. A blue Pay button starts the mobile lesson. There is no message composer. Keep the short service labels matched to the recorded tour, the UPI ID shortcut in the lesson, and all existing task rules. An unsafe refund choice explains on the first tap and advances on the second. Decline ends safely.
+
+Keep UPI ID in the fourth shortcut on both payment screens. Group mobile recharge and electricity together so the recorded instruction highlights one area containing both actions. Finished attempts offer Pay again.
