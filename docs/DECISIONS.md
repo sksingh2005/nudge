@@ -238,3 +238,7 @@ For short landscape scenarios, place the request beside the response controls so
 ## Seekho Pay · Direction D
 
 Use the light payment dashboard with a sky-blue banner, pale shortcuts and a white payment history with Meena. Only fictional examples and the validated latest mobile practice payment appear there. A blue Pay button starts the mobile lesson. There is no message composer. Keep the short service labels matched to the recorded tour, the UPI ID shortcut in the lesson, and all existing task rules. An unsafe refund choice explains on the first tap and advances on the second. Decline ends safely.
+
+## Book a Cab · Direction B
+
+The user approved compact direction B. Preserve the ready and generated cab rules and payment checkout. Use editable endpoint rows, aligned pickup and fare columns, the existing cab illustration and a green service header. At enlarged text sizes disclose the route and stack fare with pickup time. Keep colour and number together for vehicle matching. Production speech and mistake timing remain controlled by the existing companion.
