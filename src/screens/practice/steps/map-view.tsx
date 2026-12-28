@@ -16,14 +16,18 @@ const paths = {
   bus: 'M64 139V86H158V139H240V43',
 };
 
-export function MapView({ step, choose }: { step: ChooseStep; choose: (id: string) => void }) {
+type MapProps =
+  | { step: ChooseStep; choose: (id: string) => void; preview?: never }
+  | { preview: 'route' | 'location'; step?: never; choose?: never };
+
+export function MapView({ step, choose, preview }: MapProps) {
   const { session, language } = usePractice();
-  const picked = session.choices[step.field];
-  const locating = step.id === 'pinDot' || step.id === 'liveDot';
-  const searching = step.id === 'place';
-  const sharing = step.id === 'stop';
-  const turned = step.id === 'turn';
-  const path = step.id === 'travel' && (picked === 'car' || picked === 'bus') ? paths[picked] : paths.walk;
+  const picked = step && session.choices[step.field];
+  const locating = step?.id === 'pinDot' || step?.id === 'liveDot';
+  const searching = step?.id === 'place';
+  const sharing = step?.id === 'stop';
+  const turned = step?.id === 'turn';
+  const path = step?.id === 'travel' && (picked === 'car' || picked === 'bus') ? paths[picked] : paths.walk;
   const dot = <View style={[styles.halo, locating && picked === 'here' && styles.selected]}>
     <View style={styles.dot} />
   </View>;
@@ -40,16 +44,16 @@ export function MapView({ step, choose }: { step: ChooseStep; choose: (id: strin
         <Path d="M64 139H158" stroke={colors.pay} strokeWidth={4} strokeDasharray="5 5" />
         <Circle cx={64} cy={139} r={7} stroke={colors.pay} strokeWidth={3} fill={colors.card} />
       </>}
-      {!locating && !searching && !sharing && <>
+      {preview !== 'location' && !locating && !searching && !sharing && <>
         <Path d={path} fill="none" stroke={turned ? colors.line : colors.pay} strokeWidth={6} strokeLinejoin="round" />
         {turned && <Path d="M240 139V43" stroke={colors.pay} strokeWidth={6} />}
         <Circle cx={240} cy={43} r={9} fill={colors.action} stroke={colors.card} strokeWidth={3} />
       </>}
     </Svg>
     <View style={[styles.target, { left: sharing ? '49.375%' : turned ? '75%' : '20%', top: '73.16%' }]}>
-      {locating ? <Press style={styles.hit} label={here[language]} selected={picked === 'here'} onPress={() => choose('here')}>{dot}</Press> : dot}
+      {locating && choose ? <Press style={styles.hit} label={here[language]} selected={picked === 'here'} onPress={() => choose('here')}>{dot}</Press> : dot}
     </View>
-    {searching && step.options.map((place, index) => (
+    {searching && step && choose && step.options.map((place, index) => (
       <Press key={place.id} label={place.label[language]} selected={picked === place.id}
         style={[styles.pin, index === 0 ? styles.left : styles.right, picked === place.id && styles.selected]}
         onPress={() => choose(place.id)}>
