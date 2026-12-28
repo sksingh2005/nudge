@@ -200,3 +200,7 @@ Implementation choices for this direction:
 - Preserve the plain and wrong-date rotation. Offer the four additional bus exercises under More practice in Teach me. City and insurance use the existing choice and correction mechanics. Only the extra-cost exercise starts with optional insurance included. Its review links back to the choice, and checkout always uses the same calculated total.
 - Keep fixed goals intact. Only Explore has valid reverse routes. Edit either city or swap there, retaining the day and clearing service and seat. There is no reverse rail inventory or boarding and drop data. Keep those out until the model supports them.
 - Keep the available seat count tied to the active seat layout and show only the two scripted rail classes. Use simulated references only, with no scannable travel credential.
+
+## Compact practice headers
+
+The user asked to remove the repeated money reminder across all lessons. Keep Close available and show the goal during choices. Remove the generic reassurance from UPI, checkout and demo screens too. Keep specific guidance about PINs, location privacy and simulated outcomes.

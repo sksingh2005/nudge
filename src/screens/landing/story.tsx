@@ -23,8 +23,8 @@ const chapters = [
     picture: 'review', title: 'टिकट जाँचिए', goal: 'किराया ₹500 तक होना चाहिए', button: 'भुगतान का अभ्यास',
     heading: <>One last look <em>before paying.</em></>,
     story: 'She checks the date, seat and fare. At ₹450, the trip fits her ₹500 budget. She can still go back and change anything.',
-    hindi: 'शनिवार, सीट 5 और कुल ₹450। यहाँ असली पैसे नहीं कटेंगे।',
-    english: 'Saturday, seat 5 and ₹450 in total. No real money will be charged.',
+    hindi: 'शनिवार, सीट 5 और कुल ₹450।',
+    english: 'Saturday, seat 5 and ₹450 in total.',
   },
   {
     picture: 'ticket', title: 'अभ्यास का टिकट', goal: 'कोई असली बुकिंग नहीं हुई।',
@@ -36,7 +36,7 @@ const chapters = [
 ] as const;
 
 const overview = {
-  picture: 'overview', title: 'आज क्या सीखें?', goal: 'असली पैसे नहीं लगते।',
+  picture: 'overview', title: 'आज क्या सीखें?', goal: '',
   heading: <>What would you like to <em>learn next?</em></>,
   story: 'Maybe it’s paying the local grocer by UPI. Maybe it’s finding the right train home. Nudge gives you a place to practise both, one tap at a time.',
   hindi: 'आप क्या सीखना चाहेंगे?',
@@ -147,7 +147,7 @@ function Phone({ task }: { task: Chapter }) {
           </div>
           <div className={s.slide}>
             <div className={s.trip}>← {task.title}<Art picture={chapterArt(task.picture)} size={38} /></div>
-            <div className={s.goal}>अभ्यास · {task.goal}</div>
+            {task.goal && <div className={s.goal}>{task.goal}</div>}
             <div className={s.app} data-picture={task.picture}><Choices picture={task.picture} /></div>
             {'button' in task && <div className={s.next}>{task.button} →</div>}
             <div className={s.voice}>
@@ -213,7 +213,7 @@ function DateDemo() {
           </>}</div>
           <div className={s.stub}><span aria-hidden="true" />₹450</div>
         </div>
-        <p>{day && !correct ? 'A real mistake could cost ₹450. Here, Maa pays ₹0.' : 'Nothing is booked. No money changes hands.'}</p>
+        {day && !correct && <p>A real mistake could cost ₹450. Here, Maa pays ₹0.</p>}
         <button type="button" disabled={!day} className={s.retry} onClick={() => {
           setDay(undefined);
           calendar.current?.querySelector('button')?.focus();

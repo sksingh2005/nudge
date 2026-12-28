@@ -12,7 +12,7 @@ import { fillGoal } from '@/recipe/describe';
 import { usePractice } from '@/screens/practice/provider';
 import { colors, layout, radius, spacing } from '@/theme';
 
-/** Always on screen. It says that nothing is real, and keeps the goal in view. */
+/** Keep the task visible while the learner makes choices. */
 export function PracticeBar() {
   const insets = useSafeAreaInsets();
   const { height, fontScale } = useWindowDimensions();
@@ -20,23 +20,18 @@ export function PracticeBar() {
   const t = useStrings();
   const { attempt, session, language, inPayApp: upi } = usePractice();
   const compact = ['shopping', 'food', 'train', 'bus'].includes(attempt.recipe.picture) && !upi;
+  const showGoal = !['goal', 'pin', 'ticket'].includes(session.screen);
+  const maps = attempt.recipe.id === 'maps';
   const words = (
     <>
-      <View style={styles.notice}>
-        <SymbolView
-          aria-hidden
-          name={{ ios: 'checkmark.shield', android: 'verified_user', web: 'verified_user' }}
-          size={layout.icon}
-          tintColor={upi ? colors.pay : colors.action}
-        />
-        <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale} style={styles.note}>
-          {attempt.recipe.id === 'maps' ? mapNotice[language] : t.noRealMoney}
+      {maps && (
+        <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>
+          {mapNotice[language]}
         </AppText>
-      </View>
-      {/* The goal screen already says all of this in large type. */}
-      {session.screen !== 'goal' && session.screen !== 'pin' && session.screen !== 'ticket' && (
+      )}
+      {showGoal && (
         <AppText variant={compact ? 'small' : 'control'} maxFontSizeMultiplier={layout.pinnedTextScale}
-          style={[!upi && styles.goal, compact && styles.shopGoal]}>
+          style={compact && styles.shopGoal}>
           {fillGoal(attempt.recipe.goal.short, attempt, language)}
         </AppText>
       )}
@@ -45,7 +40,7 @@ export function PracticeBar() {
   return (
     <View style={[styles.bar, upi && styles.upiBar, { paddingTop: insets.top }]}>
       <View style={styles.row}>
-        {fontScale >= 1.5 ? (
+        {!(showGoal || maps) ? null : fontScale >= 1.5 ? (
           <ScrollView
             alwaysBounceVertical={false}
             style={[styles.words, { maxHeight: Math.max(layout.touch, height * 0.24 - insets.top) }]}
@@ -56,6 +51,7 @@ export function PracticeBar() {
           <View style={[styles.words, styles.wordsPadding, upi && styles.upiWords, compact && styles.shopWords]}>{words}</View>
         )}
         <Press label={t.leave} onPress={() => router.dismissTo(attempt.recipe.picture === 'upi' ? '/upi' : homeRoute)} style={styles.close}>
+          {!showGoal && !maps && <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>{t.close}</AppText>}
           <SymbolView
             name={{ ios: 'xmark', android: 'close', web: 'close' }}
             size={26}
@@ -88,13 +84,14 @@ const styles = StyleSheet.create({
   },
   words: { flex: 1 },
   wordsPadding: { paddingVertical: spacing.sm },
-  notice: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  note: { flex: 1, color: colors.ink },
-  goal: { marginTop: spacing.xs },
-  shopGoal: { color: colors.ink, marginTop: 0 },
+  shopGoal: { color: colors.ink },
   shopWords: { paddingVertical: spacing.xs },
   close: {
-    width: layout.touch,
+    marginLeft: 'auto',
+    flexDirection: 'row',
+    gap: spacing.xs,
+    paddingHorizontal: spacing.sm,
+    minWidth: layout.touch,
     height: layout.touch,
     alignItems: 'center',
     justifyContent: 'center',

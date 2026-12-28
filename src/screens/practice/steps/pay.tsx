@@ -44,7 +44,6 @@ export function PayScreen({ step }: { step: PayStep }) {
               size={layout.icon} tintColor={colors.pay} />
           </Press>
         </Pointed>
-        <AppText variant="small">{rail.payNote}</AppText>
       </View>
     </StepScreen>
   );

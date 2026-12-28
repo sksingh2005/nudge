@@ -1756,7 +1756,7 @@
   },
   "bus/review/welcome/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Check the date, bus and seat before paying. Tap Change beside anything you want to change. If it looks right, tap the payment button below. No real money is used here.",
+    "text": "Check the date, bus and seat before paying. Tap Change beside anything you want to change. If it looks right, tap the payment button below.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -1771,7 +1771,7 @@
   },
   "bus/review/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए। सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए। यहाँ असली पैसे नहीं लगेंगे।",
+    "text": "पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए। सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1786,7 +1786,7 @@
   },
   "bus/review/welcome/0.maa.en": {
     "speaker": "aparna_en_companion",
-    "text": "Maa, check the date, bus and seat before paying. Tap Change beside anything you want to change. If it looks right, tap the payment button below. No real money is used here.",
+    "text": "Maa, check the date, bus and seat before paying. Tap Change beside anything you want to change. If it looks right, tap the payment button below.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -1801,7 +1801,7 @@
   },
   "bus/review/welcome/0.maa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "माँ, पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए। सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए। यहाँ असली पैसे नहीं लगेंगे।",
+    "text": "माँ, पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए। सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1816,7 +1816,7 @@
   },
   "bus/review/welcome/0.maa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आई, पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा. सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा. इथे खरे पैसे लागणार नाहीत.",
+    "text": "आई, पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा. सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1831,7 +1831,7 @@
   },
   "bus/review/welcome/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा. सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा. इथे खरे पैसे लागणार नाहीत.",
+    "text": "पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा. सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -1846,7 +1846,7 @@
   },
   "bus/review/welcome/0.papa.en": {
     "speaker": "aparna_en_companion",
-    "text": "Papa, check the date, bus and seat before paying. Tap Change beside anything you want to change. If it looks right, tap the payment button below. No real money is used here.",
+    "text": "Papa, check the date, bus and seat before paying. Tap Change beside anything you want to change. If it looks right, tap the payment button below.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -1861,7 +1861,7 @@
   },
   "bus/review/welcome/0.papa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पापा, पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए। सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए। यहाँ असली पैसे नहीं लगेंगे।",
+    "text": "पापा, पैसे देने से पहले तारीख, बस और सीट देख लीजिए। बदलना हो, तो सामने बदलिए दबाइए। सब ठीक लगे, तो नीचे पैसे देने वाला बटन दबाइए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -1876,7 +1876,7 @@
   },
   "bus/review/welcome/0.papa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "बाबा, पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा. सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा. इथे खरे पैसे लागणार नाहीत.",
+    "text": "बाबा, पैसे देण्याआधी तारीख, बस आणि सीट बघून घ्या. बदलायचं असेल, तर समोर बदला दाबा. सगळं ठीक वाटलं, तर खाली पैसे देण्याचं बटण दाबा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -7336,7 +7336,7 @@
   },
   "companion/welcome/upi.en": {
     "speaker": "aparna_en_companion",
-    "text": "Let’s have a look around. No real money moves here.",
+    "text": "Let’s have a look around.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -7351,7 +7351,7 @@
   },
   "companion/welcome/upi.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "चलिए, पहले देख लेते हैं। यहाँ असली पैसे नहीं जाएँगे।",
+    "text": "चलिए, पहले देख लेते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -7366,7 +7366,7 @@
   },
   "companion/welcome/upi.maa.en": {
     "speaker": "aparna_en_companion",
-    "text": "Maa, let’s have a look around. No real money moves here.",
+    "text": "Maa, let’s have a look around.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -7381,7 +7381,7 @@
   },
   "companion/welcome/upi.maa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "माँ, चलिए, पहले देख लेते हैं। यहाँ असली पैसे नहीं जाएँगे।",
+    "text": "माँ, चलिए, पहले देख लेते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -7396,7 +7396,7 @@
   },
   "companion/welcome/upi.maa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आई, आधी बघूया. इथे खरे पैसे जात नाहीत.",
+    "text": "आई, आधी बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -7411,7 +7411,7 @@
   },
   "companion/welcome/upi.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "आधी बघूया. इथे खरे पैसे जात नाहीत.",
+    "text": "आधी बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -7426,7 +7426,7 @@
   },
   "companion/welcome/upi.papa.en": {
     "speaker": "aparna_en_companion",
-    "text": "Papa, let’s have a look around. No real money moves here.",
+    "text": "Papa, let’s have a look around.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -7441,7 +7441,7 @@
   },
   "companion/welcome/upi.papa.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पापा, चलिए, पहले देख लेते हैं। यहाँ असली पैसे नहीं जाएँगे।",
+    "text": "पापा, चलिए, पहले देख लेते हैं।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -7456,7 +7456,7 @@
   },
   "companion/welcome/upi.papa.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "बाबा, आधी बघूया. इथे खरे पैसे जात नाहीत.",
+    "text": "बाबा, आधी बघूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",

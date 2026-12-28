@@ -32,19 +32,19 @@ Use a light inset for information the learner needs to refer to while making a c
 | A review or receipt | [Booking review](../src/screens/practice/steps/review.tsx) and [practice ticket](../src/screens/practice/ticket-card.tsx) |
 | A button or text treatment | [Shared button](../src/components/button.tsx) and [app text](../src/components/app-text.tsx) |
 
-Keep food in the same visual system as bus and train. Seekho Pay uses blue buttons, a grey page, white cards and one still banner. Apni Dukaan uses plum actions, warm paper and its own fabric photography. The practice, companion, and consequence areas keep their own colour roles across all tasks.
+Keep food in the same visual system as bus and train. Seekho Pay uses blue buttons, a grey page and white cards. Apni Dukaan uses plum actions, warm paper and its own fabric photography. The practice, companion, and consequence areas keep their own colour roles across all tasks.
 
 ## Main idea: two layers
 
 The learner must always know which part is the practice app and which part is the companion.
 
-- **The practice app** uses a white service screen with labels in the learner's language and familiar controls. The goal and safety notice stay in the light practice bar above it.
+- **The practice app** uses a white service screen with labels in the learner's language and familiar controls. The light practice bar keeps the goal and Close in reach during choices.
 - **The companion** sits in a marigold strip below the practice controls. Reserve marigold for the companion, the control it points to, and the logo dot that represents it.
 - **"What would have happened"** turns the practice area indigo. That area shows the possible result while the goal bar and companion stay familiar.
 
 ```text
 +------------------------------+
-| Practice. Asli paisa nahi.  X|  practice bar, always visible
+| Journey goal                X|  practice bar, always visible
 +------------------------------+
 |                              |
 |     Practice app screen      |  scrolls
@@ -73,7 +73,7 @@ The learner must always know which part is the practice app and which part is th
 | `action` | `#0B6655` | Primary buttons and filled selections with white text. Also used for links, icons, and the masthead rule |
 | `actionSoft` | `#D5E6E0` | Selected row fill, quiet dividers, and light parts of pictograms |
 | `pay` | `#0F56B3` | Buttons, tiles and links inside Seekho Pay, with white text. The tick stays `action`, because the companion calls it green |
-| `pay-soft`, `pay-hill` | `#DCE9FA`, `#A9C9EE` | Seekho Pay's banner and its picture |
+| `pay-soft`, `pay-hill` | `#DCE9FA`, `#A9C9EE` | Map accents |
 | `faces` | Brown, purple, teal, rose | Circles behind the first letter of a person's name, with white text |
 | `companion` | `#FFC53D` | Microphone and highlight ring, with `ink` text |
 | `companionSoft` | `#FFF0C7` | Companion strip, with `ink` text |
@@ -143,7 +143,7 @@ the text and screen cannot fit together, show the complete story in reading orde
 
 ### Home and Practice
 
-- Place the Nudge mark, text size and language controls above one short question and the companion sun. Omit the money reassurance from Home in every language. Keep the practice notice in the goal bar and payment safeguards at the relevant steps.
+- Place the Nudge mark, text size and language controls above one short question and the companion sun. Omit the money reassurance from Home in every language. Keep payment safeguards at the relevant steps.
 - Show tickets, UPI, scam recognition, shopping, food and cabs in that order. Each tile has a 96 px wide illustration and a short, wrapping label. Use 12 px gaps. Keep the sun decorative. The first tile opens the existing Bus or Train choice.
 - Use two columns on phones and three starting at 680 px. Below 340 px, at a system font scale of 1.3 or higher, or with **A+**, switch to one column with 68 px pictures. **A−** restores normal sizing without overriding system preferences.
 - **More lessons** opens the grouped All lessons catalogue with direct bus and train choices, Maps, the saved cab shortcut under Travel, and progress settings with confirmation before clearing. Use Back to return to Home. Keep the one-minute demo available there. Keep the demo on the welcome screen too.
@@ -158,7 +158,7 @@ First ask for the language: Hindi, Marathi or English, each written in its own s
 
 Show the goal as a short note in large type, such as "Lucknow se Rampur (UP). Shanivaar. ₹500 tak." The button is **Start**. Explain hands-free questions in the learner's language. Web asks for microphone access on this tap and unlocks audio. Phones explain and request access after language selection if permission is undetermined. Refusal leaves practice fully usable.
 
-The practice bar repeats the goal on every later screen, so the learner can refer to it while making choices. Let the goal wrap, and let it scroll within the bar at large text sizes. **Help me more** and **Help me less** arrive with the support levels.
+The practice bar repeats the goal during choices, so the learner can refer to it while making choices. Let the goal wrap, and let it scroll within the bar at large text sizes. **Help me more** and **Help me less** arrive with the support levels.
 
 ### Practice
 
@@ -168,7 +168,7 @@ Use ruled rows for results and review. Keep the fare close to the action and mar
 
 ### Seekho Pay home
 
-Laid out like the home page of a real payment app: search bar, banner, four square buttons, balance and past payments, people, and a bottom bar with **Scan QR**. It has no brand's name, logo or pictures. The banner stands still, holds no offer, and is left out on phones shorter than 700 px. Every button that is not needed explains itself. The `/upi` page has the same look, and each button there opens a lesson. Its companion strip says what the page is for, and has **Phir se suniye** and a way to ask for something else.
+Laid out like the home page of a real payment app: search bar, four square buttons, balance and past payments, people, and a bottom bar with **Scan QR**. It has no brand's name, logo or pictures. Every button that is not needed explains itself. The `/upi` page has the same look, and each button there opens a lesson. Its companion strip says what the page is for, and has **Phir se suniye** and a way to ask for something else.
 
 On `/upi`, **Recharge & bills** has its own card below the balance row. Keep the sample electricity bill above the provider and consumer choices. Show the selected number or connection and plan or billing month alongside the payee and amount at confirmation. Keep each edit action next to the detail it changes.
 

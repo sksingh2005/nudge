@@ -35,8 +35,6 @@ let welcomed = false;
 /** Choosing a lesson looks like opening the payment app itself. Every button here opens one. */
 export function Upi() {
   const t = useStrings();
-  const { height, fontScale } = useWindowDimensions();
-  const showBanner = height >= 700 && fontScale <= 1.3;
   const language = useLanguage() ?? 'hi';
   const [back, setBack] = useState(welcomed);
   const welcome = useWelcome(back ? 'upiAgain' : 'upi', language, useName());
@@ -54,7 +52,6 @@ export function Upi() {
     <PointContext value={welcome.beat.point}>
       <Screen payment title={t.upi} footer={<Strip {...welcome} />}>
         <View style={styles.content}>
-          {!showBanner && <AppText variant="small">{t.whichUpiDetail}</AppText>}
           <PaySearch tap={tap} label={t.upiLessonSearch} />
           <PayHomeView
             tap={tap}
@@ -67,7 +64,6 @@ export function Upi() {
               balance: tiles.balance[language],
               history: tiles.history[language],
             }}
-            banner={showBanner ? { title: t.whichUpi, detail: t.whichUpiDetail } : undefined}
             services={<PayServices tap={tap} />}
             peopleTitle={t.upiRecipients}
             people={[
