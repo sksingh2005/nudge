@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import { Stack } from 'expo-router/stack';
 import { useSyncExternalStore } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { AccentContext } from '@/components/accent';
 import { useKeyboardOpen } from '@/hooks/use-keyboard-open';
@@ -26,6 +26,8 @@ export function PracticeLayout() {
   const onDevice = useSyncExternalStore(noChanges, () => true, () => false);
   const recipe = findRecipe(recipeId);
   const typing = useKeyboardOpen();
+  const { width, height } = useWindowDimensions();
+  const landscapeShop = recipeId === 'shopping' && height < layout.shopShortHeight && width >= 640;
 
   if (!recipe) return <NotReady />;
   if (!onDevice) return <View style={styles.page} />;
@@ -35,17 +37,23 @@ export function PracticeLayout() {
       <AccentContext value={recipe.picture === 'upi' ? colors.pay : colors.action}>
       <View style={styles.page}>
         <PracticeBar />
-        <View id="practice-screens" style={styles.screens}>
-          <Stack
-            screenOptions={{
-              headerShown: false,
-              contentStyle: { backgroundColor: colors.card },
-              animation: reducedMotion ? 'fade' : 'ios_from_right',
-            }}
-          />
+        <View style={[styles.body, landscapeShop && styles.landscape]}>
+          <View id="practice-screens" style={[styles.screens, landscapeShop && styles.landscapeScreens]}>
+            <Stack
+              screenOptions={{
+                headerShown: false,
+                contentStyle: { backgroundColor: colors.card },
+                animation: reducedMotion ? 'fade' : 'ios_from_right',
+              }}
+            />
+          </View>
+          {/* While she types, the slip needs the room more than the strip does. */}
+          {!typing && (
+            <View style={landscapeShop && styles.side}>
+              <PracticeStrip />
+            </View>
+          )}
         </View>
-        {/* While she types, the slip needs the room more than the strip does. */}
-        {!typing && <PracticeStrip />}
       </View>
       </AccentContext>
     </PracticeProvider>
@@ -54,6 +62,10 @@ export function PracticeLayout() {
 
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.card },
+  body: { flex: 1 },
+  landscape: { flexDirection: 'row', justifyContent: 'center' },
+  landscapeScreens: { alignSelf: 'stretch', width: undefined },
+  side: { flex: 1, maxWidth: layout.maxWidth, justifyContent: 'center', backgroundColor: colors.companionSoft },
   screens: {
     flex: 1,
     width: '100%',

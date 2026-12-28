@@ -214,3 +214,7 @@ Use a fictional neighbourhood with interactive streets, place search and a movin
 The user approved the compact list. This replaces the earlier shopping grid and storefront. Show both sarees immediately with colour names, price, ratings, delivery time and payment eligibility. Keep search and cart pinned. Tap the photo to inspect the fabric. Named swatches and a check mark show the choice. Keep the original companion recordings and lesson rules.
 
 Review combines the item and colour. Editing a saved order returns to review when the cart and delivery choice still exist. Removing the last item clears the address and method. Show the final action after the payment choice. Reserve the placed-order label for the receipt and retain Seekho Pay’s existing status and history checks.
+
+## Shop online on short screens
+
+At 740 × 360 the fixed checkout bars hid the practice PIN warning and the last keypad row. Below 500 points high, let the shop header and action scroll with the content. At 640 points wide or more on these short screens the companion sits beside the shop. Close stays pinned. Keep the regular portrait layout at other sizes.

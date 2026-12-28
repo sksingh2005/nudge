@@ -79,6 +79,32 @@ export function StepScreen({
   );
   const titlePadding = [styles.titlePadding, !canGoBack && styles.titlesAlone];
 
+  // On short shopping screens, fixed bars can leave no room for the item or PIN warning.
+  const scrollShopBars = attempt.recipe.id === 'shopping' && height < layout.shopShortHeight;
+  const titleBar = header ? <View style={shopping ? styles.shopHeader : styles.ownHeader}>{header}</View> : (
+    <View style={[styles.header, barColor && { backgroundColor: barColor }, whatIf && styles.whatIfRule]}>
+      {canGoBack && (
+        <Press label={t.back} onPress={back} style={styles.back}>
+          <SymbolView
+            name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
+            size={26}
+            tintColor={barColor ? colors.onAction : colors.ink}
+          />
+        </Press>
+      )}
+      {largeText ? (
+        <ScrollView
+          alwaysBounceVertical={false}
+          style={[styles.titles, { maxHeight: height * 0.14 }]}
+          contentContainerStyle={titlePadding}>
+          {titleText}
+        </ScrollView>
+      ) : (
+        <View style={[styles.titles, titlePadding]}>{titleText}</View>
+      )}
+    </View>
+  );
+
   return (
     <AccentContext value={food ? '#B63717' : upi ? colors.pay : shopping ? colors.shopAction : colors.action}>
     <PointContext value={point}>
@@ -86,29 +112,7 @@ export function StepScreen({
       <Head>
         <title>{`${title} - Nudge`}</title>
       </Head>
-      {header ? <View style={shopping ? styles.shopHeader : styles.ownHeader}>{header}</View> : (
-      <View style={[styles.header, barColor && { backgroundColor: barColor }, whatIf && styles.whatIfRule]}>
-        {canGoBack && (
-          <Press label={t.back} onPress={back} style={styles.back}>
-            <SymbolView
-              name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
-              size={26}
-              tintColor={barColor ? colors.onAction : colors.ink}
-            />
-          </Press>
-        )}
-        {largeText ? (
-          <ScrollView
-            alwaysBounceVertical={false}
-            style={[styles.titles, { maxHeight: height * 0.14 }]}
-            contentContainerStyle={titlePadding}>
-            {titleText}
-          </ScrollView>
-        ) : (
-          <View style={[styles.titles, titlePadding]}>{titleText}</View>
-        )}
-      </View>
-      )}
+      {!scrollShopBars && titleBar}
 
       <ScrollView
         ref={scroll}
@@ -119,10 +123,20 @@ export function StepScreen({
         }}
         scrollEventThrottle={200}
         style={styles.scroll}
-        contentContainerStyle={[styles.content, (travel || shopping) && { paddingVertical: spacing.sm }]}
+        contentContainerStyle={[
+          styles.content,
+          (travel || shopping) && { paddingVertical: spacing.sm },
+          scrollShopBars && { paddingTop: 0 },
+        ]}
         onLayout={onLayout}>
         <View ref={content} collapsable={false} style={[styles.inner, shopping && { gap: spacing.sm }]}>
-          <RevealContext value={reveal}>{children}</RevealContext>
+          {scrollShopBars && <View style={styles.inlineHeader}>{titleBar}</View>}
+          <RevealContext value={reveal}>
+            {children}
+            {scrollShopBars && footerShown && footer && (
+              <View style={kind === 'pin' && styles.inlinePad}>{footer}</View>
+            )}
+          </RevealContext>
           {kind && kind !== 'pin' && kind !== 'ticket' && kind !== 'receipt' && !paying && (
             <View style={styles.support}>
               {support > 1 && (
@@ -141,7 +155,7 @@ export function StepScreen({
       </ScrollView>
 
       {tabs && <View style={styles.tabs}>{tabs}</View>}
-      {footer && (
+      {!scrollShopBars && footer && (
         <View style={styles.footerSpace}>
           <Animated.View
             aria-hidden={!footerShown}
@@ -197,6 +211,8 @@ const styles = StyleSheet.create({
   },
   whatIfRule: { borderColor: colors.whatIfSoft },
   ownHeader: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xs },
+  inlinePad: { backgroundColor: colors.card, padding: spacing.xs, borderRadius: radius.control },
+  inlineHeader: { marginHorizontal: -spacing.lg },
   shopHeader: { backgroundColor: colors.card },
   tabs: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
   back: {
