@@ -5,10 +5,11 @@ import { AppText } from '@/components/app-text';
 import { Pointed } from '@/components/highlight';
 import { Press } from '@/components/press';
 import { useStrings } from '@/i18n/language';
-import { colors, layout, radius, spacing } from '@/theme';
+import { payTheme, colors, layout, radius, spacing } from '@/theme';
 
 /** Ten digits, a key to erase and a green tick, as payment apps have. The bus payment can use it too. */
 export function Keypad({
+  practiceDigits,
   onDigit,
   onErase,
   onDone,
@@ -16,6 +17,7 @@ export function Keypad({
   highlightErase = false,
   tight = false,
 }: {
+  practiceDigits?: string;
   onDigit: (digit: string) => void;
   onErase: () => void;
   onDone: () => void;
@@ -36,7 +38,7 @@ export function Keypad({
   );
   return (
     <Pointed at="keypad" style={[styles.pad, tight && styles.tight]}>
-      {['123', '456', '789'].map((row) => (
+      {(practiceDigits ? [practiceDigits] : ['123', '456', '789']).map((row) => (
         <View key={row} style={styles.row}>
           {[...row].map(digit)}
         </View>
@@ -47,11 +49,11 @@ export function Keypad({
             <SymbolView
               name={{ ios: 'delete.left', android: 'backspace', web: 'backspace' }}
               size={28}
-              tintColor={colors.ink}
+              tintColor={payTheme.text}
             />
           </Press>
         </Pointed>
-        {digit('0')}
+        {!practiceDigits && digit('0')}
         <Pointed at="done" room={5} style={styles.cell}>
           <Press
             label={t.ok}
@@ -83,10 +85,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 3,
-    borderColor: colors.page,
+    borderColor: payTheme.card,
     borderRadius: radius.control,
     borderCurve: 'continuous',
-    backgroundColor: colors.page,
+    backgroundColor: payTheme.card,
   },
   ringed: { borderColor: colors.companion },
   done: { borderColor: colors.action, backgroundColor: colors.action },

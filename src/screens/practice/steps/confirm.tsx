@@ -1,6 +1,5 @@
 import { StyleSheet, View } from 'react-native';
 
-import { useAccent } from '@/components/accent';
 import { AppText } from '@/components/app-text';
 import { Pointed } from '@/components/highlight';
 import { Button } from '@/components/button';
@@ -15,12 +14,12 @@ import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { ShopRow } from '@/screens/practice/shop-row';
 import { Highlight, StepScreen } from '@/screens/practice/step-screen';
 import { totalInr } from '@/session/session';
-import { colors, layout, radius, spacing } from '@/theme';
+import { payTheme, layout, radius, spacing } from '@/theme';
 
 /** The last page before the PIN: who gets the money, and how much. */
 export function ConfirmScreen({ step }: { step: ConfirmStep }) {
   const t = useStrings();
-  const accent = useAccent();
+  const accent = payTheme.link;
   const { attempt, session, caption, language, checkout } = usePractice();
   const { goOn, returnTo } = usePracticeNav();
   const { steps, purchase } = attempt.recipe;
@@ -138,18 +137,19 @@ const styles = StyleSheet.create({
     padding: spacing.lg,
     borderRadius: radius.card,
     borderCurve: 'continuous',
-    backgroundColor: colors.card,
+    backgroundColor: payTheme.card,
   },
-  person: { flexDirection: 'row', alignItems: 'center' },
+  person: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   row: {
+    flexWrap: 'wrap',
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
     paddingTop: spacing.md,
     borderTopWidth: 1,
-    borderColor: colors.page,
+    borderColor: payTheme.line,
   },
-  words: { flex: 1 },
+  words: { flexGrow: 1, flexBasis: 130 },
   total: { fontVariant: ['tabular-nums'] },
   change: {
     minHeight: layout.touch,

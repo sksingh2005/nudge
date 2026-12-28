@@ -92,3 +92,10 @@ export const type = {
   body: { fontFamily: fonts.regular, fontSize: 18, lineHeight: 27, color: colors.ink },
   small: { fontFamily: fonts.regular, fontSize: 16, lineHeight: 24, color: colors.muted },
 } as const satisfies Record<string, TextStyle>;
+
+export const payTheme = {
+  page: '#FFFFFF', bar: '#F1F4FB', card: '#FFFFFF', line: '#D6DBE2',
+  text: '#202124', muted: '#444746', link: '#1B429A', tile: '#D5E2FC',
+  selected: '#C5E4FF', success: '#286B36', sky: '#85BBFA', action: '#2754C5',
+  faces: ['#507C32', '#AE4621', '#455962', '#735386'],
+} as const;

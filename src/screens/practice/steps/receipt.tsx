@@ -6,6 +6,8 @@ import { useCallback, useState } from 'react';
 import { BackHandler, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
+import { PressLink } from '@/components/press-link';
+import { words } from '@/recipe/pay-home';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Pointed } from '@/components/highlight';
@@ -20,7 +22,7 @@ import { ReceiptCard } from '@/screens/practice/receipt-card';
 import { StepScreen } from '@/screens/practice/step-screen';
 import { ShopOrderSummary } from '@/screens/practice/steps/shopping';
 import { findMistakes } from '@/session/session';
-import { colors, layout, radius, spacing } from '@/theme';
+import { payTheme, colors, layout, radius, spacing } from '@/theme';
 
 /** The end of a right payment, or of a request that was declined. */
 export function ReceiptScreen({ step }: { step: ReceiptStep }) {
@@ -34,7 +36,7 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
   const [ended] = useState({ session, attempt });
   const shopping = ended.attempt.recipe.picture === 'shopping';
   const food = ended.attempt.recipe.picture === 'food';
-  const inlineActions = (shopping || food) && fontScale >= 1.5;
+  const inlineActions = (shopping || food || ended.attempt.recipe.picture === 'upi') && fontScale >= 1.5;
   const exit = ended.attempt.recipe.picture === 'upi' ? '/upi' : homeRoute;
 
   // The payment is over, so Android's back button leaves instead of returning to the PIN.
@@ -52,6 +54,7 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
     return <Redirect href={`/practice/${attempt.recipe.id}/what-if`} />;
   }
 
+  const history = words('मीना के लेनदेन', 'मीनाचे व्यवहार', 'Payments with Meena')[language];
   const actions = (
     <View style={styles.actions}>
       <Button testID="practice-again" label={shopping ? shop.again[language] : t.onceMore} onPress={onceMore} />
@@ -78,7 +81,7 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
             <SymbolView
               name={{ ios: 'checkmark.circle.fill', android: 'check_circle', web: 'check_circle' }}
               size={height < 700 ? spacing.xxl : layout.mic}
-              tintColor={colors.action}
+              tintColor={ended.attempt.recipe.picture === 'upi' ? payTheme.success : colors.action}
             />
           </Animated.View>
         </Pointed>
@@ -89,6 +92,11 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
           <AppText variant="small">{shop.noOrder[language]}</AppText>
         </>
       ) : <ReceiptCard paid {...ended} />}
+      {ended.attempt.recipe.id === 'upi-mobile' && checkout.completed && (
+        <PressLink href="/upi-history" label={history} style={{ minHeight: layout.touch, justifyContent: 'center' }}>
+          <AppText variant="control" style={{ color: payTheme.link }}>{history} →</AppText>
+        </PressLink>
+      )}
       {inlineActions && actions}
       {checkout.completed && <AppText variant="small">UPI · {checkout.completed.reference}</AppText>}
     </StepScreen>

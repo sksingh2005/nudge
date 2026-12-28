@@ -13,7 +13,7 @@ import { useStrings } from '@/i18n/language';
 import { motion } from '@/motion';
 import { words } from '@/recipe/pay-home';
 import { useArrive, usePractice, usePracticeNav } from '@/screens/practice/provider';
-import { colors, layout, radius, spacing } from '@/theme';
+import { payTheme, colors, layout, radius, spacing } from '@/theme';
 
 export { Highlight } from '@/components/highlight';
 
@@ -83,8 +83,8 @@ export function StepScreen({
   const titlePadding = [styles.titlePadding, !canGoBack && styles.titlesAlone];
 
   // On short checkout screens, fixed bars can leave no room for the item or PIN warning.
-  const scrollBars = (attempt.recipe.id === 'shopping' || attempt.recipe.picture === 'food')
-    && height < layout.shortCheckoutHeight;
+  const scrollBars = (upi || attempt.recipe.id === 'shopping' || attempt.recipe.picture === 'food')
+    && height < (upi && (kind === 'pin' || kind === 'recipient' || kind === 'amount') ? 670 : layout.shortCheckoutHeight);
   const titleBar = header ? <View style={shopping || food ? styles.shopHeader : styles.ownHeader}>{header}</View> : (
     <View style={[styles.header, barColor && { backgroundColor: barColor }, whatIf && styles.whatIfRule]}>
       {canGoBack && (
@@ -171,6 +171,7 @@ export function StepScreen({
             aria-hidden={!footerShown}
             style={[
               styles.footer,
+              upi && { backgroundColor: payTheme.bar, borderColor: payTheme.line },
               {
                 pointerEvents: footerShown ? 'auto' : 'none',
                 opacity: footerShown || !reducedMotion ? 1 : 0,
@@ -205,11 +206,11 @@ const styles = StyleSheet.create({
   adjust: { minHeight: layout.touch, justifyContent: 'center' },
   adjustText: { color: colors.action, textDecorationLine: 'underline' },
   screen: { flex: 1, backgroundColor: colors.card },
-  /** Seekho Pay has white cards on grey, as payment apps do. */
+  /** Keep the payment canvas white, as payment apps do. */
   food: { backgroundColor: '#F6F4F1' },
   sheet: { marginTop: 'auto', flexGrow: 0, flexShrink: 1, backgroundColor: colors.card,
     borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet },
-  upi: { backgroundColor: colors.page },
+  upi: { backgroundColor: payTheme.page },
   shopping: { backgroundColor: colors.paper },
   whatIf: { backgroundColor: colors.whatIf },
   onWhatIf: { color: colors.onWhatIf },

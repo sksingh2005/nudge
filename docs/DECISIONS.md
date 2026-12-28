@@ -234,3 +234,7 @@ The user approved the compact topic list and the ₹850 refund shortcut. Preserv
 Use the existing framed request and ordered options, the lesson alone for a clue or risky answer, and the safe acknowledgement plus lesson for success. Omit the repeated menu reassurance. Let the learner pause, resume, replay or turn off automatic voice without losing the caption. No microphone or live generation in this activity. Keep immediate help available even before the first example.
 
 For short landscape scenarios, place the request beside the response controls so learners can compare both without scrolling past the request. Both columns scroll together. Keep a single column at large system text sizes and on narrow phones. Let Close wrap to the trailing edge when the header needs a second line.
+
+## Seekho Pay · Direction D
+
+Use the light payment dashboard with a sky-blue banner, pale shortcuts and a white payment history with Meena. Only fictional examples and the validated latest mobile practice payment appear there. A blue Pay button starts the mobile lesson. There is no message composer. Keep the short service labels matched to the recorded tour, the UPI ID shortcut in the lesson, and all existing task rules. An unsafe refund choice explains on the first tap and advances on the second. Decline ends safely.

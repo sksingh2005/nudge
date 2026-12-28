@@ -5,6 +5,7 @@ import { AppText } from '@/components/app-text';
 import { Pointed } from '@/components/highlight';
 import { Button } from '@/components/button';
 import { useStrings } from '@/i18n/language';
+import { meena } from '@/recipe/pay-home';
 import { payee } from '@/recipe/describe';
 import type { RecipientStep } from '@/recipe/types';
 import { Keypad } from '@/screens/practice/keypad';
@@ -12,7 +13,7 @@ import { intervene } from '@/session/memory';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { ShopRow } from '@/screens/practice/shop-row';
 import { Highlight, StepScreen } from '@/screens/practice/step-screen';
-import { colors, layout, radius, spacing, type } from '@/theme';
+import { payTheme, colors, layout, radius, spacing, type } from '@/theme';
 
 const slips = {
   mobile: { correct: '1122334455', other: '1122334456' },
@@ -56,21 +57,24 @@ export function RecipientScreen({ step }: { step: RecipientStep }) {
   }
 
   if (session.choices[field]) {
+    const mismatch = session.choices[field] === 'other' && intervene(practice);
     return (
       <StepScreen
         id={step.id}
         title={t.checkName}
         footer={
           <Pointed at="done">
-            <Button label={t.goOn} onPress={() => goOn(step.id)} />
+            <Button secondary={mismatch} label={t.goOn} onPress={() => goOn(step.id)} />
           </Pointed>
         }>
         <View style={styles.card}>
+          <AppText variant="control">{t.to} · {meena[language]}</AppText>
           <Pointed at="name">
             <ShopRow name={payee(attempt, session.choices, language)} detail={t.bankName} />
           </Pointed>
+          {(entry === slip.correct || entry === slip.other) && <AppText variant="control">{format(entry)}</AppText>}
           <Highlight on={caption?.highlight?.field === field}>
-            <Button secondary label={t.change} onPress={() => dispatch({ type: 'editRecipient' })} />
+            <Button secondary={!mismatch} label={t.change} onPress={() => dispatch({ type: 'editRecipient' })} />
           </Highlight>
         </View>
         <AppText style={styles.center}>{t.neverDetails}</AppText>
@@ -129,7 +133,7 @@ export function RecipientScreen({ step }: { step: RecipientStep }) {
                 style={styles.input}
                 accessibilityLabel={bank ? t.accountNo : title}
                 placeholder={bank ? t.accountNo : title}
-                placeholderTextColor={colors.muted}
+                placeholderTextColor={payTheme.muted}
                 autoComplete="off"
                 autoCorrect={false}
                 autoCapitalize="none"
@@ -164,7 +168,7 @@ export function RecipientScreen({ step }: { step: RecipientStep }) {
                   autoCorrect={false}
                   autoCapitalize="characters"
                   spellCheck={false}
-                  placeholderTextColor={colors.muted}
+                  placeholderTextColor={payTheme.muted}
                   maxLength={branch.length}
                   value={code}
                   onChangeText={(text) => {
@@ -186,7 +190,7 @@ export function RecipientScreen({ step }: { step: RecipientStep }) {
 
 const styles = StyleSheet.create({
   form: { gap: spacing.sm },
-  card: { padding: spacing.lg, gap: spacing.lg, backgroundColor: colors.card, borderRadius: radius.card },
+  card: { padding: spacing.lg, gap: spacing.lg, backgroundColor: payTheme.bar, borderRadius: radius.card },
   slip: {
     paddingHorizontal: spacing.xs,
     paddingVertical: spacing.sm,
@@ -202,18 +206,18 @@ const styles = StyleSheet.create({
   mobile: {
     fontVariant: ['tabular-nums'],
     textAlign: 'center',
-    backgroundColor: colors.card,
+    backgroundColor: payTheme.bar,
     borderRadius: radius.control,
   },
   center: { textAlign: 'center' },
   input: {
-    ...type.lead,
+    ...type.lead, color: payTheme.text,
     minHeight: layout.touch,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm,
     borderWidth: 1,
-    borderColor: colors.line,
-    backgroundColor: colors.card,
+    borderColor: payTheme.muted,
+    backgroundColor: payTheme.bar,
     borderRadius: radius.control,
   },
 });

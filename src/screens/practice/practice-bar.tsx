@@ -11,7 +11,7 @@ import { shop } from '@/recipe/shopping';
 import { mapNotice } from '@/recipe/maps';
 import { fillGoal } from '@/recipe/describe';
 import { usePractice } from '@/screens/practice/provider';
-import { colors, layout, radius, spacing } from '@/theme';
+import { payTheme, colors, layout, radius, spacing } from '@/theme';
 
 /** Keep the task visible while the learner makes choices. */
 export function PracticeBar() {
@@ -33,7 +33,7 @@ export function PracticeBar() {
       )}
       {showGoal && (
         <AppText variant={compact ? 'small' : 'control'} maxFontSizeMultiplier={layout.pinnedTextScale}
-          style={compact && styles.shopGoal}>
+          style={[compact && styles.shopGoal, upi && { color: payTheme.text }]}>
           {attempt.recipe.id === 'shopping' ? shop.compactGoal[language] : fillGoal(attempt.recipe.goal.short, attempt, language)}
         </AppText>
       )}
@@ -53,11 +53,11 @@ export function PracticeBar() {
           <View style={[styles.words, styles.wordsPadding, upi && styles.upiWords, compact && styles.shopWords]}>{words}</View>
         )}
         <Press label={t.leave} onPress={() => router.dismissTo(attempt.recipe.picture === 'upi' ? '/upi' : homeRoute)} style={styles.close}>
-          {!showGoal && !maps && <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>{t.close}</AppText>}
+          {!showGoal && !maps && <AppText variant="small" style={upi && {color: payTheme.text}} maxFontSizeMultiplier={layout.pinnedTextScale}>{t.close}</AppText>}
           <SymbolView
             name={{ ios: 'xmark', android: 'close', web: 'close' }}
             size={26}
-            tintColor={colors.ink}
+            tintColor={upi ? payTheme.text : colors.ink}
           />
         </Press>
       </View>
@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderColor: colors.line,
   },
-  upiBar: { backgroundColor: colors.card, borderBottomWidth: 0 },
+  upiBar: { backgroundColor: payTheme.bar, borderBottomWidth: 0 },
   /** Payment pages have a keypad, so the bar above it stays low. */
   upiWords: { paddingVertical: spacing.xs / 2 },
   row: {
