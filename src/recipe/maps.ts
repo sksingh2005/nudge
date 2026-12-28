@@ -47,7 +47,7 @@ function sharing(moving: boolean) {
   ];
   if (moving) steps.push(choice('duration', live, t('कितनी देर?', 'किती वेळ?', 'For how long?'),
     [option('15', duration), option('always', t('जब तक बंद न करें', 'बंद करेपर्यंत', 'Until you turn it off'))],
-    at(t('जितनी देर ज़रूरत हो उतना ही समय चुनें। आज पंद्रह मिनट।', 'गरज असेल तेवढाच वेळ निवडा. आज पंधरा मिनिटे.', 'Limit sharing to the time you need. Today that’s fifteen minutes.'), 'choices')));
+    at(t('जितनी देर ज़रूरत हो उतना ही समय चुनें। आज पंद्रह मिनट।', 'गरज असेल तेवढाच वेळ निवडा. आज पंधरा मिनिटे.', 'Limit sharing to the time you need. Today that’s fifteen minutes.'), 'choices'), t('संपर्क चुनें', 'संपर्क निवडा', 'Choose contact')));
   steps.push(choice(contact, moving ? live : once, who, [
     option('group', t('कॉलोनी समूह · 38 लोग', 'सोसायटी गट · 38 जण', 'Neighbourhood group · 38 people')), option('meena', meena),
   ], at(t('नाम मिलाकर देख लें। सिर्फ़ बेटी मीना को भेजना है।', 'नाव तपासा. फक्त मुलगी मीनाला पाठवायचं आहे.', 'Check the name before sharing. Only your daughter Meena needs this.'), 'choices'),

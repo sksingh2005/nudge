@@ -1,3 +1,5 @@
+import { sortServices, type Sort } from '@/recipe/travel-sort';
+import { TravelSort } from './travel-sort';
 import { SymbolView } from 'expo-symbols';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -25,6 +27,7 @@ export function TripScreen({ step }: { step: TripStep }) {
   const { goOn, returnTo } = usePracticeNav();
   const remindDate = needsBusDateReminder(practice);
   const subtitle = useDateLine();
+  const [sort, setSort] = useState<Sort | null>(null);
   const [loading, setLoading] = useState(true);
   const chosen = step.trips.find(({ id }) => id === session.choices[step.field]);
   const extra = chosen && chosen.priceInr - Math.min(...step.trips.filter(trip => trip.available).map(trip => trip.priceInr));
@@ -63,7 +66,8 @@ export function TripScreen({ step }: { step: TripStep }) {
         <Skeletons count={step.trips.length} label={t.findingBuses} />
       ) : (
         <Animated.View style={[styles.list, fadeIn]}>
-          {step.trips.map((trip) => (
+          <TravelSort value={sort} change={setSort} />
+          {sortServices(step.trips, sort).map((trip) => (
             <Highlight
               key={trip.id}
               on={caption?.highlight?.field === step.field && caption.highlight.value === trip.id}>

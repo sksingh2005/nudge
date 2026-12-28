@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
+import { Press } from '@/components/press';
+import { words } from '@/recipe/pay-home';
 import { AppText } from '@/components/app-text';
 import { Pointed } from '@/components/highlight';
 import { useStrings } from '@/i18n/language';
@@ -11,7 +13,7 @@ import { intervene } from '@/session/memory';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { ShopRow } from '@/screens/practice/shop-row';
 import { StepScreen } from '@/screens/practice/step-screen';
-import { colors, radius, spacing } from '@/theme';
+import { colors, layout, radius, spacing } from '@/theme';
 
 const LONGEST = 5;
 
@@ -74,12 +76,25 @@ export function AmountScreen({ step }: { step: AmountStep }) {
             {formatInr(Number(typed))}
           </AppText>
         </Pointed>
+        <View style={styles.shortcuts}>
+          {[50, 100, 500, 0].map(add => {
+            const label = add ? '+' + formatInr(add) : words('मिटाएँ', 'पुसा', 'Clear')[language];
+            return <Press key={add} label={label} testID={'amount-add-' + add}
+              disabled={add ? Number(typed) + add >= 10 ** LONGEST : !typed}
+              onPress={() => { activity(); setTyped(now => add ? String(Number(now) + add) : ''); }}
+              style={styles.shortcut}>
+              <AppText variant="small" style={{ color: colors.pay }}>{label}</AppText>
+            </Press>;
+          })}
+        </View>
       </Pointed>
     </StepScreen>
   );
 }
 
 const styles = StyleSheet.create({
+  shortcuts: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
+  shortcut: { flexGrow: 1, minHeight: layout.touch, paddingHorizontal: spacing.sm, alignItems: 'center', justifyContent: 'center', borderRadius: radius.tile, backgroundColor: colors.paySoft },
   open: { gap: spacing.xs },
   compact: { gap: spacing.xs, paddingVertical: spacing.xs },
   card: {

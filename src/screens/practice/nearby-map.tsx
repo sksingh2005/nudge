@@ -13,6 +13,7 @@ import { colors, layout, radius, spacing } from '@/theme';
 import { distanceToCenter, project, tileSize, visibleTiles, type Fix } from './map-tiles';
 
 const useLocation = t('मेरी जगह देखें', 'माझी जागा पाहा', 'Use my location');
+const realPreview = t('असली जगह देखें', 'खरी जागा पाहा', 'Preview real location');
 const leave = t('अभ्यास पर लौटें', 'सरावाकडे परत जा', 'Back to practice');
 const privacy = t(
   'यहाँ आपकी असली जगह एक बार देखी जाएगी। आसपास का नक्शा लाने के लिए OpenStreetMap को इलाके का पता चलता है। आपकी जगह किसी संपर्क या साथी को नहीं भेजी जाती।',
@@ -291,7 +292,7 @@ export function NearbyMap({ language }: { language: Language }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Press label={useLocation[language]} onPress={() => setOpen(true)} style={s.location}>
+      <Press label={realPreview[language]} onPress={() => setOpen(true)} style={s.location}>
         <SymbolView
           aria-hidden
           name={{ ios: 'location.fill', android: 'my_location', web: 'my_location' }}
@@ -299,7 +300,7 @@ export function NearbyMap({ language }: { language: Language }) {
           size={22}
         />
         <AppText variant="control" style={{ color: colors.pay }}>
-          {useLocation[language]}
+          {realPreview[language]}
         </AppText>
       </Press>
       {open && <LocationDialog l={language} close={() => setOpen(false)} />}
@@ -309,7 +310,8 @@ export function NearbyMap({ language }: { language: Language }) {
 
 const s = StyleSheet.create({
   location: {
-    alignSelf: 'flex-end',
+    alignSelf: 'flex-start',
+    marginBottom: spacing.sm,
     backgroundColor: colors.card,
     borderRadius: radius.full,
     minHeight: layout.touch,

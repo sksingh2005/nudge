@@ -34,14 +34,14 @@ export const cab: Recipe = {
   purchase: { total: 180, priceField: 'ride' }, goal,
   steps: [
     choice('destination', name, drop, [option('bus', t('नयन बस अड्डा', 'नयन बस स्थानक', 'Nayan Bus Stand')), option('rail', station)],
-      at(t('पहले जहाँ जाना है वो चुनिए। नयन रेलवे स्टेशन।', 'आधी कुठे जायचं ते निवडा. नयन रेल्वे स्टेशन.', 'First, where are we going? Let’s find Nayan Railway Station.'), 'choices')),
+      at(t('पहले जहाँ जाना है वो चुनिए। नयन रेलवे स्टेशन।', 'आधी कुठे जायचं ते निवडा. नयन रेल्वे स्टेशन.', 'First, where are we going? Let’s find Nayan Railway Station.'), 'choices'), t('पिकअप चुनें', 'पिकअप निवडा', 'Choose pickup')),
     choice('pickup', name, pickup, [option('main', gate), option('back', t('गुलाब अपार्टमेंट · पिछला गेट', 'गुलाब अपार्टमेंट · मागचं गेट', 'Gulab Apartments · Back Gate'))],
-      at(t('यहीं गाड़ी आएगी। मेन गेट दिख रहा है?', 'इथे गाडी येईल. मुख्य गेट दिसतंय?', 'This is where the car will meet us. Can you see the main gate?'), 'choices')),
+      at(t('यहीं गाड़ी आएगी। मेन गेट दिख रहा है?', 'इथे गाडी येईल. मुख्य गेट दिसतंय?', 'This is where the car will meet us. Can you see the main gate?'), 'choices'), t('गाड़ियाँ देखें', 'गाड्या पाहा', 'See rides')),
     choice('ride', name, ride, [
       option('mini', t('मिनी · ₹180', 'मिनी · ₹180', 'Mini · ₹180'), t('8 मिनट', '8 मिनिटं', '8 min away'), 180),
       option('sedan', t('सेडान · ₹230', 'सेडान · ₹230', 'Sedan · ₹230'), t('4 मिनट', '4 मिनिटं', '4 min away'), 230),
       option('large', t('बड़ी गाड़ी · ₹310', 'मोठी गाडी · ₹310', 'Large · ₹310'), t('3 मिनट', '3 मिनिटं', '3 min away'), 310),
-    ], at(t('हर गाड़ी के साथ किराया और कितनी देर में आएगी, दोनों लिखे हैं।', 'प्रत्येक गाडीचं भाडं आणि ती किती वेळात येईल हे दिसतंय.', 'Each car shows the fare and how long it’ll take to reach us.'), 'choices')),
+    ], at(t('हर गाड़ी के साथ किराया और कितनी देर में आएगी, दोनों लिखे हैं।', 'प्रत्येक गाडीचं भाडं आणि ती किती वेळात येईल हे दिसतंय.', 'Each car shows the fare and how long it’ll take to reach us.'), 'choices'), t('भुगतान का तरीका', 'पैसे देण्याची पद्धत', 'Payment options')),
     choice('method', name, method, [option('upi', t('यूपीआई · सफ़र के बाद', 'यूपीआय · प्रवासानंतर', 'UPI · After ride')), option('cash', t('नकद', 'रोख', 'Cash'))],
       at(t('अभी बस यूपीआई चुनेंगे। पैसे स्टेशन पहुँचकर देंगे।', 'आत्ता फक्त यूपीआय निवडू. स्टेशनला पोहोचल्यावर पैसे देऊ.', 'We’ll choose UPI now. We’ll pay once we reach the station.'), 'choices'), book),
     choice('car', t('कैब आ गई', 'गाडी आली', 'Your cab has arrived'), t('सफ़ेद गाड़ी · 4242', 'पांढरी गाडी · 4242', 'White car · 4242'),

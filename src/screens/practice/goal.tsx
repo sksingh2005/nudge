@@ -6,6 +6,8 @@ import { useRouter } from 'expo-router';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { useAccent } from '@/components/accent';
+import { Press } from '@/components/press';
 import { AppText } from '@/components/app-text';
 import { LessonArt } from '@/components/lesson-art';
 import { TravelArt } from '@/components/travel-art';
@@ -15,10 +17,16 @@ import { useStrings } from '@/i18n/language';
 import { fillGoal } from '@/recipe/describe';
 import { usePractice, usePracticeNav } from '@/screens/practice/provider';
 import { StepScreen } from '@/screens/practice/step-screen';
-import { colors, layout, spacing } from '@/theme';
+import { colors, layout, radius, spacing } from '@/theme';
 
 export function Goal() {
   const t = useStrings();
+  const accent = useAccent();
+  const modes = [
+    words('साथ में', 'सोबत', 'Guide me'),
+    words('ज़रूरत पर मदद', 'गरजेनुसार मदत', 'Hints'),
+    words('खुद करूँ', 'स्वतः', 'On my own'),
+  ];
   const { attempt, language, start, checkout, setPaying, support, changeSupport } = usePractice();
   const { open } = usePracticeNav();
   const { goal, steps, appName, picture, id } = attempt.recipe;
@@ -67,13 +75,19 @@ export function Goal() {
       </View>
       {!checkout.payment && (
         <View style={styles.support}>
-          <AppText variant="body" accessibilityLiveRegion="polite">
-            {support === 3 ? t.tryAlone : support === 2
-              ? words('पहले आप कोशिश करें। ज़रूरत पड़े तो मैं मदद करूँगा।', 'आधी तुम्ही करून पाहा. गरज पडली तर मी मदत करेन.', 'You go first. I’ll help if you need me.')[language]
-              : words('चलिए, साथ में करते हैं।', 'चला, सोबत करूया.', 'Let’s do this together.')[language]}
-          </AppText>
-          {support !== 1 && <Button secondary label={words('साथ में करें', 'सोबत करूया', 'Guide me')[language]} onPress={() => changeSupport(1)} />}
-          {support !== 3 && <Button secondary label={words('मैं खुद करूँगा', 'मी स्वतः करून पाहीन', 'Let me try on my own')[language]} onPress={() => changeSupport(3)} />}
+          <View style={styles.modes}>
+            {([1, 2, 3] as const).map(level => {
+              const label = modes[level - 1][language];
+              const active = support === level;
+              return <Press key={level} testID={'support-' + level} label={label} selected={active}
+                style={[styles.mode, active && { backgroundColor: accent }]} onPress={() => changeSupport(level)}>
+                <AppText variant="small" style={{ color: active ? colors.onAction : colors.ink }}>{label}</AppText>
+              </Press>;
+            })}
+          </View>
+          {support === 2 && <AppText variant="small" accessibilityLiveRegion="polite">
+            {words('पहले आप कोशिश करें। ज़रूरत पर मदद मिलेगी।', 'आधी तुम्ही करून पाहा. गरज पडल्यास मदत मिळेल.', 'Try it first. Ask for help or pause for a hint.')[language]}
+          </AppText>}
         </View>
       )}
       </>}
@@ -86,7 +100,9 @@ const styles = StyleSheet.create({
   support: { gap: spacing.sm, paddingVertical: spacing.md },
   heading: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   title: { flex: 1 },
-  note: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
+  modes: { flexDirection: 'row', flexWrap: 'wrap', backgroundColor: colors.page, padding: spacing.xs, borderRadius: radius.tile },
+  mode: { minHeight: layout.touch, flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.sm, borderRadius: radius.card },
+  note: { borderWidth: 1, borderRadius: radius.tile, borderColor: colors.actionSoft, backgroundColor: colors.card, paddingHorizontal: spacing.lg },
   fact: {
     paddingVertical: spacing.md,
     borderBottomWidth: StyleSheet.hairlineWidth,

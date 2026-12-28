@@ -9,6 +9,17 @@ export const bills = t('रिचार्ज और बिल', 'रिचा�
 const home = t('घर', 'घर', 'Home');
 const office = t('दफ़्तर', 'ऑफिस', 'Office');
 const next = t('आगे बढ़िए', 'पुढे जा', 'Continue');
+const actions: Record<string, Text> = {
+  doctor: t('दिन चुनें', 'दिवस निवडा', 'Choose day'),
+  day: t('समय देखें', 'वेळा पाहा', 'See time slots'),
+  slot: t('मरीज़ चुनें', 'रुग्ण निवडा', 'Select patient'),
+  connection: t('सिलेंडर चुनें', 'सिलिंडर निवडा', 'Choose cylinder'),
+  refill: t('पता चुनें', 'पत्ता निवडा', 'Choose address'),
+  address: t('भुगतान का तरीका', 'पैसे देण्याची पद्धत', 'Payment options'),
+  number: t('प्लान देखें', 'प्लॅन पाहा', 'View plans'),
+  provider: t('ग्राहक चुनें', 'ग्राहक निवडा', 'Choose consumer'),
+  consumer: t('बिल देखें', 'बिलं पाहा', 'View bills'),
+};
 const check = t('रकम जाँचिए', 'रक्कम तपासा', 'Check amount');
 export const option = (id: string, label: Text, detail?: Text, priceInr?: number): ChoiceOption => ({ id, label, detail, priceInr });
 
@@ -17,7 +28,7 @@ export function tour(...parts: [Point, Text][]): Line {
   return at(t(join('hi'), join('mr'), join('en')), ...parts.map(([point]) => point));
 }
 
-export function choice(id: string, title: Text, label: Text, options: ChoiceOption[], welcome: Line, button = next, confirmation?: Text, sample?: ChooseStep['sample']): ChooseStep {
+export function choice(id: string, title: Text, label: Text, options: ChoiceOption[], welcome: Line, button = actions[id] ?? next, confirmation?: Text, sample?: ChooseStep['sample']): ChooseStep {
   const right: ChooseStep['guidance'] = confirmation ? { right: [at(confirmation, 'done')] } : {};
   return { kind: 'choose', id, field: id, title, label, options, next: button, sample,
     hint: welcome, guidance: { welcome: [welcome], ...right, stuck: [welcome] } };

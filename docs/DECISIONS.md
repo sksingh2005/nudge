@@ -254,3 +254,15 @@ The learner can request a one-time foreground fix from the Maps goal screen. Exp
 ## December 29 — Maps opening screen
 
 Open Maps on an interactive neighbourhood with local search. One tap on a lesson starts it. Show the person, time limit or destination under the lesson title. Keep the optional real-location preview on the map, separate from the three practice tasks.
+
+## December 29 — More control during practice
+
+Offer the middle support level directly on the task card alongside guided and independent practice. In Hints mode, keep routine picker tours available for replay and give learners room to act. Keep mistake feedback, safety messages and help on request.
+
+Travel sorting changes the visible list only. Keep the lesson order until the learner sorts, identify services by their original IDs and avoid hints that refer to a row number. Compare bookable fares. The cab map uses the fictional neighbourhood and follows the selected gate and destination.
+
+Let learners revisit booking details, adjust a practice amount and explore delivery stages. Use the order's own items, address and payment method to show what is due at the door. No location request, payment, order or shipment is triggered by these controls.
+
+## December 29 — Maps place cards and walking directions
+
+Open on Nearby with no route selected. Keep practice shortcuts available. Selecting the park opens its share card. The profile menu separates simulated sharing from an optional real-location preview. The map target button only recentres the simulation. Long-press the map to measure from a pin. Walking instructions advance automatically, with reading time for reduced motion.

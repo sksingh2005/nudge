@@ -1,3 +1,5 @@
+import { sortServices, type Sort } from '@/recipe/travel-sort';
+import { TravelSort } from './travel-sort';
 import { SymbolView } from 'expo-symbols';
 import { useEffect, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -22,6 +24,7 @@ import { colors, layout, radius, spacing } from '@/theme';
 export function RailScreen({ step }: { step: RailStep }) {
   const { attempt, session, caption, dispatch, language } = usePractice();
   const { goOn } = usePracticeNav();
+  const [sort, setSort] = useState<Sort | null>(null);
   const [loading, setLoading] = useState(true);
   const { fontScale } = useWindowDimensions();
   const warning = words('सीट पक्की नहीं है', 'जागा निश्चित नाही', 'No confirmed berth')[language];
@@ -58,7 +61,8 @@ export function RailScreen({ step }: { step: RailStep }) {
       </View>
       {loading ? <Skeletons count={step.trains.length} label={rail.finding} /> : (
         <Animated.View style={[styles.list, fadeIn]}>
-          {step.trains.map(train => (
+          <TravelSort value={sort} change={setSort} />
+          {sortServices(step.trains, sort, id => waitlistPosition(attempt, id) === undefined).map(train => (
             <View key={train.number} style={styles.card}>
               <View style={styles.trainName}>
                 <AppText variant="lead" accessibilityRole="header" style={styles.words}>{train.name[language]}</AppText>

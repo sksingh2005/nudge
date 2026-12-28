@@ -39,6 +39,10 @@ export function useQuestion(practice: Practice, language: Language, paying: bool
   const { attempt, session, caption, support } = practice;
   const slow = useMemory()?.slow;
   const immediate = intervene(practice);
+  // Keep routine tours available on replay while the learner explores.
+  const hintsOnly = support === 2 && !caption?.highlight && !caption?.about &&
+    attempt.recipe.steps.some(step => step.id === session.screen && ['choose', 'rail', 'trip', 'seat', 'date'].includes(step.kind)) &&
+    /\/(welcome|right|kept)$/.test(caption?.rotation ?? '');
   const recorder = useAudioRecorder(questionRecording);
   const name = useName();
   const { id: recipeId, steps, rules } = attempt.recipe;
@@ -535,7 +539,7 @@ export function useQuestion(practice: Practice, language: Language, paying: bool
       if (signal.aborted) return;
       if (listenRequested) listen(true);
       else if (replay) play(replay);
-      else if (changed && prepared && !quiet.current) pause = setTimeout(() => void reactToScreen(), settle);
+      else if (changed && prepared && !quiet.current && !hintsOnly) pause = setTimeout(() => void reactToScreen(), settle);
       else listen();
     });
     return () => {
@@ -545,12 +549,12 @@ export function useQuestion(practice: Practice, language: Language, paying: bool
       stopSpeaking();
       drop();
     };
-  }, [active, paying, request, dictating, recorder, capture, session, attempt, language, caption, activity, name, immediate, dispatch]);
+  }, [active, paying, request, dictating, recorder, capture, session, attempt, language, caption, activity, name, immediate, hintsOnly, dispatch]);
 
   const showCue = mode !== 'independent' || caption?.about || caption?.rotation?.endsWith('/unavailable') || session.screen === 'what-if' ||
     steps.some(step => step.id === session.screen && ['pin', 'receipt', 'ticket'].includes(step.kind));
   const preparedBeats = caption && captionBeats(caption, attempt, language, name);
-  const beats = said?.beats ?? (showCue ? preparedBeats : null);
+  const beats = said?.beats ?? (showCue && !hintsOnly ? preparedBeats : null);
   const line: Answer | null = beats?.[said?.at ?? 0] ?? null;
   // The strip keeps room for this one, so that no button moves between two beats.
   const longest = beats?.reduce((most, { text }) => (text.length > most.length ? text : most), '') ?? '';

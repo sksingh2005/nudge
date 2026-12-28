@@ -1,3 +1,4 @@
+import { DeliveryTracker } from './delivery-tracker';
 import { FoodSummary } from './food';
 import { Redirect, useFocusEffect, useRouter } from 'expo-router';
 import { Stack } from 'expo-router/stack';
@@ -86,6 +87,7 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
           </Animated.View>
         </Pointed>
       )}
+      {(food || shopping) && <DeliveryTracker {...ended} />}
       {ended.attempt.recipe.id === 'maps' ? <AppText variant="lead">{step.hint[language]}</AppText> : food ? <FoodSummary session={ended.session} /> : shopping ? (
         <>
           <ShopOrderSummary order={ended} />

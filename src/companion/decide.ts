@@ -44,8 +44,9 @@ export function decide(
   }
   if (action.type === 'nudge') {
     if (!step || !needsHint(session, attempt)) return current;
-    if (attempt.variationId === 'bus-moved' && step.kind === 'trip') {
-      // The normal hint refers to the first and second services by position.
+    if (step.kind === 'trip') {
+      if (action.stage > 1) return current;
+      // Fare and duration sorting can move both buses. Use the position-independent clip.
       return { line: step.hint, clip: hintClip(recipeId, step.id) };
     }
     const line = guidance(action.stage === 1 ? 'stuck' : 'show');

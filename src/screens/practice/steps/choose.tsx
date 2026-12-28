@@ -1,3 +1,4 @@
+import { CabRoute } from './cab-route';
 import { SymbolView } from 'expo-symbols';
 import { FareBreakdown } from './pay';
 import { words } from '@/recipe/pay-home';
@@ -31,6 +32,8 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
   const { fontScale } = useWindowDimensions();
   const [routeOpen, setRouteOpen] = useState(false);
   const large = fontScale >= 1.5;
+  const comparing = cab && step.field === 'ride';
+  const collapseRoute = large || comparing;
   const [query, setQuery] = useState('');
   const rail = railStrings[language];
   const search = step.search?.[language];
@@ -41,6 +44,11 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
   ].some(term => term?.toLocaleLowerCase().normalize('NFC').includes(matches)));
   const picked = session.choices[step.field];
   const route = attempt.recipe.route;
+  const { recipe } = attempt;
+  const previous = ['doctor', 'gas', 'recharge', 'electricity'].includes(recipe.id)
+    ? recipe.steps.slice(0, recipe.steps.findIndex(item => item.id === step.id))
+      .filter((item): item is ChooseStep => item.kind === 'choose' && session.choices[item.field] !== undefined)
+    : [];
   const booking = selectedRail(attempt, session.choices);
   function choose(value: string) {
     Keyboard.dismiss();
@@ -60,12 +68,13 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
           <Button label={step.next?.[language] ?? t.goOn} disabled={picked === undefined || (travelSearch && !!matches && !options.some(o => o.id === picked))} onPress={() => goOn(step.id)} />
         </Pointed>
       }>
+      {cab && ['destination', 'pickup', 'ride'].includes(step.id) && <CabRoute compact={comparing} />}
       {cab && step.id !== 'destination' && (
         <View style={styles.journey}>
-          {large && <Press label={words("रास्ता देखें या बदलें", "मार्ग पाहा किंवा बदला", "View or edit route")[language]} onPress={() => setRouteOpen(!routeOpen)} style={styles.routeToggle}><AppText variant="control">{words("रास्ता देखें या बदलें", "मार्ग पाहा किंवा बदला", "View or edit route")[language]} {routeOpen ? "−" : "+"}</AppText></Press>}
+          {collapseRoute && <Press label={words("रास्ता देखें या बदलें", "मार्ग पाहा किंवा बदला", "View or edit route")[language]} onPress={() => setRouteOpen(!routeOpen)} style={styles.routeToggle}><AppText variant="control">{words("रास्ता देखें या बदलें", "मार्ग पाहा किंवा बदला", "View or edit route")[language]} {routeOpen ? "−" : "+"}</AppText></Press>}
           {['pickup', 'destination', 'ride'].map(field => {
             const value = session.choices[field];
-            if (field === step.field || value === undefined || (large && !routeOpen) || (step.id === 'car' && field !== 'ride')) return null;
+            if (field === step.field || value === undefined || (collapseRoute && !routeOpen) || (step.id === 'car' && field !== 'ride')) return null;
             return <View key={field} style={styles.stop}>
               <View style={[styles.dot, { backgroundColor: field === 'pickup' ? colors.action : colors.ink }]} />
               <AppText variant="control" style={styles.words}>{describe(field, value, attempt, language)}</AppText>
@@ -74,6 +83,16 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
           })}
         </View>
       )}
+      {previous.length > 0 && <View style={styles.summary}>
+        {previous.map(item => {
+          const value = describe(item.field, session.choices[item.field], attempt, language);
+          return <Press key={item.id} style={[styles.stop, { minHeight: layout.touch }]} label={[item.label[language], value, t.change].join(', ')}
+            onPress={() => returnTo(item.id)}>
+            <AppText variant="control" style={styles.words}>{value}</AppText>
+            <AppText variant="small" style={{ color: accent }}>{t.change}</AppText>
+          </Press>;
+        })}
+      </View>}
       {search && (
         <View style={styles.search}>
           <TextInput
@@ -98,7 +117,7 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
           <AppText variant="control">{step.sample.value[language]}</AppText>
         </Pointed>
       )}
-      <Pointed at="choices" style={payment ? styles.payChoices : styles.choices}>
+      <Pointed at="choices" style={comparing ? styles.rides : payment ? styles.payChoices : styles.choices}>
         <AppText variant="lead" accessibilityRole="header" style={cab && step.id === 'car' ? styles.vehicle : undefined}>{step.label[language]}</AppText>
         {cab && step.field === 'ride' && <View style={styles.columns}>
           <AppText variant="small" style={styles.words}>{words('गाड़ी', 'गाडी', 'Cab')[language]}</AppText>
@@ -120,9 +139,9 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
               {passenger && <View aria-hidden style={styles.avatar}>
                 <AppText variant="lead" style={{ color: colors.rail }}>{option.label[language][0]}</AppText>
               </View>}
-              <View style={styles.words}>
-                {cab && step.field === 'ride' && !large && <Art picture="cab" size={52} />}
-                <AppText variant="lead">{cab && step.field === 'ride' ? option.label[language].split(' · ')[0] : describe(step.field, option.id, attempt, language)}</AppText>
+              <View style={comparing && !large ? styles.rideName : styles.words}>
+                {comparing && !large && <Art picture="cab" size={32} />}
+                <AppText variant={comparing ? "control" : "lead"} style={comparing ? { flexShrink: 1 } : undefined}>{comparing ? option.label[language].split(' · ')[0] : describe(step.field, option.id, attempt, language)}</AppText>
                 {passenger && <AppText variant="small">{words('अभ्यास के यात्री', 'सरावातील प्रवासी', 'Practice passenger')[language]}</AppText>}
                 {option.detail && !(cab && step.field === 'ride') && <AppText variant="small">{option.detail[language]}</AppText>}
                 {cab && step.field === 'ride' && large && <AppText>{option.detail?.[language]} · ₹{option.priceInr}</AppText>}
@@ -143,13 +162,16 @@ export function ChooseScreen({ step }: { step: ChooseStep }) {
 }
 
 const styles = StyleSheet.create({
+  summary: { paddingHorizontal: spacing.md, borderRadius: radius.tile, backgroundColor: colors.page },
   avatar: { minWidth: layout.touch, minHeight: layout.touch, alignItems: 'center', justifyContent: 'center',
     borderRadius: radius.full, backgroundColor: colors.shopAccent },
   journey: { gap: spacing.sm },
-  routeToggle: { minHeight: layout.touch, justifyContent: 'center' },
+  routeToggle: { minHeight: layout.touch, alignItems: 'center', justifyContent: 'center' },
   edit: { minWidth: layout.touch, minHeight: layout.touch, alignItems: 'center', justifyContent: 'center' },
   columns: { flexDirection: 'row', gap: spacing.sm, padding: spacing.sm, backgroundColor: colors.tool },
-  metric: { width: 76, textAlign: 'right', flexShrink: 0 },
+  rides: { gap: spacing.xs },
+  rideName: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  metric: { width: 68, textAlign: 'right', flexShrink: 0 },
   cabOption: { minHeight: layout.rowTouch, flexWrap: 'nowrap', gap: spacing.sm },
   vehicle: { padding: spacing.md, backgroundColor: colors.companionSoft, borderRadius: radius.control },
   stop: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },

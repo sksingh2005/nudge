@@ -310,7 +310,7 @@ describe('the guide', () => {
   it('offers one quiet hint where any choice is fine', () => {
     const buses = run(onDate(), choose('date', SATURDAY), arrive('bus'));
     const first = run(buses, { type: 'nudge', stage: 1 });
-    expect(clip(first)).toBe('bus/bus/stuck/0');
+    expect(clip(first)).toBe('bus/hint/bus');
     expect(run(first, { type: 'nudge', stage: 2 }).caption).toBe(first.caption);
     const chosen = run(buses, choose('bus', 'neela'));
     expect(run(chosen, { type: 'nudge', stage: 1 }).caption).toBe(chosen.caption);

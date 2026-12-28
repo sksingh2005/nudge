@@ -39,6 +39,7 @@ function Action({
 }) {
   return (
     <Press
+      testID="maps-action"
       label={label}
       disabled={disabled}
       onPress={onPress}
@@ -83,7 +84,7 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
   const [place, setPlace] = useState<string>();
   const [advance, setAdvance] = useState(false);
   const [fraction, setFraction] = useState(0);
-  const [running, setRunning] = useState(true);
+
   const finished = fraction >= 1;
   const navigating = id === 'navigate' || id === 'turn';
   const live = id === 'liveDot' || id === 'stop';
@@ -105,14 +106,22 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
     }
   }, [advance, current, focus, id, goOn]);
   useEffect(() => {
-    if (!focus || finished || !running || (!navigating && id !== 'stop')) return;
+    if (!focus || finished || (!navigating && id !== 'stop')) return;
     if (reduced) {
-      setFraction(1);
-      return;
+      const delay = setTimeout(() => setFraction(1), 7000);
+      return () => clearTimeout(delay);
     }
     const timer = setInterval(() => setFraction((f) => Math.min(1, f + 0.02)), id === 'stop' ? 240 : 120);
     return () => clearInterval(timer);
-  }, [focus, finished, running, navigating, id, reduced]);
+  }, [focus, finished, navigating, id, reduced]);
+  useEffect(() => {
+    if (!focus || !navigating || !finished || advance) return;
+    const timer = setTimeout(() => {
+      dispatch({ type: 'choose', field: step.field, value: options[0].id });
+      setAdvance(true);
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [focus, navigating, finished, advance, dispatch, step.field, options]);
   function pick(value: string) {
     Keyboard.dismiss();
     setSearching(false);
@@ -145,11 +154,17 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
         setSearching(false);
         setMenu('profile');
       }}
+      testID="maps-account"
       style={s.profile}
     >
-      <AppText variant="control" style={s.blue}>
-        {profile[l]}
-      </AppText>
+      <View style={[s.avatar, { width: 38, height: 38 }]}>
+        <SymbolView
+          aria-hidden
+          name={{ ios: 'person.fill', android: 'person', web: 'person' }}
+          size={24}
+          tintColor={colors.card}
+        />
+      </View>
     </Press>
   );
   const arrow = (
@@ -163,6 +178,7 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
   const choiceList = options.map((o) => (
     <Press
       key={o.id}
+      testID={'maps-choice-' + o.id}
       label={o.label[l]}
       selected={picked === o.id}
       onPress={() => choose(o.id)}
@@ -219,10 +235,28 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
             <View style={[s.row, s.card]}>
               {arrow}
               <View style={s.flex}>
-                <AppText variant="small" style={s.blue}>
-                  ● {location[l]}
-                </AppText>
-                <AppText variant="control">⚑ {station[l]}</AppText>
+                <View style={[s.row, s.endpoint]}>
+                  <SymbolView
+                    aria-hidden
+                    name={{ ios: 'location.circle.fill', android: 'my_location', web: 'my_location' }}
+                    size={20}
+                    tintColor={colors.pay}
+                  />
+                  <AppText variant="small" style={s.flex}>
+                    {location[l]}
+                  </AppText>
+                </View>
+                <Press label={station[l]} style={[s.row, s.endpoint]} onPress={() => returnTo('place')}>
+                  <SymbolView
+                    aria-hidden
+                    name={{ ios: 'mappin', android: 'location_on', web: 'location_on' }}
+                    size={20}
+                    tintColor="#b3261e"
+                  />
+                  <AppText variant="control" style={s.flex}>
+                    {station[l]}
+                  </AppText>
+                </Press>
               </View>
             </View>
           ) : (
@@ -263,7 +297,9 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
               ))}
               {!matches.length && (
                 <>
-                  <AppText style={s.result}>{t('जगह नहीं मिली', 'जागा सापडली नाही', 'No places found')[l]}</AppText>
+                  <AppText style={s.result}>
+                    {t('जगह नहीं मिली', 'जागा सापडली नाही', 'No places found')[l]}
+                  </AppText>
                   <Action
                     secondary
                     label={t('खोज हटाएँ', 'शोध पुसा', 'Clear search')[l]}
@@ -286,7 +322,7 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
                 <AppText variant="title">×</AppText>
               </Press>
             </View>
-            <Action icon="◎" label={sharing[l]} onPress={openSharing} secondary />
+            <Action label={sharing[l]} onPress={openSharing} secondary />
           </Sheet>
         ) : id === 'stop' && menu === 'sharing' ? (
           <Sheet>
@@ -297,14 +333,52 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
         ) : id === 'stop' ? (
           <Sheet>
             <AppText variant="control">
-              {t('मीना के साथ लाइव · 15 मिनट', 'मीनासोबत लाइव्ह · 15 मिनिटे', 'Sharing live with Meena · 15 min')[l]}
+              {
+                t(
+                  'मीना के साथ लाइव · 15 मिनट',
+                  'मीनासोबत लाइव्ह · 15 मिनिटे',
+                  'Sharing live with Meena · 15 min',
+                )[l]
+              }
             </AppText>
           </Sheet>
         ) : browsing && selected ? (
           <Sheet>
             <AppText variant="title">{label}</AppText>
+            <AppText variant="small">
+              {selected === 'station'
+                ? t('रेलवे स्टेशन · पैदल 1.2 किमी', 'रेल्वे स्टेशन · पायी 1.2 किमी', 'Train station · 1.2 km on foot')[
+                    l
+                  ]
+                : selected === 'market'
+                  ? t(
+                      'फूल बाज़ार · सीधी दूरी 618 मीटर',
+                      'फूल बाजार · सरळ अंतर 618 मीटर',
+                      'Flower market · 618 m straight line',
+                    )[l]
+                  : location[l]}
+            </AppText>
             {id === 'place' && selected !== 'here' ? (
-              <Action label={nextLabel} icon="↱" onPress={next} />
+              <Press
+                testID="map-directions"
+                label={nextLabel}
+                style={[s.action, s.row, { alignSelf: 'flex-start', flexWrap: 'nowrap' }]}
+                onPress={next}
+              >
+                <SymbolView
+                  aria-hidden
+                  name={{
+                    ios: 'arrow.triangle.turn.up.right.diamond.fill',
+                    android: 'directions',
+                    web: 'directions',
+                  }}
+                  size={22}
+                  tintColor="white"
+                />
+                <AppText variant="control" style={s.white}>
+                  {nextLabel}
+                </AppText>
+              </Press>
             ) : (
               <Action
                 label={t('मेरी जगह पर लौटें', 'माझ्या जागेवर परत जा', 'Return to my location')[l]}
@@ -348,7 +422,7 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
                 onPress={() => choose(o.id, true)}
               >
                 <AppText variant="title" style={s.blue}>
-                  {o.id === 'once' ? '⌖' : '◎'}
+                  {o.id === 'once' ? '↗' : '◎'}
                 </AppText>
                 <View style={s.flex}>
                   <AppText variant="control" style={s.blue}>
@@ -365,6 +439,15 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
         ) : id === 'updates' ? (
           <Sheet>
             <AppText variant="lead">{sharing[l]}</AppText>
+            <AppText variant="small">
+              {
+                t(
+                  'अभी किसी के साथ शेयर नहीं हो रहा है।',
+                  'सध्या कोणासोबतही शेअर करत नाही.',
+                  'You’re not sharing with anyone.',
+                )[l]
+              }
+            </AppText>
             <Action label={options[0].label[l]} icon="+" onPress={() => choose('live', true)} />
           </Sheet>
         ) : contact || id === 'duration' ? (
@@ -373,7 +456,7 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
             {contact && (
               <View style={s.row}>
                 <AppText variant="control" style={s.flex}>
-                  {id === 'liveContact' ? step.title[l] : park[l]}
+                  {id === 'liveContact' ? sharing[l] : park[l]}
                 </AppText>
                 <Press
                   label={t('बदलें', 'बदला', 'Edit')[l]}
@@ -386,7 +469,9 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
             )}
             {id === 'liveContact' && (
               <AppText variant="small">
-                {step.title[l]} · {t('15 मिनट', '15 मिनिटे', '15 min')[l]}
+                {session.choices.duration === 'always'
+                  ? t('जब तक बंद न करें', 'बंद करेपर्यंत', 'Until you turn it off')[l]
+                  : t('15 मिनट', '15 मिनिटे', '15 min')[l]}
               </AppText>
             )}
             {choiceList}
@@ -398,6 +483,7 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
               {options.map((o) => (
                 <Press
                   key={o.id}
+                  testID={'map-mode-' + o.id}
                   label={o.label[l] + ' ' + o.detail?.[l]}
                   style={[stacked ? [s.row, s.option] : s.mode, mode.id === o.id && s.light]}
                   selected={mode.id === o.id}
@@ -423,9 +509,14 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
               ))}
             </View>
             <View style={s.row}>
-              <AppText variant="lead" style={s.flex}>
-                {mode.detail?.[l]}
-              </AppText>
+              <View style={s.flex}>
+                <AppText variant="title" style={{ color: colors.action }}>
+                  {mode.detail?.[l].split(' · ')[1]}
+                </AppText>
+                <AppText variant="small">
+                  {mode.detail?.[l].split(' · ')[0]} · {station[l]}
+                </AppText>
+              </View>
               <Action label={start[l]} icon="➤" onPress={() => (current ? next() : choose(mode.id, true))} />
             </View>
           </Sheet>
@@ -435,21 +526,13 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
               <Press label={stop[l]} style={s.icon} onPress={() => returnTo('travel')}>
                 <AppText variant="title">×</AppText>
               </Press>
-              <AppText variant="control" style={s.flex}>
-                {station[l]}
-              </AppText>
-              {fraction >= 1 ? (
-                <Action
-                  label={id === 'turn' ? step.next![l] : t('बाएँ मुड़ें', 'डावीकडे वळा', 'Turn left')[l]}
-                  onPress={() => choose(options[0].id, true)}
-                />
-              ) : (
-                <Action
-                  label={running ? t('रोकें', 'थांबा', 'Pause')[l] : t('जारी रखें', 'पुढे चला', 'Resume')[l]}
-                  secondary
-                  onPress={() => setRunning(!running)}
-                />
-              )}
+              <View style={s.flex}>
+                <AppText variant="control">{station[l]}</AppText>
+                <AppText variant="small">
+                  {Math.ceil(16 * (1 - progress))} {t('मिनट', 'मिनिटे', 'min')[l]} ·{' '}
+                  {Math.round(1200 * (1 - progress))} m
+                </AppText>
+              </View>
             </View>
           </Sheet>
         ) : null)}
@@ -464,14 +547,29 @@ const s = StyleSheet.create({
   chip: { borderRadius: 26, backgroundColor: colors.paySoft, minHeight: layout.touch, paddingHorizontal: 14 },
   modes: { flexDirection: 'row', gap: 4 },
   center: { textAlign: 'center' },
-  grip: { height: 4, width: 40, alignSelf: 'center', borderRadius: 4, backgroundColor: colors.line, marginTop: 9 },
+  grip: {
+    height: 4,
+    width: 40,
+    alignSelf: 'center',
+    borderRadius: 4,
+    backgroundColor: colors.line,
+    marginTop: 9,
+  },
   profile: {
     minHeight: layout.touch,
-    paddingHorizontal: 12,
+    width: layout.touch,
+    alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 1,
-    backgroundColor: colors.paySoft,
     borderRadius: 26,
+  },
+  endpoint: {
+    flexWrap: 'nowrap',
+    backgroundColor: colors.page,
+    paddingHorizontal: 12,
+    minHeight: 42,
+    borderRadius: 12,
+    marginVertical: 2,
   },
   top: { position: 'absolute', top: 9, left: 10, right: 10, maxHeight: '94%' },
   row: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },

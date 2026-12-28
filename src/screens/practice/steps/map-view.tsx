@@ -1,3 +1,4 @@
+import { SymbolView } from 'expo-symbols';
 import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, PanResponder, StyleSheet, View, type GestureResponderEvent } from 'react-native';
 import Svg, { Circle, G, Path, Rect, Text as Label } from 'react-native-svg';
@@ -29,10 +30,11 @@ const pinch = (e: GestureResponderEvent) => {
 const vertical = [-160, -94, -30, 40, 80, 120, 170, 224, 280, 340, 390, 450, 520, 580];
 const horizontal = [-160, -100, -42, 14, 67, 93, 135, 173, 215, 275, 325, 390, 440, 510, 570];
 const roads =
-  vertical.map((x) => 'M' + x + ' -220V600').join(' ') + horizontal.map((y) => 'M-220 ' + y + 'H620').join(' ');
+  vertical.map((x) => 'M' + x + ' -220V600').join(' ') +
+  horizontal.map((y) => 'M-220 ' + y + 'H620').join(' ');
 const main = 'M-220 135H620 M-220 275H620 M40 -220V600 M340 -220V600 M-120 480L80 325L390 325L610 190';
 const city = 'M-120 -80Q185 -30 192 130T460 415T580 560';
-const Neighbourhood = memo(function Neighbourhood({ l }: { l: Language }) {
+export const Neighbourhood = memo(function Neighbourhood({ l }: { l: Language }) {
   return (
     <G>
       <Rect x={-220} y={-220} width={840} height={820} fill="#ebeae6" />
@@ -52,9 +54,19 @@ const Neighbourhood = memo(function Neighbourhood({ l }: { l: Language }) {
       <Rect x={49} y={178} width={108} height={88} rx={16} fill="#b9e4bd" />
       <Rect x={287} y={18} width={102} height={68} rx={14} fill="#c7ebc5" />
       <Rect x={-93} y={-40} width={130} height={105} rx={14} fill="#c7ebc5" />
-      <Path d="M-20 242Q45 211 88 240T188 239L274 162Q304 141 354 165L460 205 M220 360L267 312Q289 291 320 314L402 372 M-30 20L105 87Q148 106 175 67L238 -10" fill="none" stroke="#fff" strokeWidth={5}/>
-      <Path d="M53 198Q75 172 115 192T146 235Q112 268 73 249T53 198Z" fill="none" stroke="#ebf8df" strokeWidth={3}/>
-      <Path d="M66 230Q55 246 92 248T100 227Q77 214 66 230Z" fill="#95d4ee"/>
+      <Path
+        d="M-20 242Q45 211 88 240T188 239L274 162Q304 141 354 165L460 205 M220 360L267 312Q289 291 320 314L402 372 M-30 20L105 87Q148 106 175 67L238 -10"
+        fill="none"
+        stroke="#fff"
+        strokeWidth={5}
+      />
+      <Path
+        d="M53 198Q75 172 115 192T146 235Q112 268 73 249T53 198Z"
+        fill="none"
+        stroke="#ebf8df"
+        strokeWidth={3}
+      />
+      <Path d="M66 230Q55 246 92 248T100 227Q77 214 66 230Z" fill="#95d4ee" />
       <Path d={roads} stroke="white" strokeWidth={4} fill="none" />
       <Path d={city} stroke="#98d5f8" strokeWidth={29} fill="none" />
       <Path d={main} stroke="#d0cdbe" strokeWidth={12} fill="none" />
@@ -169,11 +181,66 @@ export function MapView({ l, onPick, selected, mode, progress = 0, overview }: P
         pointerEvents="none"
       >
         <Neighbourhood l={l} />
+        <G>
+          <Path
+            d="M-5 73L48 73L76 44L150 44 M250 197H305V235H390 M10 250H39 M138 277V334L171 360 M225 67V26H310"
+            stroke="#fff"
+            fill="none"
+            strokeWidth={3}
+          />
+          <Path d="M-5 115H74 M242 95H344 M170 315H330" stroke="#fff" fill="none" strokeWidth={2} />
+          {[
+            [52, 123],
+            [248, 259],
+            [307, 63],
+            [164, 330],
+            [40, 310],
+          ].map(([px, py], i) => (
+            <G key={i} transform={'translate(' + px + ' ' + py + ')'}>
+              <Circle
+                r={8}
+                fill={['#cf6331', '#71769a', '#368561', '#cf6331', '#b14d61'][i]}
+                stroke="white"
+                strokeWidth={1.5}
+              />
+              <Path
+                d={
+                  [
+                    'M-3 -4V0H0V-4M-1.5 0V4M3 -4V4',
+                    'M-4 -1H4V4H-4ZM-5 -2L0 -5L5 -2',
+                    'M0 -5L-4 2H4ZM0 2V5',
+                    'M-4 -3H2V2H-4ZM-4 4H4M2 -2H4V1H2',
+                    'M0 -4V4M-4 0H4',
+                  ][i]
+                }
+                stroke="white"
+                strokeWidth={1.5}
+                fill="none"
+              />
+            </G>
+          ))}
+        </G>
         {mode && (
           <>
-            <Path d={routes[route]} stroke="#173e90" strokeWidth={9} strokeLinejoin="round" fill="none" />
-            <Path d={routes[route]} stroke="#3886fb" strokeWidth={6} strokeLinejoin="round" fill="none" />
-            {progress > 0 && <Path d={'M120 215H' + x + 'V' + y} stroke="#a4b4c5" strokeWidth={7} fill="none" />}
+            <Path
+              d={routes[route]}
+              stroke="#173e90"
+              strokeWidth={route === 'walk' ? 0 : 9}
+              strokeLinejoin="round"
+              fill="none"
+            />
+            <Path
+              d={routes[route]}
+              stroke={route === 'walk' ? colors.pay : '#3886fb'}
+              strokeLinecap="round"
+              strokeDasharray={route === 'walk' ? '1 10' : undefined}
+              strokeWidth={6}
+              strokeLinejoin="round"
+              fill="none"
+            />
+            {progress > 0 && (
+              <Path d={'M120 215H' + x + 'V' + y} stroke="#a4b4c5" strokeWidth={7} fill="none" />
+            )}
           </>
         )}
         {measure && (
@@ -208,7 +275,7 @@ export function MapView({ l, onPick, selected, mode, progress = 0, overview }: P
           />
         )}
       </Svg>
-      {onPick && !overview && !measure && (
+      {onPick && !measure && (
         <Pressable
           accessible={false}
           style={StyleSheet.absoluteFill}
@@ -264,57 +331,74 @@ export function MapView({ l, onPick, selected, mode, progress = 0, overview }: P
           </View>
         );
       })}
-      {!overview && (
-        <>
-          <View style={styles.tools}>
-            {control(t('पास देखें', 'जवळ पाहा', 'Zoom in')[l], '+', () =>
+      <>
+        <View style={[styles.tools, overview && { bottom: 40 }]}>
+          {measure &&
+            control(t('पास देखें', 'जवळ पाहा', 'Zoom in')[l], '+', () =>
               setCamera({ ...camera, z: Math.min(3, camera.z * 1.35) }),
             )}
-            {control(t('दूर देखें', 'दूर पाहा', 'Zoom out')[l], '−', () =>
+          {measure &&
+            control(t('दूर देखें', 'दूर पाहा', 'Zoom out')[l], '−', () =>
               setCamera({ ...camera, z: Math.max(0.85, camera.z / 1.35) }),
             )}
-            {control(t('मेरी जगह', 'माझी जागा', 'My location')[l], '◎', () => setCamera({ x, y, z: 1.2 }))}
-          </View>
-          {pin && !measure && (
-            <View style={styles.pinCard}>
-              <AppText variant="control">
-                {gap} m · {away}
-              </AppText>
-              <Press label={t('हटाएँ', 'काढा', 'Remove pin')[l]} onPress={resetPin} style={styles.tool}>
-                <AppText variant="lead">×</AppText>
-              </Press>
-            </View>
-          )}
-          {onPick && (
-            <Press
-              label={measure ? t('बंद करें', 'थांबवा', 'Close ruler')[l] : ruler}
-              style={styles.measure}
-              onPress={() => {
-                if (measure) resetPin();
-                else {
-                  setMeasure(true);
-                  setCamera({ x: origin.x, y: origin.y, z: camera.z });
-                }
-              }}
-            >
-              <AppText variant="small" style={{ color: colors.pay }}>
-                {measure ? '×  ' + metres + ' m · ' + t('नक्शा खिसकाएँ', 'नकाशा हलवा', 'Drag map')[l] : ruler}
-              </AppText>
+          <Press
+            label={t('मेरी जगह', 'माझी जागा', 'My location')[l]}
+            style={styles.tool}
+            onPress={() => setCamera({ x, y, z: 1.2 })}
+          >
+            <SymbolView
+              aria-hidden
+              name={{ ios: 'location.fill', android: 'my_location', web: 'my_location' }}
+              size={24}
+              tintColor={colors.pay}
+            />
+          </Press>
+        </View>
+        {pin && !measure && (
+          <View style={[styles.pinCard, overview && { bottom: 96 }]}>
+            <AppText variant="control">
+              {gap} m · {away}
+            </AppText>
+            <Press label={t('हटाएँ', 'काढा', 'Remove pin')[l]} onPress={resetPin} style={styles.tool}>
+              <AppText variant="lead">×</AppText>
             </Press>
-          )}
-          {measure && (
-            <View pointerEvents="none" style={styles.cross}>
-              <AppText variant="title">⊕</AppText>
-            </View>
-          )}
-        </>
-      )}
+          </View>
+        )}
+        {onPick && (pin || measure) && (
+          <Press
+            label={measure ? t('बंद करें', 'थांबवा', 'Close ruler')[l] : ruler}
+            style={[styles.measure, overview && { bottom: 40 }]}
+            onPress={() => {
+              if (measure) resetPin();
+              else {
+                setMeasure(true);
+                setCamera({ x: origin.x, y: origin.y, z: camera.z });
+              }
+            }}
+          >
+            <AppText variant="small" style={{ color: colors.pay }}>
+              {measure ? '×  ' + metres + ' m · ' + t('नक्शा खिसकाएँ', 'नकाशा हलवा', 'Drag map')[l] : ruler}
+            </AppText>
+          </Press>
+        )}
+        {measure && (
+          <View pointerEvents="none" style={styles.cross}>
+            <AppText variant="title">⊕</AppText>
+          </View>
+        )}
+      </>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  canvas: { flex: 1, overflow: 'hidden', backgroundColor: '#ebeae6', touchAction: 'none', userSelect: 'none' },
+  canvas: {
+    flex: 1,
+    overflow: 'hidden',
+    backgroundColor: '#ebeae6',
+    touchAction: 'none',
+    userSelect: 'none',
+  },
   marker: {
     position: 'absolute',
     width: 158,

@@ -22,7 +22,7 @@ export function PracticeStrip({ besideLesson }: { besideLesson: boolean }) {
   const largeText = fontScale >= 1.5;
   const reducedMotion = useReducedMotion();
   const t = useStrings();
-  const { attempt, session, support, paying, phase, mode, partial, line, longest, dictating, sayAgain, toggle, interrupt, finish, activity } = usePractice();
+  const { attempt, language, session, support, paying, phase, mode, partial, line, longest, dictating, sayAgain, toggle, interrupt, finish, activity } = usePractice();
   const listening = phase === 'listening';
   const micLabel = mode === 'independent' ? t.resumeHelp : mode === 'on' ? t.stopMic : t.unmute;
   const canInterrupt = phase === 'speaking' || phase === 'preparing' || phase === 'thinking';
@@ -31,7 +31,7 @@ export function PracticeStrip({ besideLesson }: { besideLesson: boolean }) {
     step?.kind !== 'pin' && step?.kind !== 'confirm' && !paying;
   const field = step && 'field' in step ? step.field : undefined;
   const isRight =
-    phase === 'idle' &&
+    phase === 'idle' && mode !== 'blocked' &&
     !line &&
     field !== undefined &&
     field in attempt.wants &&
@@ -46,7 +46,7 @@ export function PracticeStrip({ besideLesson }: { besideLesson: boolean }) {
     if (dictating) return t.listening;
     if (line) return line.text;
     if (step?.kind === 'pin') return t.neverReal;
-    if (mode === 'blocked') return t.micBlocked;
+    if (mode === 'blocked') return attempt.recipe.id === 'maps' ? attempt.recipe.goal.short[language] : t.micBlocked;
     if (mode === 'independent') return t.tryAlone;
     if (listening) return t.listening;
     return isRight ? t.right : t.ask;
