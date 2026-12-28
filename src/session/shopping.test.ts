@@ -1,7 +1,7 @@
 import { brief } from '@/companion/brief';
 import { matchingProducts, shopping } from '@/recipe/shopping';
 import { practiceReducer, startPractice, type PracticeAction } from '@/session/practice';
-import { canOpen, findMistakes, needsHint, shoppingOrderResult, totalInr } from '@/session/session';
+import { canOpen, findMistakes, needsHint, shoppingOrderResult, shoppingReviewAfterEdit, totalInr } from '@/session/session';
 
 const today = new Date(2026, 11, 27);
 const arrive = (screen: string): PracticeAction => ({ type: 'arrive', screen });
@@ -144,4 +144,33 @@ it('uses the chosen quantity for the total and explains an over-budget order bef
   p = practiceReducer(p, arrive('method'));
   expect(totalInr(p.session, p.attempt)).toBe(499);
   expect(shoppingOrderResult(p.session, p.attempt)).toBe('receipt');
+});
+
+it('only returns directly to review when an address and a saved bag survive the edit', () => {
+  const cart = run(...finishDetails);
+  expect(shoppingReviewAfterEdit('quantity', cart.session, cart.attempt)).toBeUndefined();
+  const editing = run(...finishDetails, ...saveAddress, choose('method', 'upi'), arrive('quantity'), choose('quantity', '2'));
+  expect(shoppingReviewAfterEdit('quantity', editing.session, editing.attempt)?.id).toBe('method');
+  const removed = practiceReducer(editing, { type: 'removeShoppingItem' });
+  expect(shoppingReviewAfterEdit('quantity', removed.session, removed.attempt)).toBeUndefined();
+  const readded = [arrive('colour'), { type: 'addShoppingItem' } as const, arrive('quantity')].reduce(practiceReducer, removed);
+  expect(shoppingReviewAfterEdit('quantity', readded.session, readded.attempt)).toBeUndefined();
+  expect(readded.session.choices.method).toBeUndefined();
+});
+
+it.each(['cod', 'upi'])('returns a changed swatch to %s review without granting a wrong order', method => {
+  const draft = run(...finishDetails, ...saveAddress, choose('method', method), arrive('colour'), choose('colour', 'rose'));
+  expect(shoppingReviewAfterEdit('colour', draft.session, draft.attempt)?.id).toBe('method');
+  const saved = practiceReducer(draft, { type: 'addShoppingItem' });
+  const reviewed = practiceReducer(saved, arrive('method'));
+  expect(reviewed.session.choices).toMatchObject({ colour: 'rose', quantity: '1', delivery: 'home', method });
+  const final = method === 'upi' ? practiceReducer(reviewed, arrive('pin')) : reviewed;
+  expect(shoppingOrderResult(final.session, final.attempt)).toBe('what-if');
+  expect(canOpen('receipt', final.session, final.attempt)).toBe(false);
+});
+
+it('keeps silk in comparison mode even when a complete cotton order is saved', () => {
+  const silk = run(...finishDetails, ...saveAddress, arrive('product'), choose('product', 'silk'), arrive('colour'));
+  expect(shoppingReviewAfterEdit('colour', silk.session, silk.attempt)).toBeUndefined();
+  expect(silk.session.shoppingBag).toEqual({ colour: 'blue', quantity: '1' });
 });
