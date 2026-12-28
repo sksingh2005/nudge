@@ -36,3 +36,26 @@ it.each(scenes)('$id supports help, correction, retry and the original topic seq
   expect(navigate(risk, 'back').page).toMatchObject({ selected: 'pause' });
   expect(navigate(risk, 'menu')).toEqual(menu);
 });
+
+it('preserves the edited answer and transcript through help and clears both on retry', () => {
+  const scene = scenes[0];
+  const request = navigate(menu, { start: scene });
+  const edited = navigate(navigate(request, 'pause'), 'edit');
+  const expanded = navigate(edited, 'expand');
+  const returned = navigate(navigate(expanded, 'help'), 'back');
+  expect(returned.page).toMatchObject({ selected: 'pause', expanded: true, scene });
+  expect(returned.silent).toBe(true);
+  const retry = navigate(navigate(returned, 'hint'), 'retry');
+  expect(retry.page).toEqual(request.page);
+  expect(navigate(retry, 'back').page).toEqual(menu.page);
+});
+
+it('returns from the next example to the correction and edits only that example', () => {
+  const request = navigate(menu, { start: scenes[0] });
+  const corrected = navigate(navigate(request, 'pause'), 'safe');
+  const returned = navigate(navigate(corrected, 'next'), 'back');
+  expect(returned.page).toEqual(corrected.page);
+  const edit = navigate(returned, 'edit');
+  expect(edit.page).toMatchObject({ scene: scenes[0], selected: 'safe', stage: 'message' });
+  expect(navigate(edit, 'back').page).toEqual(menu.page);
+});
