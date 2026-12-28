@@ -55,6 +55,8 @@ export function StepScreen({
   const serviceColor = attempt.recipe.id === 'train' ? colors.rail : colors.voice;
   const food = attempt.recipe.picture === 'food' && !upi && !whatIf;
   const shopping = attempt.recipe.picture === 'shopping' && !upi && !whatIf;
+  const barColor = travel ? serviceColor : shopping ? colors.shopAction
+    : attempt.recipe.id === 'shopping' && upi ? colors.pay : undefined;
   const { back } = usePracticeNav();
   const { height, fontScale } = useWindowDimensions();
   const largeText = fontScale >= 1.5;
@@ -69,13 +71,39 @@ export function StepScreen({
         variant="lead"
         accessibilityRole="header"
         maxFontSizeMultiplier={layout.pinnedTextScale}
-        style={(whatIf || travel) && styles.onWhatIf}>
+        style={(whatIf || barColor) && styles.onWhatIf}>
         {title}
       </AppText>
-      {subtitle && <AppText variant="small" style={travel && styles.onWhatIf} maxFontSizeMultiplier={layout.pinnedTextScale}>{subtitle}</AppText>}
+      {subtitle && <AppText variant="small" style={barColor && styles.onWhatIf} maxFontSizeMultiplier={layout.pinnedTextScale}>{subtitle}</AppText>}
     </>
   );
   const titlePadding = [styles.titlePadding, !canGoBack && styles.titlesAlone];
+
+  // On short shopping screens, fixed bars can leave no room for the item or PIN warning.
+  const scrollShopBars = attempt.recipe.id === 'shopping' && height < layout.shopShortHeight;
+  const titleBar = header ? <View style={shopping ? styles.shopHeader : styles.ownHeader}>{header}</View> : (
+    <View style={[styles.header, barColor && { backgroundColor: barColor }, whatIf && styles.whatIfRule]}>
+      {canGoBack && (
+        <Press label={t.back} onPress={back} style={styles.back}>
+          <SymbolView
+            name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
+            size={26}
+            tintColor={barColor ? colors.onAction : colors.ink}
+          />
+        </Press>
+      )}
+      {largeText ? (
+        <ScrollView
+          alwaysBounceVertical={false}
+          style={[styles.titles, { maxHeight: height * 0.14 }]}
+          contentContainerStyle={titlePadding}>
+          {titleText}
+        </ScrollView>
+      ) : (
+        <View style={[styles.titles, titlePadding]}>{titleText}</View>
+      )}
+    </View>
+  );
 
   return (
     <AccentContext value={food ? '#B63717' : upi ? colors.pay : shopping ? colors.shopAction : colors.action}>
@@ -84,29 +112,7 @@ export function StepScreen({
       <Head>
         <title>{`${title} - Nudge`}</title>
       </Head>
-      {header ? <View style={shopping ? styles.shopHeader : styles.ownHeader}>{header}</View> : (
-      <View style={[styles.header, travel && { backgroundColor: serviceColor }, whatIf && styles.whatIfRule]}>
-        {canGoBack && (
-          <Press label={t.back} onPress={back} style={styles.back}>
-            <SymbolView
-              name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }}
-              size={26}
-              tintColor={travel ? colors.onAction : colors.ink}
-            />
-          </Press>
-        )}
-        {largeText ? (
-          <ScrollView
-            alwaysBounceVertical={false}
-            style={[styles.titles, { maxHeight: height * 0.14 }]}
-            contentContainerStyle={titlePadding}>
-            {titleText}
-          </ScrollView>
-        ) : (
-          <View style={[styles.titles, titlePadding]}>{titleText}</View>
-        )}
-      </View>
-      )}
+      {!scrollShopBars && titleBar}
 
       <ScrollView
         ref={scroll}
@@ -117,10 +123,20 @@ export function StepScreen({
         }}
         scrollEventThrottle={200}
         style={styles.scroll}
-        contentContainerStyle={[styles.content, travel && { paddingVertical: spacing.sm }]}
+        contentContainerStyle={[
+          styles.content,
+          (travel || shopping) && { paddingVertical: spacing.sm },
+          scrollShopBars && { paddingTop: 0 },
+        ]}
         onLayout={onLayout}>
-        <View ref={content} collapsable={false} style={styles.inner}>
-          <RevealContext value={reveal}>{children}</RevealContext>
+        <View ref={content} collapsable={false} style={[styles.inner, shopping && { gap: spacing.sm }]}>
+          {scrollShopBars && <View style={styles.inlineHeader}>{titleBar}</View>}
+          <RevealContext value={reveal}>
+            {children}
+            {scrollShopBars && footerShown && footer && (
+              <View style={kind === 'pin' && styles.inlinePad}>{footer}</View>
+            )}
+          </RevealContext>
           {kind && kind !== 'pin' && kind !== 'ticket' && kind !== 'receipt' && !paying && (
             <View style={styles.support}>
               {support > 1 && (
@@ -139,7 +155,7 @@ export function StepScreen({
       </ScrollView>
 
       {tabs && <View style={styles.tabs}>{tabs}</View>}
-      {footer && (
+      {!scrollShopBars && footer && (
         <View style={styles.footerSpace}>
           <Animated.View
             aria-hidden={!footerShown}
@@ -182,7 +198,7 @@ const styles = StyleSheet.create({
   /** Seekho Pay has white cards on grey, as payment apps do. */
   food: { backgroundColor: '#F7F7F9' },
   upi: { backgroundColor: colors.page },
-  shopping: { backgroundColor: colors.shopPaper },
+  shopping: { backgroundColor: colors.paper },
   whatIf: { backgroundColor: colors.whatIf },
   onWhatIf: { color: colors.onWhatIf },
   header: {
@@ -195,6 +211,8 @@ const styles = StyleSheet.create({
   },
   whatIfRule: { borderColor: colors.whatIfSoft },
   ownHeader: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm, paddingBottom: spacing.xs },
+  inlinePad: { backgroundColor: colors.card, padding: spacing.xs, borderRadius: radius.control },
+  inlineHeader: { marginHorizontal: -spacing.lg },
   shopHeader: { backgroundColor: colors.card },
   tabs: { borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
   back: {

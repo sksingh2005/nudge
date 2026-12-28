@@ -1,6 +1,6 @@
 import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { Highlight, Pointed } from '@/components/highlight';
@@ -14,6 +14,7 @@ import { colors, layout, radius, spacing } from '@/theme';
 
 export function ShoppingProduct({ id, step }: { id: ProductId; step: ChooseStep }) {
   const { session, language, caption, dispatch, activity } = usePractice();
+  const { height, fontScale } = useWindowDimensions();
   const [closeUp, setCloseUp] = useState(false);
   const item = products[id];
   const rose = session.choices.colour === 'rose';
@@ -25,10 +26,7 @@ export function ShoppingProduct({ id, step }: { id: ProductId; step: ChooseStep 
     ) : key === 'rating' ? (
       <Rating text={value} />
     ) : (
-      <>
-        <AppText variant="control" style={styles.ink}>{shop[key][language]}</AppText>
-        <AppText style={styles.ink}>{value}</AppText>
-      </>
+      <AppText>{value}</AppText>
     );
     return (
       <Pointed at={key === 'fabric' ? 'details' : key} room={3}>
@@ -46,30 +44,20 @@ export function ShoppingProduct({ id, step }: { id: ProductId; step: ChooseStep 
 
   return (
     <>
-      <View style={styles.gallery}>
-        <View accessible accessibilityRole="image" accessibilityLabel={
-          `${item.name[language]}, ${shop[closeUp ? 'fabricPhoto' : 'fullPhoto'][language]}`
-        }>
-          <SareePhoto id={id} rose={rose} detail={closeUp} style={styles.heroPhoto} />
+      <Press
+        label={`${item.name[language]}, ${shop[closeUp ? 'fullPhoto' : 'fabricPhoto'][language]}`}
+        style={styles.gallery}
+        onPress={() => { activity(); setCloseUp(!closeUp); }}>
+        <SareePhoto id={id} rose={rose} fit detail={closeUp} style={{ height: Math.min(240, height * 0.26) }} />
+        <View style={styles.zoomLabel}>
+          <AppText variant="control" style={styles.zoomText}>{shop[closeUp ? 'fullPhoto' : 'fabricPhoto'][language]}</AppText>
         </View>
-        <View style={styles.galleryTabs}>
-          {([false, true] as const).map(detail => {
-            const label = shop[detail ? 'fabricPhoto' : 'fullPhoto'][language];
-            return (
-              <Press key={label} label={label} selected={closeUp === detail}
-                style={[styles.galleryTab, closeUp === detail && styles.selected]}
-                onPress={() => { activity(); setCloseUp(detail); }}>
-                <SareePhoto id={id} rose={rose} detail={detail} style={styles.galleryThumbnail} />
-                <AppText variant="small" style={styles.ink}>{label}</AppText>
-              </Press>
-            );
-          })}
-        </View>
-      </View>
+      </Press>
       <View style={styles.panel}>
         <AppText variant="title" accessibilityRole="header" style={styles.ink}>{item.name[language]}</AppText>
         {fact('rating')}
         {fact('price')}
+        {fact('fabric')}
       </View>
       {id === 'cotton' && (
         <Pointed at="choices" style={styles.panel}>
@@ -79,10 +67,10 @@ export function ShoppingProduct({ id, step }: { id: ProductId; step: ChooseStep 
               const selected = session.choices.colour === option.id;
               const highlighted = caption?.highlight?.field === 'colour' && caption.highlight.value === option.id;
               return (
-                <Highlight key={option.id} style={styles.variantWrap} on={highlighted}>
-                  <Press label={option.label[language]} selected={selected} style={[styles.variant, selected && styles.selected]}
+                <Highlight key={option.id} style={fontScale >= 1.5 ? styles.full : styles.variantWrap} on={highlighted}>
+                  <Press testID={`shop-${option.id}`} label={option.label[language]} selected={selected} style={[styles.variant, selected && styles.selected]}
                     onPress={() => dispatch({ type: 'choose', field: step.field, value: option.id })}>
-                    <SareePhoto id={id} rose={option.id === 'rose'} style={styles.galleryThumbnail} />
+                    <View style={[styles.swatch, { backgroundColor: option.id === 'rose' ? colors.shopRose : colors.shopBlue }]} />
                     <AppText variant="control" style={styles.ink}>{option.label[language]}</AppText>
                     {selected && <SymbolView name={{ ios: 'checkmark.circle.fill', android: 'check_circle', web: 'check_circle' }}
                       size={layout.icon} tintColor={colors.shopAction} aria-hidden />}
@@ -95,30 +83,27 @@ export function ShoppingProduct({ id, step }: { id: ProductId; step: ChooseStep 
       )}
       <View style={styles.panel}>
         {fact('delivery')}
-        <View style={styles.rule} />
         {fact('returns')}
-      </View>
-      <View style={styles.panel}>
-        <AppText variant="lead" accessibilityRole="header" style={styles.ink}>{shop.productDetails[language]}</AppText>
-        {fact('fabric')}
       </View>
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  gallery: { gap: spacing.sm },
-  heroPhoto: { width: '100%', aspectRatio: 1.28, borderRadius: radius.card, borderCurve: 'continuous' },
-  galleryTabs: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  galleryTab: {
-    minHeight: layout.touch, flexGrow: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm,
-    padding: spacing.xs, borderWidth: 1, borderColor: colors.shopRule, borderRadius: radius.control, backgroundColor: colors.card,
+  gallery: { borderRadius: radius.card, backgroundColor: colors.shopCream },
+  zoomLabel: {
+    position: 'absolute', bottom: spacing.sm, right: spacing.sm, left: spacing.sm,
+    alignItems: 'flex-end',
   },
-  galleryThumbnail: { width: spacing.xxl, height: spacing.xxl, borderRadius: radius.control },
-  panel: { padding: spacing.md, gap: spacing.sm, backgroundColor: colors.card, borderRadius: radius.card },
-  fact: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: layout.touch },
+  zoomText: { paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, color: colors.shopAction, backgroundColor: colors.paper, borderRadius: radius.control },
+  panel: { gap: spacing.xs },
+  fact: {
+    flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: layout.touch,
+    borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.shopRule, paddingVertical: spacing.xs,
+  },
   factWords: { flex: 1, minWidth: 0 },
-  rule: { height: StyleSheet.hairlineWidth, backgroundColor: colors.shopRule },
+  full: { width: '100%' },
+  swatch: { height: spacing.xl, width: spacing.xl, borderRadius: radius.full },
   variantRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   variantWrap: { flexGrow: 1, flexBasis: '44%' },
   variant: {

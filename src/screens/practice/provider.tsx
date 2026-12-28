@@ -22,7 +22,7 @@ import { noticeDelay } from '@/motion';
 import { slide, slideArrived } from '@/screens/practice/slide';
 import { useQuestion } from '@/screens/practice/use-question';
 import { hintWait, practiceReducer, startPractice, type Practice, type PracticeAction } from '@/session/practice';
-import { bookingResult, findMistakes, foodOrderResult, needsHint, shoppingOrderResult, shouldSpeakUp, unexplainedMistake } from '@/session/session';
+import { bookingResult, findMistakes, foodOrderResult, needsHint, shoppingOrderResult, shoppingReviewAfterEdit, shouldSpeakUp, unexplainedMistake } from '@/session/session';
 
 type PracticeValue = Practice &
   ReturnType<typeof useQuestion> & {
@@ -175,7 +175,7 @@ export function usePracticeNav() {
         });
         return;
       }
-      const next = steps[steps.findIndex((step) => step.id === from) + 1];
+      const next = shoppingReviewAfterEdit(from, session, attempt) ?? steps[steps.findIndex(step => step.id === from) + 1];
       slide(next.kind === 'pin' || next.kind === 'pay' ? 'sheet' : 'forward', () => {
         if (id === 'shopping' && from === 'colour') dispatch({ type: 'addShoppingItem' });
         if (from === 'pin') router.replace(`${base}/${next.id}`);

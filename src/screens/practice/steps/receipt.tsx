@@ -54,7 +54,7 @@ export function ReceiptScreen({ step }: { step: ReceiptStep }) {
 
   const actions = (
     <View style={styles.actions}>
-      <Button testID="practice-again" label={t.onceMore} onPress={onceMore} />
+      <Button testID="practice-again" label={shopping ? shop.again[language] : t.onceMore} onPress={onceMore} />
       <Button testID="practice-exit" secondary label={t.enough} onPress={() => router.dismissTo(exit)} />
     </View>
   );

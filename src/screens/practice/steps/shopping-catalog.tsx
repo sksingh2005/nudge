@@ -19,8 +19,8 @@ type Sort = typeof sortKeys[number];
 export function ShoppingCatalog() {
   const { caption, dispatch, language, activity } = usePractice();
   const { open } = usePracticeNav();
-  const { width, fontScale } = useWindowDimensions();
-  const singleColumn = fontScale >= 1.5 || width < 330;
+  const { fontScale } = useWindowDimensions();
+  const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState<Sort>('featured');
   const [sortOpen, setSortOpen] = useState(false);
@@ -37,6 +37,7 @@ export function ShoppingCatalog() {
 
   function searchFor(value: string) {
     activity();
+    setSearching(false);
     setQuery(value);
     setSortOpen(false);
     Keyboard.dismiss();
@@ -53,6 +54,7 @@ export function ShoppingCatalog() {
               placeholder={shop.search[language]}
               placeholderTextColor={colors.muted}
               value={query}
+              onFocus={() => setSearching(true)}
               onChangeText={value => { activity(); setQuery(value); }}
               onSubmitEditing={() => searchFor(query.trim())}
               returnKeyType="search"
@@ -69,21 +71,7 @@ export function ShoppingCatalog() {
         </Pointed>
       </ShopHeader>
     )}>
-      {browsing && (
-        <Press label={shop.browse[language]} onPress={() => searchFor(shop.searchTerm[language])} style={styles.feature}>
-          <View style={styles.featureWords}>
-            <AppText variant="title" style={styles.ink}>{shop.collection[language]}</AppText>
-            <View style={styles.featureLink}>
-              <AppText variant="control" style={styles.link}>{shop.browse[language]}</AppText>
-              <SymbolView name={{ ios: 'arrow.right', android: 'arrow_forward', web: 'arrow_forward' }}
-                size={layout.icon} tintColor={colors.shopAction} aria-hidden />
-            </View>
-          </View>
-          {!singleColumn && <SareePhoto id="cotton" rose style={styles.featurePhoto} />}
-        </Press>
-      )}
-      <View style={styles.section}>
-        <AppText variant="small">{shop.suggestions[language]}</AppText>
+      {(searching || !browsing) && (
         <View style={styles.chips}>
           {!browsing && (
             <Press label={shop.all[language]} style={styles.chip} onPress={() => searchFor('')}>
@@ -96,12 +84,12 @@ export function ShoppingCatalog() {
             return (
               <Press key={id} label={name} selected={active} style={[styles.chip, active && styles.activeChip]}
                 onPress={() => searchFor(active ? '' : name)}>
-                <AppText variant="control" style={styles.ink}>{name}</AppText>
+                <AppText variant="control" style={styles.ink}>{active ? '✓ ' : ''}{name}</AppText>
               </Press>
             );
           })}
         </View>
-      </View>
+      )}
       <Pointed at="choices" style={styles.section}>
         <View style={styles.resultsHeader}>
           <View style={styles.resultsWords}>
@@ -110,7 +98,7 @@ export function ShoppingCatalog() {
           </View>
           {results.length > 1 && (
             <Press label={`${shop.sort[language]}, ${shop[sort][language]}`} accessibilityState={{ expanded: sortOpen }}
-              onPress={() => setSortOpen(!sortOpen)} style={[styles.chip, styles.sortButton]}>
+              onPress={() => setSortOpen(!sortOpen)} style={styles.sortButton}>
               <SymbolView name={{ ios: 'arrow.up.arrow.down', android: 'sort', web: 'sort' }}
                 size={layout.icon} tintColor={colors.shopAction} aria-hidden />
               <AppText variant="small" style={styles.link}>{shop.sort[language]}</AppText>
@@ -123,7 +111,7 @@ export function ShoppingCatalog() {
               <Press key={key} label={shop[key][language]} selected={key === sort}
                 style={[styles.chip, key === sort && styles.activeChip]}
                 onPress={() => { activity(); setSort(key); setSortOpen(false); }}>
-                <AppText variant="small" style={styles.ink}>{shop[key][language]}</AppText>
+                <AppText variant="small" style={styles.ink}>{key === sort ? '✓ ' : ''}{shop[key][language]}</AppText>
               </Press>
             ))}
           </View>
@@ -144,31 +132,37 @@ export function ShoppingCatalog() {
             <Button secondary label={shop.clear[language]} onPress={() => searchFor('')} />
           </View>
         )}
-        <View style={styles.grid}>
-          {results.map(id => {
-            const item = products[id];
-            const highlighted = caption?.highlight?.field === 'product' && caption.highlight.value === id;
-            return (
-              <Highlight key={id} style={singleColumn ? styles.fullTile : styles.gridTile} on={highlighted}>
-                <Press
-                  label={[item.name[language], formatInr(item.price), item.rating[language], shop.view[language]].join(', ')}
-                  style={styles.card}
-                  onPress={() => {
-                    Keyboard.dismiss();
-                    dispatch({ type: 'choose', field: 'product', value: id });
-                    open('colour');
-                  }}>
-                  <SareePhoto id={id} style={styles.cardPhoto} />
-                  <View style={styles.cardBody}>
-                    <AppText variant="control" style={styles.ink}>{item.name[language]}</AppText>
-                    <Price price={item.price} previous={item.previous} />
-                    <Rating text={item.rating[language]} />
-                  </View>
-                </Press>
-              </Highlight>
-            );
-          })}
-        </View>
+        {results.map(id => {
+          const item = products[id];
+          const highlighted = caption?.highlight?.field === 'product' && caption.highlight.value === id;
+          return (
+            <Highlight key={id} on={highlighted}>
+              <Press
+                label={[item.name[language], item.colours[language], formatInr(item.price), item.rating[language],
+                  item.fulfilment[language], shop.view[language]].join(', ')}
+                testID={`shop-${id}`}
+                style={styles.card}
+                onPress={() => {
+                  Keyboard.dismiss();
+                  dispatch({ type: 'choose', field: 'product', value: id });
+                  open('colour');
+                }}>
+                <SareePhoto id={id} style={styles.cardPhoto} />
+                <View style={styles.cardBody}>
+                  <AppText variant="lead">{item.name[language]}</AppText>
+                  <AppText variant="small">{item.colours[language]}</AppText>
+                  <Price price={item.price} previous={item.previous} previousLabel={shop.oldPrice[language]} />
+                  <Rating text={item.rating[language]} />
+                  <AppText variant="small">{item.fulfilment[language]}</AppText>
+                </View>
+                {fontScale < 1.5 && (
+                  <SymbolView name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }}
+                    size={layout.icon} tintColor={colors.shopAction} aria-hidden />
+                )}
+              </Press>
+            </Highlight>
+          );
+        })}
       </Pointed>
     </StepScreen>
   );
@@ -176,21 +170,14 @@ export function ShoppingCatalog() {
 
 const styles = StyleSheet.create({
   section: { gap: spacing.sm },
-  searchArea: { margin: spacing.xs },
+  searchArea: { marginHorizontal: spacing.lg, marginTop: spacing.md },
   search: {
     minHeight: layout.touch, flexDirection: 'row', alignItems: 'center', gap: spacing.sm,
     paddingLeft: spacing.md, paddingRight: spacing.xs,
-    backgroundColor: colors.shopPaper, borderWidth: 1, borderColor: colors.shopRule, borderRadius: radius.control,
+    backgroundColor: colors.card, borderWidth: 1, borderColor: colors.muted, borderRadius: radius.control,
   },
   input: { ...type.body, color: colors.shopInk, flex: 1, minWidth: 0, minHeight: layout.touch },
   iconButton: { minWidth: layout.touch, minHeight: layout.touch, alignItems: 'center', justifyContent: 'center' },
-  feature: {
-    flexDirection: 'row', minHeight: layout.shopBannerMinHeight, backgroundColor: colors.shopCream,
-    borderRadius: radius.card, borderCurve: 'continuous',
-  },
-  featureWords: { flex: 1, justifyContent: 'center', padding: spacing.lg, gap: spacing.sm },
-  featurePhoto: { width: '48%' },
-  featureLink: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexWrap: 'wrap' },
   ink: { color: colors.shopInk },
   link: { color: colors.shopAction },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
@@ -201,14 +188,14 @@ const styles = StyleSheet.create({
   activeChip: { borderColor: colors.shopAction, backgroundColor: colors.shopAccent },
   resultsHeader: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
   resultsWords: { flexShrink: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: spacing.sm },
-  sortButton: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  sortButton: { minHeight: layout.touch, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   empty: { padding: spacing.lg, gap: spacing.md, borderColor: colors.shopRule, borderWidth: 1, borderRadius: radius.card },
   searchHelp: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: layout.touch },
   searchHelpLabel: { flexShrink: 1, color: colors.shopAction },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
-  gridTile: { flexGrow: 1, flexBasis: '46%', maxWidth: '50%', minWidth: 0 },
-  fullTile: { width: '100%' },
-  card: { flex: 1, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.shopRule, borderRadius: radius.card },
-  cardPhoto: { width: '100%', aspectRatio: 1.08 },
-  cardBody: { padding: spacing.md, gap: spacing.xs },
+  card: {
+    flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md,
+    borderTopWidth: 1, borderColor: colors.shopRule,
+  },
+  cardPhoto: { width: '30%', maxWidth: 144, height: 140, borderRadius: radius.control },
+  cardBody: { flex: 1, gap: 2 },
 });

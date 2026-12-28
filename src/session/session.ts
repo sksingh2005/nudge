@@ -257,6 +257,13 @@ export function foodOrderResult(session: Session, attempt: Attempt) {
   return findMistakes(session, attempt).length ? 'what-if' : 'receipt';
 }
 
+// After an edit, reuse the address only while the saved bag still supports checkout.
+export function shoppingReviewAfterEdit(from: string, session: Session, attempt: Attempt) {
+  if (attempt.recipe.id !== 'shopping' || (from !== 'quantity' && from !== 'colour')) return;
+  if (from === 'colour' && session.choices.product !== 'cotton') return;
+  if (canOpen('method', session, attempt)) return stepFor('method', attempt);
+}
+
 export function shoppingOrderResult(session: Session, attempt: Attempt) {
   if (attempt.recipe.picture !== 'shopping' || session.orderPlaced) return undefined;
   const placingCashOrder = session.screen === 'method' && session.choices.method === 'cod';

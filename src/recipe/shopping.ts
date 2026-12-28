@@ -5,6 +5,9 @@ import { upi } from '@/recipe/upi';
 
 export const shop = {
   name: t('अपनी दुकान', 'आपलं दुकान', 'Apni Dukaan'),
+  compactGoal: t('1 नीली सूती साड़ी · घर · ₹500 तक', '1 निळी सुती साडी · घर · ₹500 पर्यंत', '1 blue cotton saree · Home · Up to ₹500'),
+  again: t('फिर खरीदारी करें', 'पुन्हा खरेदी करा', 'Shop again'),
+  update: t('कार्ट बदलें', 'कार्ट बदला', 'Update cart'),
   lesson: t('ऑनलाइन खरीदारी', 'ऑनलाइन खरेदी', 'Online shopping'),
   lessonDetail: t('सामान खोजें, जाँचें और ऑर्डर करें', 'वस्तू शोधा, तपासा आणि मागवा', 'Find an item, check the details and place an order'),
   search: t('साड़ी खोजें', 'साडी शोधा', 'Search for sarees'),
@@ -69,11 +72,13 @@ export const shop = {
 };
 
 type Product = {
-  name: Text; price: number; previous: number; rating: Text; fabric: Text;
+  name: Text; colours: Text; fulfilment: Text; price: number; previous: number; rating: Text; fabric: Text;
   delivery: Text; returns: Text; terms: string[];
 };
 export const products = {
   cotton: {
+    colours: t('नीला या गुलाबी', 'निळा किंवा गुलाबी', 'Blue or rose'),
+    fulfilment: t('3 दिन · नकद या यूपीआई', '3 दिवस · रोख किंवा यूपीआय', '3 days · Cash or UPI'),
     name: t('सूती साड़ी', 'सुती साडी', 'Cotton saree'), price: 499, previous: 649,
     rating: t('4.4 / 5 · 128 रेटिंग', '4.4 / 5 · 128 रेटिंग', '4.4 / 5 · 128 ratings'),
     fabric: t('शुद्ध कपास · 5.5 मीटर', 'शुद्ध कापूस · 5.5 मीटर', 'Pure cotton · 5.5 metres'),
@@ -82,6 +87,8 @@ export const products = {
     terms: ['sari', 'saree', 'sadi', 'sarees', 'saris', 'suti', 'कॉटन', 'सूती', 'सुती', 'साड़ी', 'साडी', 'साड़ियाँ', 'साड्या'],
   },
   silk: {
+    colours: t('जामुनी', 'जांभळा', 'Plum'),
+    fulfilment: t('5 दिन · सिर्फ़ यूपीआई', '5 दिवस · फक्त यूपीआय', '5 days · UPI only'),
     name: t('सिल्क साड़ी', 'रेशमी साडी', 'Silk saree'), price: 799, previous: 999,
     rating: t('4.7 / 5 · 64 रेटिंग', '4.7 / 5 · 64 रेटिंग', '4.7 / 5 · 64 ratings'),
     fabric: t('रेशमी कपड़ा · 5.5 मीटर', 'रेशमी कापड · 5.5 मीटर', 'Silk fabric · 5.5 metres'),

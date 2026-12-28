@@ -1,4 +1,4 @@
-import { SymbolView, type SymbolViewProps } from 'expo-symbols';
+import { SymbolView } from 'expo-symbols';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
@@ -15,7 +15,7 @@ import { ShoppingCatalog } from '@/screens/practice/steps/shopping-catalog';
 import { SareePhoto, ShopHeader } from '@/screens/practice/steps/shopping-presentation';
 import { ShoppingProduct } from '@/screens/practice/steps/shopping-product';
 import { StepScreen } from '@/screens/practice/step-screen';
-import { totalInr, type Session } from '@/session/session';
+import { shoppingReviewAfterEdit, totalInr, type Session } from '@/session/session';
 import { colors, layout, radius, spacing } from '@/theme';
 
 export function ShoppingChooseScreen({ step }: { step: ChooseStep }) {
@@ -37,43 +37,13 @@ function ProductScreen({ step }: { step: ChooseStep }) {
         <ShopAction
           amount={item.price}
           summary={shop.price[language]}
-          label={(comparison ? shop.back : shop.add)[language]}
+          label={(comparison ? shop.back : session.shoppingBag ? shop.update : shop.add)[language]}
           disabled={disabled}
           onPress={comparison ? back : () => goOn(step.id)}
         />
       }>
       <ShoppingProduct id={id} step={step} />
     </StepScreen>
-  );
-}
-
-const checkoutSteps = ['quantity', 'delivery', 'method'] as const;
-
-function CheckoutProgress({ stepId }: { stepId: string }) {
-  const { language } = usePractice();
-  const { returnTo } = usePracticeNav();
-  const currentIndex = checkoutSteps.findIndex(id => id === stepId);
-  const labels = [shop.cart, shop.deliveryStep, shop.paymentStep];
-  return (
-    <View style={styles.progress}>
-      {checkoutSteps.map((id, index) => {
-        const current = index === currentIndex;
-        const complete = index < currentIndex;
-        const label = labels[index][language];
-        const text = <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}
-          style={[styles.progressLabel, current && styles.currentLabel]}>{label}</AppText>;
-        return (
-          <View key={id} aria-current={current ? 'step' : undefined}
-            style={[styles.progressStep, complete && styles.completeStep, current && styles.currentStep]}>
-            {complete ? (
-              <Press label={label} onPress={() => returnTo(id)} style={styles.progressEdit}>
-                {text}
-              </Press>
-            ) : text}
-          </View>
-        );
-      })}
-    </View>
   );
 }
 
@@ -86,15 +56,14 @@ function ShoppingCheckout({ step }: { step: ChooseStep }) {
   const reviewing = step.id === 'method';
   const empty = cart && !session.shoppingBag;
   const selected = session.choices[step.field];
-  const label = reviewing ? selected === 'upi' ? shop.pay : shop.place : step.next;
+  const next = cart && shoppingReviewAfterEdit(step.id, session, attempt) ? shop.review : step.next;
+  const label = reviewing ? selected === 'upi' ? shop.pay : shop.place : next;
   return (
     <StepScreen id={step.id} title={step.title[language]}
-      header={<ShopHeader title={step.title[language]} showCart={false}>
-        {!empty && !largeText && <CheckoutProgress stepId={step.id} />}
-      </ShopHeader>}
+      header={<ShopHeader title={step.title[language]} showCart={false} />}
       footer={empty ? (
         <Button label={shop.browse[language]} onPress={() => returnTo('product')} />
-      ) : (
+      ) : reviewing && !selected ? undefined : (
         <ShopAction amount={totalInr(session, attempt)} summary={shop.total[language]}
           label={label?.[language] ?? ''} disabled={selected === undefined} onPress={() => goOn(step.id)} />
       )}>
@@ -107,7 +76,7 @@ function ShoppingCheckout({ step }: { step: ChooseStep }) {
       ) : cart ? (
         <>
           <ShopOrderSummary cart />
-          <View style={styles.card}><OrderTotal /></View>
+          <OrderTotal />
           <Press label={shop.browse[language]} style={styles.keepBrowsing} onPress={() => returnTo('product')}>
             <AppText variant="control" style={styles.editText}>{shop.browse[language]}</AppText>
           </Press>
@@ -116,12 +85,12 @@ function ShoppingCheckout({ step }: { step: ChooseStep }) {
         <>
           {reviewing && <ShopOrderSummary reviewing />}
           <Pointed at="choices" style={styles.section}>
-            <AppText variant="lead" accessibilityRole="header" style={styles.ink}>
-              {(address ? shop.savedAddresses : shop.method)[language]}
-            </AppText>
+            {address && (
+              <AppText variant="lead" accessibilityRole="header" style={styles.ink}>{shop.savedAddresses[language]}</AppText>
+            )}
             <CheckoutOptions step={step} />
           </Pointed>
-          {address && largeText && <View style={styles.card}><OrderTotal /></View>}
+          {address && largeText && <OrderTotal />}
         </>
       )}
     </StepScreen>
@@ -137,12 +106,11 @@ function ShopAction({ amount, summary, label, disabled, onPress }: {
     <Pointed at="done" style={showPrice && [styles.checkoutBar, width < 350 && styles.checkoutBarStacked]}>
       {showPrice && (
         <View style={styles.checkoutPrice}>
-          <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>{summary}</AppText>
-          <AppText variant="lead" maxFontSizeMultiplier={layout.pinnedTextScale} style={styles.price}>{formatInr(amount)}</AppText>
+          <AppText variant="title" accessibilityLabel={`${summary}, ${formatInr(amount)}`} maxFontSizeMultiplier={layout.pinnedTextScale} style={styles.price}>{formatInr(amount)}</AppText>
         </View>
       )}
       <View style={styles.checkoutAction}>
-        <Button label={label} secondary={disabled} disabled={disabled} onPress={onPress} />
+        <Button testID="shop-continue" label={label} secondary={disabled} disabled={disabled} onPress={onPress} />
       </View>
     </Pointed>
   );
@@ -157,27 +125,20 @@ function CheckoutOptions({ step }: { step: ChooseStep }) {
     const detail = payment ? fill(option.id === 'cod' ? shop.cashDue : shop.upiDue, language, { total: amount })
       : option.detail?.[language];
     const point = payment ? option.id === 'cod' ? 'cash' : 'online' : '';
-    const icon: SymbolViewProps['name'] = payment ? option.id === 'cod'
-      ? { ios: 'banknote', android: 'payments', web: 'payments' }
-      : { ios: 'iphone', android: 'smartphone', web: 'smartphone' }
-      : option.id === 'home' ? { ios: 'house', android: 'home', web: 'home' }
-      : { ios: 'building.2', android: 'business', web: 'business' };
     return (
       <Pointed key={option.id} at={point} room={4}>
         <Highlight on={caption?.highlight?.field === step.field && caption.highlight.value === option.id}>
           <Press
             label={[option.label[language], detail].filter(Boolean).join(', ')}
+            testID={`shop-${option.id}`}
             selected={selected}
             style={[styles.card, styles.option, selected && styles.selected]}
             onPress={() => dispatch({ type: 'choose', field: step.field, value: option.id })}>
-            <View style={styles.optionIcon}>
-              <SymbolView name={icon} size={layout.icon} tintColor={colors.shopAction} aria-hidden />
-            </View>
+            <View aria-hidden style={[styles.radio, selected && styles.radioSelected]} />
             <View style={styles.words}>
               <AppText variant="control" style={styles.ink}>{option.label[language]}</AppText>
-              {detail && <AppText variant="small">{detail}</AppText>}
+              {detail && (!payment || selected) && <AppText variant="small">{detail}</AppText>}
             </View>
-            <View aria-hidden style={[styles.radio, selected && styles.radioSelected]} />
           </Press>
         </Highlight>
       </Pointed>
@@ -228,32 +189,33 @@ export function ShopOrderSummary({ reviewing, cart, order }: {
   const amount = formatInr(totalInr(session, attempt));
   const colour = summary.find(row => row.id === 'colour');
   return (
-    <Pointed at="details" style={[styles.card, styles.section]}>
-      <View style={[styles.product, largeText && styles.stacked]}>
-        <SareePhoto id={productId} style={styles.thumbnail} rose={session.choices.colour === 'rose'} />
-        <View style={!largeText && styles.words}>
-          <AppText variant="lead" style={styles.ink}>{item.name[language]}</AppText>
-          {cart && colour && <AppText variant="small">{shop.selectedColour[language]} · {colour.value}</AppText>}
-          <AppText variant="control" style={styles.price}>{formatInr(item.price)}</AppText>
+    <Pointed at="details" style={styles.section}>
+      <Highlight on={!!reviewing && caption?.highlight?.field === 'colour'}>
+        <View style={[styles.product, largeText && styles.stacked]}>
+          <SareePhoto id={productId} style={styles.thumbnail} rose={session.choices.colour === 'rose'} />
+          <View style={!largeText && styles.words}>
+            <AppText variant="lead" style={styles.ink}>{item.name[language]}</AppText>
+            <AppText variant="control" style={styles.price}>{colour?.value} · {formatInr(item.price)}</AppText>
+          </View>
+          {(cart || reviewing) && (
+            <Press label={`${shop.selectedColour[language]}, ${t.change}`}
+              style={[styles.edit, largeText && styles.stackedEdit]} onPress={() => returnTo('colour')}>
+              <AppText variant="control" style={styles.editText}>{t.change}</AppText>
+            </Press>
+          )}
         </View>
-        {reviewing && (
-          <Press label={`${item.name[language]}, ${t.change}`}
-            style={[styles.edit, largeText && styles.stackedEdit]} onPress={() => returnTo('product')}>
-            <AppText variant="control" style={styles.editText}>{t.change}</AppText>
-          </Press>
-        )}
-      </View>
+      </Highlight>
       {cart ? <CartQuantity /> : (
         <>
-          {summary.filter(({ id }) => id !== 'product' && id !== 'method').map(({ id, label, value, detail }) => {
-            const displayLabel = id === 'colour' ? shop.selectedColour[language]
-              : id === 'quantity' ? shop.selectedQuantity[language] : label;
+          {summary.filter(({ id }) => id === 'quantity' || id === 'delivery').map(({ id, label, value, detail }) => {
+            const displayLabel = id === 'quantity' ? shop.selectedQuantity[language] : label;
             return (
               <Highlight key={id} on={!!reviewing && caption?.highlight?.field === id}>
                 <View style={[styles.summaryRow, largeText && styles.stacked]}>
                   <View style={!largeText && styles.words}>
-                    <AppText variant="small">{displayLabel}</AppText>
-                    <AppText variant="control" style={styles.ink}>{value}</AppText>
+                    <AppText variant="control" style={styles.ink}>
+                      {id === 'quantity' ? `${displayLabel} · ${value}` : value}
+                    </AppText>
                     {detail && <AppText variant="small">{detail}</AppText>}
                   </View>
                   {reviewing && (
@@ -293,7 +255,7 @@ function OrderTotal({ order }: { order?: { attempt: Attempt; session: Session } 
       </View>
       <View style={[styles.priceLine, largeText && styles.stacked]}>
         <AppText style={!largeText && styles.words}>{shop.deliveryFee[language]}</AppText>
-        <AppText variant="control" style={styles.free}>{shop.free[language]}</AppText>
+        <AppText variant="control" style={styles.free} accessibilityLabel={shop.free[language]}>{formatInr(0)}</AppText>
       </View>
       <View style={[styles.priceLine, styles.summaryRow, largeText && styles.stacked]}>
         <AppText variant="control" style={!largeText && styles.words}>{shop.total[language]}</AppText>
@@ -304,23 +266,12 @@ function OrderTotal({ order }: { order?: { attempt: Attempt; session: Session } 
 }
 
 const styles = StyleSheet.create({
-  section: { gap: spacing.sm },
+  section: { gap: spacing.xs },
   ink: { color: colors.shopInk },
-  progress: { flexDirection: 'row', gap: spacing.xs },
-  progressStep: {
-    flex: 1, minHeight: layout.touch, justifyContent: 'center',
-    borderBottomWidth: 2, borderBottomColor: colors.shopRule,
-  },
-  progressEdit: { flex: 1, minHeight: layout.touch, justifyContent: 'center' },
-  completeStep: { borderBottomColor: colors.shopAccent },
-  currentStep: { borderBottomColor: colors.shopAction, backgroundColor: colors.shopPaper },
-  progressLabel: { textAlign: 'center', paddingHorizontal: spacing.xs },
-  currentLabel: { color: colors.shopAction },
   empty: { alignItems: 'center', justifyContent: 'center', gap: spacing.md, paddingVertical: spacing.xxl },
-  card: { padding: spacing.md, borderRadius: radius.card, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.shopRule },
+  card: { padding: spacing.sm, borderRadius: radius.card, backgroundColor: colors.card, borderWidth: 1, borderColor: colors.shopRule },
   selected: { backgroundColor: colors.shopAccent, borderColor: colors.shopAction },
   option: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.md, minHeight: layout.touch },
-  optionIcon: { width: layout.touch, height: layout.touch, borderRadius: radius.control, backgroundColor: colors.shopPaper, alignItems: 'center', justifyContent: 'center' },
   radio: { width: spacing.xl, height: spacing.xl, borderWidth: 1, borderColor: colors.line, borderRadius: radius.full },
   radioSelected: { borderWidth: 6, borderColor: colors.shopAction },
   product: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md },
@@ -331,14 +282,14 @@ const styles = StyleSheet.create({
   free: { color: colors.shopAction },
   priceLine: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', alignItems: 'baseline', gap: spacing.sm },
   summaryRow: {
-    flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md, paddingTop: spacing.sm,
+    flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm, paddingTop: spacing.xs,
     borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.shopRule,
   },
-  quantityRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
+  quantityRow: { paddingVertical: spacing.sm, borderTopWidth: 1, borderColor: colors.shopRule, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
   stepper: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', borderWidth: 1, borderColor: colors.shopRule, borderRadius: radius.control },
   quantityButton: { minHeight: layout.touch, minWidth: layout.touch, alignItems: 'center', justifyContent: 'center' },
   quantity: { minWidth: spacing.xl, textAlign: 'center', color: colors.shopInk, fontVariant: ['tabular-nums'] },
-  edit: { minHeight: layout.touch, justifyContent: 'center', paddingHorizontal: spacing.sm },
+  edit: { minWidth: layout.touch, minHeight: layout.touch, justifyContent: 'center', paddingHorizontal: spacing.sm },
   stackedEdit: { alignSelf: 'flex-start', paddingHorizontal: 0 },
   keepBrowsing: { minHeight: layout.touch, alignItems: 'center', justifyContent: 'center' },
   editText: { color: colors.shopAction, textDecorationLine: 'underline' },

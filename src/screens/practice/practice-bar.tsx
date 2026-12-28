@@ -7,6 +7,7 @@ import { AppText } from '@/components/app-text';
 import { Press } from '@/components/press';
 import { homeRoute } from '@/home-route';
 import { useStrings } from '@/i18n/language';
+import { shop } from '@/recipe/shopping';
 import { mapNotice } from '@/recipe/maps';
 import { fillGoal } from '@/recipe/describe';
 import { usePractice } from '@/screens/practice/provider';
@@ -20,7 +21,8 @@ export function PracticeBar() {
   const t = useStrings();
   const { attempt, session, language, inPayApp: upi } = usePractice();
   const compact = ['shopping', 'food', 'train', 'bus'].includes(attempt.recipe.picture) && !upi;
-  const showGoal = !['goal', 'pin', 'ticket'].includes(session.screen);
+  const showGoal = !['goal', 'pin', 'ticket'].includes(session.screen) &&
+    !(attempt.recipe.id === 'shopping' && ['receipt', 'pay', 'confirm'].includes(session.screen));
   const maps = attempt.recipe.id === 'maps';
   const words = (
     <>
@@ -32,7 +34,7 @@ export function PracticeBar() {
       {showGoal && (
         <AppText variant={compact ? 'small' : 'control'} maxFontSizeMultiplier={layout.pinnedTextScale}
           style={compact && styles.shopGoal}>
-          {fillGoal(attempt.recipe.goal.short, attempt, language)}
+          {attempt.recipe.id === 'shopping' ? shop.compactGoal[language] : fillGoal(attempt.recipe.goal.short, attempt, language)}
         </AppText>
       )}
     </>
