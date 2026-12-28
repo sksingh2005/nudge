@@ -1,18 +1,32 @@
 # Design
 
-This is the design reference for Nudge. Apply Service Desk to new screens and practice apps. Use the existing tokens in [`src/theme.ts`](../src/theme.ts) for native and web.
+Design for someone using a smartphone service for the first time. Assume no knowledge of app icons, payment terms or gestures. Explain consequences before they matter.
 
-## Service Desk
+Use this guide for every learner screen on native and web. [Theme](../src/theme.ts) owns colour, type, spacing and layout. Keep text in all three languages and update this guide when a shared pattern changes.
 
-Design for someone using a smartphone service for the first time. Put their experience first. Assume no knowledge of app icons, payment terms or gestures. Label actions in everyday language, pair icons with words, and show only the choices needed now. Give people a way to practise by tapping without speaking. Keep a clear way back and explain the consequence of a choice before it matters.
+## Shared interaction principles
 
-Start with a white canvas, a clear heading, and a shared left edge for labels and controls. Group related choices with thin rules. Home uses a slim green masthead rule, a reassurance beside a short green line, and one list of large task rows. Use the same list treatment for language, name, and ticket choices.
+- Give each screen one decision. Start with a short question or instruction. Name the action in familiar words and put the picture next to its label. The whole picture and label form one touch target.
+- For a small set of recognisable activities, use the Home picture menu. For choices that need comparison, such as fares, stations or languages, use a single column of rows. Keep the same order when switching layouts.
+- Put secondary choices behind a labelled control. Keep every lesson available without prerequisites, microphone access or a network round trip. Show instructions where the learner needs them. Explain recording before it starts.
+- Keep the companion in a predictable position, with one way to ask for help per screen. Pair every spoken correction with a caption. Explain the specific effect of the tap and give the learner a way to correct it or leave.
+- Provide immediate pressed feedback and explicit Back or Close controls. Never depend on colour, sound, a timed gesture or an icon alone. Preserve the learner's place when they return from a choice.
+- Use a warm paper surface, dark ink and green actions for Nudge's own menus. Keep the sun and marigold microphone associated with the companion. Use the practice bar and companion strip inside simulations. The simulated services retain their own visual conventions.
+
+### Research behind the choices
+
+[Apple Assistive Access](https://support.apple.com/guide/assistive-access-iphone/choose-the-screen-layout-dev683243feb/27/ios/27) offers image grids and readable rows. [W3C cognitive accessibility guidance](https://www.w3.org/WAI/WCAG2/supplemental/patterns/o1p07-icons-used/) pairs familiar icons with labels. [Duolingo Practice](https://blog.duolingo.com/guide-to-duolingo-practice-hub/) lets people choose a skill directly. Nudge adapts those patterns. The six visible choices, colours and size thresholds are design decisions to check with learners.
+
+## Service Desk for detailed choices
+
+Use a white canvas, a clear heading, a shared left edge and thin rules for languages, names, ticket types and detailed forms.
 
 Use a light inset for information the learner needs to refer to while making a choice, such as a route, a seat map, or a fare. Give the main action on each step the solid green button. Use outlines for secondary buttons and underlined text for actions such as changing a value on review. Keep dividers and outlines flat. Shadows, gradients, decorative badges, and promotional banners fall outside this visual style.
 
 | When adding | Start from |
 |---|---|
-| A task list or a destination link | [Home](../src/screens/home/index.tsx), [task rows](../src/components/task-row.tsx), and [shared list styles](../src/components/service-list.ts) |
+| A picture menu | [Home](../src/screens/home/index.tsx) and [lesson illustrations](../src/components/lesson-art.tsx) |
+| A detailed list or destination link | [task rows](../src/components/task-row.tsx), and [shared list styles](../src/components/service-list.ts) |
 | A set of choices | [Language choices](../src/components/language-list.tsx) for settings, or [station and passenger choices](../src/screens/practice/steps/choose.tsx) inside practice |
 | A practice step | [Step layout](../src/screens/practice/step-screen.tsx), [goal bar](../src/screens/practice/practice-bar.tsx), and [companion strip](../src/screens/practice/practice-strip.tsx) |
 | A review or receipt | [Booking review](../src/screens/practice/steps/review.tsx) and [practice ticket](../src/screens/practice/ticket-card.tsx) |
@@ -48,6 +62,9 @@ The learner must always know which part is the practice app and which part is th
 
 | Token | Value | Use |
 |---|---|---|
+| `paper`, `tool` | `#FFFEFA`, `#F2F5EE` | Home and its header controls |
+| `voice`, `voiceHint` | `#075747`, `#E0F4EC` | Home voice button and example |
+| `lessonColors` | sky, mint, violet, peach, coral, lemon | Picture surfaces with a matching 3 px lower edge. Keep these colours out of status and warning messages. |
 | `page` | `#F1F5F3` | Inset fields and alternate paper surfaces |
 | `card` | `#FFFFFF` | Main canvas and white surfaces |
 | `ink` | `#17302B` | Main text |
@@ -65,7 +82,7 @@ The learner must always know which part is the practice app and which part is th
 
 Measured contrast: every text pair above is at least 6:1, and `line` is at least 3.4:1 on `page` and `card`.
 
-There is no red. A mistake gets a marigold ring and a sentence. The marigold ring has a 2 px `ink` outline, because marigold alone is hard to see on white.
+Never use red to signal a mistake. A mistake gets a marigold ring and a sentence. The marigold ring has a 2 px `ink` outline, because marigold alone is hard to see on white.
 
 There is one light theme. Dark mode is out of scope, so set `userInterfaceStyle` to `light` in `app.json`.
 
@@ -75,7 +92,7 @@ Use **Mukta** for Latin and Devanagari. Use **Mukta Malar** if Tamil is added. B
 
 | Use | Size and line height | Weight |
 |---|---|---|
-| Home heading | 34/44 px | 700 |
+| Home heading | 31/37 px, 34/44 px with larger text | 700 |
 | Screen title | 26/34 px | 700 |
 | Row titles and bar titles | 21/30 px | 600 |
 | Companion caption | 21/31 px | 500 |
@@ -86,11 +103,11 @@ Use sentence case. Do not use all capitals. Use tabular figures for prices.
 
 ## Layout and touch
 
-- Design learner screens at 360 × 740 first. Sizes are density-independent pixels and match CSS pixels on the web. On a wide screen, Home puts its heading and its tasks side by side, up to 1040 px. Secondary and practice screens keep one centred column up to 430 px. The web introduction has its own wider story layout.
+- Design learner screens at 360 × 740 first. Sizes are density-independent pixels and match CSS pixels on the web. On wide screens centre Home in a column up to 680 px wide. Secondary and practice screens keep one centred column up to 430 px. The web introduction has its own wider story layout.
 - Use a 4 px spacing scale: 4, 8, 12, 16, 24, 32.
 - Screen edges have 16 px of padding.
-- Corners are 12 px for cards, 18 px for the tiles in Seekho Pay, 10 px for controls, and full for the microphone only. A sheet on Android has 28 px top corners. iOS picks its own.
-- Standard buttons are at least 52 px high. Leave 8 px between standalone controls. Contiguous Service Desk rows are at least 72 px high, separated by a thin rule. Use 32 px task pictograms, 24 px standard action icons, and a 64 px Home microphone. Practice uses a labelled mute button.
+- Corners are 12 px for cards, 18 px for the tiles in Seekho Pay, 10 px for controls, 21 px for lesson tiles and the Home voice button, and full for the microphone only. A sheet on Android has 28 px top corners. iOS picks its own.
+- Standard buttons are at least 52 px high. Leave 8 px between standalone controls. Contiguous Service Desk rows are at least 72 px high, separated by a thin rule. Use 32 px task pictograms, 24 px standard action icons, and a 52 px Home microphone. Practice uses a labelled mute button.
 - Never cover the highlighted control with the companion strip. Scroll the control into view first.
 - Do not require a swipe, long press, or double tap.
 - Android and iOS use their own navigation bar and back gesture. The web draws the back arrow and title at the top of the column.
@@ -126,15 +143,12 @@ the text and screen cannot fit together, show the complete story in reading orde
 
 ### Home and Practice
 
-- Title: "Aaj kya seekhein?"
-- The chosen language is shown at the top beside a globe. Tapping it opens the list of languages.
-- Keep two large labelled tabs at the bottom. Home offers one microphone, a return invitation when available, and three starting points for tickets, sending money and spotting scams. **All lessons** opens the full practice list. Keep the saved cab shortcut under Travel. The tabs stay outside lessons.
-- Practice groups all activities by everyday need. Show each as a large row with a picture, a short action label and an arrow. Keep bus and train directly accessible here.
-- The first row is "Ticket book karna". It opens a choice of two large buttons, **Bus** and **Train**. On Android and iOS the choice is a sheet over Home, with **Band kijiye** to close it. On the web it is a full page. Going back from the bus or train practice leads to Home on Android and iOS.
-- The web ticket page keeps its companion strip. Home explains where audio goes before anyone taps the microphone.
-- Keep voice search within reach above the Practice tabs while the list scrolls. Let learners describe what they want in their own words. Show what was heard for confirmation and offer the list if speaking fails.
-- Every row can be opened. Do not show percentages, stars or locks.
-- Keep **Forget my progress** at the end of Practice and ask once before clearing anything.
+- Place the Nudge mark, text size and language controls above one short question and the companion sun. Omit the money reassurance from Home in every language. Keep the practice notice in the goal bar and payment safeguards at the relevant steps.
+- Show tickets, UPI, scam recognition, shopping, food and cabs in that order. Each tile has a 96 px wide illustration and a short, wrapping label. Use 12 px gaps. Keep the sun decorative. The first tile opens the existing Bus or Train choice.
+- Use two columns on phones and three starting at 680 px. Below 340 px, at a system font scale of 1.3 or higher, or with **A+**, switch to one column with 68 px pictures. **A−** restores normal sizing without overriding system preferences.
+- **More lessons** opens the grouped All lessons catalogue with direct bus and train choices, Maps, the saved cab shortcut under Travel, and progress settings with confirmation before clearing. Use Back to return to Home. Keep the one-minute demo available there. Keep the demo on the welcome screen too.
+- Keep the green **Choose by voice** button below the scroll area. A tap opens a closable panel with an example and a privacy notice. Only **Start speaking** requests the microphone. Retain confirmation, cancellation, retry and the option to browse if speech fails. Do not add another microphone to Home.
+- Offer returning learners a captioned invitation based on saved practice. Confirm before clearing local progress. Avoid scores, streaks and locks.
 
 ### First launch
 
@@ -227,6 +241,8 @@ Practice apps move the way Indian bus, train, UPI, and food apps move, so that t
 - Never use colour alone to show meaning.
 - Announce companion captions to screen readers with a polite live region.
 - Stop companion audio when the learner taps the microphone.
+
+Before shipping, review Hindi, Marathi and English, short and tall phones, text enlargement, voice refusal, return navigation and the offline path. Check that pinned controls leave the last item reachable.
 
 When reviewing a new screen, check the phone layout and wider web layout. On supported native targets, check the close and back actions, touch feedback, and an accessibility text size around 200%. In practice, follow a correct choice and one correction. Confirm that the goal can still be read, the highlighted control can be reached, and the companion controls are available.
 

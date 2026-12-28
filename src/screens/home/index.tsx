@@ -1,39 +1,35 @@
-import { Activities } from './activities';
-import { Press } from '@/components/press';
-import { VoiceLesson } from './voice-lesson';
-import { ReturnVisit } from './return-visit';
 import Head from 'expo-router/head';
 import { SymbolView } from 'expo-symbols';
-import { useFocusEffect } from 'expo-router';
-import { useCallback, useRef, useState, type ComponentRef } from 'react';
-import { BackHandler, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useCallback, useState } from 'react';
+import { BackHandler, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { usePrepareWelcome } from '@/audio/use-welcome';
+import { safetyTitle } from '@/companion/safety';
 import { AppText } from '@/components/app-text';
-import { words } from '@/recipe/pay-home';
+import { DemoLink } from '@/components/demo-link';
+import { CompanionSun, LessonArt, type LessonPicture } from '@/components/lesson-art';
 import { Mark } from '@/components/mark';
+import { Press } from '@/components/press';
 import { PressLink } from '@/components/press-link';
 import { useLanguage, useStrings } from '@/i18n/language';
 import { languages } from '@/i18n/strings';
 import { useName, useSavedName } from '@/learner';
+import { Activities } from './activities';
+import { words } from '@/recipe/pay-home';
+import { useFocusEffect } from 'expo-router';
+import { cabTitle } from '@/recipe/cab';
 import { Welcome } from '@/screens/welcome';
-import { colors, layout, radius, spacing } from '@/theme';
+import { colors, layout, lessonColors, radius, spacing } from '@/theme';
+import { ReturnVisit } from './return-visit';
+import { VoiceLesson } from './voice-lesson';
 
 export function Home() {
   const insets = useSafeAreaInsets();
-  const language = useLanguage();
-  const t = useStrings();
-  const name = useSavedName();
-  usePrepareWelcome('upi', language ?? 'hi', useName());
-
+  const { width, fontScale } = useWindowDimensions();
+  const [large, setLarge] = useState(false);
   const [all, setAll] = useState(false);
-  const list = useRef<ComponentRef<typeof ScrollView>>(null);
-  const { height } = useWindowDimensions();
-  function browse() {
-    setAll(true);
-    list.current?.scrollTo({ y: 0, animated: false });
-  }
+  const browse = () => setAll(true);
   useFocusEffect(useCallback(() => {
     if (!all || process.env.EXPO_OS !== 'android') return;
     const back = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -43,127 +39,111 @@ export function Home() {
     return () => back.remove();
   }, [all]));
 
-  // The web draws this before it can read the saved choice.
+  const language = useLanguage();
+  const t = useStrings();
+  const name = useSavedName();
+  usePrepareWelcome('upi', language ?? 'hi', useName());
+
   if (language === undefined || name === undefined) return <View style={styles.page} />;
   if (language === null || name === null) return <Welcome />;
+
+  const list = large || fontScale >= layout.listScale || width < layout.gridMinWidth;
+  const columns = list ? 1 : width >= layout.homeWidth ? 3 : 2;
+  const lessons = [
+    ['ticket', t.ticket, '/ticket', 'sky'],
+    ['upi', t.upi, '/upi', 'mint'],
+    ['safety', safetyTitle[language], '/safety', 'violet'],
+    ['shopping', t.shopOnline, '/practice/shopping', 'peach'],
+    ['food', t.food, '/practice/food', 'coral'],
+    ['cab', cabTitle[language], '/practice/cab', 'lemon'],
+  ] as const satisfies readonly [LessonPicture, string, string, keyof typeof lessonColors][];
   const allLessons = words('सभी अभ्यास', 'सर्व सराव', 'All lessons')[language];
+  const back = words('होम पर जाएँ', 'मुख्यपृष्ठावर जा', 'Back to Home')[language];
 
   return (
-    <View style={styles.page}>
-      <Head>
-        <title>Nudge</title>
-      </Head>
-      <View style={[styles.masthead, { paddingTop: insets.top }]}>
+    <View style={[styles.page, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
+      <Head><title>Nudge</title></Head>
+      <ScrollView key={all ? 'all' : 'home'} style={styles.scroll} contentContainerStyle={styles.content}>
         <View style={styles.top}>
           <View style={styles.brand}>
             <Mark size={layout.pictogram} />
             <AppText variant="title">Nudge</AppText>
           </View>
-          <PressLink href="/language" label={t.changeLanguage} style={styles.language}>
-            <SymbolView
-              aria-hidden
-              name={{ ios: 'globe', android: 'language', web: 'language' }}
-              size={layout.icon}
-              tintColor={colors.action}
-            />
-            <AppText variant="control" style={styles.languageName}>
-              {languages.find(({ code }) => code === language)?.name}
-            </AppText>
+          {!all && <Press label={large ? t.normalText : t.largeText} selected={large}
+            onPress={() => setLarge(!large)} style={styles.tool}>
+            <AppText variant="control">{large ? 'A−' : 'A+'}</AppText>
+          </Press>}
+          <PressLink href="/language" label={t.changeLanguage} style={styles.tool}>
+            <SymbolView aria-hidden name={{ ios: 'globe', android: 'language', web: 'language' }}
+              size={layout.icon} tintColor={colors.action} />
+            <AppText variant="control">{languages.find(({ code }) => code === language)?.name}</AppText>
           </PressLink>
         </View>
-      </View>
-      <ScrollView ref={list} key={all ? 'practice' : 'home'} style={styles.scroll} contentContainerStyle={styles.content}>
-        <View style={styles.halves}>
-          <View style={styles.intro}>
-            <AppText variant="display" accessibilityRole="header" accessibilityLiveRegion="polite">
-              {all ? allLessons : t.homeTitle}
-            </AppText>
-            <AppText variant="small" style={styles.promise}>{all ? t.noRealMoney : t.promise}</AppText>
-            {!all && <VoiceLesson language={language} onBrowse={browse} />}
-          </View>
-          <View style={styles.tasks}>
-            {!all && <ReturnVisit language={language} />}
-            <Activities language={language} all={all} />
-          </View>
+        {all ? <>
+          <Press label={back} onPress={() => setAll(false)} style={styles.more}>
+            <AppText variant="lead" style={styles.moreText}>← {back}</AppText>
+          </Press>
+          <AppText variant="homeTitle" accessibilityRole="header">{allLessons}</AppText>
+          <DemoLink />
+          <Activities language={language} all />
+        </> : <>
+        <View style={styles.heading}>
+          <AppText variant={large ? 'display' : 'homeTitle'} accessibilityRole="header" style={styles.fill}>
+            {t.homeTitle}
+          </AppText>
+          <CompanionSun />
         </View>
+        <ReturnVisit language={language} />
+        {Array.from({ length: Math.ceil(lessons.length / columns) }, (_, row) => (
+          <View key={row} style={styles.row}>
+            {lessons.slice(row * columns, (row + 1) * columns).map(([picture, title, href, tone]) => {
+              const [backgroundColor, borderBottomColor] = lessonColors[tone];
+              return (
+                <PressLink key={picture} href={href} haptic label={title}
+                  style={[styles.tile, list && styles.list, { backgroundColor, borderBottomColor }]}>
+                  <LessonArt picture={picture} compact={list} />
+                  <AppText variant={large ? 'title' : 'lead'} style={list ? styles.listText : styles.label}>
+                    {title}
+                  </AppText>
+                </PressLink>
+              );
+            })}
+          </View>
+        ))}
+        <Press label={t.moreLessons} onPress={browse} style={styles.more}>
+          <AppText variant={large ? 'title' : 'lead'} style={styles.moreText}>{t.moreLessons} →</AppText>
+        </Press>
+        </>}
       </ScrollView>
-      <View style={[styles.bottom, { paddingBottom: insets.bottom }]}>
-        {all && (
-          <ScrollView style={[styles.helper, { maxHeight: height * 0.4 }]} alwaysBounceVertical={false}
-            contentContainerStyle={styles.helperContent}>
-            <VoiceLesson language={language} onBrowse={browse} compact />
-          </ScrollView>
-        )}
-        <View accessibilityRole="tablist" style={styles.tabs}>
-          {[false, true].map(practice => {
-            const selected = practice === all;
-            const label = practice ? allLessons : words('होम', 'मुख्यपृष्ठ', 'Home')[language];
-            const color = selected ? colors.action : colors.muted;
-            return (
-              <Press key={label} label={label} selected={selected} accessibilityRole="tab"
-                accessibilityState={{ selected }} onPress={() => setAll(practice)}
-                style={[styles.tab, selected && styles.active]}>
-                <SymbolView aria-hidden size={layout.icon} tintColor={color} name={practice
-                  ? { ios: 'book', android: 'menu_book', web: 'menu_book' }
-                  : { ios: 'house', android: 'home', web: 'home' }} />
-                <AppText variant="control" maxFontSizeMultiplier={layout.pinnedTextScale} style={{ color }}>{label}</AppText>
-              </Press>
-            );
-          })}
-        </View>
-      </View>
+      <VoiceLesson onBrowse={browse} language={language} large={large} compact={fontScale >= layout.listScale} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: colors.card },
-  scroll: { flex: 1 },
-  masthead: {
-    alignItems: 'center',
-    paddingHorizontal: spacing.lg,
-    borderBottomWidth: 2,
-    borderColor: colors.action,
+  page: { flex: 1, backgroundColor: colors.paper, alignItems: 'center', paddingHorizontal: spacing.lg },
+  scroll: { flex: 1, width: '100%', maxWidth: layout.homeWidth },
+  content: { gap: spacing.md, paddingTop: spacing.sm },
+  top: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginRight: 'auto' },
+  tool: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.xs,
+    minWidth: layout.touch, minHeight: layout.touch, paddingHorizontal: spacing.sm,
+    borderRadius: radius.card, backgroundColor: colors.tool,
   },
-  content: { alignItems: 'center', paddingHorizontal: spacing.lg, paddingVertical: spacing.lg },
-  halves: {
-    width: '100%',
-    maxWidth: layout.wideMaxWidth,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'flex-start',
-    columnGap: spacing.xxl,
-    rowGap: spacing.md,
+  heading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  fill: { flex: 1 },
+  row: { flexDirection: 'row', gap: spacing.md },
+  tile: {
+    flexGrow: 1, flexBasis: 0, alignItems: 'center', justifyContent: 'center',
+    padding: spacing.sm, borderRadius: radius.lesson, borderBottomWidth: layout.lessonEdge,
   },
-  intro: { flexGrow: 1, flexShrink: 1, flexBasis: 300, maxWidth: '100%', gap: spacing.sm },
-  bottom: { alignItems: 'center', borderTopWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
-  helper: { width: '100%', maxWidth: layout.wideMaxWidth, flexGrow: 0 },
-  helperContent: { paddingHorizontal: spacing.lg, paddingVertical: spacing.sm },
-  tabs: { flexDirection: 'row', width: '100%', maxWidth: layout.wideMaxWidth },
-  tab: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: layout.rowTouch,
-    paddingVertical: spacing.sm, borderTopWidth: 3, borderColor: 'transparent' },
-  active: { borderColor: colors.action, backgroundColor: colors.actionSoft },
-  tasks: { gap: spacing.md, flexGrow: 1, flexShrink: 1, flexBasis: 380, maxWidth: '100%' },
-  top: {
-    width: '100%',
-    maxWidth: layout.wideMaxWidth,
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: spacing.sm,
-    paddingVertical: spacing.xs,
+  list: { flexDirection: 'row', gap: spacing.md, justifyContent: 'flex-start' },
+  listText: { flex: 1 },
+  label: { textAlign: 'center' },
+  more: {
+    flexDirection: 'row', gap: spacing.sm, minHeight: layout.touch,
+    alignItems: 'center', justifyContent: 'center', borderRadius: radius.control,
   },
-  language: {
-    minHeight: layout.touch,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    paddingHorizontal: spacing.sm,
-    borderRadius: radius.control,
-    borderCurve: 'continuous',
-  },
-  languageName: { color: colors.action },
-  brand: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  promise: { borderLeftWidth: 3, borderColor: colors.action, paddingLeft: spacing.sm },
+  moreText: { color: colors.action, flexShrink: 1 },
 });

@@ -9,7 +9,7 @@
 | Prioritise people with no prior smartphone experience. Split Home and Practice into two labelled tabs. | A first visit should offer a few familiar tasks and one way to speak. The complete list remains one tap away, with no required onboarding lesson. |
 | Offer Teach me, Give me a task and Let me explore in Bus | The learner can choose how to practise each time. Reuse the booking and pretend payment screens. An available date in Explore is a personal choice. |
 | Keep one interactive bus demo on the landing page | The user wants the page to show the range of skills through an overview while visitors follow one story. |
-| Open the website with Maa’s question, then let visitors correct a practice ticket | The user chose the illustrated conversation, interactive dates and paper ticket for the landing page. The learner screens keep Service Desk. |
+| Open the website with Maa’s question, then let visitors correct a practice ticket | The user chose the illustrated conversation, interactive dates and paper ticket for the landing page. Detailed choice screens keep Service Desk. |
 | Removing fear and building confidence is the goal | Fear of a mistake stops people, more than missing knowledge |
 | The companion is the centre of the product | It acts like a son or daughter sitting beside the learner |
 | It explains a mistake when it happens, in the learner's language | That is when the explanation is useful |
@@ -23,7 +23,7 @@
 | The user is registered for the hackathon | Confirmed on December 25 |
 | Movement in the practice apps should feel like real Indian train, bus, UPI, and food apps | The user asked on December 25. The learner should recognise the real app. See Motion and sound in [Design](DESIGN.md) |
 | Expo with pnpm, on the latest stable SDK | The user asked for it on December 25. One project covers Android, iOS, and the web link |
-| Refresh the whole interface in the Service Desk direction | The user selected the Service Desk preview. Use its white canvas, ruled lists, and clear form hierarchy for the existing journeys and companion controls. |
+| Use Service Desk for detailed choices | Keep ruled rows for comparisons. The December 28 Home decision below replaces the original Home list. |
 | Seekho Pay keeps its own look | The user asked for UPI to resemble a real payment app, so it is the one exception to Service Desk: blue buttons, a grey page, white cards and a still banner. |
 
 ## Proposed, waiting for the user
@@ -182,6 +182,11 @@ Use a separate /demo route before onboarding and from Home. The bus-date lesson 
 
 An app-swap tester noticed that after continuing with the wrong date, the next warning came only at checkout. At level 1, give one spoken reminder when search opens those results and let the learner change the date directly. Keep the review safeguard and the later timing at levels 2 and 3.
 
+
 ## December 28 — Maps practice
 
 Raasta Maps is available under Travel. The learner chooses a one-time pin, limited live sharing with an early stop, or a route by distance. All locations, contacts and journeys are simulated locally. Search text stays on the device. No location or contact permission, map service or real message is needed.
+
+## Home picture menu, December 28
+
+The user selected the illustrated menu and asked to remove the money reassurance from Home. Keep the in-practice safety bar and payment guidance. Use six direct choices, a grouped catalogue of all lessons, a large-text list and one voice entry with a separate recording action. See [Design](DESIGN.md#home) for the shared rules and research. This replaces the former Home list and paired voice prompts.
