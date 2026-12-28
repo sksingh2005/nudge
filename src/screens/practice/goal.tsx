@@ -56,7 +56,7 @@ export function Goal() {
         {id === 'train' ? <TravelArt rail /> : <Art picture={picture} size={layout.pictogram} />}
       </View>
       {id === 'maps' && <View style={styles.support}>
-        <MapView preview={attempt.variationId === 'route' ? 'route' : 'location'} />
+        <MapView l={language} preview mode={attempt.variationId === 'route' ? 'walk' : undefined} />
         {mapLessons.map(item => <Button key={item.id} label={item.label[language]}
           secondary={attempt.variationId !== item.id}
           onPress={() => dispatch({ type: 'startNext', variation: item.id, support })} />)}

@@ -204,3 +204,7 @@ Implementation choices for this direction:
 ## Compact practice headers
 
 The user asked to remove the repeated money reminder across all lessons. Keep Close available and show the goal during choices. Remove the generic reassurance from UPI, checkout and demo screens too. Keep specific guidance about PINs, location privacy and simulated outcomes.
+
+## December 28 — Map interactions
+
+Use a fictional neighbourhood with interactive streets, place search and a moving position marker. Follow the Android profile menu for live sharing and place cards for a fixed pin. Keep the recorded instructions for map controls so generated narration cannot invent buttons.

@@ -21734,186 +21734,6 @@
       "speech_sample_rate": 24000
     }
   },
-  "maps/check-updates/consequence.en": {
-    "speaker": "aparna_en_companion",
-    "text": "A pin stays in one place. Choose live to share movement.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "en-IN",
-      "speaker": "aparna_en_companion",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "maps/check-updates/consequence.hi": {
-    "speaker": "roopa_hi_companion",
-    "text": "एक बार भेजा पिन वहीं रहता है। चलती हुई जगह दिखाने के लिए लाइव चुनें।",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "hi-IN",
-      "speaker": "roopa_hi_companion",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "maps/check-updates/consequence.mr": {
-    "speaker": "ishita_mr_conversational",
-    "text": "एकदा पाठवलेला पिन तिथेच राहतो. बदलती जागा दाखवण्यासाठी लाइव्ह निवडा.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "mr-IN",
-      "speaker": "ishita_mr_conversational",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "maps/check-updates/first.en": {
-    "speaker": "aparna_en_companion",
-    "text": "A pin stays in one place. Choose live to share movement.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "en-IN",
-      "speaker": "aparna_en_companion",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "maps/check-updates/first.hi": {
-    "speaker": "roopa_hi_companion",
-    "text": "एक बार भेजा पिन वहीं रहता है। चलती हुई जगह दिखाने के लिए लाइव चुनें।",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "hi-IN",
-      "speaker": "roopa_hi_companion",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "maps/check-updates/first.mr": {
-    "speaker": "ishita_mr_conversational",
-    "text": "एकदा पाठवलेला पिन तिथेच राहतो. बदलती जागा दाखवण्यासाठी लाइव्ह निवडा.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "mr-IN",
-      "speaker": "ishita_mr_conversational",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "maps/check-updates/review.en": {
-    "speaker": "aparna_en_companion",
-    "text": "A pin stays in one place. Choose live to share movement.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "en-IN",
-      "speaker": "aparna_en_companion",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "maps/check-updates/review.hi": {
-    "speaker": "roopa_hi_companion",
-    "text": "एक बार भेजा पिन वहीं रहता है। चलती हुई जगह दिखाने के लिए लाइव चुनें।",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "hi-IN",
-      "speaker": "roopa_hi_companion",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "maps/check-updates/review.mr": {
-    "speaker": "ishita_mr_conversational",
-    "text": "एकदा पाठवलेला पिन तिथेच राहतो. बदलती जागा दाखवण्यासाठी लाइव्ह निवडा.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "mr-IN",
-      "speaker": "ishita_mr_conversational",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "maps/check-updates/selfCorrected.en": {
-    "speaker": "aparna_en_companion",
-    "text": "That matches what we need.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "en-IN",
-      "speaker": "aparna_en_companion",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "maps/check-updates/selfCorrected.hi": {
-    "speaker": "roopa_hi_companion",
-    "text": "हाँ, अब ये हमारे काम का है।",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "hi-IN",
-      "speaker": "roopa_hi_companion",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
-  "maps/check-updates/selfCorrected.mr": {
-    "speaker": "ishita_mr_conversational",
-    "text": "हो, आता आपल्याला हवं ते निवडलं.",
-    "settings": {
-      "model": "bulbul:v4-flash",
-      "language_code": "mr-IN",
-      "speaker": "ishita_mr_conversational",
-      "pace": 1,
-      "pitch": 0,
-      "loudness": 1,
-      "enable_preprocessing": true,
-      "output_audio_codec": "mp3",
-      "speech_sample_rate": 24000
-    }
-  },
   "maps/duration/stuck/0.en": {
     "speaker": "aparna_en_companion",
     "text": "Limit sharing to the time you need. Today that’s fifteen minutes.",
@@ -22006,7 +21826,7 @@
   },
   "maps/goal.en": {
     "speaker": "aparna_en_companion",
-    "text": "The blue dot shows where you are. Tap it to open Share location.",
+    "text": "The blue dot is you. Tap Gulab Park beside it to open the place card.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -22021,7 +21841,7 @@
   },
   "maps/goal.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "नीला बिंदु आपकी जगह दिखाता है। उसे छूकर लोकेशन भेजने का विकल्प खोलिए।",
+    "text": "नीला बिंदु आपकी जगह है। उसके पास गुलाब पार्क पर टैप करें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -22036,7 +21856,7 @@
   },
   "maps/goal.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "निळा ठिपका तुमची जागा दाखवतो. त्यावर टॅप करून लोकेशन पाठवण्याचा पर्याय उघडा.",
+    "text": "निळा ठिपका तुमची जागा आहे. त्याजवळ गुलाब उद्यानावर टॅप करा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -22186,7 +22006,7 @@
   },
   "maps/hint/liveDot.en": {
     "speaker": "aparna_en_companion",
-    "text": "The blue dot shows where you are. Tap it to open Share location.",
+    "text": "Tap your profile at the top right, then open Location sharing.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -22201,7 +22021,7 @@
   },
   "maps/hint/liveDot.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "नीला बिंदु आपकी जगह दिखाता है। उसे छूकर लोकेशन भेजने का विकल्प खोलिए।",
+    "text": "ऊपर दाईं ओर अपनी तस्वीर दबाएँ, फिर लोकेशन शेयरिंग खोलें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -22216,7 +22036,7 @@
   },
   "maps/hint/liveDot.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "निळा ठिपका तुमची जागा दाखवतो. त्यावर टॅप करून लोकेशन पाठवण्याचा पर्याय उघडा.",
+    "text": "वर उजवीकडे तुमच्या फोटोवर टॅप करा, मग लोकेशन शेअरिंग उघडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -22231,7 +22051,7 @@
   },
   "maps/hint/navigate.en": {
     "speaker": "aparna_en_companion",
-    "text": "Follow the blue line. Select the instruction to practise reaching the turn.",
+    "text": "Follow the arrow along the blue route. The next turn is on the left.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -22246,7 +22066,7 @@
   },
   "maps/hint/navigate.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "नीले रास्ते पर चलें। मोड़ तक जाने के लिए निर्देश चुनें।",
+    "text": "नीले रास्ते पर आगे बाएँ मुड़ना है। तीर के साथ रास्ता देखिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -22261,7 +22081,7 @@
   },
   "maps/hint/navigate.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "निळ्या मार्गाने चला. वळणापर्यंत जाण्यासाठी सूचना निवडा.",
+    "text": "निळ्या मार्गावर पुढे डावीकडे वळायचं आहे. बाणाकडे पाहा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -22321,7 +22141,7 @@
   },
   "maps/hint/pinDot.en": {
     "speaker": "aparna_en_companion",
-    "text": "The blue dot shows where you are. Tap it to open Share location.",
+    "text": "The blue dot is you. Tap Gulab Park beside it to open the place card.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -22336,7 +22156,7 @@
   },
   "maps/hint/pinDot.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "नीला बिंदु आपकी जगह दिखाता है। उसे छूकर लोकेशन भेजने का विकल्प खोलिए।",
+    "text": "नीला बिंदु आपकी जगह है। उसके पास गुलाब पार्क पर टैप करें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -22351,7 +22171,7 @@
   },
   "maps/hint/pinDot.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "निळा ठिपका तुमची जागा दाखवतो. त्यावर टॅप करून लोकेशन पाठवण्याचा पर्याय उघडा.",
+    "text": "निळा ठिपका तुमची जागा आहे. त्याजवळ गुलाब उद्यानावर टॅप करा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -22501,7 +22321,7 @@
   },
   "maps/hint/stop.en": {
     "speaker": "aparna_en_companion",
-    "text": "You can stop early. Select Meena, then tap Stop sharing.",
+    "text": "Open your profile and Location sharing again. Select Meena and tap Stop.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -22516,7 +22336,7 @@
   },
   "maps/hint/stop.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "समय से पहले भी रोक सकते हैं। मीना का नाम चुनकर शेयर करना बंद करिए।",
+    "text": "रोकने के लिए ऊपर अपनी तस्वीर, फिर लोकेशन शेयरिंग दबाएँ। मीना चुनकर बंद करें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -22531,7 +22351,7 @@
   },
   "maps/hint/stop.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "वेळ संपण्याआधीही थांबवता येतं. मीनाचं नाव निवडून शेअर करणे थांबवा.",
+    "text": "थांबवण्यासाठी तुमचा फोटो, मग लोकेशन शेअरिंग दाबा. मीना निवडून थांबवा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -22681,7 +22501,7 @@
   },
   "maps/hint/updates.en": {
     "speaker": "aparna_en_companion",
-    "text": "Choose live so Meena can see your position change as you move.",
+    "text": "Tap New share. Next you’ll choose how long to share.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -22696,7 +22516,7 @@
   },
   "maps/hint/updates.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "मीना को रास्ते में आपकी जगह दिखती रहे, इसके लिए लाइव चुनिए।",
+    "text": "नई शेयरिंग चुनें। फिर तय करेंगे कि कितनी देर जगह दिखानी है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -22711,7 +22531,7 @@
   },
   "maps/hint/updates.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "वाटेत मीनाला तुमची जागा दिसत राहावी म्हणून लाइव्ह निवडा.",
+    "text": "नवीन शेअरिंग निवडा. मग किती वेळ जागा दाखवायची ते ठरवूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -22816,7 +22636,7 @@
   },
   "maps/liveDot/stuck/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "The blue dot shows where you are. Tap it to open Share location.",
+    "text": "Tap your profile at the top right, then open Location sharing.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -22831,7 +22651,7 @@
   },
   "maps/liveDot/stuck/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "नीला बिंदु आपकी जगह दिखाता है। उसे छूकर लोकेशन भेजने का विकल्प खोलिए।",
+    "text": "ऊपर दाईं ओर अपनी तस्वीर दबाएँ, फिर लोकेशन शेयरिंग खोलें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -22846,7 +22666,7 @@
   },
   "maps/liveDot/stuck/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "निळा ठिपका तुमची जागा दाखवतो. त्यावर टॅप करून लोकेशन पाठवण्याचा पर्याय उघडा.",
+    "text": "वर उजवीकडे तुमच्या फोटोवर टॅप करा, मग लोकेशन शेअरिंग उघडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -22861,7 +22681,7 @@
   },
   "maps/liveDot/welcome/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "The blue dot shows where you are. Tap it to open Share location.",
+    "text": "Tap your profile at the top right, then open Location sharing.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -22876,7 +22696,7 @@
   },
   "maps/liveDot/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "नीला बिंदु आपकी जगह दिखाता है। उसे छूकर लोकेशन भेजने का विकल्प खोलिए।",
+    "text": "ऊपर दाईं ओर अपनी तस्वीर दबाएँ, फिर लोकेशन शेयरिंग खोलें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -22891,7 +22711,7 @@
   },
   "maps/liveDot/welcome/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "निळा ठिपका तुमची जागा दाखवतो. त्यावर टॅप करून लोकेशन पाठवण्याचा पर्याय उघडा.",
+    "text": "वर उजवीकडे तुमच्या फोटोवर टॅप करा, मग लोकेशन शेअरिंग उघडा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -22906,7 +22726,7 @@
   },
   "maps/navigate/stuck/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Follow the blue line. Select the instruction to practise reaching the turn.",
+    "text": "Follow the arrow along the blue route. The next turn is on the left.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -22921,7 +22741,7 @@
   },
   "maps/navigate/stuck/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "नीले रास्ते पर चलें। मोड़ तक जाने के लिए निर्देश चुनें।",
+    "text": "नीले रास्ते पर आगे बाएँ मुड़ना है। तीर के साथ रास्ता देखिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -22936,7 +22756,7 @@
   },
   "maps/navigate/stuck/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "निळ्या मार्गाने चला. वळणापर्यंत जाण्यासाठी सूचना निवडा.",
+    "text": "निळ्या मार्गावर पुढे डावीकडे वळायचं आहे. बाणाकडे पाहा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -22951,7 +22771,7 @@
   },
   "maps/navigate/welcome/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Follow the blue line. Select the instruction to practise reaching the turn.",
+    "text": "Follow the arrow along the blue route. The next turn is on the left.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -22966,7 +22786,7 @@
   },
   "maps/navigate/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "नीले रास्ते पर चलें। मोड़ तक जाने के लिए निर्देश चुनें।",
+    "text": "नीले रास्ते पर आगे बाएँ मुड़ना है। तीर के साथ रास्ता देखिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -22981,7 +22801,7 @@
   },
   "maps/navigate/welcome/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "निळ्या मार्गाने चला. वळणापर्यंत जाण्यासाठी सूचना निवडा.",
+    "text": "निळ्या मार्गावर पुढे डावीकडे वळायचं आहे. बाणाकडे पाहा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -23086,7 +22906,7 @@
   },
   "maps/pinDot/stuck/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "The blue dot shows where you are. Tap it to open Share location.",
+    "text": "The blue dot is you. Tap Gulab Park beside it to open the place card.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -23101,7 +22921,7 @@
   },
   "maps/pinDot/stuck/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "नीला बिंदु आपकी जगह दिखाता है। उसे छूकर लोकेशन भेजने का विकल्प खोलिए।",
+    "text": "नीला बिंदु आपकी जगह है। उसके पास गुलाब पार्क पर टैप करें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -23116,7 +22936,7 @@
   },
   "maps/pinDot/stuck/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "निळा ठिपका तुमची जागा दाखवतो. त्यावर टॅप करून लोकेशन पाठवण्याचा पर्याय उघडा.",
+    "text": "निळा ठिपका तुमची जागा आहे. त्याजवळ गुलाब उद्यानावर टॅप करा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -23131,7 +22951,7 @@
   },
   "maps/pinDot/welcome/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "The blue dot shows where you are. Tap it to open Share location.",
+    "text": "The blue dot is you. Tap Gulab Park beside it to open the place card.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -23146,7 +22966,7 @@
   },
   "maps/pinDot/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "नीला बिंदु आपकी जगह दिखाता है। उसे छूकर लोकेशन भेजने का विकल्प खोलिए।",
+    "text": "नीला बिंदु आपकी जगह है। उसके पास गुलाब पार्क पर टैप करें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -23161,7 +22981,7 @@
   },
   "maps/pinDot/welcome/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "निळा ठिपका तुमची जागा दाखवतो. त्यावर टॅप करून लोकेशन पाठवण्याचा पर्याय उघडा.",
+    "text": "निळा ठिपका तुमची जागा आहे. त्याजवळ गुलाब उद्यानावर टॅप करा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -23401,7 +23221,7 @@
   },
   "maps/stop/stuck/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "You can stop early. Select Meena, then tap Stop sharing.",
+    "text": "Open your profile and Location sharing again. Select Meena and tap Stop.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -23416,7 +23236,7 @@
   },
   "maps/stop/stuck/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "समय से पहले भी रोक सकते हैं। मीना का नाम चुनकर शेयर करना बंद करिए।",
+    "text": "रोकने के लिए ऊपर अपनी तस्वीर, फिर लोकेशन शेयरिंग दबाएँ। मीना चुनकर बंद करें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -23431,7 +23251,7 @@
   },
   "maps/stop/stuck/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "वेळ संपण्याआधीही थांबवता येतं. मीनाचं नाव निवडून शेअर करणे थांबवा.",
+    "text": "थांबवण्यासाठी तुमचा फोटो, मग लोकेशन शेअरिंग दाबा. मीना निवडून थांबवा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -23446,7 +23266,7 @@
   },
   "maps/stop/welcome/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "You can stop early. Select Meena, then tap Stop sharing.",
+    "text": "Open your profile and Location sharing again. Select Meena and tap Stop.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -23461,7 +23281,7 @@
   },
   "maps/stop/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "समय से पहले भी रोक सकते हैं। मीना का नाम चुनकर शेयर करना बंद करिए।",
+    "text": "रोकने के लिए ऊपर अपनी तस्वीर, फिर लोकेशन शेयरिंग दबाएँ। मीना चुनकर बंद करें।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -23476,7 +23296,7 @@
   },
   "maps/stop/welcome/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "वेळ संपण्याआधीही थांबवता येतं. मीनाचं नाव निवडून शेअर करणे थांबवा.",
+    "text": "थांबवण्यासाठी तुमचा फोटो, मग लोकेशन शेअरिंग दाबा. मीना निवडून थांबवा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -23716,7 +23536,7 @@
   },
   "maps/updates/stuck/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Choose live so Meena can see your position change as you move.",
+    "text": "Tap New share. Next you’ll choose how long to share.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -23731,7 +23551,7 @@
   },
   "maps/updates/stuck/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "मीना को रास्ते में आपकी जगह दिखती रहे, इसके लिए लाइव चुनिए।",
+    "text": "नई शेयरिंग चुनें। फिर तय करेंगे कि कितनी देर जगह दिखानी है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -23746,7 +23566,7 @@
   },
   "maps/updates/stuck/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "वाटेत मीनाला तुमची जागा दिसत राहावी म्हणून लाइव्ह निवडा.",
+    "text": "नवीन शेअरिंग निवडा. मग किती वेळ जागा दाखवायची ते ठरवूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -23761,7 +23581,7 @@
   },
   "maps/updates/welcome/0.en": {
     "speaker": "aparna_en_companion",
-    "text": "Choose live so Meena can see your position change as you move.",
+    "text": "Tap New share. Next you’ll choose how long to share.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -23776,7 +23596,7 @@
   },
   "maps/updates/welcome/0.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "मीना को रास्ते में आपकी जगह दिखती रहे, इसके लिए लाइव चुनिए।",
+    "text": "नई शेयरिंग चुनें। फिर तय करेंगे कि कितनी देर जगह दिखानी है।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -23791,7 +23611,7 @@
   },
   "maps/updates/welcome/0.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "वाटेत मीनाला तुमची जागा दिसत राहावी म्हणून लाइव्ह निवडा.",
+    "text": "नवीन शेअरिंग निवडा. मग किती वेळ जागा दाखवायची ते ठरवूया.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",

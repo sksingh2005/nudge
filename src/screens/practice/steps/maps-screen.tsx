@@ -1,0 +1,452 @@
+import { useEffect, useState, type ReactNode } from 'react';
+import { Keyboard, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { AppText } from '@/components/app-text';
+import { Press } from '@/components/press';
+import { useReducedMotion } from '@/hooks/use-reduced-motion';
+import { useStrings } from '@/i18n/language';
+import { words as t } from '@/recipe/pay-home';
+import type { ChooseStep } from '@/recipe/types';
+import { useArrive, usePractice, usePracticeNav } from '@/screens/practice/provider';
+import { colors, layout, type } from '@/theme';
+import { MapView, market, park, station } from './map-view';
+
+const places = { here: park, market, station };
+const sharing = t('लोकेशन शेयरिंग', 'लोकेशन शेअरिंग', 'Location sharing');
+const profile = t('प्रोफ़ाइल', 'प्रोफाइल', 'Profile');
+const search = t('यहाँ खोजें', 'इथे शोधा', 'Search here');
+const location = t('आपकी जगह', 'तुमची जागा', 'Your location');
+const start = t('शुरू करें', 'सुरू करा', 'Start');
+const stop = t('बंद करें', 'थांबवा', 'Stop');
+
+function Action({
+  label,
+  onPress,
+  secondary = false,
+  icon,
+  disabled = false,
+}: {
+  label: string;
+  onPress: () => void;
+  secondary?: boolean;
+  icon?: string;
+  disabled?: boolean;
+}) {
+  return (
+    <Press
+      label={label}
+      disabled={disabled}
+      onPress={onPress}
+      style={[s.action, secondary && s.light, disabled && s.disabled]}
+    >
+      <AppText variant="control" style={{ color: secondary ? colors.pay : 'white', textAlign: 'center' }}>
+        {icon && icon + '  '}
+        {label}
+      </AppText>
+    </Press>
+  );
+}
+
+function Sheet({ children }: { children: ReactNode }) {
+  return (
+    <View style={s.sheet}>
+      <View style={s.grip} />
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
+        {children}
+      </ScrollView>
+    </View>
+  );
+}
+
+export function MapsScreen({ step }: { step: ChooseStep }) {
+  const { id, options } = step;
+  useArrive(id);
+  const { session, dispatch, language: l, wake, activity } = usePractice();
+  const { back, goOn, returnTo } = usePracticeNav();
+  const strings = useStrings();
+  const reduced = useReducedMotion();
+  const picked = session.choices[step.field];
+  const current = options.find((o) => o.id === picked);
+  const [previewMode, setPreviewMode] = useState<string>();
+  const mode = options.find((o) => o.id === previewMode) ?? current ?? options[0];
+  const [cameraKey, setCameraKey] = useState(0);
+  const [query, setQuery] = useState('');
+  const [searching, setSearching] = useState(false);
+  const [menu, setMenu] = useState<'map' | 'profile' | 'sharing'>('map');
+  const [place, setPlace] = useState<string>();
+  const [advance, setAdvance] = useState(false);
+  const [fraction, setFraction] = useState(0);
+  const [running, setRunning] = useState(true);
+  const finished = fraction >= 1;
+  const navigating = id === 'navigate' || id === 'turn';
+  const live = id === 'liveDot' || id === 'stop';
+  const browsing = id === 'pinDot' || id === 'place';
+  const travel = id === 'travel';
+  const contact = id === 'liveContact' || id === 'pinContact';
+  const focus = session.screen === id;
+  const selected = place ?? (id === 'place' ? current?.id : id === 'staticPin' ? 'here' : undefined);
+  const label = selected && Object.hasOwn(places, selected) ? places[selected as keyof typeof places][l] : '';
+  const progress = id === 'stop' ? fraction * 0.35 : id === 'turn' ? (2 + fraction) / 3 : (fraction * 2) / 3;
+  function choose(value: string, immediate = false) {
+    dispatch({ type: 'choose', field: step.field, value });
+    if (immediate) setAdvance(true);
+  }
+  useEffect(() => {
+    if (advance && focus && current) {
+      setAdvance(false);
+      goOn(id);
+    }
+  }, [advance, current, focus, id, goOn]);
+  useEffect(() => {
+    if (!focus || finished || !running || (!navigating && id !== 'stop')) return;
+    if (reduced) {
+      setFraction(1);
+      return;
+    }
+    const timer = setInterval(() => setFraction((f) => Math.min(1, f + 0.02)), id === 'stop' ? 240 : 120);
+    return () => clearInterval(timer);
+  }, [focus, finished, running, navigating, id, reduced]);
+  function pick(value: string) {
+    Keyboard.dismiss();
+    setSearching(false);
+    setQuery('');
+    setPlace(value);
+    if (id === 'place' && value !== 'here') choose(value);
+
+    if (id === 'pinDot' && value === 'here') {
+      setPlace(undefined);
+      choose(value, true);
+    }
+  }
+  function close() {
+    Keyboard.dismiss();
+    if (searching) {
+      setSearching(false);
+      setQuery('');
+    } else if (menu !== 'map') setMenu('map');
+    else if (place && id === 'pinDot') setPlace(undefined);
+    else back();
+  }
+  const matches = Object.entries(places).filter(([, name]) =>
+    Object.values(name).some((n) => n.toLowerCase().includes(query.trim().toLowerCase())),
+  );
+  const avatar = (
+    <Press
+      label={profile[l]}
+      onPress={() => {
+        Keyboard.dismiss();
+        setSearching(false);
+        setMenu('profile');
+      }}
+      style={[s.avatar, { backgroundColor: colors.pay }]}
+    >
+      <AppText variant="lead" style={s.white}>
+        {l === 'en' ? 'A' : 'अ'}
+      </AppText>
+    </Press>
+  );
+  const arrow = (
+    <Press label={strings.back} onPress={close} style={s.icon}>
+      <AppText variant="title">←</AppText>
+    </Press>
+  );
+  const next = () => goOn(id);
+  const openSharing = () => (id === 'liveDot' ? choose('here', true) : setMenu('sharing'));
+  const nextLabel = step.next?.[l] ?? strings.goOn;
+  const choiceList = options.map((o) => (
+    <Press
+      key={o.id}
+      label={o.label[l]}
+      selected={picked === o.id}
+      onPress={() => choose(o.id)}
+      style={[s.row, s.option, picked === o.id && s.light]}
+    >
+      <View style={[s.avatar, { backgroundColor: o.id === 'group' ? colors.shopAction : colors.action }]}>
+        <AppText style={s.white}>
+          {contact || id === 'stop' ? o.label[l].slice(0, 1) : picked === o.id ? '✓' : '○'}
+        </AppText>
+      </View>
+      <View style={s.flex}>
+        <AppText variant="control">{o.label[l]}</AppText>
+        {o.detail && <AppText variant="small">{o.detail[l]}</AppText>}
+      </View>
+      {picked === o.id && (
+        <AppText variant="lead" style={s.blue}>
+          ✓
+        </AppText>
+      )}
+    </Press>
+  ));
+  const heading = (
+    <AppText variant="lead" accessibilityRole="header">
+      {step.label[l]}
+    </AppText>
+  );
+  return (
+    <View style={s.screen} onTouchStart={wake} onPointerDown={wake}>
+      <View style={s.map}>
+        <MapView
+          key={cameraKey}
+          l={l}
+          onPick={browsing ? pick : undefined}
+          selected={travel || navigating ? 'station' : selected}
+          mode={travel ? mode.id : navigating ? 'walk' : undefined}
+          progress={progress}
+        />
+        <View style={s.top}>
+          {navigating ? (
+            <View style={[s.row, s.banner]}>
+              <AppText variant="display" style={s.white}>
+                {id === 'turn' ? '↑' : '↰'}
+              </AppText>
+              <View style={s.flex}>
+                <AppText variant="title" style={s.white}>
+                  {Math.round((id === 'turn' ? 400 : 800) * (1 - fraction))} m
+                </AppText>
+                <AppText variant="control" style={s.white}>
+                  {id === 'turn' ? station[l] : t('बाएँ मुड़ें', 'डावीकडे वळा', 'Turn left')[l]}
+                </AppText>
+              </View>
+            </View>
+          ) : travel ? (
+            <View style={[s.row, s.card]}>
+              {arrow}
+              <View style={s.flex}>
+                <AppText variant="small" style={s.blue}>
+                  ● {location[l]}
+                </AppText>
+                <AppText variant="control">⚑ {station[l]}</AppText>
+              </View>
+            </View>
+          ) : (
+            <View style={[s.row, s.card]}>
+              {arrow}
+              {browsing ? (
+                <TextInput
+                  accessibilityLabel={search[l]}
+                  placeholder={search[l]}
+                  placeholderTextColor={colors.muted}
+                  autoCorrect={false}
+                  style={s.input}
+                  value={query}
+                  onFocus={() => setSearching(true)}
+                  onChangeText={(v) => {
+                    activity();
+                    setSearching(true);
+                    setQuery(v);
+                  }}
+                  onSubmitEditing={() => {
+                    if (matches.length === 1) pick(matches[0][0]);
+                  }}
+                />
+              ) : (
+                <AppText variant="control" style={s.flex}>
+                  {live ? sharing[l] : step.title[l]}
+                </AppText>
+              )}
+              {live && avatar}
+            </View>
+          )}
+          {searching && (
+            <ScrollView style={s.results} keyboardShouldPersistTaps="handled">
+              {matches.map(([key, name]) => (
+                <Press key={key} label={name[l]} style={s.result} onPress={() => pick(key)}>
+                  <AppText variant="control">⌖ {name[l]}</AppText>
+                </Press>
+              ))}
+              {!matches.length && (
+                <AppText style={s.result}>{t('जगह नहीं मिली', 'जागा सापडली नाही', 'No places found')[l]}</AppText>
+              )}
+            </ScrollView>
+          )}
+        </View>
+      </View>
+      {!searching &&
+        (menu === 'profile' ? (
+          <Sheet>
+            <View style={s.row}>
+              <AppText variant="lead" style={s.flex}>
+                {profile[l]}
+              </AppText>
+              <Press label={strings.back} style={s.icon} onPress={close}>
+                <AppText variant="title">×</AppText>
+              </Press>
+            </View>
+            <Action icon="◎" label={sharing[l]} onPress={openSharing} secondary />
+          </Sheet>
+        ) : id === 'stop' && menu === 'sharing' ? (
+          <Sheet>
+            {heading}
+            {choiceList}
+            {current && <Action label={stop[l]} onPress={next} />}
+          </Sheet>
+        ) : id === 'stop' ? (
+          <Sheet>
+            <AppText variant="control">
+              {t('मीना के साथ लाइव · 15 मिनट', 'मीनासोबत लाइव्ह · 15 मिनिटे', 'Sharing live with Meena · 15 min')[l]}
+            </AppText>
+          </Sheet>
+        ) : browsing && selected ? (
+          <Sheet>
+            <AppText variant="title">{label}</AppText>
+            {id === 'place' && selected !== 'here' ? (
+              <Action label={nextLabel} icon="↱" onPress={next} />
+            ) : (
+              <Action
+                label={t('मेरी जगह पर लौटें', 'माझ्या जागेवर परत जा', 'Return to my location')[l]}
+                onPress={() => {
+                  setPlace(undefined);
+                  setCameraKey((k) => k + 1);
+                }}
+              />
+            )}
+          </Sheet>
+        ) : browsing ? (
+          <Sheet>
+            <AppText variant="small">
+              {
+                t(
+                  'पिन लगाने के लिए नक्शे पर खाली जगह दबाकर रखें।',
+                  'पिन टाकण्यासाठी नकाशावर रिकामी जागा दाबून ठेवा.',
+                  'Touch and hold an empty spot to drop a pin.',
+                )[l]
+              }
+            </AppText>
+          </Sheet>
+        ) : id === 'staticPin' ? (
+          <Sheet>
+            <AppText variant="title">{park[l]}</AppText>
+            <AppText variant="small">{location[l]}</AppText>
+            {options.map((o) => (
+              <Action
+                key={o.id}
+                label={o.label[l]}
+                icon={o.id === 'once' ? '↗' : '◎'}
+                secondary={o.id === 'live'}
+                onPress={() => choose(o.id, true)}
+              />
+            ))}
+          </Sheet>
+        ) : id === 'updates' ? (
+          <Sheet>
+            <AppText variant="lead">{sharing[l]}</AppText>
+            <Action label={options[0].label[l]} icon="+" onPress={() => choose('live', true)} />
+          </Sheet>
+        ) : contact || id === 'duration' ? (
+          <Sheet>
+            {heading}
+            {id === 'liveContact' && (
+              <AppText variant="small">
+                {step.title[l]} · {t('15 मिनट', '15 मिनिटे', '15 min')[l]}
+              </AppText>
+            )}
+            {choiceList}
+            <Action label={nextLabel} onPress={next} disabled={!current} />
+          </Sheet>
+        ) : travel ? (
+          <Sheet>
+            <View style={s.row}>
+              {options.map((o) => (
+                <Press
+                  key={o.id}
+                  label={o.label[l] + ' ' + o.detail?.[l]}
+                  style={[s.mode, mode.id === o.id && s.light]}
+                  selected={mode.id === o.id}
+                  onPress={() => {
+                    activity();
+                    setPreviewMode(o.id);
+                    if (current) choose(o.id);
+                  }}
+                >
+                  <AppText variant="control" style={s.blue}>
+                    {o.label[l]}
+                  </AppText>
+                  <AppText variant="small">{o.detail?.[l].split(' · ')[1]}</AppText>
+                </Press>
+              ))}
+            </View>
+            <View style={s.row}>
+              <AppText variant="lead" style={s.flex}>
+                {mode.detail?.[l]}
+              </AppText>
+              <Action label={start[l]} icon="➤" onPress={() => (current ? next() : choose(mode.id, true))} />
+            </View>
+          </Sheet>
+        ) : navigating ? (
+          <Sheet>
+            <View style={s.row}>
+              <Press label={stop[l]} style={s.icon} onPress={() => returnTo('travel')}>
+                <AppText variant="title">×</AppText>
+              </Press>
+              <AppText variant="control" style={s.flex}>
+                {station[l]}
+              </AppText>
+              {fraction >= 1 ? (
+                <Action
+                  label={id === 'turn' ? step.next![l] : t('बाएँ मुड़ें', 'डावीकडे वळा', 'Turn left')[l]}
+                  onPress={() => choose(options[0].id, true)}
+                />
+              ) : (
+                <Action
+                  label={running ? t('रोकें', 'थांबा', 'Pause')[l] : t('जारी रखें', 'पुढे चला', 'Resume')[l]}
+                  secondary
+                  onPress={() => setRunning(!running)}
+                />
+              )}
+            </View>
+          </Sheet>
+        ) : null)}
+    </View>
+  );
+}
+
+const s = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: colors.card },
+  flex: { flex: 1 },
+  map: { flex: 1, minHeight: 90 },
+  top: { position: 'absolute', top: 10, left: 10, right: 10, maxHeight: '94%' },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  card: {
+    backgroundColor: 'white',
+    borderRadius: 28,
+    paddingRight: 6,
+    paddingVertical: 3,
+    boxShadow: '0 2px 8px #16242838',
+  },
+  icon: { width: layout.touch, height: layout.touch, justifyContent: 'center', alignItems: 'center' },
+  avatar: {
+    width: 44,
+    height: 44,
+    borderRadius: 24,
+    backgroundColor: colors.shopAction,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  input: { ...type.body, flex: 1, minWidth: 0, height: layout.touch },
+  results: { marginTop: 4, backgroundColor: 'white', borderRadius: 18 },
+  result: { padding: 14, minHeight: 52 },
+  sheet: {
+    maxHeight: '62%',
+    borderTopLeftRadius: 22,
+    borderTopRightRadius: 22,
+    backgroundColor: 'white',
+    boxShadow: '0 -2px 8px #11233122',
+  },
+  grip: { alignSelf: 'center', width: 36, height: 4, borderRadius: 2, marginTop: 8, backgroundColor: colors.line },
+  content: { padding: 14, gap: 8 },
+  option: { borderRadius: 18, padding: 8, minHeight: 56 },
+  action: {
+    backgroundColor: colors.pay,
+    borderRadius: 28,
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+    minHeight: layout.touch,
+    justifyContent: 'center',
+    flexShrink: 1,
+  },
+  light: { backgroundColor: colors.paySoft },
+  disabled: { backgroundColor: colors.line },
+  white: { color: 'white' },
+  blue: { color: colors.pay },
+  mode: { flex: 1, alignItems: 'center', paddingVertical: 6, borderRadius: 18 },
+  banner: { backgroundColor: colors.action, borderRadius: 16, padding: 14 },
+});

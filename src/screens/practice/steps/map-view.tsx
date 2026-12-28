@@ -1,85 +1,374 @@
-import { StyleSheet, View } from 'react-native';
-import Svg, { Circle, Path, Rect } from 'react-native-svg';
-
+import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Pressable, PanResponder, StyleSheet, View, type GestureResponderEvent } from 'react-native';
+import Svg, { Circle, G, Path, Rect, Text as Label } from 'react-native-svg';
 import { AppText } from '@/components/app-text';
 import { Press } from '@/components/press';
-import { words } from '@/recipe/pay-home';
-import { here } from '@/recipe/maps';
-import type { ChooseStep } from '@/recipe/types';
-import { usePractice } from '@/screens/practice/provider';
-import { colors, layout, radius, spacing } from '@/theme';
+import type { Language } from '@/i18n/strings';
+import { words as t } from '@/recipe/pay-home';
+import { colors, fonts, radius } from '@/theme';
 
-const roads = 'M0 43H320 M0 139H320 M64 0V190 M240 0V190 M0 86H158V190 M110 0V86 M290 0V190 M0 170H320 M21 0V190 M199 0V139';
-const paths = {
-  walk: 'M64 139H240V43',
-  car: 'M64 139V170H290V43H240',
-  bus: 'M64 139V86H158V139H240V43',
+export const park = t('गुलाब पार्क', 'गुलाब उद्यान', 'Gulab Park');
+export const station = t('नयन रेलवे स्टेशन', 'नयन रेल्वे स्टेशन', 'Nayan Railway Station');
+export const market = t('फूल बाज़ार', 'फूल बाजार', 'Flower Market');
+const stops = [
+  { id: 'here', x: 120, y: 215, title: park },
+  { id: 'station', x: 280, y: 135, title: station },
+  { id: 'market', x: 100, y: 93, title: market },
+];
+// Five metres per map unit. Distances follow the street centre lines.
+const routes = {
+  walk: 'M120 215H280V135',
+  car: 'M120 215V275H340V135H280',
+  bus: 'M120 215H40V135H280',
 };
+const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
+const pinch = (e: GestureResponderEvent) => {
+  const [a, b] = e.nativeEvent.touches;
+  return b ? Math.hypot(a.pageX - b.pageX, a.pageY - b.pageY) : 0;
+};
+const vertical = [-160, -94, -30, 40, 80, 120, 170, 224, 280, 340, 390, 450, 520, 580];
+const horizontal = [-160, -100, -42, 14, 67, 93, 135, 173, 215, 275, 325, 390, 440, 510, 570];
+const roads =
+  vertical.map((x) => 'M' + x + ' -220V600').join(' ') + horizontal.map((y) => 'M-220 ' + y + 'H620').join(' ');
+const main = 'M-220 135H620 M-220 275H620 M40 -220V600 M340 -220V600 M-120 480L80 325L390 325L610 190';
+const city = 'M-120 -80Q185 -30 192 130T460 415T580 560';
+const Neighbourhood = memo(function Neighbourhood({ l }: { l: Language }) {
+  return (
+    <G>
+      <Rect x={-220} y={-220} width={840} height={820} fill="#ebeae6" />
+      {vertical.flatMap((x, i) =>
+        horizontal.map((y, j) => (
+          <Rect
+            key={i + '-' + j}
+            x={x + 7}
+            y={y + 7}
+            width={Math.max(3, (vertical[i + 1] ?? 620) - x - 14)}
+            height={Math.max(3, (horizontal[j + 1] ?? 600) - y - 14)}
+            fill={(i + j) % 4 ? '#e2e0dc' : '#f5e8d1'}
+            rx={4}
+          />
+        )),
+      )}
+      <Rect x={49} y={178} width={108} height={88} rx={16} fill="#b9e4bd" />
+      <Rect x={287} y={18} width={102} height={68} rx={14} fill="#c7ebc5" />
+      <Rect x={-93} y={-40} width={130} height={105} rx={14} fill="#c7ebc5" />
+      <Path d={roads} stroke="white" strokeWidth={4} fill="none" />
+      <Path d={city} stroke="#a7d8fa" strokeWidth={25} fill="none" />
+      <Path d={main} stroke="#d0cdbe" strokeWidth={12} fill="none" />
+      <Path d={main} stroke="#fffdf4" strokeWidth={10} fill="none" />
+      <Path d="M120 -220V215H280V-220 M120 215V275" stroke="white" strokeWidth={7} fill="none" />
+      <Path d="M80 -120L250 55L600 55" stroke="#a9adb0" strokeWidth={4} fill="none" />
+      <Path d="M80 -120L250 55L600 55" stroke="white" strokeWidth={2} strokeDasharray="6 4" fill="none" />
+      <G fontFamily={fonts.medium} fontSize={12} fill="#59646b" textAnchor="middle">
+        <Label x={96} y={154}>
+          {t('सदर रोड', 'सदर रोड', 'Sadar Road')[l]}
+        </Label>
+        <Label x={262} y={290}>
+          {t('नेहरू मार्ग', 'नेहरू मार्ग', 'Nehru Marg')[l]}
+        </Label>
+        <Label x={286} y={41}>
+          {t('शांति नगर', 'शांती नगर', 'SHANTI NAGAR')[l]}
+        </Label>
+        <Label x={98} y={315}>
+          {t('सूरज नगर', 'सूर्य नगर', 'SURAJ NAGAR')[l]}
+        </Label>
+        <Label x={110} y={39}>
+          {t('नगर भवन', 'नगर भवन', 'Town Hall')[l]}
+        </Label>
+        <Label x={362} y={201}>
+          {t('डाकघर', 'पोस्ट', 'Post Office')[l]}
+        </Label>
+        <Label x={294} y={373}>
+          {t('बस अड्डा', 'बस स्थानक', 'Bus stand')[l]}
+        </Label>
+        <Label x={56} y={392}>
+          {t('अस्पताल', 'रुग्णालय', 'Hospital')[l]}
+        </Label>
+      </G>
+    </G>
+  );
+});
 
-type MapProps =
-  | { step: ChooseStep; choose: (id: string) => void; preview?: never }
-  | { preview: 'route' | 'location'; step?: never; choose?: never };
+type Props = {
+  l: Language;
+  onPick?: (id: string) => void;
+  selected?: string;
+  mode?: string;
+  progress?: number;
+  preview?: boolean;
+};
+export function MapView({ l, onPick, selected, mode, progress = 0, preview }: Props) {
+  const [size, setSize] = useState({ w: 360, h: 340 });
+  const [camera, setCamera] = useState({ x: 200, y: 175, z: 1 });
+  const [pin, setPin] = useState<{ x: number; y: number }>();
+  const [measure, setMeasure] = useState(false);
 
-export function MapView({ step, choose, preview }: MapProps) {
-  const { session, language } = usePractice();
-  const picked = step && session.choices[step.field];
-  const locating = step?.id === 'pinDot' || step?.id === 'liveDot';
-  const searching = step?.id === 'place';
-  const sharing = step?.id === 'stop';
-  const turned = step?.id === 'turn';
-  const path = step?.id === 'travel' && (picked === 'car' || picked === 'bus') ? paths[picked] : paths.walk;
-  const dot = <View style={[styles.halo, locating && picked === 'here' && styles.selected]}>
-    <View style={styles.dot} />
-  </View>;
-
-  return <View style={styles.map}>
-    <Svg width="100%" height="100%" viewBox="0 0 320 190" preserveAspectRatio="none" aria-hidden>
-      <Rect width={320} height={190} fill={colors.shopPaper} />
-      <Rect x={24} y={90} width={101} height={76} rx={9} fill={colors.actionSoft} />
-      <Rect x={204} y={49} width={80} height={50} rx={8} fill={colors.paySoft} />
-      <Path d="M-10 8Q130 20 142 90T340 113" stroke={colors.payHill} strokeWidth={16} fill="none" />
-      <Path d={roads} fill="none" stroke={colors.shopRule} strokeWidth={12} />
-      <Path d={roads} fill="none" stroke={colors.card} strokeWidth={9} />
-      {sharing && <>
-        <Path d="M64 139H158" stroke={colors.pay} strokeWidth={4} strokeDasharray="5 5" />
-        <Circle cx={64} cy={139} r={7} stroke={colors.pay} strokeWidth={3} fill={colors.card} />
-      </>}
-      {preview !== 'location' && !locating && !searching && !sharing && <>
-        <Path d={path} fill="none" stroke={turned ? colors.line : colors.pay} strokeWidth={6} strokeLinejoin="round" />
-        {turned && <Path d="M240 139V43" fill="none" stroke={colors.pay} strokeWidth={6} />}
-        <Circle cx={240} cy={43} r={9} fill={colors.action} stroke={colors.card} strokeWidth={3} />
-      </>}
-    </Svg>
-    <View style={[styles.target, { left: sharing ? '49.375%' : turned ? '75%' : '20%', top: '73.16%' }]}>
-      {locating && choose ? <Press style={styles.hit} label={here[language]} selected={picked === 'here'} onPress={() => choose('here')}>{dot}</Press> : dot}
+  const scale = (preview ? 0.85 : Math.max(0.63, Math.min(size.w / 390, size.h / 310, 1.25))) * camera.z;
+  const left = camera.x - size.w / scale / 2,
+    top = camera.y - size.h / scale / 2;
+  const position = (x: number, y: number) => ({ left: (x - left) * scale, top: (y - top) * scale });
+  // Keep the same responder throughout a drag, even when a frame changes the camera.
+  const latest = useRef({ camera, scale });
+  useLayoutEffect(() => {
+    latest.current = { camera, scale };
+  }, [camera, scale]);
+  const gesture = useMemo(() => {
+    let origin = { x: 0, y: 0, z: 1, scale: 1, pinch: 0 };
+    return PanResponder.create({
+      onMoveShouldSetPanResponder: (_, g) => Math.abs(g.dx) + Math.abs(g.dy) > 5 || g.numberActiveTouches > 1,
+      onPanResponderGrant: (e) => {
+        origin = { ...latest.current.camera, scale: latest.current.scale, pinch: pinch(e) };
+      },
+      onPanResponderMove: (e, g) => {
+        const a = origin,
+          d = pinch(e);
+        if (d && !a.pinch) a.pinch = d;
+        setCamera({
+          x: clamp(a.x - g.dx / a.scale, 0, 400),
+          y: clamp(a.y - g.dy / a.scale, 0, 360),
+          z: d ? clamp((a.z * d) / a.pinch, 0.85, 3) : a.z,
+        });
+      },
+    });
+  }, []);
+  const route = mode === 'car' || mode === 'bus' ? mode : 'walk';
+  const x = 120 + Math.min(160, progress * 240),
+    y = 215 - Math.max(0, progress * 240 - 160);
+  const origin = pin ?? stops[0];
+  const metres = Math.round(Math.hypot(camera.x - origin.x, camera.y - origin.y) * 5);
+  const ruler = t('दूरी नापें', 'अंतर मोजा', 'Measure distance')[l];
+  const dropped = t('लगाया हुआ पिन', 'टाकलेली पिन', 'Dropped pin')[l];
+  const away = t('पार्क से', 'उद्यानापासून', 'from park')[l];
+  const gap = Math.round(Math.hypot(origin.x - 120, origin.y - 215) * 5);
+  function resetPin() {
+    setPin(undefined);
+    setMeasure(false);
+  }
+  const control = (label: string, icon: string, fn: () => void) => (
+    <Press label={label} style={styles.tool} onPress={fn}>
+      <AppText variant="title" style={{ color: colors.pay }}>
+        {icon}
+      </AppText>
+    </Press>
+  );
+  return (
+    <View
+      style={[styles.canvas, preview && { height: 164, minHeight: 164, maxHeight: 164, flex: 0, borderRadius: radius.tile }]}
+      onLayout={({ nativeEvent: { layout } }) => setSize({ w: layout.width, h: layout.height })}
+      {...(preview ? {} : gesture.panHandlers)}
+    >
+      <Svg
+        width="100%"
+        height="100%"
+        viewBox={[left, top, size.w / scale, size.h / scale].join(' ')}
+        pointerEvents="none"
+      >
+        <Neighbourhood l={l} />
+        {mode && (
+          <>
+            <Path d={routes[route]} stroke="#173e90" strokeWidth={9} strokeLinejoin="round" fill="none" />
+            <Path d={routes[route]} stroke="#3886fb" strokeWidth={6} strokeLinejoin="round" fill="none" />
+            {progress > 0 && <Path d={'M120 215H' + x + 'V' + y} stroke="#a4b4c5" strokeWidth={7} fill="none" />}
+          </>
+        )}
+        {measure && (
+          <Circle
+            cx={origin.x}
+            cy={origin.y}
+            r={7 / scale}
+            stroke={colors.ink}
+            strokeWidth={2 / scale}
+            fill="white"
+          />
+        )}
+        {measure && (
+          <Path
+            d={'M' + origin.x + ' ' + origin.y + 'L' + camera.x + ' ' + camera.y}
+            stroke={colors.ink}
+            strokeWidth={2}
+            strokeDasharray="4 4"
+            fill="none"
+          />
+        )}
+        <Circle cx={x} cy={y} r={20 / scale} fill="#2371ff" opacity={0.18} />
+        <Circle cx={x} cy={y} r={9 / scale} fill="#1672ef" stroke="white" strokeWidth={3 / scale} />
+        {progress > 0 && mode && (
+          <Path
+            d="M0 -15L11 12L0 7L-11 12Z"
+            transform={`translate(${x} ${y}) rotate(${progress < 2 / 3 ? 90 : 0}) scale(${1 / scale})`}
+            fill={colors.pay}
+            stroke="white"
+            strokeWidth={2}
+            strokeLinejoin="round"
+          />
+        )}
+      </Svg>
+      {onPick && !measure && (
+        <Pressable
+          accessible={false}
+          style={StyleSheet.absoluteFill}
+          delayLongPress={500}
+          onPress={resetPin}
+          onLongPress={({ nativeEvent: e }) => {
+            setPin({ x: left + e.locationX / scale, y: top + e.locationY / scale });
+          }}
+        />
+      )}
+      {pin && !measure && (
+        <View pointerEvents="none" style={[styles.marker, position(pin.x, pin.y)]}>
+          <AppText style={[styles.label, styles.active]}>{dropped}</AppText>
+          <View style={[styles.pin, { backgroundColor: '#c83831' }]} />
+        </View>
+      )}
+      {stops.map((p) => {
+        const active = selected === p.id;
+        if (measure || ((mode || preview) && p.id === 'market')) return null;
+        const label = p.title[l];
+        const content = (
+          <>
+            <AppText numberOfLines={1} maxFontSizeMultiplier={1.2} style={[styles.label, active && styles.active]}>
+              {label}
+            </AppText>
+            {p.id !== 'here' && (
+              <View
+                style={[
+                  styles.pin,
+                  { backgroundColor: active ? '#c83831' : p.id === 'market' ? '#b15521' : colors.pay },
+                ]}
+              />
+            )}
+          </>
+        );
+        const style = [styles.marker, position(p.x, p.y)];
+        return onPick ? (
+          <Press
+            key={p.id}
+            label={label}
+            selected={active}
+            style={style}
+            onPress={() => {
+              resetPin();
+              onPick(p.id);
+            }}
+          >
+            {content}
+          </Press>
+        ) : (
+          <View pointerEvents="none" key={p.id} style={style}>
+            {content}
+          </View>
+        );
+      })}
+      {!preview && (
+        <>
+          <View style={styles.tools}>
+            {control(t('पास देखें', 'जवळ पाहा', 'Zoom in')[l], '+', () =>
+              setCamera({ ...camera, z: Math.min(3, camera.z * 1.35) }),
+            )}
+            {control(t('दूर देखें', 'दूर पाहा', 'Zoom out')[l], '−', () =>
+              setCamera({ ...camera, z: Math.max(0.85, camera.z / 1.35) }),
+            )}
+            {control(t('मेरी जगह', 'माझी जागा', 'My location')[l], '◎', () => setCamera({ x, y, z: 1.2 }))}
+          </View>
+          {pin && !measure && (
+            <View style={styles.pinCard}>
+              <AppText variant="control">
+                {gap} m · {away}
+              </AppText>
+              <Press label={t('हटाएँ', 'काढा', 'Remove pin')[l]} onPress={resetPin} style={styles.tool}>
+                <AppText variant="lead">×</AppText>
+              </Press>
+            </View>
+          )}
+          {onPick && (
+            <Press
+              label={measure ? t('बंद करें', 'थांबवा', 'Close ruler')[l] : ruler}
+              style={styles.measure}
+              onPress={() => {
+                if (measure) resetPin();
+                else {
+                  setMeasure(true);
+                  setCamera({ x: origin.x, y: origin.y, z: camera.z });
+                }
+              }}
+            >
+              <AppText variant="small" style={{ color: colors.pay }}>
+                {measure ? '×  ' + metres + ' m · ' + t('नक्शा खिसकाएँ', 'नकाशा हलवा', 'Drag map')[l] : ruler}
+              </AppText>
+            </Press>
+          )}
+          {measure && (
+            <View pointerEvents="none" style={styles.cross}>
+              <AppText variant="title">⊕</AppText>
+            </View>
+          )}
+        </>
+      )}
     </View>
-    {searching && step && choose && step.options.map((place, index) => (
-      <Press key={place.id} label={place.label[language]} selected={picked === place.id}
-        style={[styles.pin, index === 0 ? styles.left : styles.right, picked === place.id && styles.selected]}
-        onPress={() => choose(place.id)}>
-        <AppText variant="small" numberOfLines={2} style={styles.label}>{place.label[language]}</AppText>
-      </Press>
-    ))}
-    {sharing && <AppText variant="small" style={styles.updates}>
-      {words('मीना को आपकी नई जगह दिखती है', 'मीनाला तुमची नवीन जागा दिसते', 'Meena can see your new position')[language]}
-    </AppText>}
-    {locating && <AppText variant="small" style={styles.park}>{here[language]}</AppText>}
-  </View>;
+  );
 }
 
 const styles = StyleSheet.create({
-  map: { width: '100%', aspectRatio: 320 / 190, minHeight: 170, borderRadius: radius.card, overflow: 'hidden' },
-  target: { position: 'absolute', marginLeft: -layout.touch / 2, marginTop: -layout.touch / 2,
-    width: layout.touch, height: layout.touch, alignItems: 'center', justifyContent: 'center' },
-  hit: { width: layout.touch, height: layout.touch, alignItems: 'center', justifyContent: 'center' },
-  halo: { padding: spacing.sm, borderRadius: radius.full, backgroundColor: colors.payHill },
-  dot: { width: layout.icon, height: layout.icon, borderRadius: radius.full, backgroundColor: colors.pay, borderWidth: 3, borderColor: colors.card },
-  pin: { position: 'absolute', top: '9%', width: '44%', minHeight: layout.touch, justifyContent: 'center',
-    padding: spacing.xs, backgroundColor: colors.card, borderRadius: radius.control, borderWidth: 2, borderColor: colors.action },
-  left: { left: '3%' }, right: { right: '3%' },
-  selected: { backgroundColor: colors.actionSoft, borderWidth: 3, borderColor: colors.pay },
-  label: { textAlign: 'center', color: colors.action },
-  updates: { position: 'absolute', top: spacing.md, alignSelf: 'center', padding: spacing.sm, borderRadius: radius.control, backgroundColor: colors.card },
-  park: { position: 'absolute', left: '30%', right: spacing.sm, bottom: '17%', padding: spacing.xs,
-    borderRadius: radius.control, backgroundColor: colors.card },
+  canvas: { flex: 1, overflow: 'hidden', backgroundColor: '#ebeae6', touchAction: 'none', userSelect: 'none' },
+  marker: {
+    position: 'absolute',
+    width: 148,
+    height: 54,
+    marginLeft: -74,
+    marginTop: -47,
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+  },
+  label: {
+    fontFamily: fonts.semiBold,
+    fontSize: 15,
+    lineHeight: 23,
+    paddingHorizontal: 6,
+    borderRadius: 7,
+    backgroundColor: '#ffffffef',
+    color: colors.ink,
+    overflow: 'hidden',
+  },
+  active: { backgroundColor: '#ae2b26', color: 'white' },
+  pin: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+    borderBottomRightRadius: 1,
+    transform: [{ rotate: '45deg' }],
+    borderWidth: 3,
+    borderColor: 'white',
+  },
+  tools: { position: 'absolute', right: 8, bottom: 10, gap: 4 },
+  tool: {
+    width: 48,
+    height: 48,
+    backgroundColor: 'white',
+    borderRadius: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+    boxShadow: '0 1px 5px #24364840',
+  },
+  pinCard: {
+    position: 'absolute',
+    left: 10,
+    bottom: 68,
+    backgroundColor: 'white',
+    borderRadius: 24,
+    paddingLeft: 14,
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 10,
+  },
+  measure: {
+    position: 'absolute',
+    left: 10,
+    bottom: 12,
+    paddingHorizontal: 14,
+    minHeight: 44,
+    justifyContent: 'center',
+    backgroundColor: 'white',
+    borderRadius: 24,
+  },
+  cross: { position: 'absolute', top: '50%', left: '50%', marginTop: -17, marginLeft: -13 },
 });
