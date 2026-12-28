@@ -27,7 +27,7 @@ export type SessionEvent =
 
 export type SessionAction =
   | { type: 'calendar'; month?: number }
-  | { type: 'arrive'; screen: string }
+  | { type: 'arrive'; screen: string; foodSheet?: boolean }
   | { type: 'removeMeal' }
   | { type: 'placeOrder' }
   | { type: 'addShoppingItem' }
@@ -218,14 +218,19 @@ export function timesMade(mistakeId: string, { events }: Session) {
 }
 
 /** False when a link opens a step before the choices it needs. */
-export function canOpen(stepId: string, session: Session, { recipe }: Attempt) {
+export function canOpen(stepId: string, session: Session, attempt: Attempt) {
+  const { recipe } = attempt;
   const index = recipe.steps.findIndex(({ id }) => id === stepId);
   let choices = session.choices;
   if (recipe.id === 'gas') {
     if (['pay', 'confirm', 'pin'].includes(stepId) && choices.method !== 'upi') return false;
     if (stepId === 'receipt' && choices.method === 'cod' && !session.orderPlaced) return false;
   }
-  if (recipe.picture === 'food' && stepId === 'receipt' && !session.orderPlaced) return false;
+  if (recipe.picture === 'food') {
+    if (stepId === 'receipt' && !session.orderPlaced) return false;
+    // Browser history and direct URLs must respect the same review gate as the cart.
+    if (['pay', 'confirm', 'pin'].includes(stepId) && findMistakes(session, attempt).length) return false;
+  }
   if (recipe.picture === 'shopping' && shoppingCheckoutScreens.has(stepId)) {
     if (stepId === 'quantity') return true;
     if (!session.shoppingBag) return false;

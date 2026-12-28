@@ -82,3 +82,14 @@ test('reopens the same pending checkout but rejects mismatched, corrupt or priva
   expect(restorePayment(cab, JSON.stringify({ ...record, choices: { ...session.choices, pin: 'fake' } }))).toBeUndefined();
   expect(restorePayment(cab, JSON.stringify({ ...record, choices: { ...session.choices, ride: 'sedan' } }))).toBeUndefined();
 });
+
+test.each(foodUpi.variations)('phone checkout gates every payment step for $id', ({ id }) => {
+  const order = buildAttempt(foodUpi, id, today);
+  const correct = { ...startSession(order), screen: 'review', choices: { ...order.wants, restaurant: 'rice' } };
+  for (const step of ['pay', 'confirm', 'pin']) {
+    expect(canOpen(step, correct, order)).toBe(true);
+    for (const [field, value] of Object.entries({ dish: 'rice', quantity: '3', tip: '30', delivery: 'office', method: 'cod' })) {
+      expect(canOpen(step, { ...correct, choices: { ...correct.choices, [field]: value } }, order)).toBe(false);
+    }
+  }
+});

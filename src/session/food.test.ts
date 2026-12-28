@@ -106,3 +106,26 @@ it.each(['remove', 'switch'])('keeps spoken questions available after a cart res
   expect(sent.learnerChoices).toEqual(['restaurant']);
   expect(readContext(JSON.stringify(sent))?.session.choices).toEqual(p.session.choices);
 });
+
+const edit = (screen: string): PracticeAction => ({ type: 'arrive', screen, foodSheet: true });
+const fullCart = Object.entries(valid).map(([k,v]) => choose(k,v));
+
+it.each([['tip','30'], ['delivery','office'], ['method','upi']])('cancels %s edits including provisional mistakes on Back', (field, wrong) => {
+  const cart = run('plain', ...fullCart, arrive('review'));
+  const changed = [edit(field), choose(field, wrong), { type: 'explain' } as const].reduce(practiceReducer, cart);
+  expect(changed.caption?.highlight?.field).toBe(field);
+  const cancelled = practiceReducer(changed, arrive('review'));
+  expect(cancelled.session).toEqual(cart.session);
+  expect(cancelled.beforeFoodEdit).toBeUndefined();
+  const saved = practiceReducer(practiceReducer(changed, { type: 'saveFoodEdit' }), arrive('review'));
+  expect(saved.session.choices).toEqual({ ...valid, [field]: wrong });
+  expect(foodOrderResult(saved.session, saved.attempt)).toBe('what-if');
+  expect(totalInr(saved.session, saved.attempt)).toBe(field === 'tip' ? 310 : 280);
+});
+
+it('keeps a missing address unset when its first selection is cancelled', () => {
+  const p = run('plain', ...menu, choose('dish','veg'), arrive('quantity'), edit('delivery'),
+    choose('delivery','home'), arrive('quantity'));
+  expect(canOpen('method', p.session, p.attempt)).toBe(false);
+  expect(p.session.choices.delivery).toBeUndefined();
+});

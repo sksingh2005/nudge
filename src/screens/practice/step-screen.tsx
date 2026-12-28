@@ -24,6 +24,7 @@ export function StepScreen({
   subtitle,
   canGoBack = true,
   header,
+  sheetBackdrop,
   footer,
   tabs,
   footerShown = true,
@@ -36,6 +37,8 @@ export function StepScreen({
   canGoBack?: boolean;
   /** Takes the place of the title bar, such as the search bar of a payment app. */
   header?: ReactNode;
+  /** A non-interactive preview behind a choice sheet, inside the practice bars. */
+  sheetBackdrop?: ReactNode;
   /** The bar at the bottom of an app's home page. */
   tabs?: ReactNode;
   footer?: ReactNode;
@@ -79,9 +82,10 @@ export function StepScreen({
   );
   const titlePadding = [styles.titlePadding, !canGoBack && styles.titlesAlone];
 
-  // On short shopping screens, fixed bars can leave no room for the item or PIN warning.
-  const scrollShopBars = attempt.recipe.id === 'shopping' && height < layout.shopShortHeight;
-  const titleBar = header ? <View style={shopping ? styles.shopHeader : styles.ownHeader}>{header}</View> : (
+  // On short checkout screens, fixed bars can leave no room for the item or PIN warning.
+  const scrollBars = (attempt.recipe.id === 'shopping' || attempt.recipe.picture === 'food')
+    && height < layout.shortCheckoutHeight;
+  const titleBar = header ? <View style={shopping || food ? styles.shopHeader : styles.ownHeader}>{header}</View> : (
     <View style={[styles.header, barColor && { backgroundColor: barColor }, whatIf && styles.whatIfRule]}>
       {canGoBack && (
         <Press label={t.back} onPress={back} style={styles.back}>
@@ -112,8 +116,13 @@ export function StepScreen({
       <Head>
         <title>{`${title} - Nudge`}</title>
       </Head>
-      {!scrollShopBars && titleBar}
+      {!scrollBars && titleBar}
 
+      <View style={styles.scroll}>
+      {sheetBackdrop && !scrollBars && <View pointerEvents="none" aria-hidden style={StyleSheet.absoluteFill}>
+        {sheetBackdrop}
+        <View style={[StyleSheet.absoluteFill, { backgroundColor: colors.scrim }]} />
+      </View>}
       <ScrollView
         ref={scroll}
         keyboardShouldPersistTaps="handled"
@@ -122,18 +131,18 @@ export function StepScreen({
           onScroll(event);
         }}
         scrollEventThrottle={200}
-        style={styles.scroll}
+        style={sheetBackdrop && !scrollBars ? styles.sheet : styles.scroll}
         contentContainerStyle={[
           styles.content,
-          (travel || shopping) && { paddingVertical: spacing.sm },
-          scrollShopBars && { paddingTop: 0 },
+          (travel || shopping || food) && { paddingVertical: spacing.sm },
+          scrollBars && { paddingTop: 0 },
         ]}
         onLayout={onLayout}>
         <View ref={content} collapsable={false} style={[styles.inner, shopping && { gap: spacing.sm }]}>
-          {scrollShopBars && <View style={styles.inlineHeader}>{titleBar}</View>}
+          {scrollBars && <View style={styles.inlineHeader}>{titleBar}</View>}
           <RevealContext value={reveal}>
             {children}
-            {scrollShopBars && footerShown && footer && (
+            {scrollBars && footerShown && footer && (
               <View style={kind === 'pin' && styles.inlinePad}>{footer}</View>
             )}
           </RevealContext>
@@ -154,8 +163,9 @@ export function StepScreen({
         </View>
       </ScrollView>
 
+      </View>
       {tabs && <View style={styles.tabs}>{tabs}</View>}
-      {!scrollShopBars && footer && (
+      {!scrollBars && footer && (
         <View style={styles.footerSpace}>
           <Animated.View
             aria-hidden={!footerShown}
@@ -196,7 +206,9 @@ const styles = StyleSheet.create({
   adjustText: { color: colors.action, textDecorationLine: 'underline' },
   screen: { flex: 1, backgroundColor: colors.card },
   /** Seekho Pay has white cards on grey, as payment apps do. */
-  food: { backgroundColor: '#F7F7F9' },
+  food: { backgroundColor: '#F6F4F1' },
+  sheet: { marginTop: 'auto', flexGrow: 0, flexShrink: 1, backgroundColor: colors.card,
+    borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet },
   upi: { backgroundColor: colors.page },
   shopping: { backgroundColor: colors.paper },
   whatIf: { backgroundColor: colors.whatIf },

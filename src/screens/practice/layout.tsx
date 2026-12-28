@@ -27,7 +27,8 @@ export function PracticeLayout() {
   const recipe = findRecipe(recipeId);
   const typing = useKeyboardOpen();
   const { width, height } = useWindowDimensions();
-  const landscapeShop = recipeId === 'shopping' && height < layout.shopShortHeight && width >= 640;
+  const sideCompanion = (recipeId === 'shopping' || recipe?.picture === 'food')
+    && height < layout.shortCheckoutHeight && width >= 640;
 
   if (!recipe) return <NotReady />;
   if (!onDevice) return <View style={styles.page} />;
@@ -37,8 +38,8 @@ export function PracticeLayout() {
       <AccentContext value={recipe.picture === 'upi' ? colors.pay : colors.action}>
       <View style={styles.page}>
         <PracticeBar />
-        <View style={[styles.body, landscapeShop && styles.landscape]}>
-          <View id="practice-screens" style={[styles.screens, landscapeShop && styles.landscapeScreens]}>
+        <View style={[styles.body, sideCompanion && styles.landscape]}>
+          <View id="practice-screens" style={[styles.screens, sideCompanion && styles.landscapeScreens]}>
             <Stack
               screenOptions={{
                 headerShown: false,
@@ -49,8 +50,8 @@ export function PracticeLayout() {
           </View>
           {/* While she types, the slip needs the room more than the strip does. */}
           {!typing && (
-            <View style={landscapeShop && styles.side}>
-              <PracticeStrip />
+            <View style={sideCompanion && styles.side}>
+              <PracticeStrip besideLesson={sideCompanion} />
             </View>
           )}
         </View>

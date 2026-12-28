@@ -4,6 +4,19 @@ import { merchantPay, shop } from '@/recipe/shopping';
 import type { Recipe, Value } from '@/recipe/types';
 
 export const meal = {
+  switch: t('रेस्तराँ बदलने पर यह खाना कार्ट से हट जाएगा।', 'हॉटेल बदलल्यास हा पदार्थ कार्टमधून काढला जाईल.', 'Changing restaurants will remove this meal from your cart.'),
+  replaceCart: t('कार्ट खाली करके बदलें', 'कार्ट रिकामं करून बदला', 'Clear cart and switch'),
+  keep: t('कार्ट रहने दें', 'कार्ट ठेवा', 'Keep my cart'),
+  fees: t('शुल्क', 'शुल्क', 'fees'),
+  update: t('कार्ट बदलें', 'कार्ट बदला', 'Update cart'),
+  note: t('डिलीवरी के लिए संदेश (वैकल्पिक)', 'डिलिव्हरीसाठी सूचना (ऐच्छिक)', 'Delivery note (optional)'),
+  deliver: t('यहाँ मँगाएँ', 'इथे मागवा', 'Deliver to'),
+  use: t('चुनें', 'निवडा', 'Use'),
+  cash: t('खाना मिलने पर नकद', 'जेवण आल्यावर रोख', 'Cash on delivery'),
+  subtotal: t('खाने की कीमत', 'जेवणाची किंमत', 'Item subtotal'),
+  payNow: t('अभी भुगतान करें', 'आत्ता पैसे द्या', 'Pay now'),
+  due: t('मिलने पर बाकी', 'आल्यावर बाकी', 'Due on arrival'),
+  now: t('अभी देना है', 'आत्ता द्यायचे', 'Due now'),
   restaurant: t('रेस्तराँ', 'हॉटेल', 'Restaurant'),
   dish: t('पकवान', 'पदार्थ', 'Dish'),
   order: t('आज का ऑर्डर', 'आजची ऑर्डर', 'Today’s order'),
@@ -83,7 +96,7 @@ export const food: Recipe = {
       option('office', t('दफ़्तर','ऑफिस','Office'), t('कक्ष 8 · बाज़ार रोड','खोली 8 · बाजार मार्ग','Room 8 · Market Road')),
     ], address, meal.payment,
       t('हाँ, घर का पता है। अब देख लें कि पैसे कब देने हैं।', 'हो, घरचा पत्ता आहे. आता पैसे कधी द्यायचे ते बघूया.', 'We’ve got the home address. Let’s see when to pay.')),
-    choice('method', shop.paymentStep, shop.method, [option('cod', shop.cash), option('upi', shop.online)], payment, shop.review,
+    choice('method', shop.paymentStep, shop.method, [option('cod', meal.cash), option('upi', shop.online)], payment, shop.review,
       t('पैसे खाना आने पर देंगे। पहले ऑर्डर देख लेते हैं।', 'जेवण आल्यावर पैसे देऊ. आधी ऑर्डर बघूया.', 'We’ll pay when lunch arrives. Let’s check the order.')),
     { id: 'review', kind: 'review', title: shop.review, hint: review, guidance: { welcome: [review] } },
     { id: 'receipt', kind: 'receipt', title: shop.done, hint: receipt, guidance: { welcome: [receipt] } },
@@ -110,7 +123,7 @@ export const foodUpi: Recipe = {
   goal: { ...food.goal, short: onlineGoal, facts: [{ label: meal.order, value: onlineGoal }], wants: { ...food.goal.wants, method: 'upi' } },
   steps: [
     ...food.steps.slice(0, food.steps.findIndex(step => step.id === 'method')),
-    choice('method', shop.paymentStep, shop.method, [option('cod', shop.cash), option('upi', shop.online)], onlineMethod, shop.review),
+    choice('method', shop.paymentStep, shop.method, [option('cod', meal.cash), option('upi', shop.online)], onlineMethod, shop.review),
     { id: 'review', kind: 'review', title: shop.review, hint: onlineReview, guidance: { welcome: [onlineReview] } },
     merchantPay, ...checkout, food.steps[food.steps.length - 1],
   ],

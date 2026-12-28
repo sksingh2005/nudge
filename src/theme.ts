@@ -70,7 +70,7 @@ export const layout = {
   icon: 24,
   pictogram: 32,
   shopThumbnail: 84,
-  shopShortHeight: 500,
+  shortCheckoutHeight: 500,
   pinnedTextScale: 2,
 } as const;
 

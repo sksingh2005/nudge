@@ -20,6 +20,8 @@ export type Practice = {
   neededHelp: boolean;
   attempt: Attempt;
   session: Session;
+  /** Edits drive the usual companion immediately. Back restores the pre-sheet choices and events. */
+  beforeFoodEdit?: Session;
   caption: Caption | null;
   counts: Record<string, number>;
   nudges: number;
@@ -30,6 +32,7 @@ export type PracticeAction = SessionAction | { type: 'restorePayment'; practice:
   | { type: 'changeRoute'; variation: string }
   | { type: 'startNext'; variation?: string; support?: Support }
   | { type: 'support'; level: Support }
+  | { type: 'saveFoodEdit' }
   | { type: 'replayHelp' }
   | { type: 'nudge'; stage: 1 | 2 };
 
@@ -70,6 +73,12 @@ export function needsBusDateReminder({ support, session, attempt }: Pick<Practic
 
 export function practiceReducer(practice: Practice, action: PracticeAction): Practice {
   if (action.type === 'restorePayment') return { ...action.practice, neededHelp: true };
+  if (action.type === 'saveFoodEdit') return { ...practice, beforeFoodEdit: undefined };
+  if (action.type === 'arrive' && practice.attempt.recipe.picture === 'food' && action.screen !== practice.session.screen) {
+    const original = practice.beforeFoodEdit;
+    const session = original ? { ...original, screen: practice.session.screen } : practice.session;
+    practice = { ...practice, session, beforeFoodEdit: action.foodSheet ? session : undefined };
+  }
   const { attempt, session, caption } = practice;
   if (action.type === 'replayHelp') return { ...practice, solo: false, neededHelp: true };
   if (action.type === 'support') {

@@ -3,8 +3,8 @@ import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { Keyboard, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 
-import { deliveryNotes } from '@/companion/delivery-note';
-import { words } from '@/recipe/pay-home';
+import { deliveryNotes, type DeliveryNote } from '@/companion/delivery-note';
+import { payName, words } from '@/recipe/pay-home';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Highlight, Pointed } from '@/components/highlight';
@@ -30,11 +30,25 @@ const green = '#12663C';
 const info = (id: string) => id === 'kitchen' ? ['4.6', '25–30'] : ['4.3', '30–35'];
 
 function Nearby() {
-  const { language: l, activity, dispatch } = usePractice();
+  const { language: l, activity, dispatch, session, attempt } = usePractice();
   const { open } = usePracticeNav();
   const { fontScale, width } = useWindowDimensions();
   const stacked = width < 355 || fontScale >= 1.4;
   const [query, setQuery] = useState('');
+  const [pending, setPending] = useState<string>();
+  function enter(id: string) {
+    setPending(undefined);
+    dispatch({ type: 'choose', field: 'restaurant', value: id });
+    open('dish');
+  }
+  const c = session.choices;
+  if (pending) return <View style={s.card}>
+    <AppText variant="title">{describe('restaurant', pending, attempt, l)}</AppText>
+    <AppText>{meal.switch[l]}</AppText>
+    <AppText variant="lead">{c.quantity} × {describe('dish', c.dish, attempt, l)} · {formatInr(foodBill(c).total)}</AppText>
+    <Button label={meal.keep[l]} onPress={() => enter(String(c.restaurant))} />
+    <Button testID="food-switch" secondary label={meal.replaceCart[l]} onPress={() => enter(pending)} />
+  </View>;
   const results = places.filter(p => {
     const items = dishes.filter(d => d.id !== 'rice' || p.id === 'rice');
     const terms = [p.id, ...Object.values(p.label), ...Object.values(p.detail!), ...items.flatMap(d =>
@@ -53,15 +67,15 @@ function Nearby() {
       {results.map((p, index) => {
         const [rating, eta] = info(p.id);
         return <Press testID={`food-place-${p.id}`} key={p.id} label={[p.label[l], rating, eta, meal.eta[l], p.detail?.[l]].join(', ')}
-          style={s.place} onPress={() => {
+          selected={c.restaurant === p.id} style={s.place} onPress={() => {
             Keyboard.dismiss();
-            dispatch({ type: 'choose', field: 'restaurant', value: p.id });
-            open('dish');
+            if (c.dish && c.restaurant !== p.id) setPending(p.id);
+            else enter(p.id);
           }}>
           <Image source={photo[p.id]} style={s.hero} contentFit="cover" />
           <Pointed at={index === 0 ? "choices" : ""} room={-2} style={s.placeBody}>
             <View style={stacked ? s.vertical : s.row}>
-              <AppText variant="lead" style={!stacked && s.grow}>{p.label[l]}</AppText>
+              <AppText variant="lead" style={!stacked && s.grow}>{c.restaurant === p.id ? '✓ ' : ''}{p.label[l]}</AppText>
               <AppText variant="control" style={s.rating}>★ {rating}</AppText>
             </View>
             <View style={stacked ? s.vertical : s.row}>
@@ -101,22 +115,54 @@ function Counter({ cart = false }: { cart?: boolean }) {
   </View>;
 }
 
+function RestaurantHeader() {
+  const { session, attempt, language: l } = usePractice();
+  const { back } = usePracticeNav();
+  const t = useStrings();
+  const { fontScale, height } = useWindowDimensions();
+  const place = places.find(p => p.id === session.choices.restaurant) ?? places[0];
+  const [rating, eta] = info(place.id);
+  return <View style={s.banner}>
+    <Image source={photo[place.id]} style={StyleSheet.absoluteFill} contentFit="cover" />
+    <View style={s.shade}>
+      <Press label={t.back} onPress={back} style={s.target}>
+        <SymbolView name={{ ios: 'chevron.left', android: 'arrow_back', web: 'arrow_back' }} size={26} tintColor="white" />
+      </Press>
+      <View style={s.grow}>
+        <AppText accessibilityRole="header" variant="title" maxFontSizeMultiplier={1.5} style={s.white}>
+          {describe('restaurant', place.id, attempt, l)}
+        </AppText>
+        {fontScale < 1.4 && height >= 710 && <>
+          <AppText variant="small" style={s.white}>{place.detail?.[l]}</AppText>
+          <View style={s.meta}>
+            <AppText variant="control" style={s.rating}>★ {rating}</AppText>
+            <AppText variant="control" style={s.white}>{eta} {meal.eta[l]}</AppText>
+          </View>
+        </>}
+      </View>
+    </View>
+  </View>;
+}
+
 function Menu() {
   const { session, attempt, language: l, dispatch, caption } = usePractice();
   const { width, fontScale } = useWindowDimensions();
-  const compact = width < 365 || fontScale >= 1.4;
+  const compact = width < 350 || fontScale >= 1.3;
   const [veg, setVeg] = useState(false);
   const { restaurant, dish } = session.choices;
   const items = dishes.filter(d => (!veg || d.id !== 'chicken') && (d.id !== 'rice' || restaurant === 'rice'));
   if (attempt.variationId === 'food-type') items.reverse();
-  const [rating, eta] = info(String(restaurant));
   return <>
-    <View style={compact ? s.vertical : s.row}>
-      <AppText variant="control" style={!compact && s.grow}>★ {rating}  ·  {eta} {meal.eta[l]}</AppText>
+    <View style={s.row}>
+      <AppText variant="lead">{meal.menu[l]} ({items.length})</AppText>
       <Press testID="food-veg-only" label={meal.vegOnly[l]} selected={veg} onPress={() => setVeg(!veg)} style={[s.filter, veg && s.filterOn]}>
         <AppText variant="control" style={s.green}>{veg ? '✓ ' : ''}{meal.vegOnly[l]}</AppText>
+        <View style={[s.track, veg && s.trackOn]}><View style={[s.knob, veg && s.knobOn]} /></View>
       </Press>
     </View>
+    {veg && dish === 'chicken' && <Press label={meal.meat[l]} onPress={() => setVeg(false)} style={s.link}>
+      <AppText style={s.red}>{describe('dish', dish, attempt, l)} · {meal.swap[l]}</AppText>
+    </Press>}
     {items.map(item => {
       const meat = item.id === 'chicken';
       const selected = dish === item.id;
@@ -133,13 +179,13 @@ function Menu() {
           </View>
           <AppText variant="small" style={meat ? s.red : s.green}>{(meat ? meal.meat : meal.veg)[l]}</AppText>
         </View>
-        <AppText variant="lead">{item.label[l]}</AppText>
+        <AppText variant="lead">{item.label[l]}{selected ? ' ✓' : ''}</AppText>
         <AppText variant="control">{formatInr(item.priceInr!)}</AppText>
         <AppText variant="small">{item.detail?.[l]}</AppText>
       </View>;
       const correcting = item.id === 'veg' && caption?.highlight?.field === 'dish';
       return <Highlight key={item.id} on={!compact && correcting}>
-        <View style={[s.card, !compact && s.dishRow]}>
+        <View style={[s.dish, !compact && s.dishRow]}>
           {item.id === 'veg' ? <Pointed at="choices" style={!compact && s.grow}>{details}</Pointed> : <View style={!compact && s.grow}>{details}</View>}
           <View style={s.picture}>
             <Image source={photo[item.id]} style={s.thumb} contentFit="cover" />
@@ -154,7 +200,7 @@ function Menu() {
 function Bill({ session }: { session: Session }) {
   const { language: l } = usePractice();
   const bill = foodBill(session.choices);
-  const lines = [[shop.itemsTotal[l], bill.items], [shop.deliveryFee[l], bill.delivery], [meal.pack[l], bill.packing],
+  const lines = [[meal.subtotal[l], bill.items], [shop.deliveryFee[l], bill.delivery], [meal.pack[l], bill.packing],
     [meal.tip[l], bill.tip], [shop.total[l], bill.total]] as const;
   return <View style={s.card}>
     {lines.map(([label, amount], i) => {
@@ -167,43 +213,41 @@ function Bill({ session }: { session: Session }) {
   </View>;
 }
 
-export function FoodSummary({ session, edit = false }: { session: Session; edit?: boolean }) {
-  const { attempt, language: l, caption, deliveryNote } = usePractice();
-  const { returnTo } = usePracticeNav();
+export function FoodSummary({ session }: { session: Session }) {
+  const { attempt, language: l, deliveryNote } = usePractice();
   const t = useStrings();
-  const { width, fontScale } = useWindowDimensions();
-  const stacked = edit && (width < 355 || fontScale >= 1.4);
-  const fields = attempt.recipe.steps.filter((step): step is ChooseStep => step.kind === 'choose');
+  const c = session.choices;
+  const online = c.method === 'upi';
+  const delivery = attempt.recipe.steps.find((step): step is ChooseStep => step.kind === 'choose' && step.field === 'delivery');
+  const address = delivery?.options.find(o => o.id === c.delivery);
   return <>
-    {!edit && session.orderPlaced && <View style={s.card}>
-      <AppText variant="lead">{formatInr(foodBill(session.choices).total)} · {session.choices.method === 'upi' ? 'UPI · ' + t.paid : shop.cash[l]}</AppText>
-      <AppText>{meal.done[l]}</AppText>
-    </View>}
     <Pointed at="details" style={s.card}>
-      {fields.map(({ field, label, options }) => {
-        const address = field === 'delivery' && options.find(o => o.id === session.choices.delivery)?.detail;
-        const value = describe(field, session.choices[field], attempt, l);
-        return <Highlight key={field} on={edit && caption?.highlight?.field === field}>
-          <View style={stacked ? s.vertical : s.row}>
-            <View style={!stacked && s.grow}>
-              <AppText variant="small">{label[l]}</AppText>
-              <AppText variant="control">{value}</AppText>
-              {address && <AppText variant="small">{address[l]}</AppText>}
-              {address && deliveryNote && <AppText>{deliveryNotes[deliveryNote][l]}</AppText>}
-            </View>
-            {edit && <Press testID={`food-edit-${field}`} label={t.change + ' ' + value} onPress={() => returnTo(field)} style={s.target}>
-              <AppText variant="control" style={s.red}>{t.change}</AppText>
-            </Press>}
-          </View>
-        </Highlight>;
-      })}
+      <View style={s.row}>
+        <Image source={photo[String(c.dish)]} style={s.mini} />
+        <View style={s.grow}>
+          <AppText variant="lead">{c.quantity} × {describe('dish', c.dish, attempt, l)}</AppText>
+          <AppText variant="small">{describe('restaurant', c.restaurant, attempt, l)}</AppText>
+        </View>
+      </View>
+      <View style={s.rule}>
+        <AppText variant="control">{address?.label[l]} · {address?.detail?.[l]}</AppText>
+        {deliveryNote && <AppText>{deliveryNotes[deliveryNote][l]}</AppText>}
+      </View>
+      <View style={[s.row, s.rule]}>
+        <AppText variant="control" style={s.grow}>{online ? (session.orderPlaced ? 'UPI · ' + t.paid : shop.online[l]) : meal.cash[l]}</AppText>
+        <AppText variant="lead">{formatInr(foodBill(c).total)}</AppText>
+      </View>
+      {session.orderPlaced && <>
+        <AppText>{online ? meal.due[l] : meal.now[l]} · ₹0</AppText>
+        <AppText variant="small">{meal.done[l]}</AppText>
+      </>}
     </Pointed>
     <Bill session={session} />
   </>;
 }
 
-function DeliveryInstructions() {
-  const { language: l, deliveryNote, draft, dictating, startNote, cancelNote, chooseNote, phase, finish } = usePractice();
+function DeliveryInstructions({ deliveryNote, chooseNote }: { deliveryNote: DeliveryNote | null; chooseNote: (note: DeliveryNote | null) => void }) {
+  const { language: l, draft, dictating, startNote, cancelNote, phase, finish } = usePractice();
   const action = (label: string, onPress: () => void) => (
     <Press label={label} onPress={onPress} style={s.link}>
       <AppText variant="control" style={s.red}>{label}</AppText>
@@ -238,89 +282,237 @@ function DeliveryInstructions() {
   </View>;
 }
 
-function Checkout({ step }: { step: ChooseStep }) {
-  const { session, language: l, caption, dispatch, attempt } = usePractice();
+function CartMeal({ snapshot }: { snapshot?: Session }) {
+  const { session, attempt, language: l, caption } = usePractice();
   const { returnTo } = usePracticeNav();
-  const c = session.choices;
-  const t = useStrings();
-  const bill = foodBill(c);
-  if (step.id === 'quantity') return <>
-    <View style={s.card}>
-      <AppText variant="lead">{describe('restaurant', c.restaurant, attempt, l)}</AppText>
-      <View style={s.row}>
-        <Image source={photo[String(c.dish)]} style={s.mini} />
-        <View style={s.grow}>
-          <AppText variant="control">{describe('dish', c.dish, attempt, l)}</AppText>
-          <Press label={t.change} style={s.link} onPress={() => returnTo('dish')}><AppText style={s.red}>{t.change}</AppText></Press>
-        </View>
+  const c = (snapshot ?? session).choices;
+  const [, eta] = info(String(c.restaurant));
+  const dish = dishes.find(d => d.id === c.dish);
+  const { fontScale, width } = useWindowDimensions();
+  const stacked = fontScale >= 1.25 || width < 355;
+  if (!dish) return null;
+  return <View style={s.card}>
+    <View style={s.row}>
+      <Image source={photo[String(c.restaurant)]} style={s.mini} />
+      <View style={s.grow}>
+        <AppText variant="lead">{describe('restaurant', c.restaurant, attempt, l)}</AppText>
+        <AppText variant="small">{eta} {meal.eta[l]}</AppText>
       </View>
-      <Pointed at="choices" style={[s.row, s.rule]}>
-        <Counter cart />
-        <AppText variant="lead">{formatInr(bill.items)}</AppText>
+      {!snapshot && <Press testID="food-edit-dish" label={meal.menu[l]} style={s.target} onPress={() => returnTo('dish')}>
+        <AppText variant="control" style={s.red}>{meal.menu[l]}</AppText>
+      </Press>}
+    </View>
+    <Highlight on={!snapshot && caption?.highlight?.field === 'dish'}>
+      <Pointed at={snapshot ? '' : 'choices'} style={[stacked ? s.vertical : s.row, s.rule]}>
+        <Image source={photo[dish.id]} style={s.mini} />
+        <View style={!stacked && s.grow}>
+          <AppText variant="control">{dish.label[l]}</AppText>
+          <AppText variant="small">{c.quantity} × {formatInr(dish.priceInr!)} · {formatInr(foodBill(c).items)}</AppText>
+        </View>
+        {!snapshot && <Counter cart />}
       </Pointed>
+    </Highlight>
+  </View>;
+}
+
+function EditRow({ field }: { field: 'delivery' | 'tip' | 'method' }) {
+  const { session, language: l, attempt, caption, deliveryNote } = usePractice();
+  const { open } = usePracticeNav();
+  const t = useStrings();
+  const step = attempt.recipe.steps.find((item): item is ChooseStep => item.kind === 'choose' && item.field === field)!;
+  const option = step.options.find(o => o.id === session.choices[field]);
+  const title = field === 'delivery' && option ? meal.deliver[l] + (l === 'en' ? ' ' : ' · ') + option.label[l]
+    : field === 'method' ? shop.paymentStep[l] : step.label[l];
+  const detail = field === 'delivery' ? option?.detail?.[l] ?? step.options.map(o => o.label[l]).join(' / ') : option?.label[l];
+  const action = option ? t.change : words('चुनें', 'निवडा', 'Choose')[l];
+  const icon = field === 'delivery' ? { ios: 'house', android: 'home', web: 'home' } as const
+    : field === 'tip' ? { ios: 'receipt', android: 'receipt', web: 'receipt' } as const
+    : { ios: 'creditcard', android: 'payment', web: 'payment' } as const;
+  const note = field === 'delivery' && deliveryNote ? deliveryNotes[deliveryNote][l] : undefined;
+  return <Highlight on={caption?.highlight?.field === field}>
+    <Press testID={`food-edit-${field}`} label={[title, detail, note, action].filter(Boolean).join(', ')}
+      style={[s.row, s.edit]} onPress={() => open(field)}>
+      <SymbolView name={icon} size={22} tintColor={spice} />
+      <View style={s.grow}>
+        <AppText variant="control">{title}</AppText>
+        {detail && <AppText variant={field === 'method' ? 'control' : 'small'}>{detail}</AppText>}
+        {note && <AppText variant="small">{note}</AppText>}
+      </View>
+      <AppText variant="control" style={s.red}>{action}</AppText>
+    </Press>
+  </Highlight>;
+}
+
+/** Cart and review are the same surface. Only a complete cart can run the review transition. */
+function Cart() {
+  const { session, beforeFoodEdit, language: l } = usePractice();
+  const { goOn, open, returnTo } = usePracticeNav();
+  const { fontScale, height } = useWindowDimensions();
+  const [expanded, setExpanded] = useState(false);
+  const c = (beforeFoodEdit ?? session).choices;
+  const total = formatInr(foodBill(c).total);
+  const ready = !!c.delivery && !!c.method;
+  const id = ready ? 'review' : 'quantity';
+  const compactFooter = fontScale >= 1.3 || height < 710;
+  const pinMethod = !compactFooter && height >= 740;
+  const label = !c.delivery ? shop.addressNext[l] : !c.method ? meal.payment[l] : c.method === 'upi' ? meal.payNow[l] : shop.place[l];
+  function proceed() {
+    if (ready) goOn('review');
+    else goOn('quantity', () => open(c.delivery ? 'method' : 'delivery'));
+  }
+  return <StepScreen id={id} title={shop.cart[l]} footer={<>
+    {ready && pinMethod && <EditRow field="method" />}
+    <Pointed at="done" room={3}>
+      {compactFooter ? <Button testID={`food-next-${id}`} label={label} onPress={proceed} /> :
+        <Press testID={`food-next-${id}`} label={label + ' · ' + total} onPress={proceed} style={[s.row, s.primary]}>
+          <View>
+            <AppText variant="lead" style={s.white}>{total}</AppText>
+            <AppText variant="small" style={s.white}>{shop.total[l]}</AppText>
+          </View>
+          <AppText variant="control" style={[s.white, s.end]}>{label} ›</AppText>
+        </Press>}
+    </Pointed>
+  </>}>
+    <Pointed at="details" room={3} style={s.group}>
+      <CartMeal />
+      <View style={s.card}>
+        <EditRow field="delivery" />
+        <EditRow field="tip" />
+        {ready && !pinMethod && <EditRow field="method" />}
+      </View>
+    </Pointed>
+    {ready && <Press label={meal.bill[l] + ' · ' + total} accessibilityState={{ expanded }}
+      onPress={() => setExpanded(!expanded)} style={[s.row, s.card]}>
+      <AppText variant="control" style={s.red}>{meal.bill[l]} · {total}</AppText>
+      <AppText variant="lead">{expanded ? '−' : '+'}</AppText>
+    </Press>}
+    {(!ready || expanded) && <Bill session={session} />}
+    <Press testID="food-edit-restaurant" label={meal.nearby[l]} style={s.link} onPress={() => returnTo('restaurant')}>
+      <AppText variant="control" style={s.red}>{meal.nearby[l]}</AppText>
+    </Press>
+  </StepScreen>;
+}
+
+function ChoiceSheet({ step }: { step: ChooseStep }) {
+  const { fontScale } = useWindowDimensions();
+  const { session, beforeFoodEdit, language: l, caption, dispatch, attempt, deliveryNote, chooseNote, dictating } = usePractice();
+  const { goOn, returnTo, back } = usePracticeNav();
+  const t = useStrings();
+  const [note, setNote] = useState(deliveryNote);
+  const [showNotes, setShowNotes] = useState(!!deliveryNote);
+  const c = session.choices;
+  const bill = foodBill(c);
+  const selected = step.options.find(o => o.id === c[step.field]);
+  const label = step.id === 'tip' ? meal.update[l] + ' · ' + formatInr(bill.total)
+    : (step.id === 'delivery' ? meal.deliver[l] : meal.use[l]) + (l === 'en' ? ' ' : ' · ') + (selected?.label[l] ?? '');
+  function save() {
+    goOn(step.id, () => {
+      if (step.id === 'delivery') chooseNote(note);
+      dispatch({ type: 'saveFoodEdit' });
+      returnTo('quantity');
+    });
+  }
+  return <StepScreen id={step.id} title={shop.cart[l]} canGoBack={false}
+    sheetBackdrop={<View style={s.backdrop}><CartMeal snapshot={beforeFoodEdit ?? session} /></View>}
+    footer={selected && !dictating ? <Pointed at="done" room={3}>
+      <Button testID={`food-next-${step.id}`} label={fontScale >= 1.5 ? meal.update[l] : label} onPress={save} />
+    </Pointed> : undefined}>
+    <View style={s.row}>
+      <AppText variant="lead" accessibilityRole="header" style={s.grow}>{step.label[l]}</AppText>
+      <Press testID="food-cancel" label={t.back} onPress={back} style={s.target}><AppText variant="title">×</AppText></Press>
     </View>
-    <Bill session={session} />
-  </>;
-  return <>
-    <View style={s.card}>
-      <AppText variant="lead">{step.label[l]}</AppText>
-      {step.id === 'tip' && <AppText variant="small">{meal.optional[l]}</AppText>}
-      {step.options.map(o => {
-        const active = c[step.field] === o.id;
-        const detail = step.id === 'method' ? (o.id === 'cod' ? shop.cashDue[l] : ('₹' + bill.total + ' · UPI')).replace('{total}', formatInr(bill.total)) : o.detail?.[l];
-        const target = o.id === attempt.wants[step.field];
-        return <Pointed key={o.id} at={target ? 'choices' : ''} room={4}>
-          <Highlight on={caption?.highlight?.field === step.field && caption.highlight.value === o.id}>
-            <Press testID={`food-option-${o.id}`} label={[o.label[l], detail].filter(Boolean).join(', ')} selected={active}
-              onPress={() => dispatch({ type: 'choose', field: step.field, value: o.id })} style={[s.option, active && s.active]}>
-              <View style={[s.radio, active && s.checked]} />
-              <View style={s.grow}>
-                <AppText variant="control">{o.label[l]}</AppText>
-                {detail && <AppText variant="small">{detail}</AppText>}
-              </View>
-            </Press>
-          </Highlight>
-        </Pointed>;
-      })}
-    </View>
-    {step.id === 'delivery' && <DeliveryInstructions />}
-    <Bill session={session} />
-  </>;
+    {step.id === 'tip' && <AppText variant="small">{meal.optional[l]}</AppText>}
+    {step.id === 'method' && <AppText variant="lead">{shop.total[l]} · {formatInr(bill.total)}</AppText>}
+    {(step.id === 'method' ? [...step.options].reverse() : step.options).map(o => {
+      const active = selected?.id === o.id;
+      const detail = step.id === 'method' ? (o.id === 'cod' ? shop.cashDue[l].replace('{total}', formatInr(bill.total))
+        : payName[l] + ' · ' + formatInr(bill.total)) : o.detail?.[l];
+      return <Pointed key={o.id} at={o.id === attempt.wants[step.field] ? 'choices' : ''} room={3}>
+        <Highlight on={caption?.highlight?.field === step.field && caption.highlight.value === o.id}>
+          <Press testID={`food-option-${o.id}`} label={[o.label[l], detail].filter(Boolean).join(', ')} selected={active}
+            onPress={() => dispatch({ type: 'choose', field: step.field, value: o.id })} style={[s.option, active && s.active]}>
+            <View style={s.grow}>
+              <AppText variant="lead">{o.label[l]}</AppText>
+              {detail && <AppText variant="small">{detail}</AppText>}
+            </View>
+            <AppText style={s.red} variant="lead">{active ? '✓' : '○'}</AppText>
+          </Press>
+        </Highlight>
+      </Pointed>;
+    })}
+    {step.id === 'delivery' && <>
+      <Press label={meal.note[l]} accessibilityState={{ expanded: showNotes }} style={s.link}
+        onPress={() => setShowNotes(!showNotes)} disabled={dictating}>
+        <AppText variant="control" style={s.red}>{showNotes ? '−' : '+'} {meal.note[l]}</AppText>
+      </Press>
+      {showNotes && <DeliveryInstructions deliveryNote={note} chooseNote={value => {
+        setNote(value);
+        chooseNote(deliveryNote);
+      }} />}
+    </>}
+    {step.id === 'tip' && <Bill session={session} />}
+  </StepScreen>;
 }
 
 export function FoodScreen({ step }: { step: ChooseStep | ReviewStep }) {
   const { session, language: l, attempt } = usePractice();
+  const { fontScale, height } = useWindowDimensions();
+  const compactFooter = fontScale >= 1.3 || height < 710;
   const { goOn } = usePracticeNav();
+  if (step.kind === 'review' || step.id === 'quantity') return <Cart />;
+  if (step.id === 'restaurant') return <StepScreen id={step.id} title={step.title[l]}><Nearby /></StepScreen>;
+  if (step.id !== 'dish') return <ChoiceSheet key={step.id} step={step} />;
   const c = session.choices;
-  const browsing = step.id === 'restaurant';
-  const menu = step.id === 'dish';
-  const ready = step.kind === 'review' || c[step.field] !== undefined;
   const bill = foodBill(c);
-  const action = step.kind === 'review' ? (c.method === 'upi' ? shop.pay : shop.place)[l] : step.next![l];
-  const title = menu ? describe('restaurant', c.restaurant, attempt, l) : step.title[l];
-  return <StepScreen id={step.id} title={title} footerShown={ready} footer={browsing ? undefined : (
-    <Pointed at="done" room={4}>
-      <Button testID={`food-next-${step.id}`} label={action + '  ·  ' + formatInr(menu ? bill.items : bill.total)} disabled={!ready} onPress={() => goOn(step.id)} />
-    </Pointed>
-  )}>
-    {browsing ? <Nearby /> : menu ? <Menu /> : step.kind === 'review' ? <FoodSummary session={session} edit /> : <Checkout step={step} />}
+  const fees = formatInr(bill.delivery + bill.packing);
+  const breakdown = formatInr(bill.items) + ' + ' + fees + ' ' + meal.fees[l] + (bill.tip ? ' + ' + formatInr(bill.tip) + ' ' + meal.tip[l] : '');
+  const item = c.dish ? c.quantity + ' × ' + describe('dish', c.dish, attempt, l) : '';
+  const total = formatInr(bill.total);
+  return <StepScreen id={step.id} header={<RestaurantHeader />} title={describe('restaurant', c.restaurant, attempt, l)}
+    footerShown={!!c.dish} footer={<Pointed at="done" room={3}>
+      {compactFooter ? <Button testID="food-next-dish" disabled={!c.dish} onPress={() => goOn('dish')}
+        label={meal.cart[l] + ' · ' + total} /> : <>
+        <View style={s.row}>
+          <AppText variant="control" style={s.grow} accessibilityLiveRegion="polite">{item}</AppText>
+          <AppText variant="lead">{total}</AppText>
+        </View>
+        <Press testID="food-next-dish" label={[item, breakdown, total, meal.cart[l]].join(', ')}
+          disabled={!c.dish} onPress={() => goOn('dish')} style={[s.row, s.primary]}>
+          <SymbolView name={{ ios: 'bag', android: 'shopping_bag', web: 'shopping_bag' }} size={22} tintColor="white" />
+          <AppText variant="small" style={[s.white, s.grow]}>{breakdown}</AppText>
+          <AppText variant="control" style={s.white}>{meal.cart[l]} ›</AppText>
+        </Press>
+      </>}
+    </Pointed>}>
+    <Menu />
+    {compactFooter && !!c.dish && <AppText>{item} · {breakdown}</AppText>}
   </StepScreen>;
 }
 
 const s = StyleSheet.create({
+  edit: { minHeight: layout.touch, paddingVertical: 4 },
+  group: { gap: 10 },
+  end: { textAlign: 'right', flexShrink: 1 },
+  primary: { backgroundColor: spice, borderRadius: 13, minHeight: 56, paddingHorizontal: 14, paddingVertical: 7 },
+  backdrop: { padding: 12 },
   grow: { flex: 1, minWidth: 0 },
   vertical: { alignItems: 'flex-start', gap: 4 },
   stack: { gap: 16 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 },
   search: { flexDirection: 'row', gap: 9, alignItems: 'center', paddingHorizontal: 12, borderRadius: 14, backgroundColor: 'white', borderWidth: 1, borderColor: '#D9DAE1' },
   input: { ...type.body, paddingVertical: 6, flex: 1, minWidth: 0, minHeight: layout.touch },
-  target: { minWidth: 46, minHeight: 46, alignItems: 'center', justifyContent: 'center' },
-  link: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
+  target: { minWidth: layout.touch, minHeight: layout.touch, alignItems: 'center', justifyContent: 'center' },
+  link: { minHeight: layout.touch, justifyContent: 'center', alignSelf: 'flex-start' },
   place: { backgroundColor: 'white', borderRadius: 19, borderWidth: 1, borderColor: '#E5E5EA' },
   placeBody: { padding: 13, gap: 3 },
   rating: { color: 'white', backgroundColor: green, paddingHorizontal: 8, borderRadius: 8, overflow: 'hidden' },
-  hero: { width: '100%', height: 146 },
-  card: { padding: 14, borderRadius: 17, gap: 11, backgroundColor: 'white', borderWidth: 1, borderColor: '#E8E8EC' },
+  hero: { width: '100%', height: 124 },
+  card: { padding: 11, borderRadius: 17, gap: 8, backgroundColor: 'white', borderWidth: 1, borderColor: '#E8E8EC' },
+  banner: { backgroundColor: colors.ink },
+  white: { color: colors.card },
+  shade: { flexDirection: 'row', alignItems: 'flex-start', backgroundColor: 'rgba(28,15,9,0.7)', paddingVertical: 8, paddingRight: 12 },
+  meta: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginTop: 4 },
+  dish: { paddingVertical: 8, borderBottomWidth: 1, borderColor: '#D9CDD1', gap: 10 },
   dishRow: { flexDirection: 'row', alignItems: 'center' },
   diet: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6 },
   mark: { width: 17, height: 17, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
@@ -328,11 +520,15 @@ const s = StyleSheet.create({
   triangle: { borderBottomWidth: 9, borderLeftWidth: 5, borderRightWidth: 5, borderColor: 'transparent', borderBottomColor: '#90421F' },
   copy: { gap: 3 },
   picture: { alignItems: 'center', alignSelf: 'center', maxWidth: '100%' },
-  thumb: { width: 132, height: 124, borderRadius: 16, marginBottom: -14 },
-  mini: { width: 78, height: 78, borderRadius: 12 },
-  filter: { borderRadius: 24, backgroundColor: 'white', borderWidth: 1, borderColor: '#BCC6C2', paddingHorizontal: 14, minHeight: 46, justifyContent: 'center' },
+  thumb: { width: 144, height: 118, borderRadius: 16, marginBottom: -28 },
+  mini: { width: 50, height: 50, borderRadius: 12 },
+  filter: { minHeight: layout.touch, flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 10, paddingHorizontal: 6 },
+  track: { width: 40, height: 24, borderRadius: 12, padding: 3, backgroundColor: colors.muted },
+  trackOn: { backgroundColor: green },
+  knob: { width: 18, height: 18, borderRadius: 9, backgroundColor: colors.card },
+  knobOn: { alignSelf: 'flex-end' },
   filterOn: { backgroundColor: '#E3F6EB', borderColor: green },
-  add: { minWidth: 112, minHeight: 46, paddingHorizontal: 12, alignItems: 'center', justifyContent: 'center', borderRadius: 12, borderWidth: 1, borderColor: spice, backgroundColor: '#FFF6F0' },
+  add: { minWidth: 128, minHeight: layout.touch, paddingHorizontal: 12, alignItems: 'center', justifyContent: 'center', borderRadius: 12, borderWidth: 1, borderColor: spice, backgroundColor: '#FFF6F0' },
   counter: { flexDirection: 'row', alignItems: 'center', borderRadius: 12, borderWidth: 1, borderColor: spice, backgroundColor: '#FFF6F0', gap: 5 },
   muted: { color: colors.muted },
   red: { color: spice },
@@ -340,6 +536,4 @@ const s = StyleSheet.create({
   rule: { borderTopWidth: 1, borderColor: '#E5E5EA', paddingTop: 10 },
   option: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 13, borderRadius: 13, borderWidth: 1, borderColor: '#D9DAE1' },
   active: { backgroundColor: '#FFF6F0', borderColor: spice },
-  radio: { width: 21, height: 21, borderRadius: 11, borderWidth: 1, borderColor: colors.muted },
-  checked: { borderWidth: 6, borderColor: spice },
 });

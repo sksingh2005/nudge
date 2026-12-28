@@ -16,7 +16,7 @@ import { SayAgain } from '@/screens/practice/say-again';
 import { colors, layout, radius, spacing, type as typography } from '@/theme';
 
 /** The companion, in writing and aloud, and the microphone to ask it something. */
-export function PracticeStrip() {
+export function PracticeStrip({ besideLesson }: { besideLesson: boolean }) {
   const insets = useSafeAreaInsets();
   const { height, fontScale } = useWindowDimensions();
   const largeText = fontScale >= 1.5;
@@ -61,6 +61,7 @@ export function PracticeStrip() {
   const expanded = expandable && expandedText === text;
   const captionHeight = compact
     ? expanded ? Math.max(preview, height * 0.32) : preview
+    : besideLesson && step?.kind === 'pin' ? height * 0.6
     : height * (largeText || step?.kind === 'pin' ? 0.16 : 0.22);
   const controls = !dictating && !paying && session.screen !== 'goal' && step?.kind !== 'pin' && (
     <>

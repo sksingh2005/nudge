@@ -136,9 +136,9 @@ export function useArrive(screen: string) {
         return;
       }
       if (complete && screen === end) setPaying(false);
-      dispatch({ type: 'arrive', screen });
+      dispatch({ type: 'arrive', screen, foodSheet: ['tip', 'delivery', 'method'].includes(screen) && attempt.recipe.picture === 'food' });
       slideArrived();
-    }, [dispatch, screen, complete, pending, end, id, router, setPaying]),
+    }, [dispatch, screen, complete, pending, end, id, router, setPaying, attempt.recipe.picture]),
   );
 }
 
@@ -155,9 +155,10 @@ export function usePracticeNav() {
     /** Opens a screen. A second quick tap on the same button does nothing. */
     open: (screen: string) => slide('forward', () => router.navigate(`${base}/${screen}`)),
     /** Continue. It stays here while there is a mistake to explain. */
-    goOn: (from: string) => {
+    goOn: (from: string, afterCheck?: () => void) => {
       if (session.screen !== from) return;
       if (intervene(practice) && unexplainedMistake(session, attempt)) return dispatch({ type: 'explain' });
+      if (afterCheck) return afterCheck();
       if (id === 'maps' && findMistakes(session, attempt).some(rule => rule.field === from)) {
         slide('forward', () => router.navigate(`${base}/what-if`));
         return;

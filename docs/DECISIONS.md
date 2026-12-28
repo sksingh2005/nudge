@@ -218,3 +218,11 @@ Review combines the item and colour. Editing a saved order returns to review whe
 ## Shop online on short screens
 
 At 740 × 360 the fixed checkout bars hid the practice PIN warning and the last keypad row. Below 500 points high, let the shop header and action scroll with the content. At 640 points wide or more on these short screens the companion sits beside the shop. Close stays pinned. Keep the regular portrait layout at other sizes.
+
+## December 28 — Order Food, revised B
+
+Keep the order together in one cart. Quantity stays editable beside the dish. Delivery, tip and payment open sheets above the companion. Back discards a sheet's tentative selection. Save returns to the cart with the other choices intact. Once address and payment are present, this same cart is the recipe's review. A remaining mismatch still leads to its consequence and rewind.
+
+Show the full cost on the menu with fees separate from the food subtotal. Explicitly warn before a restaurant switch clears the meal. Cash places the practice order at review. The phone lesson hands the same amount to Seekho Pay and only shows the food receipt after settlement. Never describe the order as placed on payment confirmation.
+
+On short screens, food and shopping share a scrolling header and actions so the meal, delivery options and practice PIN remain reachable. When there is enough width, the companion sits alongside the lesson.

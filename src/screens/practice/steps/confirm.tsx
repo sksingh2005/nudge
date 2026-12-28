@@ -29,7 +29,7 @@ export function ConfirmScreen({ step }: { step: ConfirmStep }) {
   const payeeStep = recipient?.id ?? purchase?.payeeField;
   const details = purchaseDetails(attempt, session.choices, language);
   const shopping = attempt.recipe.id === 'shopping';
-  const detail = shopping || attempt.recipe.id === 'doctor' || attempt.recipe.id === 'gas' ? t.practicePayment
+  const detail = attempt.recipe.picture === 'food' ? attempt.recipe.appName[language] : shopping || attempt.recipe.id === 'doctor' || attempt.recipe.id === 'gas' ? t.practicePayment
     : purchase ? steps.find(item => item.kind === 'receipt')?.title[language] ?? '' : attempt.recipe.picture === 'train' ? t.trainTicket
     : attempt.recipe.picture === 'bus' ? t.busTicket
     : session.choices.recipient ? t.bankName : t.verified;
