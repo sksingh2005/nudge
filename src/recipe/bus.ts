@@ -7,7 +7,7 @@ const saturday: DateRef = { weekday: 6 };
  * The companion's lines have editing thoughts split by " | ", spoken as one utterance. {name} is what the
  * learner asked to be called, and only a first beat may hold it.
  *
- * Every bus here is invented, and every one meets the goal. Only the date can go wrong so far.
+ * Every bus here is invented, and every one meets the goal. Optional city, seat and insurance exercises live in bus-lessons.ts.
  */
 export const bus: Recipe = {
   id: 'bus',

@@ -39,10 +39,15 @@ export function decide(
     const seen = counts[rotation] ?? 0;
     // The full tour is for the first visit. After that a short line is enough.
     const index = cue === 'welcome' ? Math.min(seen, lines.length - 1) : seen % lines.length;
-    return { line: lines[index], clip: guidanceClip(recipeId, step.id, cue, index), rotation };
+    const clipCue = attempt.variationId === 'bus-seat' && step.id === 'seat' && cue === 'welcome' ? 'no-windows' : cue;
+    return { line: lines[index], clip: guidanceClip(recipeId, step.id, clipCue, index), rotation };
   }
   if (action.type === 'nudge') {
     if (!step || !needsHint(session, attempt)) return current;
+    if (attempt.variationId === 'bus-moved' && step.kind === 'trip') {
+      // The normal hint refers to the first and second services by position.
+      return { line: step.hint, clip: hintClip(recipeId, step.id) };
+    }
     const line = guidance(action.stage === 1 ? 'stuck' : 'show');
     if (!line) return current;
     const value = 'field' in step ? attempt.wants[step.field] : undefined;
@@ -116,6 +121,7 @@ export function decide(
         return line ? { line, clip: saysClip(recipeId, step.id, String(action.value)) } : null;
       }
       if (step?.kind === 'seat') {
+        if (attempt.variationId === 'bus-seat') return guidance('kept');
         const place = seatPlace(Number(action.value));
         return { line: step.says[place], clip: saysClip(recipeId, step.id, place) };
       }
@@ -130,6 +136,7 @@ export function decide(
 
     case 'arrive': {
       if (remindDate) return guidance('dateReminder');
+      if (recipeId === 'bus' && step?.id === 'city') return guidance('welcome');
       // Start is also the station tour for a recipe that begins with a picker.
       if (recipeId !== 'maps' && previous.screen === 'goal' && step?.kind === 'choose' && step === steps[0]) {
         return { line: goal.line, clip: goalClip(recipeId) };

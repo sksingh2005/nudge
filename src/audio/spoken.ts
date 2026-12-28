@@ -4,6 +4,7 @@ import { safetyLines } from '@/companion/safety';
 import { replies, type ReplyId } from '@/companion/replies';
 import { welcomes, type WelcomeId } from '@/companion/welcomes';
 import type { Language } from '@/i18n/strings';
+import { busLesson, noWindows } from '@/recipe/bus-lessons';
 import { formsOf } from '@/recipe/attempt';
 import { datePart } from '@/recipe/describe';
 import type { Line, LineId, Point, Recipe, SpokenLanguage } from '@/recipe/types';
@@ -112,15 +113,25 @@ const weekdayName = (weekday: number, language: Language) =>
 export function allRecordings(recipes: Recipe[]): Recording[] {
   const lines: [clip: string, line: Line][] = [
     ...safetyLines(),
+    ...(recipes.some(recipe => recipe.id === 'bus') ?
+      [[guidanceClip('bus', 'seat', 'no-windows', 0), noWindows] as [string, Line]] : []),
     ...(Object.keys(replies) as ReplyId[]).map((id): [string, Line] => [replyClip(id), replies[id]]),
     ...(Object.keys(welcomes) as WelcomeId[]).map((id): [string, Line] => [welcomeClip(id), welcomes[id]]),
-    ...recipes.flatMap(formsOf).flatMap(({ id, goal, steps, rules }): [string, Line][] => [
+    ...recipes.flatMap(formsOf).flatMap(recipe => {
+      if (recipe.id !== 'bus') return [recipe];
+      // Optional exercises are outside the default rotation. Include just their new cues.
+      return [recipe, ...['bus-name', 'bus-extra'].map(id => {
+        const lesson = busLesson(recipe, id)!;
+        return { ...recipe, steps: lesson.steps!.filter(step => step.id === 'city' || step.id === 'insurance'),
+          rules: lesson.rules!.filter(rule => rule.mistakeId === id) };
+      })];
+    }).flatMap(({ id, goal, steps, rules }): [string, Line][] => [
       // A variation's own goal is only shown, because its first screen speaks for itself.
       ...(goal === recipes.find((recipe) => recipe.id === id)?.goal ? [[goalClip(id), goal.line] as [string, Line]] : []),
       ...steps.map((step): [string, Line] => [hintClip(id, step.id), step.hint]),
       ...steps.flatMap((step) =>
         Object.entries(step.guidance ?? {}).flatMap(([cue, lines]) =>
-          lines.map((line, i): [string, Line] => [guidanceClip(id, step.id, cue, i), line]),
+          lines.map((line, i): [string, Line] => [guidanceClip(id, step.id, line === noWindows ? 'no-windows' : cue, i), line]),
         ),
       ),
       ...steps.flatMap((step) => {

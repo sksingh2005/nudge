@@ -1,14 +1,18 @@
 // Records the companion's lines with Bulbul, straight from the words in src/recipe/ and src/companion/replies.ts.
 // It skips a line whose words and voice have not changed, so that a rerun costs nothing.
 // Run: pnpm make-audio
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { dirname } from "node:path";
 
 // Lets Node follow the app's "@/" imports.
 registerHooks({
-	resolve: (name, context, next) =>
-		next(name.startsWith("@/") ? new URL(`../src/${name.slice(2)}.ts`, import.meta.url).href : name, context),
+	resolve: (name, context, next) => {
+		if (name.startsWith('.') && context.parentURL && existsSync(new URL(name + '.ts', context.parentURL))) {
+			return next(name + '.ts', context);
+		}
+		return next(name.startsWith("@/") ? new URL(`../src/${name.slice(2)}.ts`, import.meta.url).href : name, context);
+	},
 });
 const { recipes } = await import("../src/recipe/index.ts");
 const { allRecordings, speechSettings } = await import("../src/audio/spoken.ts");

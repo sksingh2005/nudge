@@ -59,3 +59,17 @@ it.each(train.variations.map(v => v.id))('recovers a confirmed Sleeper for %s', 
   expect(findMistakes(session, attempt)).toEqual([]);
   expect(totalInr(session, attempt)).toBe(335);
 });
+
+it('keeps alternative bus hints consistent with the inventory and order', () => {
+  let moved = startPractice(bus, 'bus-moved', today);
+  moved = practiceReducer(moved, { type: 'arrive', screen: 'bus' });
+  moved = practiceReducer(moved, { type: 'nudge', stage: 1 });
+  expect(moved.caption?.clip).toBe('bus/hint/bus');
+  let full = startPractice(bus, 'bus-seat', today);
+  full = practiceReducer(full, { type: 'arrive', screen: 'seat' });
+  expect(full.caption?.clip).toBe('bus/seat/no-windows/0');
+  full = practiceReducer(full, { type: 'unavailable' });
+  expect(full.caption?.clip).toBe('bus/seat/unavailable/0');
+  full = practiceReducer(full, { type: 'choose', field: 'seat', value: 3 });
+  expect(full.caption?.line.en).not.toMatch(/window/);
+});

@@ -21,7 +21,7 @@ const city: ChooseStep = {
     { id: 'up', label: words('रामपुर', 'रामपूर', 'Rampur'), detail: words('उत्तर प्रदेश', 'उत्तर प्रदेश', 'Uttar Pradesh') },
   ],
 };
-const insuranceHint = words('बीमा ज़रूरी नहीं है। इसके लिए ₹49 और लगेंगे।', 'विमा ऐच्छिक आहे. त्यासाठी ₹49 जास्त लागतील.', 'Insurance is optional. It adds ₹49 to the fare.');
+const insuranceHint = words('बीमा ज़रूरी नहीं है। इसके लिए उनचास रुपये और लगेंगे।', 'विमा ऐच्छिक आहे. त्यासाठी एकोणपन्नास रुपये जास्त लागतील.', 'Insurance is optional. It adds forty-nine rupees to the fare.');
 export const insuranceLabel = words('यात्रा बीमा', 'प्रवास विमा', 'Travel insurance');
 const insurance: ChooseStep = {
   kind: 'choose', id: 'insurance', field: 'insurance', title: insuranceLabel,
@@ -32,7 +32,7 @@ const insurance: ChooseStep = {
     { id: 'no', label: words('बिना बीमा', 'विमा नको', 'No insurance'), detail: words('सिर्फ़ किराया', 'फक्त भाडं', 'Fare only'), priceInr: 0 },
   ],
 };
-const noWindows = words('खिड़की की सीटें भर गई हैं। कोई भी खाली सीट चुनिए।', 'खिडकीच्या जागा भरल्या आहेत. कोणतीही मोकळी जागा निवडा.', 'All window seats are taken. Any free seat is fine.');
+export const noWindows = words('खिड़की की सीटें भर गई हैं। कोई भी खाली सीट चुनिए।', 'खिडकीच्या जागा भरल्या आहेत. कोणतीही मोकळी जागा निवडा.', 'All window seats are taken. Any free seat is fine.');
 
 export function busLesson(recipe: Recipe, id: string): Variation | undefined {
   if (!Object.hasOwn(busLessons, id)) return;
@@ -42,14 +42,13 @@ export function busLesson(recipe: Recipe, id: string): Variation | undefined {
   if (id === 'bus-seat') return { id, initial, steps: recipe.steps.map(step => {
     if (step.kind !== 'seat') return step;
     const windows = Array.from({ length: step.rows }, (_, i) => [4 * i + 1, 4 * i + 4]).flat();
-    return { ...step, taken: [...new Set([...step.taken, ...windows])], hint: noWindows,
-      guidance: { welcome: [noWindows], stuck: [noWindows] } };
+    return { ...step, taken: [...new Set([...step.taken, ...windows])], guidance: { ...step.guidance, welcome: [noWindows] } };
   }) };
   const destination = id === 'bus-name';
   const choice = destination ? city : insurance;
   const consequence = destination
     ? words('यह टिकट हिमाचल प्रदेश का होता। हमें उत्तर प्रदेश जाना है।', 'हे तिकीट हिमाचल प्रदेशचं झालं असतं. आपल्याला उत्तर प्रदेशात जायचं आहे.', 'This ticket would take you to Himachal Pradesh. We need Uttar Pradesh.')
-    : words('बीमा रखने से ₹49 ज़्यादा लगते।', 'विमा घेतल्यास ₹49 जास्त लागले असते.', 'Keeping insurance would cost ₹49 extra.');
+    : words('बीमा रखने से उनचास रुपये ज़्यादा लगते।', 'विमा घेतल्यास एकोणपन्नास रुपये जास्त लागले असते.', 'Keeping insurance would cost forty-nine rupees extra.');
   const rule: Rule = {
     mistakeId: id, field: choice.field, whatIf: consequence,
     lines: { first: consequence, review: consequence, consequence, selfCorrected: destination
@@ -57,8 +56,8 @@ export function busLesson(recipe: Recipe, id: string): Variation | undefined {
       : words('अब सिर्फ़ किराया लगेगा।', 'आता फक्त भाडं लागेल.', 'Now you’ll pay just the fare.') },
   };
   const detail = destination ? city.options[1].detail! : insurance.options[1].label;
-  const short = words(...(['hi', 'mr', 'en'] as const).map(lang =>
-    recipe.goal.short[lang] + ' · ' + detail[lang]) as [string, string, string]);
+  const goal = recipe.goal.short;
+  const short = words(goal.hi + ' · ' + detail.hi, goal.mr + ' · ' + detail.mr, goal.en + ' · ' + detail.en);
   return {
     id, initial: destination ? initial : { ...initial, insurance: 'yes' },
     route: destination ? { ...recipe.route, destinationField: 'city' } : recipe.route,
