@@ -3,7 +3,7 @@ import { cab } from '@/recipe/cab';
 import { food, foodUpi } from '@/recipe/food';
 import { compatibleLesson, generatedCab, lessonId } from '@/recipe/lesson';
 import { findRecipe } from '@/recipe';
-import { advancePayment, canRetry, matches, outcomes, restorePayment, startPayment } from './payment';
+import { advancePayment, canRetry, matches, outcomes, restorePayment, showViewPayment, startPayment } from './payment';
 import { canOpen, findMistakes, foodOrderResult, startSession, totalInr } from './session';
 
 const today = new Date(2026, 11, 28);
@@ -92,4 +92,18 @@ test.each(foodUpi.variations)('phone checkout gates every payment step for $id',
       expect(canOpen(step, { ...correct, choices: { ...correct.choices, [field]: value } }, order)).toBe(false);
     }
   }
+});
+
+test('history offers Pay without a saved payment', () => {
+  expect(showViewPayment()).toBe(false);
+});
+
+test.each(outcomes)('history action follows the saved %s attempt through completion', outcome => {
+  const payment = startPayment(attempt, session, '4821', outcome, today.getTime());
+  expect(showViewPayment({ payment })).toBe(true);
+  const result = advancePayment(payment, 'processing');
+  const final = advancePayment(result, outcome);
+  expect(showViewPayment({ payment: result })).toBe(result.phase !== 'settled');
+  expect(showViewPayment({ payment: final, finished: false })).toBe(canRetry(final.phase));
+  expect(showViewPayment({ payment: final, finished: true })).toBe(false);
 });

@@ -55,6 +55,10 @@ export type RecordData = {
   finished?: boolean;
 };
 
+export function showViewPayment(record?: Pick<RecordData, 'finished' | 'payment'>) {
+  return !!record && !record.finished && record.payment.phase !== 'settled';
+}
+
 export function restorePayment(base: Recipe, raw: string) {
   try {
     const data: RecordData = JSON.parse(raw);

@@ -12,23 +12,24 @@ import { useLanguage } from '@/i18n/language';
 import { recipes } from '@/recipe';
 import { formatInr } from '@/recipe/describe';
 import { meena, words } from '@/recipe/pay-home';
-import { restorePayment, type Payment } from '@/session/payment';
+import { restorePayment, showViewPayment, type RecordData } from '@/session/payment';
 import { layout, payTheme as c, radius, spacing } from '@/theme';
 
 export function PaymentConversation() {
   const lang = useLanguage() ?? 'hi';
-  const [latest, setLatest] = useState<Payment>();
+  const [record, setRecord] = useState<RecordData>();
+  const latest = record?.payment;
   const { fontScale } = useWindowDimensions();
   useFocusEffect(useCallback(() => {
     let active = true;
     AsyncStorage.getItem('practice-payment-v1-upi-mobile').then(raw => {
-      if (active) setLatest(raw ? restorePayment(recipes['upi-mobile'], raw)?.data.payment : undefined);
-    }).catch(() => { if (active) setLatest(undefined); });
+      if (active) setRecord(raw ? restorePayment(recipes['upi-mobile'], raw)?.data : undefined);
+    }).catch(() => { if (active) setRecord(undefined); });
     return () => { active = false; };
   }, []));
   const sent = words('मीना को भेजे', 'मीनाला पाठवले', 'Payment to Meena')[lang];
   const received = words('आपको मिले', 'तुम्हाला मिळाले', 'Payment to you')[lang];
-  const pay = latest && latest.phase !== 'settled'
+  const pay = showViewPayment(record)
     ? words('भुगतान देखें', 'पेमेंट पाहा', 'View payment')[lang]
     : words('भेजें', 'पाठवा', 'Pay')[lang];
   const identity = (
