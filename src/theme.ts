@@ -2,6 +2,10 @@
 import type { TextStyle } from 'react-native';
 
 export const colors = {
+  paper: '#FFFEFA',
+  tool: '#F2F5EE',
+  voice: '#075747',
+  voiceHint: '#E0F4EC',
   page: '#F1F5F3',
   card: '#FFFFFF',
   ink: '#17302B',
@@ -31,9 +35,19 @@ export const colors = {
   whatIfSoft: '#E9E9FA',
 } as const;
 
+// Surface and lower edge, always paired with a picture and label.
+export const lessonColors = {
+  sky: ['#DFEDFF', '#BAD5F7'],
+  mint: ['#D9F5E9', '#B3E4D2'],
+  violet: ['#EEE7FF', '#D8CAFA'],
+  peach: ['#FFECD8', '#F6D3AE'],
+  coral: ['#FFE5DE', '#F7C9BE'],
+  lemon: ['#FFF2BF', '#F2DB89'],
+} as const;
+
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 
-export const radius = { control: 10, card: 12, tile: 18, sheet: 28, full: 9999 } as const;
+export const radius = { control: 10, card: 12, tile: 18, lesson: 21, sheet: 28, full: 9999 } as const;
 
 export const layout = {
   maxWidth: 430,
@@ -41,6 +55,13 @@ export const layout = {
   touch: 52,
   rowTouch: 72,
   mic: 64,
+  lessonArt: 96,
+  compactArt: 68,
+  sun: 84,
+  homeWidth: 680,
+  gridMinWidth: 340,
+  lessonEdge: 3,
+  listScale: 1.3,
   icon: 24,
   pictogram: 32,
   shopThumbnail: 84,
@@ -57,6 +78,7 @@ export const fonts = {
 } as const;
 
 export const type = {
+  homeTitle: { fontFamily: fonts.bold, fontSize: 31, lineHeight: 37, color: colors.ink },
   display: { fontFamily: fonts.bold, fontSize: 34, lineHeight: 44, color: colors.ink },
   title: { fontFamily: fonts.bold, fontSize: 26, lineHeight: 34, color: colors.ink },
   caption: { fontFamily: fonts.medium, fontSize: 21, lineHeight: 31, color: colors.ink },

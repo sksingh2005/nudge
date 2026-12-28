@@ -1,7 +1,13 @@
 /** Each language is complete by itself. Never mix two languages in one line. */
 const hi = {
   homeTitle: 'आज क्या सीखें?',
-  promise: 'यहाँ असली पैसे नहीं लगते। आराम से सीखिए।',
+  moreLessons: 'और अभ्यास',
+  largeText: 'बड़े अक्षर',
+  normalText: 'सामान्य अक्षर',
+  voiceExample: 'जैसे, “कैब बुक करें”',
+  beginVoice: 'बोलना शुरू करें',
+  voiceClose: 'बंद करें',
+  shopOnline: 'ऑनलाइन खरीदारी',
   ticket: 'टिकट बुक करना',
   upi: 'यूपीआई सीखें',
   whichUpi: 'अभ्यास चुनें',
@@ -121,7 +127,13 @@ export type Strings = typeof hi;
 
 const mr: Strings = {
   homeTitle: 'आज काय शिकूया?',
-  promise: 'इथे खरे पैसे लागत नाहीत. निवांत शिका.',
+  moreLessons: 'आणखी सराव',
+  largeText: 'मोठी अक्षरे',
+  normalText: 'नेहमीची अक्षरे',
+  voiceExample: 'उदा. “कॅब बुक करा”',
+  beginVoice: 'बोलायला सुरुवात करा',
+  voiceClose: 'बंद करा',
+  shopOnline: 'ऑनलाइन खरेदी',
   ticket: 'तिकीट काढणे',
   upi: 'यूपीआय शिका',
   whichUpi: 'सराव निवडा',
@@ -238,8 +250,14 @@ const mr: Strings = {
 };
 
 const en: Strings = {
-  homeTitle: 'What shall we learn today?',
-  promise: 'No real money is used here. Take your time.',
+  homeTitle: 'What would you like to practise?',
+  moreLessons: 'More lessons',
+  largeText: 'Larger text',
+  normalText: 'Standard text',
+  voiceExample: 'Try “Book a cab”',
+  beginVoice: 'Start speaking',
+  voiceClose: 'Close',
+  shopOnline: 'Shop online',
   ticket: 'Book a ticket',
   upi: 'UPI practice',
   whichUpi: 'Choose a payment lesson',

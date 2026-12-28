@@ -3,7 +3,8 @@ import { useAudioRecorder } from 'expo-audio';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { SymbolView } from 'expo-symbols';
-import { AppState, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { AppState, Modal, ScrollView, StyleSheet, View } from 'react-native';
 
 import { closeMicrophone, dropRecording, openMicrophone, permission, questionRecording } from '@/audio/microphone';
 import { forgetRecording, readRecording } from '@/audio/sound-file';
@@ -11,19 +12,21 @@ import { stopSpeaking } from '@/audio/voice';
 import { post } from '@/companion/ask-companion';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
-import { Press } from '@/components/press';
 import type { Language } from '@/i18n/strings';
 import { voiceResult } from './voice-result';
 import { generatedCab } from '@/recipe/lesson';
 import { words as t } from '@/recipe/pay-home';
+import { Press } from '@/components/press';
+import { tapHaptic } from '@/haptics';
+import { useStrings } from '@/i18n/language';
 import { colors, layout, radius, spacing } from '@/theme';
 
 import { lastCabKey } from './return-visit';
 const labels = {
-  idle: t('यहाँ दबाकर बताइए, क्या सीखना है', 'इथे दाबून सांगा, काय शिकायचं आहे', 'Tap and say what you want to learn'),
+  idle: t('बोलकर अभ्यास चुनें', 'बोलून सराव निवडा', 'Choose by voice'),
   opening: t('एक पल…', 'एक क्षण…', 'One moment…'),
   listening: t('बोल लिया', 'बोलून झालं', 'Done speaking'),
-  checking: t('एक पल…', 'एक क्षण…', 'One moment…'),
+  checking: t('सुन रही हूँ…', 'ऐकतेय…', 'Checking…'),
   confirm: t('हाँ, यही सीखना है', 'हो, हेच शिकायचंय', 'Yes, practise this'),
   error: t('फिर बोलें', 'पुन्हा बोला', 'Try speaking again'),
 };
@@ -35,9 +38,12 @@ const problems = {
   offline: t('अभी आवाज़ से ढूँढ नहीं पाए। सूची से चुनें।', 'आत्ता आवाजाने शोधता आलं नाही. यादीतून निवडा.', 'Voice search isn’t working right now. You can still choose from the list.'),
 };
 
-export function VoiceLesson({ language: l, onBrowse, compact = false }: {
-  language: Language; onBrowse: () => void; compact?: boolean;
+export function VoiceLesson({ language: l, large, compact, onBrowse }: {
+  language: Language; large: boolean; compact: boolean; onBrowse: () => void;
 }) {
+  const [visible, setVisible] = useState(false);
+  const insets = useSafeAreaInsets();
+  const strings = useStrings();
   const recorder = useAudioRecorder(questionRecording);
   const router = useRouter();
   const [phase, setPhase] = useState<keyof typeof labels>('idle');
@@ -59,6 +65,7 @@ export function VoiceLesson({ language: l, onBrowse, compact = false }: {
     clearTimeout(timer.current);
     if (recording.current) void dropRecording(recorder);
     recording.current = false;
+    setVisible(false);
     setPhase('idle');
     setHeard('');
   }, [recorder]);
@@ -130,44 +137,68 @@ export function VoiceLesson({ language: l, onBrowse, compact = false }: {
     }
   }
 
-  const prompt = compact
-    ? t('अभ्यास ढूँढने के लिए दबाकर बोलें', 'सराव शोधण्यासाठी दाबून बोला', 'Tap to find a lesson by voice')[l]
-    : labels.idle[l];
-  return <View style={{ gap: spacing.sm }}>
-    {phase === 'idle' ? (
-      <Press label={prompt + '. ' + privacy[l]} onPress={act} style={[styles.voice, compact && styles.compact]}>
-        <View style={[styles.mic, compact && styles.smallMic]}>
-          <SymbolView aria-hidden name={{ ios: 'mic.fill', android: 'mic', web: 'mic' }} size={layout.pictogram} tintColor={colors.ink} />
+  const idle = phase === 'idle';
+  return (
+    <>
+      <Press label={labels.idle[l]} style={styles.voice} onPress={() => {
+        tapHaptic();
+        setVisible(true);
+      }}>
+        <View style={styles.mic}>
+          <SymbolView aria-hidden name={{ ios: 'mic', android: 'mic', web: 'mic' }}
+            size={layout.pictogram} tintColor={colors.ink} />
         </View>
-        <View style={styles.text}>
-          <AppText variant="control">{prompt}</AppText>
-          <AppText variant="small">{privacy[l]}</AppText>
+        <View style={styles.words}>
+          <AppText variant={large && !compact ? 'title' : 'lead'} style={styles.title}
+            maxFontSizeMultiplier={layout.pinnedTextScale}>{labels.idle[l]}</AppText>
+          {!large && !compact && <AppText variant="small" style={styles.hint}
+            maxFontSizeMultiplier={layout.pinnedTextScale}>{strings.voiceExample}</AppText>}
         </View>
+        {!large && !compact && <SymbolView aria-hidden name={{ ios: 'waveform', android: 'graphic_eq', web: 'graphic_eq' }}
+          size={layout.pictogram} tintColor={colors.voiceHint} />}
       </Press>
-    ) : <>
-      <AppText variant="body" accessibilityLiveRegion="polite">
-        {phase === 'confirm' ? '“' + heard + '”' : phase === 'error' ? problems[problem][l] :
-          phase === 'listening' ? t('अब बोलिए, जैसे “बिजली का बिल भरना है”।', 'आता बोला, जसं “वीज बिल भरायचं आहे”.',
-            'I’m listening. Try “I want to pay my electricity bill.”')[l] : labels[phase][l]}
-      </AppText>
-      {phase !== 'checking' && phase !== 'opening' && <Button label={labels[phase][l]} onPress={act} />}
-      {phase === 'error'
-        ? <Button secondary label={t('सूची से चुनें', 'यादीतून निवडा', 'Choose from the list')[l]}
-            onPress={() => { reset(); onBrowse(); }} />
-        : <Button secondary label={t('रहने दें', 'राहू द्या', 'Cancel')[l]} onPress={reset} />}
-    </>}
-  </View>;
+      <Modal visible={visible} transparent onRequestClose={reset}>
+        <View style={[styles.backdrop, { paddingTop: insets.top }]}>
+          <ScrollView style={styles.sheet} contentContainerStyle={[styles.panel,
+            { paddingBottom: insets.bottom + spacing.lg }]}>
+            <AppText variant="title" accessibilityRole="header">{labels.idle[l]}</AppText>
+            <AppText accessibilityLiveRegion="polite">
+              {phase === 'confirm' ? '“' + heard + '”' : phase === 'error' ? problems[problem][l]
+                : phase === 'listening' ? strings.voiceExample
+                : t('जैसे, “कैब बुक करना है।” निजी जानकारी मत बताइए। आवाज़ सरवम को जाएगी।',
+                  'उदा. “कॅब बुक करायची आहे.” खाजगी माहिती सांगू नका. आवाज सरवमकडे जाईल.',
+                  'Try “Book a cab”. Audio goes to Sarvam. Leave out personal details.')[l]}
+            </AppText>
+            <Button label={idle ? strings.beginVoice : labels[phase][l]} onPress={act}
+              disabled={phase === 'checking' || phase === 'opening'} />
+            {phase === 'error' && <Button secondary
+              label={t('सूची से चुनें', 'यादीतून निवडा', 'Choose from the list')[l]}
+              onPress={() => { reset(); onBrowse(); }} />}
+            <Button secondary label={idle ? strings.voiceClose : t('रहने दें', 'राहू द्या', 'Cancel')[l]} onPress={reset} />
+          </ScrollView>
+        </View>
+      </Modal>
+    </>
+  );
 }
 
-const privacy = t('आवाज़ सरवम को जाएगी। निजी जानकारी न बोलें।',
-  'आवाज सरवमकडे जाईल. वैयक्तिक माहिती सांगू नका.', 'Sarvam receives your audio. Leave out personal details.');
-
 const styles = StyleSheet.create({
-  voice: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.companionSoft,
-    borderRadius: radius.card, padding: spacing.md },
-  mic: { width: layout.mic, height: layout.mic, borderRadius: radius.full, alignItems: 'center',
-    justifyContent: 'center', backgroundColor: colors.companion },
-  text: { flex: 1 },
-  compact: { padding: spacing.sm },
-  smallMic: { width: layout.touch, height: layout.touch },
+  voice: {
+    width: '100%', maxWidth: layout.homeWidth, flexDirection: 'row', alignItems: 'center',
+    gap: spacing.md, padding: spacing.md, marginVertical: spacing.sm,
+    borderRadius: radius.lesson, backgroundColor: colors.voice,
+  },
+  mic: {
+    width: layout.touch, height: layout.touch, borderRadius: radius.full,
+    alignItems: 'center', justifyContent: 'center', backgroundColor: colors.companion,
+  },
+  words: { flex: 1 },
+  title: { color: colors.onAction },
+  hint: { color: colors.voiceHint },
+  backdrop: { flex: 1, justifyContent: 'flex-end', alignItems: 'center', backgroundColor: colors.scrim },
+  sheet: {
+    width: '100%', maxWidth: layout.homeWidth, flexGrow: 0, backgroundColor: colors.paper,
+    borderTopLeftRadius: radius.sheet, borderTopRightRadius: radius.sheet,
+  },
+  panel: { gap: spacing.md, padding: spacing.xl },
 });
