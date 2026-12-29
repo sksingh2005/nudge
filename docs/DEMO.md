@@ -26,21 +26,25 @@ On December 29, a 360 × 800 Chrome check found all 16 lesson links in each of t
 
 ## The current video
 
-[The published video](https://nudge-helper.vercel.app/demo.mp4) runs 2:33 with English subtitles and opens without sign-in. It was added on December 26, so it does not show later work such as maps, food, the picture menu, the learning path or the eight preview languages. Its family is fictional and every voice is Bulbul.
+[The published video](https://nudge-helper.vercel.app/demo.mp4) runs 3:45 with English subtitles and opens without sign-in. It replaced the December 26 video on December 29. The family is fictional.
 
-## Plan for a new video, about 90 seconds
+Every voice is Bulbul v4 Flash. The narrator is `shubh_en_audiobook`, the daughter is `ritu_hi_conversation` and Maa is `sarika_hi_conversation`. Nudge keeps its own app voice.
 
-| Time | Show | Say |
-|---|---|---|
-| 0:00 | A phone call | "Beta, tu hi karde. Galat ho gaya toh?" |
-| 0:10 | Home screen | She is not afraid of the app. She is afraid of the mistake |
-| 0:18 | Bus booking, wrong date already selected | She taps **Continue** without noticing |
-| 0:25 | The companion explains it aloud | No voice-over. Let it speak |
-| 0:38 | **Dekhein, kya hota?**, then **Wapas chalein** | Nothing real was lost |
-| 0:48 | She asks a question aloud and gets an answer | Saaras, Sarvam-105B, and Bulbul |
-| 1:00 | A UPI request asks for a PIN to "receive" money | She declines it herself |
-| 1:10 | She says "Gas cylinder book karna seekhna hai", confirms the words and the gas lesson opens | She can ask for a lesson by voice |
-| 1:22 | A real parent, if one agreed to be filmed | Their own words |
+| Time | What it shows |
+|---|---|
+| 0:00 | Maa asks her daughter to book the bus. She remembers how but fears tapping the wrong date |
+| 0:27 | What Nudge is, then Home |
+| 0:44 | The bus lesson. She taps Sunday, hears why it matters and sees what a real app could have cost |
+| 1:14 | She asks aloud whether she will be charged. Sarvam answers live and the wait is not cut |
+| 1:29 | Bus, seat, practice PIN and ticket. These steps are sped up, and the screen says so |
+| 1:52 | What changes next time, how code finds the mistake and which Sarvam models handle her question |
+| 2:20 | Spot a scam: Stop, Think, Take Action, a fake “digital arrest” call and the 1930 help page |
+| 3:09 | Other lessons, languages and what the first two people showed us |
+| 3:36 | Maa does it herself |
+
+The app screens were recorded from the live site. Maa’s question was a Bulbul clip played into the microphone input, so it does not test a real person’s voice.
+
+## If the video is recorded again
 
 Do not say that Nudge builds a new app from the request. It opens a ready lesson.
 
