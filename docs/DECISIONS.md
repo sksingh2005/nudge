@@ -27,6 +27,10 @@
 | Use Service Desk for detailed choices | Keep ruled rows for comparisons. The December 28 Home decision below replaces the original Home list. |
 | Seekho Pay keeps its own look | The user asked for UPI to resemble a real payment app, so it is the one exception to Service Desk: blue buttons, a grey page, white cards and a still banner. |
 
+## Companion captions, December 30
+
+At 360 px a long question could fill both lines of the compact strip. Keep the question to one line in the preview so the answer starts in view. Expanding restores the full question. If microphone permission is blocked at the start of a lesson, show the settings guidance above the opening caption while idle. Keep the practice instructions available when expanded.
+
 ## Proposed, waiting for the user
 
 These are written into the docs as the working plan. The user has not confirmed them.

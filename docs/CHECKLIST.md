@@ -41,16 +41,15 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 ## Phase 3: the companion (December 26 to 27)
 
-- [ ] 3.1 Verify that every event and level in [Companion](COMPANION.md) has a passing test.
-  - [x] [Session tests](../src/session/practice.test.ts) cover wrong dates, two quiet hints, repeated mistakes and delayed reminders at levels 2 and 3.
-- [ ] 3.2 Open Thinking and compare all six companion states with [Design](DESIGN.md).
-  - [x] Built all six states. Five were seen in Chrome on December 26.
+- [x] 3.1 Verified the [companion event and support tables](COMPANION.md). [Practice tests](../src/session/practice.test.ts) cover the opening, tours, returns, choices, unavailable seats, corrections, review and finish. [Support tests](../src/session/memory.test.ts) cover variation guidance at all three levels, both hints at levels 1 and 2 and independent review and consequences at level 3. [Question](../src/server/ask-route.test.ts) and [playback](../src/audio/voice.test.ts) tests cover answers, pace and replay.
+- [x] 3.2 Compared Quiet, Speaking, Listening, Thinking, Answer and Microphone blocked with [Design](DESIGN.md#companion-strip-states) in Chrome at 360 × 740. On the local Marathi build, a delayed request showed “एक सेकंद”. The answer appeared beneath a one-line question. Expanding showed the whole exchange. Simulated permission denial showed the microphone instructions.
 - [ ] 3.3 Have a Hindi speaker read the bus lines aloud and approve them.
   - [x] Prepared Hindi and Marathi tours, tap responses, corrections and hints for each bus screen. Saaras transcribed all 232 recordings correctly on December 26.
-- [ ] 3.4 Check playback of every Bulbul bus line on the web and Android.
+- [ ] 3.4 Check playback of every Bulbul bus line on Android.
+  - [x] Chrome decoded all 328 local bus MP3s and detected audio in each. All 328 reached the end in a muted, accelerated playback check. Listening approval is separate.
   - [x] The user approved both voices on December 25. The wrong-date correction played in Chrome and Expo Go.
 - [ ] 3.5 Measure speech on a phone. It must start within 1.5 seconds of the wrong tap, including the one-second delay.
-  - [x] The spoken date correction started after 1.1 seconds in Chrome.
+  - [x] Chrome measured 1.1 seconds in the first check and 1.426 seconds from clicking Sunday to the first correction playback event on December 30.
 - [ ] 3.6 Check on a phone that stuck hints never overlap other audio.
   - [x] In Chrome on December 30 with a silent simulated microphone, the introduction ended at 16.0 seconds. The two date hints played at 36.4–44.1 and 65.4–70.5 seconds. No overlap or question upload occurred.
 - [ ] 3.7 Repeat the five Hindi questions on Android. Check screen accuracy, the two-sentence limit, microphone permissions and background recovery.
@@ -72,7 +71,8 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 - [ ] 4.0 Book a train ticket on a phone and compare movement with [Design](DESIGN.md).
   - [x] Added bus or train selection and shared ticket screens. [All train variations](../src/session/train.test.ts) passed. Plain, wrong-date and waitlist bookings finished in Chrome at 360 px. See [train research](TRAIN_RESEARCH.md).
-- [ ] 4.1 Finish every UPI variation in tests and verify movement against [Design](DESIGN.md) on a phone.
+- [ ] 4.1 Verify UPI movement against [Design](DESIGN.md) on a phone.
+  - [x] [UPI tests](../src/session/upi.test.ts) finish a shop payment, decline a collect request, correct an extra zero and settle a pending payment with the same amount and reference.
   - [x] Built number entry, requests and pending payments with resumption. Chrome checks covered wrong amounts and collect requests. Mobile, UPI ID, bank and balance lessons have second rounds.
 - [ ] 4.1a Complete recharge and electricity bills on a phone with recorded guidance, a wrong choice and a correction in each.
   - [x] Both Seekho Pay lessons have Hindi, Marathi and English recordings. [Bill tests](../src/session/bills.test.ts) cover corrections, totals and checkout context.
@@ -89,6 +89,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 - [ ] 5.1 Generate a complete recipe, validate it, try one repair and decline it if still invalid.
   - [x] [The planner](../src/server/sarvam.ts) matches existing lessons and generates cab fares with one retry.
 - [ ] 5.2 Confirm that a spoken request opens a lesson on a phone.
+  - [x] In desktop Chrome, the deployed site transcribed a synthetic Hindi train request, displayed the transcript for confirmation and opened the train lesson after confirmation.
   - [x] After adding a bus example, the local API matched both "Book a bus ticket" and "I want to practise booking a bus ticket" on December 30. A cab to the bus station still matched a cab, and knitting returned no lesson.
   - [x] Built voice input, transcription confirmation and waiting screens. [Routing tests](../src/screens/home/voice-result.test.ts) cover confirmed lessons and missing matches.
 - [x] 5.3 Try gas booking, recharge, electricity bill, cab, and doctor appointment. Done when at least four of five can be finished, and the result is written down. On December 28, [automated booking tests](../src/session/bookings.test.ts) reached the receipt for all five through the practice reducer and checked simulated payment amounts. Separate tests cover the cash refill. Recorded Hindi, Marathi and English requests for the two new tasks each returned the intended lesson through the live API. Phone testing remains under 5.2.
@@ -98,7 +99,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 - [ ] 6.1 Have a Marathi speaker approve the translated bus and UPI lines.
   - [x] Marathi text and recordings are available for both lessons.
-- [ ] 6.2 Complete a full bus session in Marathi, including a live answer in Marathi.
+- [x] 6.2 Completed the deployed Marathi bus lesson in Chrome. A synthetic Marathi recording asking which day to travel received a live Marathi reply naming Saturday, 2 January. The speech endpoint returned HTTP 200. The final practice ticket confirmed Lucknow to Rampur, window seat 4 and ₹390.
   - [x] Marathi recordings are available. [Synthetic conversations](SARVAM.md) passed in Hindi, Marathi and English.
 - [ ] 6.3 Get native-speaker approval for Tamil, Telugu, Bengali, Kannada, Malayalam, Gujarati, Punjabi and Odia.
   - [x] Each preview language has local screen text and 25 recordings. A synthetic spoken question passed in each.
@@ -110,6 +111,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 - [x] 7.2 Fix the three biggest problems. Done when each has been retried. Confirmed by the user on December 30.
 - [x] 7.2a Test the microphone and audio on an iPhone in Safari. Done when one spoken question is answered, or the limit is written in the README. Confirmed by the user on December 30.
 - [ ] 7.3 Check text at 200%, reduced motion, captions, and contrast. Done when every rule under Accessibility in [Design](DESIGN.md) passes.
+  - [x] Checked enlarged text in 2.2, caption expansion in 3.2 and the reduced-motion demo in 8.5. The checked theme text pairs measured at least 6.06:1. The control outline measured 3.45:1 on the page and 3.80:1 on white. Screen reader announcements, icon labels and non-colour cues still need a full review.
 
 ## Phase 8: submit (December 29)
 
@@ -119,7 +121,8 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 - [ ] 8.3 Have someone new run the project from the [README](../README.md).
   - [x] Documented setup, Sarvam use, limits and learner feedback. The December 29 review matched lessons and voice requests to the code.
 - [x] 8.4 Record the video from [Demo](DEMO.md). Done when it is uploaded and opens without sign-in. The 3:59 video went live on December 29 and downloads without sign-in.
-- [ ] 8.5 Test the live link on Android, iPhone, and laptop, and check remaining Sarvam credits. Done when the demo path works on all three.
+- [ ] 8.5 Run the live demo on Android and iPhone and check remaining Sarvam credits.
+  - [x] In desktop Chrome at 1366 × 768 with reduced motion enabled, the live demo reached the Sunday correction, showed the consequence and accepted Saturday on both the guided and independent trips. The final ticket showed ₹0 charged.
 - [ ] 8.6 Submit before 12 AM IST on December 30, when the [FAQ](https://www.sarvam.ai/year-end-hackathon/faq) says the hackathon ends. Use the instructions on Discord and the draft in [Submission](SUBMISSION.md). Done when a confirmation is received.
 
 ## Every day

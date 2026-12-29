@@ -60,8 +60,12 @@ export function PracticeStrip({ besideLesson }: { besideLesson: boolean }) {
   const [expandedText, setExpandedText] = useState<string>();
   const [contentHeight, setContentHeight] = useState(0);
   const compact = Boolean(line && !paying && step?.kind !== 'pin' && session.screen !== 'goal');
+  const question = phase !== 'thinking' && !partial && text === line?.text ? line.heard : undefined;
+  const showMicNotice = compact && mode === 'blocked' && phase === 'idle' &&
+    !session.events.length && !line?.correction && attempt.recipe.id !== 'maps';
+  const reserveSpace = line && text === line.text && longest !== text && !question && !showMicNotice;
   const preview = Math.ceil(2 * (enlarged ? Math.round(typography.body.lineHeight * layout.readingScale) : typography.body.lineHeight) * Math.min(fontScale, layout.pinnedTextScale));
-  const expandable = compact && contentHeight > preview + 1;
+  const expandable = compact && (Boolean(question) || contentHeight > preview + 1);
   const expanded = expandable && expandedText === text;
   const captionHeight = compact
     ? expanded ? Math.max(preview, height * 0.32) : preview
@@ -111,13 +115,13 @@ export function PracticeStrip({ besideLesson }: { besideLesson: boolean }) {
         {/* With very large text the words scroll, so that the ringed control stays in view. */}
         {!paying && step?.kind === 'pin' && sayAgain && <SayAgain small onPress={sayAgain} />}
         <ScrollView
-          key={text}
+          key={showMicNotice ? t.micBlocked + text : text}
           aria-live={listening && partial ? 'off' : 'polite'}
           onContentSizeChange={(_, measured) => setContentHeight(measured)}
           onScroll={activity}
           style={[styles.scroll, { maxHeight: captionHeight }]}
           alwaysBounceVertical={false}>
-          {line && text === line.text && longest !== text && (
+          {reserveSpace && (
             <AppText
               variant={compact ? 'body' : 'caption'}
               maxFontSizeMultiplier={layout.pinnedTextScale}
@@ -129,7 +133,7 @@ export function PracticeStrip({ besideLesson }: { besideLesson: boolean }) {
           )}
           <Animated.View
             key={text}
-            style={[line && text === line.text && longest !== text && styles.over, {
+            style={[reserveSpace && styles.over, {
               animationName: { from: { opacity: 0, transform: [{ translateY: reducedMotion ? 0 : 8 }] } },
               animationDuration: motion.strip,
               animationTimingFunction: motion.easeOut,
@@ -137,9 +141,13 @@ export function PracticeStrip({ besideLesson }: { besideLesson: boolean }) {
               animationDelay: phase === 'thinking' ? motion.thinkingDelay : 0,
               animationFillMode: 'backwards',
             }]}>
-            {line?.heard && phase !== 'thinking' && !partial && (
-              <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>
-                {t.youAsked} {line.heard}
+            {showMicNotice && (
+              <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>{t.micBlocked}</AppText>
+            )}
+            {question && (
+              <AppText variant="small" numberOfLines={compact && !expanded ? 1 : undefined}
+                maxFontSizeMultiplier={layout.pinnedTextScale}>
+                {t.youAsked} {question}
               </AppText>
             )}
             <View style={styles.row}>

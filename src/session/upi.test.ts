@@ -3,6 +3,7 @@ import { captionBeats } from '@/companion/caption-text';
 import type { Language } from '@/i18n/strings';
 import { fill, fillGoal } from '@/recipe/describe';
 import { upi } from '@/recipe/upi';
+import { advancePayment, startPayment } from '@/session/payment';
 import { practiceReducer, startPractice, type Practice, type PracticeAction } from '@/session/practice';
 import { canOpen, findMistakes, shouldSpeakUp, totalInr, unexplainedMistake } from '@/session/session';
 
@@ -65,6 +66,21 @@ describe('paying a shop', () => {
     const state = run(begin('upi-zero'), arrive('home'), arrive('scan'), arrive('amount'));
     expect(shouldSpeakUp(state.session, state.attempt)).toBe(false);
     expect(unexplainedMistake(state.session, state.attempt)?.mistakeId).toBe('wrong-amount');
+    const corrected = run(state, pay(250), arrive('review'), arrive('pin'), arrive('done'));
+    expect(mistakes(corrected)).toEqual([]);
+    expect(totalInr(corrected.session, corrected.attempt)).toBe(250);
+    expect(clip(corrected)).toMatch(/^upi\/wrong-amount\/finish/);
+  });
+
+  it('settles a pending shop payment without changing its reference or amount', () => {
+    const { attempt, session } = run(begin(), arrive('home'), arrive('scan'), arrive('amount'),
+      pay(250), arrive('review'), arrive('pin'));
+    const payment = startPayment(attempt, session, '4821', 'pending', friday.getTime());
+    const pending = advancePayment(payment, 'processing');
+    expect(pending.phase).toBe('pending');
+    const settled = advancePayment(pending, 'pending');
+    expect(settled).toMatchObject({ phase: 'settled', amount: 250, reference: payment.reference });
+    expect(advancePayment(settled, 'pending')).toBe(settled);
   });
 
   it('explains a wrong PIN and records nothing', () => {

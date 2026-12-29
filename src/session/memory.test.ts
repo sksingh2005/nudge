@@ -13,6 +13,22 @@ const review = (state: Practice) => run(state, arrive('bus'), { type: 'choose', 
   arrive('seat'), { type: 'choose', field: 'seat', value: 4 }, arrive('review'));
 const finish = (state: Practice) => run(review(run(state, date(1))), arrive('ticket'));
 
+it.each([1, 2, 3] as const)('keeps the no-window seat guidance at level %i', level => {
+  const seats = run(begin(level, 'bus-seat'), date(1), arrive('bus'),
+    { type: 'choose', field: 'bus', value: 'neela' }, arrive('seat'));
+  expect(seats.caption?.clip).toBe('bus/seat/no-windows/0');
+  const chosen = run(seats, { type: 'choose', field: 'seat', value: 3 });
+  expect(chosen.caption?.clip).toBe('bus/seat/kept/0');
+});
+
+it.each([1, 2] as const)('offers both hints at level %i and highlights only on the second', level => {
+  const first = run(begin(level), { type: 'nudge', stage: 1 });
+  expect(first.caption?.clip).toBe('bus/date/stuck/0');
+  expect(first.caption?.highlight).toBeUndefined();
+  const second = run(first, { type: 'nudge', stage: 2 });
+  expect(second.caption?.highlight).toEqual({ field: 'date', value: 1 });
+});
+
 it('remembers a missed date even after correction and targets it again across launches', () => {
   const state = run(begin(1, 'bus-date'), { type: 'explain' });
   const progress = remember(undefined, finish(state));
@@ -51,6 +67,7 @@ it('keeps independent review quiet, allows help, and records consequences', () =
   const seen = review(alone);
   expect(seen.caption).toBeNull();
   const consequence = run(seen, arrive('what-if'));
+  expect(consequence.caption?.clip).toBe('bus/wrong-date/consequence');
   expect(remember(undefined, consequence).recent[0]).toMatchObject({ completed: false, mistakeIds: ['wrong-date'] });
   const helped = run(alone, { type: 'support', level: 1 });
   expect(intervene(helped)).toBe(true);
