@@ -218,4 +218,4 @@ Each new language has a Bulbul persona in [profiles](../src/i18n/profiles.ts). R
 
 ## Odia
 
-Use or-IN for the interface and dates, and od-IN for Bulbul and Saaras. Two synthetic questions went through the local ask and speak handlers with live Sarvam calls. One asked if the date could still change. The other asked which day to travel. The reply identified the Saturday goal and the selected Sunday. Native-speaker review is pending.
+Use or-IN for the interface, dates and Saaras v4 realtime. Keep od-IN for Bulbul and recorded questions. Two synthetic questions went through the local ask and speak handlers with live Sarvam calls. One asked if the date could still change. The other asked which day to travel. The reply identified the Saturday goal and the selected Sunday. Native-speaker review is pending.

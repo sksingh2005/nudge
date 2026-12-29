@@ -92,7 +92,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 - [ ] 8.3 Finish the README. A first version exists. It needs setup, Sarvam use, limits, and honest test results. Done when a new person can run the project from it. On December 29 the lesson list, voice request and Sarvam use were matched to the code. Nobody new has tried the setup steps.
 - [ ] 8.4 Record the video from [Demo](DEMO.md). Done when it is uploaded and opens without sign-in. A 2:33 video from December 26 is live and opens without sign-in. It predates most lessons and languages. Decide whether to record the newer plan.
 - [ ] 8.5 Test the live link on Android, iPhone, and laptop, and check remaining Sarvam credits. Done when the demo path works on all three.
-- [ ] 8.6 Submit before 12 AM IST on December 30, when the [FAQ](https://www.sarvam.ai/year-end-hackathon/faq) says the hackathon ends. Use the instructions on Discord and the draft in [Submission](SUBMISSION.md), and add the teammates. Done when a confirmation is received.
+- [ ] 8.6 Submit before 12 AM IST on December 30, when the [FAQ](https://www.sarvam.ai/year-end-hackathon/faq) says the hackathon ends. Use the instructions on Discord and the draft in [Submission](SUBMISSION.md). Done when a confirmation is received.
 
 ## Every day
 

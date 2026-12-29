@@ -8,7 +8,8 @@ Only the final entry is considered in the judges' review. The FAQ asks for the t
 
 - **Project:** Nudge
 - **Track:** Learn a New Skill
-- **Teammates:** To be filled in by the user
+- **Team:** Prompters
+- **Teammates:** Shashank Singh and Sushant Tiwari. Enter each registered email in the form only, because this repo is public
 - **Live link:** https://nudge-helper.vercel.app
 - **One-minute demo:** https://nudge-helper.vercel.app/demo
 - **Video:** https://nudge-helper.vercel.app/demo.mp4

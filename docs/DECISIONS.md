@@ -21,6 +21,7 @@
 | Plan in docs before writing code | Every agent needs clear context |
 | The app and repo are called Nudge, under the MIT license | The user created the repo on December 25 |
 | The user is registered for the hackathon | Confirmed on December 25 |
+| The team is Prompters: Shashank Singh and Sushant Tiwari | Confirmed on December 29 for the final entry |
 | Movement in the practice apps should feel like real Indian train, bus, UPI, and food apps | The user asked on December 25. The learner should recognise the real app. See Motion and sound in [Design](DESIGN.md) |
 | Expo with pnpm, on the latest stable SDK | The user asked for it on December 25. One project covers Android, iOS, and the web link |
 | Use Service Desk for detailed choices | Keep ruled rows for comparisons. The December 28 Home decision below replaces the original Home list. |
@@ -43,7 +44,6 @@ These are written into the docs as the working plan. The user has not confirmed 
 
 | ID | Question | Needed by |
 |---|---|---|
-| Q3 | Which teammates should the final entry name? | Before the final entry |
 | Q4 | Which parents can test? None had by December 29 | Before the final entry |
 
 ## Technical decisions

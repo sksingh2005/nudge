@@ -44,5 +44,5 @@ export function isLanguage(value: unknown): value is Language {
   return allLanguages.some(code => code === value);
 }
 
-// Sarvam uses od-IN for Odia. Dates and accessibility use the BCP 47 tag or-IN.
+// Bulbul and recorded questions use od-IN. Realtime transcription, dates and accessibility use or-IN.
 export const sarvamCode = (language: Language) => language === 'or' ? 'od-IN' : language + '-IN';
