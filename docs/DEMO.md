@@ -9,12 +9,12 @@ https://nudge-helper.vercel.app
 - It opens on a phone or laptop with no sign-in.
 - A judge reaches the first companion correction within 60 seconds.
 - **Try the 1-minute demo** under **More lessons** on Home opens bus booking with `bus-date` at level 1.
-- English captions can be turned on for judges who do not read Hindi.
+- Hindi speech is paired with one caption at a time. Choose **हिन्दी** or **English** at the top to switch the whole demo between the two reading languages.
 - Everything in this path uses prepared audio.
 
-Open `/demo` directly or use **Try the 1-minute demo** on the landing page, language picker or **Home → More lessons**. Leave Sunday selected and tap **Search buses**. The Hindi correction plays with English captions enabled by default. Use **Replay** if the browser blocks autoplay.
+Open `/demo` directly or use **Try the 1-minute demo** on the landing page, language picker or **Home → More lessons**. Tap **Search buses**. The Hindi correction plays with English captions on the web. On phones using the app in Hindi, the demo opens in Hindi. Use **Listen again in Hindi** if the browser blocks autoplay.
 
-Choose **What if I kept Sunday?**, go back and tap Saturday. The demo fills in the bus and seat so the two tickets differ only by date. Select **Simulate a return visit** to hear the greeting, then try the date without hints. The simulated visit uses the outcome of this demo and never reads or writes learner progress.
+Choose **What if I kept Sunday?**, select **Change the date** and tap Saturday. The demo fills in the bus and seat so the two tickets differ only by date. Select **Practise again** to hear the greeting for a simulated visit three days later. Choose **Try on my own** to pick the date without hints. The simulated visit uses the outcome of this demo and never reads or writes learner progress.
 
 ## Trying the learning path
 

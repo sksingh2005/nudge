@@ -1,3 +1,4 @@
+import { ForwardIcon } from '@/components/forward-label';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaFrame, useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -74,7 +75,7 @@ function TicketChoices() {
             style={[styles.route, { backgroundColor: surface, borderColor: edge }]}>
             <TravelArt rail={rail} />
             <AppText variant="lead" style={{ flex: 1 }}>{t[service]}</AppText>
-            <AppText variant="title" aria-hidden>→</AppText>
+            {isWeb ? <AppText variant="title" aria-hidden>→</AppText> : <ForwardIcon />}
           </PressLink>
         );
       })}

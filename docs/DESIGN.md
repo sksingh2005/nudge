@@ -143,6 +143,7 @@ the text and screen cannot fit together, show the complete story in reading orde
 
 ### Home and Practice
 
+- On Android and iOS, keep the Home toolbar above the scrolling lessons. At large text sizes or narrow widths, keep the mark and hide the wordmark. All lessons, My learning path and Practise tapping each use one native navigation bar with a localized title and the platform Back control. Do not repeat the Home toolbar or title below it. Keep the existing web controls in the page.
 - Place the Nudge mark, text size and language controls above one short question and the companion sun. Omit the money reassurance from Home in every language. Keep payment safeguards at the relevant steps.
 - Above the tiles, suggest a lesson and offer My learning path. On the path, show recent practice history in words. Practise tapping uses a checkmark, a spoken line and a caption to explain selection and changing one’s mind.
 - Show tickets, UPI, scam recognition, shopping, food and cabs in that order. Each tile has a 96 px wide illustration and a short, wrapping label. Use 12 px gaps. Keep the sun decorative. The first tile opens the existing Bus or Train choice.

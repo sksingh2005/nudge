@@ -1,12 +1,12 @@
 import type { Href } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
+import { ForwardIcon } from '@/components/forward-label';
 import { View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { Art, type Picture } from '@/components/art';
 import { PressLink } from '@/components/press-link';
 import { serviceList } from '@/components/service-list';
-import { colors, layout } from '@/theme';
+import { layout } from '@/theme';
 
 export function TaskRow({
   href,
@@ -30,12 +30,7 @@ export function TaskRow({
         <AppText variant="lead">{title}</AppText>
         {detail && <AppText variant="small">{detail}</AppText>}
       </View>
-      <SymbolView
-        aria-hidden
-        name={{ ios: 'arrow.right', android: 'arrow_forward', web: 'arrow_forward' }}
-        size={layout.icon}
-        tintColor={colors.action}
-      />
+      <ForwardIcon />
     </PressLink>
   );
 }

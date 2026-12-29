@@ -169,7 +169,9 @@ export function MapsScreen({ step }: { step: ChooseStep }) {
   );
   const arrow = (
     <Press label={strings.back} onPress={close} style={s.icon}>
-      <AppText variant="title">←</AppText>
+      {process.env.EXPO_OS === 'web' ? <AppText variant="title">←</AppText> : (
+        <SymbolView aria-hidden name={{ ios: 'chevron.left', android: 'arrow_back' }} size={layout.icon} tintColor={colors.ink} />
+      )}
     </Press>
   );
   const next = () => goOn(id);

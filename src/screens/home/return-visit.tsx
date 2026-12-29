@@ -1,3 +1,4 @@
+import { ForwardLabel } from '@/components/forward-label';
 import { journey } from '@/i18n/journey';
 import { suggestion } from '@/session/journey';
 import { lessonTitles } from './journey';
@@ -50,7 +51,7 @@ export function ReturnVisit({ language }: { language: Language }) {
       {id && invitation && <Invitation id={id} language={language} welcome={invitation} slow={memory.slow} />}
       {id !== next && <PressLink haptic href={`/practice/${next}`} label={prompt + '. ' + title} style={styles.link}>
         <AppText variant="body">{prompt}</AppText>
-        <AppText variant="lead" style={styles.action}>{title} →</AppText>
+        <ForwardLabel>{title}</ForwardLabel>
       </PressLink>}
     </View>
   );
@@ -95,7 +96,7 @@ function Invitation({ id, language, welcome, slow }: {
       <PressLink href={`/practice/${id}`} label={title + '. ' + beat.text} style={styles.link}>
         <AppText variant="lead">{title}</AppText>
         <AppText variant="body">{beat.text}</AppText>
-        <AppText variant="control" style={styles.action}>{words('फिर से करें', 'पुन्हा करा', 'Practise again')[language]} →</AppText>
+        <ForwardLabel variant="control">{words('फिर से करें', 'पुन्हा करा', 'Practise again')[language]}</ForwardLabel>
       </PressLink>
       {canHear && <SayAgain onPress={sayAgain} />}
     </>
@@ -105,6 +106,5 @@ function Invitation({ id, language, welcome, slow }: {
 const styles = StyleSheet.create({
   card: { backgroundColor: colors.actionSoft, borderRadius: radius.card, padding: spacing.md, gap: spacing.xs },
   link: { gap: spacing.xs, minHeight: layout.touch },
-  action: { color: colors.action },
   forget: { minHeight: layout.touch, justifyContent: 'center' },
 });

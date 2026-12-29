@@ -1,3 +1,5 @@
+import { isWeb } from '@/home-route';
+import { ForwardLabel } from '@/components/forward-label';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -47,10 +49,10 @@ export function LearningPath({ language: l, openBasics }: { language: Language; 
   const groups = (Object.keys(paths) as (keyof typeof paths)[]).sort((a,b) =>
     Number(paths[b].some(id => id === next)) - Number(paths[a].some(id => id === next)));
   return <>
-    <AppText variant="title" accessibilityRole="header">{journey.path[l]}</AppText>
+    {isWeb && <AppText variant="title" accessibilityRole="header">{journey.path[l]}</AppText>}
     <AppText>{journey.anywhere[l]}</AppText>
     <Press label={journey.basics[l]} onPress={openBasics} style={styles.lesson}>
-      <AppText variant="lead" style={styles.action}>{journey.basics[l]} →</AppText>
+      <ForwardLabel>{journey.basics[l]}</ForwardLabel>
     </Press>
     {groups.map(group => <View key={group} style={styles.group}>
       <AppText variant="lead" accessibilityRole="header">{headings[group][l]}</AppText>
@@ -72,7 +74,7 @@ export function TapPractice({ language: l }: { language: Language }) {
   const { beat, sayAgain } = useWelcome(changed ? 'changed' : choice ? 'switch' : 'tap', l, undefined, slow ? 0.8 : 1);
   const t = strings[l];
   return <>
-    <AppText variant="title" accessibilityRole="header">{journey.basics[l]}</AppText>
+    {isWeb && <AppText variant="title" accessibilityRole="header">{journey.basics[l]}</AppText>}
     <View style={styles.lesson}>
       <AppText variant="lead" accessibilityLiveRegion="polite">{beat.text}</AppText>
       <SayAgain onPress={sayAgain} />

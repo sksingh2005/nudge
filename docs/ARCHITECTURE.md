@@ -110,7 +110,9 @@ Differences from the plan below:
 
 ### Home and learning progress
 
-[My learning path](../src/screens/home/journey.tsx) is a view within Home. It groups 16 lessons under Travel, Money and bills, and Everyday needs. Spot a scam stays separate. Practise tapping lets the learner switch between a bus and a train and open the chosen lesson. This exercise leaves lesson progress unchanged.
+Android and iOS push `/lessons`, `/learning-path` and `/tap-practice` onto the native stack. Each uses one localized header. On the web these remain views within Home.
+
+[My learning path](../src/screens/home/journey.tsx) groups 16 lessons under Travel, Money and bills, and Everyday needs. Spot a scam stays separate. Practise tapping lets the learner switch between a bus and a train and open the chosen lesson. This exercise leaves lesson progress unchanged.
 
 [Lesson suggestions](../src/session/journey.ts) start with Bus. After a correction or an unfinished saved visit, Home suggests the same lesson again. Otherwise it looks for a lesson without a recent completion, starting with the rest of the same group. If every lesson has a completion, it suggests the last one. These suggestions never lock a lesson or restore a half-filled screen.
 

@@ -292,3 +292,11 @@ The docs disagreed about generated practice apps. The code matches a confirmed v
 Home starts with one suggested bus lesson. Learners can open any topic or first practise changing a selection with two pictures. Use the existing five recent attempts per recipe to suggest another try after a mistake or the next unpractised activity after a clean finish. Display independent completion only when the saved visit supports it. Free exploration still does not count.
 
 Keep larger text on this device separately from progress. Reuse the existing speech speed preference for the new slow speech control. Add Odia as a preview with the same local and on-demand coverage as the other preview languages. Every language now includes the three short recordings for tapping practice.
+
+## December 29 — Mobile navigation
+
+Use the native stack for All lessons, My learning path and Practise tapping so the header, system Back and swipe gesture return to the same previous screen. Keep the Home toolbar on the mobile Home screen and preserve the existing web layout.
+
+## December 29 — A quieter bus demo
+
+Show one caption at a time. The top language switch changes the instructions, dates and captions together while the prepared Hindi voice continues. Keep the main action within reach on phones and let it scroll on short screens or with large system text. The demo still uses a separate practice session.

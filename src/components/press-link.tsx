@@ -29,7 +29,7 @@ export function PressLink({
   label: string;
   style: StyleProp<ViewStyle>;
 }>) {
-  const { borderRadius, borderCurve, flexGrow, flexBasis } = StyleSheet.flatten(style) ?? {};
+  const { borderRadius, borderCurve, flexGrow, flexShrink, flexBasis } = StyleSheet.flatten(style) ?? {};
   return (
     <Link
       href={href}
@@ -42,7 +42,7 @@ export function PressLink({
         accessibilityRole="link"
         accessibilityLabel={label}
         android_ripple={{ color: colors.ripple, foreground: true }}
-        style={{ borderRadius, borderCurve, flexGrow, flexBasis, overflow: 'hidden' }}>
+        style={{ borderRadius, borderCurve, flexGrow, flexShrink, flexBasis, overflow: 'hidden' }}>
         {(state) => {
           // The web adds hovered to the state. The shared type does not list it.
           const { pressed, hovered = false } = state as { pressed: boolean; hovered?: boolean };

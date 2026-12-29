@@ -1,6 +1,6 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useReducer, useRef, useState, type ComponentRef } from 'react';
-import { AppState, ScrollView, StyleSheet, View } from 'react-native';
+import { AppState, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useSpeaking } from '@/audio/speaking';
@@ -10,26 +10,33 @@ import { AppText } from '@/components/app-text';
 import { Art } from '@/components/art';
 import { Button } from '@/components/button';
 import { Press } from '@/components/press';
-import { homeRoute } from '@/home-route';
+import { useLanguage } from '@/i18n/language';
+import { homeRoute, isWeb } from '@/home-route';
 import { describe, formatInr } from '@/recipe/describe';
 import { demoLine, demoReducer, startDemo, type DemoAction } from '@/session/demo';
 import { totalInr } from '@/session/session';
 import { colors, layout, radius, spacing } from '@/theme';
 
 const headings = {
-  search: 'Book a bus for Saturday',
-  correction: 'Check the travel date',
-  consequence: 'What would have happened?',
-  change: 'Change just the date',
-  ticket: 'Your Saturday ticket',
-  return: 'Welcome back',
-  alone: 'Try it on your own',
-  done: 'Saturday it is!',
+  search: ['Book a bus for Saturday', 'शनिवार की बस बुक करें'],
+  correction: ['Choose Saturday', 'शनिवार चुनें'],
+  consequence: ['If you chose Sunday', 'अगर आप रविवार चुनते'],
+  change: ['Choose Saturday', 'शनिवार चुनें'],
+  ticket: ['Your Saturday ticket', 'आपका शनिवार का टिकट'],
+  return: ['Welcome back', 'फिर से स्वागत है'],
+  alone: ['Choose Saturday on your own', 'अब खुद शनिवार चुनें'],
+  done: ['You chose Saturday!', 'आपने शनिवार चुन लिया!'],
 };
 
 export function Demo() {
   const [state, dispatch] = useReducer(demoReducer, null, () => startDemo(new Date()));
-  const [english, setEnglish] = useState(true);
+  const saved = useLanguage();
+  const [language, setLanguage] = useState<'hi' | 'en'>();
+  const lang = language ?? (!isWeb && saved === 'hi' ? 'hi' : 'en');
+  const english = lang === 'en';
+  const text = (en: string, hi: string) => english ? en : hi;
+  const { height, fontScale } = useWindowDimensions();
+  const pin = !isWeb && height / fontScale >= layout.shortCheckoutHeight;
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -41,13 +48,13 @@ export function Demo() {
     if (typeof correction === 'number') prepareVoice([correction]);
   }, [state]);
   const hindi = demoLine(state, 'hi');
-  const translation = demoLine(state, 'en');
+  const caption = english ? demoLine(state, 'en') : hindi;
   const source = sourceOf(hindi, 'hi');
   const preview = scene === 'consequence';
   const ticket = preview || scene === 'ticket' || scene === 'done';
   const choose = scene === 'correction' || scene === 'change' || scene === 'alone';
   const saturday = Number(attempt.wants.date);
-  const date = (day: number) => describe('date', day, attempt, 'en');
+  const date = (day: number) => describe('date', day, attempt, lang);
 
   useFocusEffect(useCallback(() => {
     if (source !== undefined) speak(source);
@@ -74,81 +81,93 @@ export function Demo() {
     );
   }
 
+  const primary = scene === 'search' ? (
+    <Button label={text('Search buses', 'बसें खोजें')} onPress={() => act('search')} />
+  ) : preview ? (
+    <Button label={text('Change the date', 'तारीख बदलें')} onPress={() => act('back')} />
+  ) : scene === 'ticket' ? (
+    <Button label={text('Practise again', 'फिर अभ्यास करें')} onPress={() => act('return')} />
+  ) : scene === 'return' ? (
+    <Button label={text('Try on my own', 'खुद कोशिश करें')} onPress={() => act('alone')} />
+  ) : null;
+
   return (
-    <View style={[styles.page, { paddingTop: insets.top }]}>
+    <View style={[styles.page, { paddingTop: insets.top, paddingBottom: insets.bottom,
+      paddingHorizontal: Math.max(insets.left, insets.right) }]}>
       <View style={styles.top}>
-        <AppText variant="control">Nudge · 1-minute demo</AppText>
-        <Press label="Exit demo" style={styles.tap} onPress={() => router.canGoBack() ? router.back() : router.replace('/')}>
-          <AppText variant="control" style={styles.link}>Exit</AppText>
+        <Press label={text('Exit demo', 'डेमो बंद करें')} style={styles.tap}
+          onPress={() => router.canGoBack() ? router.back() : router.replace(homeRoute)}>
+          <AppText variant="control" style={styles.link}>{text('Exit', 'बंद करें')}</AppText>
+        </Press>
+        <AppText variant="control">{text('Bus demo', 'बस का डेमो')}</AppText>
+        <Press label={text('हिन्दी में पढ़ें', 'Read in English')} style={styles.tap}
+          onPress={() => setLanguage(english ? 'hi' : 'en')}>
+          <AppText variant="control" style={styles.link}>{text('हिन्दी', 'English')}</AppText>
         </Press>
       </View>
-      <ScrollView ref={scroll} contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + spacing.xl }]}>
+      <ScrollView ref={scroll} style={styles.flex} contentContainerStyle={styles.scroll}>
         <View style={styles.column}>
           <View>
-            {scene === 'return' && <AppText variant="small">Simulated return visit · Three days later</AppText>}
-            <AppText variant="title" accessibilityRole="header">{headings[scene]}</AppText>
+            {scene === 'return' && <AppText>{text('Imagine it’s three days later', 'मान लीजिए तीन दिन बीत गए')}</AppText>}
+            <AppText variant="title" accessibilityRole="header">{headings[scene][english ? 0 : 1]}</AppText>
           </View>
           {scene !== 'return' && (
             <View style={[styles.card, preview && styles.preview]}>
-              <View style={styles.route}>
-                <Art picture={attempt.recipe.picture} size={layout.pictogram} />
-                <AppText variant="lead" style={styles.flex}>Lucknow → Rampur</AppText>
-              </View>
+              {!choose && (
+                <View style={styles.route}>
+                  <Art picture={attempt.recipe.picture} size={layout.pictogram} />
+                  <AppText variant="lead" style={styles.flex}>{text('Lucknow → Rampur', 'लखनऊ → रामपुर')}</AppText>
+                </View>
+              )}
               {choose ? (
                 <>
-                  <AppText variant="small">Travel on Saturday. Choose the date for your ticket.</AppText>
                   {day(scene === 'alone' ? 1 : 0)}
                   {day(scene === 'alone' ? 0 : 1)}
                 </>
               ) : (
                 <>
-                  <AppText variant="small">{ticket ? 'Practice ticket' : 'Preselected travel date'}</AppText>
+                  <AppText>{ticket ? text('Practice ticket', 'अभ्यास का टिकट') : text('Selected date', 'चुनी हुई तारीख')}</AppText>
                   <AppText variant="lead">{date(Number(session.choices.date))}</AppText>
                   {ticket && (
                     <View style={styles.stub}>
-                      <AppText>Neela Tara Bus · 09:00 · Seat 4</AppText>
-                      <AppText variant="control">{formatInr(totalInr(session, attempt))} · ₹0 charged</AppText>
+                      <AppText>{text('Neela Tara · 09:00 · Seat 4', 'नीला तारा · 09:00 · सीट 4')}</AppText>
+                      <AppText variant="control">{formatInr(totalInr(session, attempt))} · {text('₹0 charged', 'कोई पैसे नहीं कटे')}</AppText>
                     </View>
                   )}
                 </>
               )}
             </View>
           )}
-          {scene === 'search' && <AppText>Leave Sunday selected and tap Search buses to hear how Nudge helps. The demo fills in the bus and seat.</AppText>}
-          {preview && <AppText>A Sunday ticket would leave you without a ride on Saturday. You can still change it here.</AppText>}
-          {scene === 'alone' && <AppText>Nudge will stay quiet while you choose.</AppText>}
-          {scene === 'done' && <AppText>You chose the travel date yourself. Your demo stays separate from your practice history.</AppText>}
-          {hindi && (
+          {caption && (
             <View style={styles.voice}>
-              <View style={styles.row}>
-                <AppText variant="control">Nudge · हिन्दी</AppText>
-                {source !== undefined && (
-                  <Press label={speaking ? 'Stop' : 'Replay'} style={styles.tap}
-                    onPress={() => speaking ? stopSpeaking() : speak(source)}>
-                    <AppText variant="control" style={styles.link}>{speaking ? 'Stop' : 'Replay'}</AppText>
-                  </Press>
-                )}
-              </View>
               <View accessibilityLiveRegion="polite">
-                <AppText variant="caption" accessibilityLanguage="hi-IN">{hindi.text}</AppText>
-                {english && <AppText style={styles.translation}>{translation?.text}</AppText>}
+                <AppText variant="caption" accessibilityLanguage={english ? 'en-IN' : 'hi-IN'}>{caption.text}</AppText>
               </View>
-              <Press label="English captions" selected={english} style={styles.tap} onPress={() => setEnglish(value => !value)}>
-                <AppText variant="control" style={styles.link}>English captions · {english ? 'On' : 'Off'}</AppText>
-              </Press>
+              {source !== undefined && (
+                <Press label={speaking ? text('Stop', 'रोकें') : text('Listen again in Hindi', 'फिर सुनें')}
+                  style={styles.listen} onPress={() => speaking ? stopSpeaking() : speak(source)}>
+                  <AppText variant="control" style={styles.link}>
+                    {speaking ? text('Stop', 'रोकें') : text('Listen again in Hindi', 'फिर सुनें')}
+                  </AppText>
+                </Press>
+              )}
             </View>
           )}
-          {scene === 'search' && <Button label="Search buses" onPress={() => act('search')} />}
-          {scene === 'correction' && <Button secondary label="What if I kept Sunday?" onPress={() => act('preview')} />}
-          {preview && <Button label="Go back and change the date" onPress={() => act('back')} />}
-          {scene === 'ticket' && <Button label="Simulate a return visit" onPress={() => act('return')} />}
-          {scene === 'return' && <Button label="Try the date on my own" onPress={() => act('alone')} />}
-          {(scene === 'return' || scene === 'done') && (
-            <Button secondary={scene === 'return'} label="Explore Nudge" onPress={() => router.dismissTo(homeRoute)} />
+          {scene === 'correction' && <Button secondary label={text('What if I kept Sunday?', 'अगर रविवार ही रखा तो?')} onPress={() => act('preview')} />}
+          {!pin && primary}
+          {scene === 'done' && (
+            <>
+              <Button label={text('Explore Nudge', 'और अभ्यास करें')} onPress={() => router.dismissTo(homeRoute)} />
+              <Button secondary label={text('Replay demo', 'डेमो फिर से देखें')} onPress={() => act('restart')} />
+            </>
           )}
-          {scene === 'done' && <Button secondary label="Replay demo" onPress={() => act('restart')} />}
         </View>
       </ScrollView>
+      {pin && primary && (
+        <View style={styles.footer}>
+          <View style={styles.column}>{primary}</View>
+        </View>
+      )}
     </View>
   );
 }
@@ -156,7 +175,7 @@ export function Demo() {
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: colors.page },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap',
-    paddingHorizontal: spacing.lg, backgroundColor: colors.card, borderBottomWidth: 2, borderColor: colors.action },
+    paddingHorizontal: spacing.lg, backgroundColor: colors.card, borderBottomWidth: StyleSheet.hairlineWidth, borderColor: colors.line },
   scroll: { alignItems: 'center', padding: spacing.lg },
   column: { width: '100%', maxWidth: layout.maxWidth, gap: spacing.md },
   card: { backgroundColor: colors.card, padding: spacing.lg, gap: spacing.sm, borderRadius: radius.tile },
@@ -167,9 +186,9 @@ const styles = StyleSheet.create({
   day: { minHeight: layout.touch, justifyContent: 'center', paddingHorizontal: spacing.md,
     borderRadius: radius.control, borderWidth: 1, borderColor: colors.line },
   ring: { borderWidth: 4, borderColor: colors.companion },
-  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' },
-  voice: { backgroundColor: colors.companionSoft, borderRadius: radius.tile, paddingHorizontal: spacing.lg },
-  translation: { marginTop: spacing.sm },
+  footer: { alignItems: 'center', paddingHorizontal: spacing.lg, paddingVertical: spacing.md },
+  voice: { backgroundColor: colors.companionSoft, borderRadius: radius.tile, paddingHorizontal: spacing.lg, paddingTop: spacing.md },
+  listen: { minHeight: layout.touch, justifyContent: 'center', alignSelf: 'flex-start' },
   tap: { minHeight: layout.touch, minWidth: layout.touch, justifyContent: 'center', alignItems: 'center' },
   link: { color: colors.action },
 });
