@@ -32,14 +32,14 @@ Every voice is Bulbul v4 Flash. The narrator is `shubh_en_audiobook`, the daught
 
 | Time | What it shows |
 |---|---|
-| 0:00 | One mother, three phone calls and one worry. Then what Nudge is |
-| 0:15 | **Case 1, the wrong date.** Maa asks Meena to book the bus. She fears tapping the wrong date |
-| 0:41 | The bus lesson. She taps Sunday, hears why it matters and sees what a real app could have cost |
+| 0:00 | Maa asks her daughter Meena to book the bus. She fears tapping the wrong date |
+| 0:24 | One mother, three phone calls and one worry. Then what Nudge is |
+| 0:41 | **Case 1, the wrong date.** The bus lesson. She taps Sunday, hears why it matters and sees what a real app could have cost |
 | 1:14 | She asks aloud whether she will be charged. Sarvam answers live and the wait is not cut |
 | 1:25 | Bus, seat, practice PIN and ticket. These steps are sped up, and the screen says so. Then what changes next time |
 | 1:42 | **Case 2, live location.** She picks the whole colony group in practice, then only Meena. The next evening she uses it for real |
 | 2:26 | **Case 3, the fake police call.** She practises Stop, Think, Take Action and a “digital arrest” call |
-| 2:52 | A scammer calls. She hangs up, tells her daughter and calls 1930 |
+| 2:53 | A scammer calls. She hangs up, tells her daughter and calls 1930 |
 | 3:20 | How code finds the mistake and which Sarvam models handle her question |
 | 3:36 | Other lessons, languages and what the first two people showed us |
 | 3:49 | Maa does it herself |
