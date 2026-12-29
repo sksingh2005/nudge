@@ -90,7 +90,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 - [x] 8.1 Choose the name: Nudge.
 - [ ] 8.2 Add the 1-minute demo path and English captions. Built at `/demo`. Done when a new person reaches the first correction within 60 seconds. A timed first-time user test is still pending.
 - [ ] 8.3 Finish the README. A first version exists. It needs setup, Sarvam use, limits, and honest test results. Done when a new person can run the project from it. On December 29 the lesson list, voice request and Sarvam use were matched to the code. Nobody new has tried the setup steps.
-- [x] 8.4 Record the video from [Demo](DEMO.md). Done when it is uploaded and opens without sign-in. The 3:45 video went live on December 29 and downloads without sign-in.
+- [x] 8.4 Record the video from [Demo](DEMO.md). Done when it is uploaded and opens without sign-in. The 3:59 video went live on December 29 and downloads without sign-in.
 - [ ] 8.5 Test the live link on Android, iPhone, and laptop, and check remaining Sarvam credits. Done when the demo path works on all three.
 - [ ] 8.6 Submit before 12 AM IST on December 30, when the [FAQ](https://www.sarvam.ai/year-end-hackathon/faq) says the hackathon ends. Use the instructions on Discord and the draft in [Submission](SUBMISSION.md). Done when a confirmation is received.
 

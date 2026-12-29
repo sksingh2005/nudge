@@ -6,9 +6,9 @@ With Nudge, she keeps the phone. She can pick the wrong day, hear why it matters
 
 [**Try Nudge**](https://nudge-helper.vercel.app) · Sarvam Year-End Hackathon · Learn a New Skill
 
-[![Watch the Nudge demo, 3 minutes 45 seconds](docs/images/demo-video.jpg)](https://nudge-helper.vercel.app/demo.mp4)
+[![Watch the Nudge demo, 3 minutes 59 seconds](docs/images/demo-video.jpg)](https://nudge-helper.vercel.app/demo.mp4)
 
-**[Watch the demo](https://nudge-helper.vercel.app/demo.mp4)** (3:45, English subtitles). Every voice is Sarvam Bulbul, and the family is fictional.
+**[Watch the demo](https://nudge-helper.vercel.app/demo.mp4)** (3:59, English subtitles). Every voice is Sarvam Bulbul. The people and the calls are fictional.
 
 ## Try it in one minute
 
