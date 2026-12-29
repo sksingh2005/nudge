@@ -1,4 +1,10 @@
-import { voiceCommand } from '@/companion/voice-command';
+import { asksForHelp, voiceCommand } from '@/companion/voice-command';
+
+it.each(['बेटा, मुझे समझ नहीं आ रहा, अब क्या करूँ?', 'मला समजत नाही, आता काय करू?', 'I’m stuck. What should I do next?', 'Ab kya karun?'])(
+  'recognises a complete request for help in %s', text => expect(asksForHelp(text)).toBe(true));
+
+it.each(['What next? My money was deducted.', 'अब क्या करूँ, उन्होंने पिन माँगा है?', 'How do I stop location sharing?', 'Please repeat that', ''])(
+  'keeps specific questions and commands out of generic help in %s', text => expect(asksForHelp(text)).toBe(false));
 
 it.each([
   ['बेटा, एक बार फिर से बोलो ना।', 'repeat'],

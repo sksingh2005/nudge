@@ -104,7 +104,8 @@ function ReadyPractice({ recipe, progress, children }: PropsWithChildren<{ recip
   }, [speakUp, session.choices]);
 
   return (
-    <PracticeContext value={{ ...practice, ...asking, checkout, language, dispatch, inPayApp, paying, setPaying }}>
+    <PracticeContext value={{ ...practice, ...asking, caption: asking.line?.correction ?? practice.caption,
+      checkout, language, dispatch, inPayApp, paying, setPaying }}>
       {children}
     </PracticeContext>
   );

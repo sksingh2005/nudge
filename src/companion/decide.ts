@@ -195,7 +195,7 @@ export function decide(
 }
 
 /** Names what is wrong with this very choice, so that the learner learns more than "not that one". */
-function wrongLine({ field, mistakeId }: Rule, session: Session, { recipe, today, wants }: Attempt): LineId {
+export function wrongLine({ field, mistakeId }: Rule, session: Session, { recipe, today, wants }: Attempt): LineId {
   const [chosen, wanted] = [session.choices[field], wants[field]];
   if (recipe.steps.some((step) => step.kind === 'date' && step.field === field)) {
     if (chosen === 0) return 'today';
@@ -204,5 +204,6 @@ function wrongLine({ field, mistakeId }: Rule, session: Session, { recipe, today
   if (recipe.steps.some((step) => step.kind === 'amount' && step.field === field)) {
     return Number(chosen) > Number(wanted) ? 'more' : 'less';
   }
-  return timesMade(mistakeId, session) % 2 === 0 ? 'again' : 'first';
+  const count = timesMade(mistakeId, session);
+  return count > 0 && count % 2 === 0 ? 'again' : 'first';
 }

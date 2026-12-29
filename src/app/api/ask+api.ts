@@ -1,7 +1,8 @@
 import type { AskResult } from '@/companion/ask';
 import { brief, travelAnswer, isFalseComfort } from '@/companion/brief';
 import { withoutEcho } from '@/companion/echo';
-import { voiceCommand } from '@/companion/voice-command';
+import { asksForHelp, voiceCommand } from '@/companion/voice-command';
+import { screenHelp } from '@/companion/screen-help';
 import { isTooOften, sign } from '@/server/guard';
 import { readContext } from '@/server/read-context';
 import { verifiedTranscript } from '@/server/live';
@@ -53,6 +54,8 @@ async function reply(
 
   const direct = travelAnswer(heard, attempt, session, language);
   if (direct) return { kind: 'answer', heard, text: direct, signature: sign(direct, language), stream: true };
+
+  if (asksForHelp(heard) && screenHelp(attempt, session, language).length) return { kind: 'help', heard };
 
   // Both at once, because most of what learners say is a question.
   const scamLesson = attempt.recipe.steps.some(({ kind }) => kind === 'request' || kind === 'caller');

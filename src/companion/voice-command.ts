@@ -1,8 +1,24 @@
 /** Only complete requests qualify. "How do I stop a payment?" is a question. */
-export function voiceCommand(transcript: string) {
+function normalizeRequest(transcript: string) {
   const words = transcript.normalize().toLowerCase().replace(/[,.!।…،]+/gu, ' ').trim().replace(/\s+/g, ' ');
   const request = words.replace(/\s*\?+$/, '').replace(/^(?:(?:बेटा|बेटी|बाळा|beta|beti|कृपया|प्लीज़|प्लीज|please|(?:can|could|would) you(?: please)?) )+/, '')
     .replace(/(?: (?:बेटा|बेटी|बाळा|beta|beti|प्लीज़|प्लीज|please|ना|na))+$/, '');
+  return { words, request };
+}
+
+/** Leave specific questions and mixed requests to the conversation. */
+export function asksForHelp(transcript: string) {
+  const { request } = normalizeRequest(transcript);
+  const next = request.replace(/^(?:मुझे समझ नहीं आ रह[ाी]|mujhe samajh nahi aa rah[ai]|मला समजत नाही|i(?:['’]m| am) stuck)(?: |$)/u, '');
+  return (!next && !!request) ||
+    /^(?:(?:अब |आगे )?क्या कर(?:ूं|ूँ|ें)|मदद (?:करो|कीजिए))$/u.test(next) ||
+    /^(?:(?:ab |aage )?kya kar(?:u|un|oon)|madad karo)$/.test(next) ||
+    /^(?:(?:आता |पुढे )?काय करू|मदत करा)$/u.test(next) ||
+    /^(?:what (?:do|should) i do(?: next| now)?|what next|help(?: me)?)$/.test(next);
+}
+
+export function voiceCommand(transcript: string) {
+  const { words, request } = normalizeRequest(transcript);
   if (/^(?:(?:थोड़ा |ज़रा )?(?:स्लो|slow) (?:बोलो|बोलिए)|(?:thoda )?(?:dheere|dhire|slow) (?:bolo|boliye))$/.test(request)) return 'slow';
   if (/^(?:(?:एक बार )?(?:रिपीट|repeat) (?:करो|करिए|कर दीजिए)|(?:ek baar )?(?:phir se bolo|repeat karo))$/.test(request)) return 'repeat';
   if (

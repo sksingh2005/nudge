@@ -1,6 +1,6 @@
 import { useFocusEffect } from 'expo-router';
 import { useAudioRecorder } from 'expo-audio';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState } from 'react-native';
 
 import { canTalkOver, closeMicrophone, dropRecording, openMicrophone, permission, questionRecording } from '@/audio/microphone';
@@ -16,6 +16,7 @@ import { askContext, type AskContext, type LastSaid, type Turn } from '@/compani
 import { fetchAnswerVoice, fetchGuidance, sendDeliveryNote, sendQuestion } from '@/companion/ask-companion';
 import type { DeliveryNote } from '@/companion/delivery-note';
 import { captionBeats } from '@/companion/caption-text';
+import { screenHelp, type HelpBeat } from '@/companion/screen-help';
 import { withoutEcho } from '@/companion/echo';
 import { replies, type ReplyId } from '@/companion/replies';
 import { tapHaptic } from '@/haptics';
@@ -28,7 +29,7 @@ import { intervene, type Support } from '@/session/memory';
 import type { Practice, PracticeAction } from '@/session/practice';
 import { shouldSpeakUp, type Session } from '@/session/session';
 
-type Answer = VoiceSource & { text: string; heard?: string; signature?: string; fallback?: Answer; point?: Point };
+type Answer = VoiceSource & { text: string; heard?: string; signature?: string; fallback?: Answer; point?: Point; correction?: HelpBeat['correction'] };
 /** What the companion is saying, and which beat of it. */
 type Said = { beats: Answer[]; at: number };
 
@@ -89,7 +90,7 @@ export function useQuestion(practice: Practice, language: Language, paying: bool
   const quiet = useRef(false);
   const access = useRef<Promise<boolean> | null>(null);
   const enabled = useRef(false);
-  const previous = useRef<{ caption: Practice['caption']; request: typeof request } | null>(null);
+  const previous = useRef<{ session: Session; caption: Practice['caption']; request: typeof request } | null>(null);
   const pending = useRef(Promise.resolve());
   const failures = useRef(0);
   const lastActivity = useRef(0);
@@ -213,9 +214,10 @@ export function useQuestion(practice: Practice, language: Language, paying: bool
     const replay = previous.current?.request !== request && request.replay;
     const listenRequested = previous.current?.request !== request && request.listen;
     let learnerHasFloor = Boolean(listenRequested);
-    previous.current = { caption, request };
+    const moved = previous.current?.session !== session;
+    previous.current = { session, caption, request };
     const prepared = caption && captionBeats(caption, attempt, language, name);
-    if (changed) setSaid(null);
+    if (changed || moved) setSaid(null);
     setPartial('');
     setPhase('idle');
     activity();
@@ -235,7 +237,7 @@ export function useQuestion(practice: Practice, language: Language, paying: bool
 
     function lastBeat() {
       const last = lastSpoken.current;
-      return last?.beats[last.at];
+      return last?.session === session ? last.beats[last.at] : undefined;
     }
 
     function contextForTurn(): AskContext {
@@ -503,9 +505,15 @@ export function useQuestion(practice: Practice, language: Language, paying: bool
         setSaid({ beats: [{ text: strings[language].tryAlone }], at: 0 });
         return;
       }
+      if (result.kind === 'help') {
+        const help = screenHelp(attempt, session, language, lastBeat()?.clip, name);
+        if (!help.length) return play([reply('unclear', language)]);
+        dispatch({ type: 'replayHelp' });
+        return play([{ ...help[0], heard: result.heard }, ...help.slice(1)]);
+      }
       if (result.kind === 'repeat') {
         const last = lastSpoken.current;
-        return play(last?.session.screen === session.screen ? [last.beats[last.at]] : prepared ?? [reply('unclear', language)]);
+        return play(last?.session === session ? [last.beats[last.at]] : prepared ?? [reply('unclear', language)]);
       }
       if (result.kind === 'reply') {
         const action = afterReply(result.reply);
@@ -558,6 +566,14 @@ export function useQuestion(practice: Practice, language: Language, paying: bool
   const line: Answer | null = beats?.[said?.at ?? 0] ?? null;
   // The strip keeps room for this one, so that no button moves between two beats.
   const longest = beats?.reduce((most, { text }) => (text.length > most.length ? text : most), '') ?? '';
+  const hasHint = useMemo(() => screenHelp(attempt, session, language).length > 0, [attempt, session, language]);
+  const askHint = hasHint ? () => {
+    activity();
+    const last = lastSpoken.current;
+    const clip = last?.session === session ? last.beats[last.at].clip : undefined;
+    dispatch({ type: 'replayHelp' });
+    setRequest({ replay: screenHelp(attempt, session, language, clip, name) });
+  } : undefined;
   const replayable = said?.beats ?? preparedBeats;
   const sayAgain = replayable && replayable.some((beat) => sourceOf(beat, language) !== undefined)
     ? () => {
@@ -567,7 +583,7 @@ export function useQuestion(practice: Practice, language: Language, paying: bool
   return {
     phase, mode, partial, line, longest, active, stopped: mode === 'stopped' || mode === 'independent',
     deliveryNote, draft, dictating, startNote, chooseNote, cancelNote: () => setRequest({}),
-    start, changeSupport, toggle, interrupt, sayAgain, activity, lastActivity,
+    start, changeSupport, toggle, interrupt, sayAgain, askHint, activity, lastActivity,
     finish: () => finishNow.current(),
     wake: () => { activity(); if (phase === 'rest') setRequest({}); },
   };

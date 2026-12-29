@@ -20,6 +20,13 @@ async function ask(words: string) {
 
 beforeEach(() => jest.clearAllMocks());
 
+it('returns an on-device hint for a general question without generating speech or text', async () => {
+  const heard = 'Beta, mujhe samajh nahi aa raha, ab kya karun?';
+  expect(await ask(heard)).toEqual({ kind: 'help', heard });
+  expect(understand).not.toHaveBeenCalled();
+  expect(answer).not.toHaveBeenCalled();
+});
+
 it.each([
   ['धीरे बोलो बेटा।', 'slow'],
   ['थोड़ा धीरे बोलिए।', 'slow'],

@@ -272,3 +272,7 @@ Open on Nearby with no route selected. Keep practice shortcuts available. Select
 Use each recipe's fictional inventory on its opening screen. Let learners open a menu or product, choose a saved service or use a payment shortcut directly. Keep the regular browse path, task, practice notice and help settings available. Run the existing mistake checks for shortcuts and preserve sample-only payment flows.
 
 Availability filters change only the displayed results. Menu search works across the three languages. The product comparison uses the existing fabric, payment and return terms. The QR poster never opens a camera.
+
+## December 29 — Help on the current screen
+
+Offer a hint without microphone access when a prepared recording fits the current step. After transcription, a general request for help uses the same recordings. Keep specific questions and scam lessons in the existing conversation flow. A hint can point out a correction or name the next button. It never selects an option or advances the practice session.

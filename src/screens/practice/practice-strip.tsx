@@ -22,7 +22,8 @@ export function PracticeStrip({ besideLesson }: { besideLesson: boolean }) {
   const largeText = fontScale >= 1.5;
   const reducedMotion = useReducedMotion();
   const t = useStrings();
-  const { attempt, language, session, support, paying, phase, mode, partial, line, longest, dictating, sayAgain, toggle, interrupt, finish, activity } = usePractice();
+  const { attempt, language, session, support, paying, phase, mode, partial, line, longest, dictating, sayAgain, askHint, toggle, interrupt, finish, activity } = usePractice();
+  const hintLabel = { hi: 'अब क्या?', mr: 'पुढे काय?', en: 'Hint' }[language];
   const listening = phase === 'listening';
   const micLabel = mode === 'independent' ? t.resumeHelp : mode === 'on' ? t.stopMic : t.unmute;
   const canInterrupt = phase === 'speaking' || phase === 'preparing' || phase === 'thinking';
@@ -67,6 +68,11 @@ export function PracticeStrip({ besideLesson }: { besideLesson: boolean }) {
     <>
       <View style={[styles.row, styles.controls]}>
         {sayAgain && <SayAgain small onPress={sayAgain} />}
+        {askHint && !canInterrupt && !listening && (
+          <Press testID="companion-hint" label={hintLabel} onPress={askHint} style={[styles.control, styles.hint]}>
+            <AppText variant="control" maxFontSizeMultiplier={layout.pinnedTextScale}>{hintLabel}</AppText>
+          </Press>
+        )}
         {canInterrupt ? (
           <Press testID="companion-interrupt" label={t.speakNow} onPress={interrupt} style={[styles.control, styles.interrupt]}>
             <AppText variant="control" maxFontSizeMultiplier={layout.pinnedTextScale}>{t.speakNow}</AppText>
@@ -80,7 +86,7 @@ export function PracticeStrip({ besideLesson }: { besideLesson: boolean }) {
               </AppText>
             )}
           </View>
-        ) : <View />}
+        ) : !askHint && <View />}
         {listening && !largeText && (
           <Press label={t.done} onPress={finish} style={styles.control}>
             <AppText variant="small">{t.done}</AppText>
@@ -148,9 +154,6 @@ export function PracticeStrip({ besideLesson }: { besideLesson: boolean }) {
                 {text}
               </AppText>
             </View>
-            {step?.kind !== 'pin' && mode === 'blocked' && line && phase === 'idle' && (
-              <AppText variant="small" maxFontSizeMultiplier={layout.pinnedTextScale}>{t.micBlocked}</AppText>
-            )}
           </Animated.View>
         </ScrollView>
         {compact && (
@@ -206,6 +209,7 @@ const styles = StyleSheet.create({
   status: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   control: { minHeight: layout.touch, minWidth: layout.touch, alignItems: 'center', justifyContent: 'center' },
   interrupt: { flex: 1 },
+  hint: { flexShrink: 1, borderWidth: 1, borderColor: colors.line, borderRadius: radius.control, paddingHorizontal: spacing.sm },
   mic: {
     backgroundColor: colors.companion,
     borderRadius: radius.control,
