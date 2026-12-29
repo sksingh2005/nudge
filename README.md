@@ -104,6 +104,6 @@ All bookings, accounts and payments are simulated. Use only the practice details
 
 ## Limits and what's next
 
-Live questions need a connection. Two people with little technology experience, aged about 35 and 47, have tried Nudge in Hindi. Both needed someone to show them the flow first. See [what we learned](docs/SUBMISSION.md#who-has-tried-it). This was not a formal study, and no Hindi speaker has approved every line. Next up are listening reviews in all eleven languages and more parents trying the app unaided. Food ordering includes six practice attempts, from checking a veg thali to catching a preselected tip. A voice request opens a lesson we have built. Creating a completely new practice app from a request is still planned.
+Live questions need a connection. Six people have tried Nudge. We showed the first two how to start. One of them, a mother of about 47, then showed four of her friends without us. After one or two tries, they were playing it like a game. See [what we learned](docs/SUBMISSION.md#who-has-tried-it). These are early impressions. Next up are native-speaker reviews in all eleven languages and more parents trying the app on their own. Food ordering includes six practice attempts, from checking a veg thali to catching a preselected tip. A voice request opens a lesson we have built. Creating a completely new practice app from a request is still planned.
 
 [MIT licence](LICENSE) · Mukta is licensed under the SIL Open Font License.

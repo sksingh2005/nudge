@@ -22,7 +22,7 @@ Choose **What if I kept Sunday?**, select **Change the date** and tap Saturday. 
 2. From Home, turn on **A+** and open **My learning path → Practise tapping**. Choose the bus, then the train. Watch the checkmark move and listen to the companion explain the change.
 3. Open the train lesson from the exercise. To try a task with less guidance, return to Home and choose **More lessons → Bus ticket → New trip → On my own**. **Get help** remains available.
 
-On December 29, a 360 × 800 Chrome check found all 16 lesson links in each of the eleven languages with no horizontal page overflow. In English, larger text survived a reload and the tapping exercise opened the selected train lesson. In Hindi, the independent trip reached the bus date screen. These checks cover the web build. Phone microphone checks and parent testing are still open.
+On December 29, a 360 × 800 Chrome check found all 16 lesson links in each of the eleven languages with no horizontal page overflow. In English, larger text survived a reload and the tapping exercise opened the selected train lesson. In Hindi, the independent trip reached the bus date screen. These checks cover the web build. Phone microphone checks and an unaided parent test are still open. See [who has tried it](SUBMISSION.md#who-has-tried-it).
 
 ## The current video
 
@@ -43,6 +43,8 @@ Every voice is Bulbul v4 Flash. The narrator is `shubh_en_audiobook`, the daught
 | 3:20 | How code finds the mistake and which Sarvam models handle her question |
 | 3:36 | Other lessons, languages and what the first two people showed us |
 | 3:49 | Maa does it herself |
+
+The video mentions two people because it was made before four more tried Nudge.
 
 The app screens were recorded from the live site. Maa’s question was a Bulbul clip played into the microphone input, so it does not test a real person’s voice.
 
