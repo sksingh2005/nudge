@@ -33,7 +33,7 @@ Code decides whether a choice is a mistake. Sarvam handles the conversation. Saa
 
 **Languages**
 
-Hindi, Marathi and English have complete recorded guidance. Tamil, Telugu, Bengali, Kannada, Malayalam, Gujarati, Punjabi and Odia are in preview, with local captions, hints, mistake explanations and 23 bundled recordings each. The server speaks other lesson lines on demand.
+Hindi, Marathi and English have complete recorded guidance. Tamil, Telugu, Bengali, Kannada, Malayalam, Gujarati, Punjabi and Odia are in preview, with local captions, hints, mistake explanations and 25 bundled recordings each. The server speaks other lesson lines on demand.
 
 ### Who has tried it
 

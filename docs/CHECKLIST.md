@@ -76,7 +76,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 - [ ] 6.1 Translate the bus and UPI lines into Marathi with Sarvam Translate. Needs 3.3 and 4.4. Done when a Marathi speaker approves them.
 - [ ] 6.2 Prepare Marathi audio, and make live answers use the chosen language. Needs 6.1. Done when a full bus session works in Marathi.
-- [ ] 6.3 Finish the eight preview languages added on December 29: Tamil, Telugu, Bengali, Kannada, Malayalam, Gujarati, Punjabi and Odia. Done when a native speaker approves each one. Each has local screen text and 23 recordings, and a synthetic spoken question passed. No native speaker has reviewed them.
+- [ ] 6.3 Finish the eight preview languages added on December 29: Tamil, Telugu, Bengali, Kannada, Malayalam, Gujarati, Punjabi and Odia. Done when a native speaker approves each one. Each has local screen text and 25 recordings, and a synthetic spoken question passed. No native speaker has reviewed them.
 
 ## Phase 7: real people (December 28 to 29)
 
