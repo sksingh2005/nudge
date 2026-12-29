@@ -23,7 +23,7 @@ export function following(scene: Scene) {
 export function navigate(state: Journey, action: Action): Journey {
   const { page, previous } = state;
   if (action === 'back') return previous ? { ...previous, silent: true } : state;
-  if (action === 'menu') return initialJourney(false);
+  if (action === 'menu') return { ...initialJourney(false), silent: true };
   if (action === 'help') return { page: { kind: 'help' }, previous: state };
   if (typeof action === 'object') {
     if ('group' in action) {
@@ -44,7 +44,7 @@ export function navigate(state: Journey, action: Action): Journey {
   if (action === 'next') {
     if (stage !== 'safe') return state;
     const next = following(scene);
-    return next ? navigate(state, { start: next }) : initialJourney(false);
+    return next ? navigate(state, { start: next }) : navigate(state, 'menu');
   }
   if (action === 'edit' || action === 'retry') {
     // Replace this attempt, including any clue or correction, without stacking retries.
@@ -64,6 +64,7 @@ export function navigate(state: Journey, action: Action): Journey {
 
 export function narration(page: Page): string {
   if (page.kind === 'help') return 'companion/realFraud';
+  if (page.kind === 'menu') return 'safety/rule';
   if (page.kind !== 'scene') return '';
   const path = 'safety/' + page.scene.id;
   if (page.stage === 'message') return path + '/message,' + path + '/choices';

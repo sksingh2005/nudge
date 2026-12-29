@@ -5,9 +5,9 @@ const lines = new Map(safetyLines());
 const languages = ['hi', 'mr', 'en'] as const;
 
 it('keeps all examples reachable, with unique recording paths', () => {
-  expect(scenes).toHaveLength(28);
+  expect(scenes).toHaveLength(30);
   expect(new Set(scenes.map(s => s.id)).size).toBe(scenes.length);
-  expect(lines.size).toBe(scenes.length * 3 + 3);
+  expect(lines.size).toBe(scenes.length * 3 + 4);
   for (const group of Object.keys(groups)) {
     const examples = scenes.filter(scene => scene.group === group);
     expect(examples.length).toBeGreaterThanOrEqual(4);

@@ -5,7 +5,8 @@ const menu = initialJourney(false);
 it('offers urgent help without opening a lesson or storing a previous answer', () => {
   expect(initialJourney(true).previous).toBeUndefined();
   expect(narration(initialJourney(true).page)).toBe('companion/realFraud');
-  expect(narration(menu.page)).toBe('');
+  expect(narration(menu.page)).toBe('safety/rule');
+  expect(narration(navigate(menu, { group: 'pay' }).page)).toBe('');
 });
 
 it.each(scenes)('$id supports help, correction, retry and the original topic sequence', scene => {
@@ -34,7 +35,7 @@ it.each(scenes)('$id supports help, correction, retry and the original topic seq
   expect(navigate(risk, 'next')).toBe(risk);
   expect(navigate(risk, 'edit').page).toMatchObject({ selected: 'pause' });
   expect(navigate(risk, 'back').page).toMatchObject({ selected: 'pause' });
-  expect(navigate(risk, 'menu')).toEqual(menu);
+  expect(navigate(risk, 'menu')).toEqual({ ...menu, silent: true });
 });
 
 it('preserves the edited answer and transcript through help and clears both on retry', () => {

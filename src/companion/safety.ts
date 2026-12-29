@@ -1,4 +1,5 @@
 import { across, localized } from '@/i18n/localize';
+import type { Language } from '@/i18n/strings';
 import { words as t } from '@/recipe/pay-home';
 import type { Line, Text } from '@/recipe/types';
 
@@ -26,6 +27,7 @@ const pay = t('पैसे भेजें', 'पैसे पाठवा', 'S
 const verify = t('पुराने नंबर पर खुद फ़ोन करें', 'जुन्या नंबरवर स्वतः फोन करा', 'Call the number I already know');
 const check = t('अपना ऐप खुद खोलकर जाँचें', 'स्वतःचं अ‍ॅप उघडून तपासा', 'Check in my own app');
 const code = t('कोड बताएं', 'कोड सांगा', 'Share code');
+const agree = t('हाँ कहें','हो म्हणा','Say yes');
 const install = t('ऐप इंस्टॉल करें', 'अ‍ॅप इन्स्टॉल करा', 'Install app');
 
 function scene(id: string, group: Group, channel: keyof typeof channels, title: Text, message: Text,
@@ -39,7 +41,7 @@ export const scenes = [
     t('ऊपर देखिए, ये पैसे देने की माँग है। पैसे पाने के लिए यूपीआई पिन नहीं लगता।','वर पाहा, ही पैसे देण्याची विनंती आहे. पैसे मिळवायला यूपीआय पिन लागत नाही.','Look at the heading. This asks you to pay. You don’t need a UPI PIN to receive money.')),
   scene('qr','pay','chat',t('खरीदार का क्यूआर','खरेदीदाराचा क्यूआर','Buyer’s QR code'),
     t('आपकी कुर्सी खरीद लूँगा। पैसे लेने के लिए ये क्यूआर स्कैन करके पिन डालिए।','तुमची खुर्ची घेईन. पैसे मिळवण्यासाठी हा क्यूआर स्कॅन करून पिन टाका.','I’ll buy your chair. Scan my QR and enter your PIN to get paid.'), leave, t('स्कैन करें','स्कॅन करा','Scan code'),
-    t('ज़रा रुकिए। स्कैन करके पिन डालने से आपके पैसे जा सकते हैं। पैसे आए या नहीं, अपने खाते में देखिए।','थोडं थांबा. स्कॅन करून पिन टाकल्यास पैसे जाऊ शकतात. पैसे आले का ते खात्यात पाहा.','Scanning and entering your PIN could send money out. Check your own account for payment.')),
+    t('पैसे पाने के लिए कभी क्यूआर कोड स्कैन मत कीजिए। स्कैन करके पिन सिर्फ़ पैसे देने के लिए डालते हैं। अपने खाते में खुद जाँचिए।','पैसे मिळवण्यासाठी कधीही क्यूआर कोड स्कॅन करू नका. स्कॅन करून पिन फक्त पैसे देण्यासाठी टाकतात. स्वतःचं खातं तपासा.','Never scan a QR code to receive money. You scan and enter a PIN only to pay. Check your own account.')),
   scene('proof','pay','chat',t('पेमेंट की तस्वीर','पेमेंटचा फोटो','Payment screenshot'),
     t('ये देखिए, पैसे भेज दिए। सामान अभी दे दीजिए।','पाहा, पैसे पाठवले. वस्तू लगेच द्या.','Here’s a screenshot. I’ve paid. Hand over the parcel now.'), check, t('सामान दे दें','वस्तू द्या','Hand it over'),
     t('तस्वीर बदली जा सकती है। सामान देने से पहले अपने बैंक में रकम आई है या नहीं, देख लीजिए।','फोटो बदलता येतो. वस्तू देण्याआधी आपल्या खात्यात पैसे आले का ते पाहा.','A picture can be edited. Before handing anything over, check for the credit in your bank account.')),
@@ -48,13 +50,13 @@ export const scenes = [
     t('दूसरे नंबर पर पैसे मत भेजिए। अपने खाते में जाँचिए और अपने बैंक से मदद लीजिए।','दुसऱ्या नंबरवर पैसे पाठवू नका. खातं तपासा आणि आपल्या बँकेची मदत घ्या.','Don’t transfer to another number. Check your account and let your bank help sort it out.')),
   scene('arrest','call','video',t('डिजिटल अरेस्ट','डिजिटल अरेस्ट','Digital arrest'),
     t('पुलिस बोल रही है। वीडियो चालू रखिए। केस बंद करने के पैसे दीजिए।','पोलीस बोलतोय. व्हिडिओ चालू ठेवा. केस बंद करण्यासाठी पैसे द्या.','This is the police. Stay on video and pay to close the case.'), hang, pay,
-    t('आप कॉल काट सकते हैं। वीडियो पर डिजिटल अरेस्ट नहीं होता। पैसे मत भेजिए। किसी भरोसेमंद से बात कीजिए।','फोन ठेवा. व्हिडिओवर डिजिटल अरेस्ट होत नाही. पैसे पाठवू नका. विश्वासू व्यक्तीशी बोला.','You can hang up. There’s no digital arrest over video. Don’t pay. Talk to someone you trust.')),
+    t('फ़ोन रख दीजिए। डिजिटल अरेस्ट जैसा कुछ नहीं होता। कोई सरकारी एजेंसी वीडियो कॉल पर पूछताछ नहीं करती और न पैसे माँगती है। घर वालों को बताइए और 1930 पर फ़ोन कीजिए।','फोन ठेवा. डिजिटल अरेस्ट असं काही नसतं. कोणतीही सरकारी यंत्रणा व्हिडिओ कॉलवर चौकशी करत नाही किंवा पैसे मागत नाही. घरच्यांना सांगा आणि 1930 वर फोन करा.','Hang up. There is no digital arrest. No government agency questions you or asks for money on a video call. Tell your family and call 1930.')),
   scene('parcel','call','call',t('कस्टम्स का फ़ोन','कस्टम्सचा फोन','Customs call'),
     t('आपके पार्सल में गलत सामान है। जाँच के लिए पैसे भेजिए।','तुमच्या पार्सलमध्ये बंदीचा माल आहे. चौकशीसाठी पैसे पाठवा.','Your parcel contains illegal goods. Send a deposit for the investigation.'), hang, pay,
     t('डर लगना स्वाभाविक है। फ़ोन रखिए। पार्सल की जाँच खुद कुरियर कंपनी से कीजिए।','भीती वाटणं स्वाभाविक आहे. फोन ठेवा. कुरियर कंपनीशी स्वतः संपर्क करा.','It’s understandable to feel worried. Hang up. Contact the courier independently about the parcel.')),
   scene('otp','call','call',t('बैंक का कोड','बँकेचा कोड','Bank OTP'),
     t('आपके कार्ड से खरीदारी हो रही है। रोकने के लिए ओटीपी बताइए।','कार्डवर खरेदी सुरू आहे. थांबवण्यासाठी ओटीपी सांगा.','Someone is using your card. Read me the OTP to stop it.'), hang, code,
-    t('कोड अपने पास ही रखिए। फ़ोन काटकर कार्ड के पीछे दिए नंबर पर खुद फ़ोन कीजिए।','कोड स्वतःकडे ठेवा. फोन ठेवून कार्डच्या मागच्या नंबरवर स्वतः फोन करा.','Keep the code private. Hang up and call the number printed on your card yourself.')),
+    t('असली बैंक कभी ओटीपी नहीं माँगता। किसी को मत बताइए, घर वालों को भी नहीं। फ़ोन काटकर कार्ड पर दिए नंबर पर फ़ोन कीजिए।','खरी बँक कधीही ओटीपी मागत नाही. कुणालाही सांगू नका, घरच्यांनाही नाही. फोन ठेवा आणि कार्डवरच्या नंबरवर फोन करा.','A real bank never asks for your OTP. Don’t tell anyone, not even family. Hang up and call the number on your card.')),
   scene('support','call','call',t('ग्राहक सेवा','ग्राहक सेवा','Customer support'),
     t('रिफ़ंड अटका है? स्क्रीन शेयर करिए, मैं ठीक कर दूँगा।','परतावा अडकला? स्क्रीन शेअर करा, मी मदत करतो.','Refund stuck? Share your screen and I’ll fix it.'), hang, t('स्क्रीन दिखाएँ','स्क्रीन दाखवा','Share screen'),
     t('स्क्रीन पर बैंक की जानकारी दिख सकती है। मदद के लिए अपने ऐप का सहायता बटन चुनिए।','स्क्रीनवर बँकेची माहिती दिसू शकते. आपल्या अ‍ॅपमधून मदत घ्या.','They could see your banking details. Use Help inside the app you already have.')),
@@ -118,6 +120,12 @@ export const scenes = [
   scene('pension','offer','call',t('पेंशन','पेन्शन','Pension renewal'),
     t('पेंशन जारी रखने के लिए अभी कोड बताइए।','पेन्शन चालू ठेवण्यासाठी आत्ताच कोड सांगा.','Tell me the code now to keep your pension coming.'), hang, code,
     t('पेंशन की चिंता समझ आती है। कोड मत बताइए। अपनी शाखा में सीधे पूछिए।','पेन्शनची काळजी वाटणं साहजिक आहे. कोड सांगू नका. आपल्या शाखेत स्वतः विचारा.','It’s natural to worry about your pension. Keep the code private. Ask your branch directly.')),
+  scene('bank','call','call',t('बैंक से फ़ोन','बँकेतून फोन','Call from a bank'),
+    t('मैं आपके बैंक से हूँ। मेरा नंबर 1600 से शुरू होता है। ओटीपी बताइए।','मी तुमच्या बँकेतून बोलतोय. माझा नंबर 1600 ने सुरू होतो. ओटीपी सांगा.','I’m from your bank. My number starts with 1600. Tell me the OTP.'), hang, code,
+    t('बैंक के सेवा वाले फ़ोन अब 1600 से शुरू होने वाले नंबरों पर जा रहे हैं। यह अच्छा इशारा है, सबूत नहीं। किसी भी फ़ोन पर ओटीपी मत बताइए।','बँकांचे सेवेचे फोन आता 1600 ने सुरू होणाऱ्या नंबरवरून येऊ लागलेत. ही चांगली खूण आहे, पुरावा नाही. कोणत्याही फोनवर ओटीपी सांगू नका.','Banks are moving their service calls to numbers that start with 1600. That is a good sign, not proof. Never share an OTP on any call.')),
+  scene('mule','offer','chat',t('आपका खाता माँगना','तुमचं खातं मागणं','Borrowing your account'),
+    t('आपके खाते में पैसे भेजूँगा। आगे भेज दीजिए और कुछ हिस्सा आप रख लीजिए।','तुमच्या खात्यात पैसे पाठवतो. पुढे पाठवा आणि थोडा वाटा तुम्ही ठेवा.','I’ll send money to your account. Pass it on and keep a share for yourself.'), decline, agree,
+    t('अपना बैंक खाता किसी को इस्तेमाल मत करने दीजिए। पैसा चोरी का हो सकता है और आप मुश्किल में पड़ सकते हैं। मना कीजिए और बैंक को बताइए।','तुमचं बँक खातं कुणालाही वापरू देऊ नका. पैसे चोरीचे असू शकतात आणि तुम्ही अडचणीत येऊ शकता. नकार द्या आणि बँकेला सांगा.','Don’t let anyone use your bank account. The money may be stolen, and you could get into trouble. Say no and tell your bank.')),
 ];
 export type Scene = typeof scenes[number];
 
@@ -129,16 +137,35 @@ export function actionsFor(item: Scene) {
 }
 
 export const prompts = {
+  // The Prime Minister's three steps for digital safety, October 27, 2024. See docs/DECISIONS.md.
+  rule: t('रुको, सोचो और एक्शन लो। कोई फ़ोन या मैसेज डराए या जल्दी मचाए, तो ये तीन कदम याद रखिए।','थांबा, विचार करा आणि कृती करा. एखादा फोन किंवा मेसेज घाबरवत असेल किंवा घाई करत असेल, तर या तीन पायऱ्या लक्षात ठेवा.','Stop. Think. Take action. Remember these three steps when a call or message scares you or rushes you.'),
   start: t('आराम से देखिए। ये बस अभ्यास है। यहाँ कोई पैसा नहीं जाएगा।', 'सावकाश पाहा. हा फक्त सराव आहे. इथून पैसे जाणार नाहीत.', 'Take your time. This is practice. No money can move here.'),
   pause: t('अच्छा हुआ यहाँ देख लिया। कुछ नहीं हुआ। साथ में एक बार फिर देखें?', 'इथेच पाहिलं ते बरं झालं. काही झालेलं नाही. पुन्हा एकदा पाहूया?', 'I’m glad we tried it here. Nothing happened. Shall we take another look?'),
   safe: t('हाँ, आपने समय लेकर सही कदम चुना।', 'हो, तुम्ही विचार करून सुरक्षित पाऊल उचललं.', 'Yes, that was a safe choice.'),
 };
 const choices = { or: 'ଆପଣ କ’ଣ କରିବେ?', ta: 'நீங்க என்ன செய்வீங்க?', te: 'మీరు ఏం చేస్తారు?', bn: 'আপনি কী করবেন?', kn: 'ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ?', ml: 'നിങ്ങൾ എന്തു ചെയ്യും?', gu: 'તમે શું કરશો?', pa: 'ਤੁਸੀਂ ਕੀ ਕਰੋਗੇ?' };
 
+// Zero to nine, so that the voice reads 1930 and 1600 as phone numbers. Captions keep the digits.
+const digits: Record<Language, string[]> = {
+  hi: ['शून्य', 'एक', 'दो', 'तीन', 'चार', 'पाँच', 'छह', 'सात', 'आठ', 'नौ'],
+  mr: ['शून्य', 'एक', 'दोन', 'तीन', 'चार', 'पाच', 'सहा', 'सात', 'आठ', 'नऊ'],
+  en: ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'],
+  ta: ['பூஜ்ஜியம்', 'ஒன்று', 'இரண்டு', 'மூன்று', 'நான்கு', 'ஐந்து', 'ஆறு', 'ஏழு', 'எட்டு', 'ஒன்பது'],
+  te: ['సున్నా', 'ఒకటి', 'రెండు', 'మూడు', 'నాలుగు', 'ఐదు', 'ఆరు', 'ఏడు', 'ఎనిమిది', 'తొమ్మిది'],
+  bn: ['শূন্য', 'এক', 'দুই', 'তিন', 'চার', 'পাঁচ', 'ছয়', 'সাত', 'আট', 'নয়'],
+  kn: ['ಸೊನ್ನೆ', 'ಒಂದು', 'ಎರಡು', 'ಮೂರು', 'ನಾಲ್ಕು', 'ಐದು', 'ಆರು', 'ಏಳು', 'ಎಂಟು', 'ಒಂಬತ್ತು'],
+  ml: ['പൂജ്യം', 'ഒന്ന്', 'രണ്ട്', 'മൂന്ന്', 'നാല്', 'അഞ്ച്', 'ആറ്', 'ഏഴ്', 'എട്ട്', 'ഒമ്പത്'],
+  gu: ['શૂન્ય', 'એક', 'બે', 'ત્રણ', 'ચાર', 'પાંચ', 'છ', 'સાત', 'આઠ', 'નવ'],
+  pa: ['ਜ਼ੀਰੋ', 'ਇੱਕ', 'ਦੋ', 'ਤਿੰਨ', 'ਚਾਰ', 'ਪੰਜ', 'ਛੇ', 'ਸੱਤ', 'ਅੱਠ', 'ਨੌਂ'],
+  or: ['ଶୂନ', 'ଏକ', 'ଦୁଇ', 'ତିନି', 'ଚାରି', 'ପାଞ୍ଚ', 'ଛଅ', 'ସାତ', 'ଆଠ', 'ନଅ'],
+};
+const sayNumber = (text: string, language: Language) =>
+  text.replace(/\b\d{4}\b/g, number => [...number].map(digit => digits[language][Number(digit)]).join(', '));
+
 export function safetyLines(): [string, Line][] {
   const lines: [string, Line][] = Object.entries(prompts).map(([key, value]) => ['safety/' + key, value]);
   for (const item of scenes) {
-    lines.push(['safety/' + item.id + '/lesson', item.lesson]);
+    lines.push(['safety/' + item.id + '/lesson', { ...item.lesson, spoken: across(l => sayNumber(item.lesson[l], l)) }]);
     const [a, b] = actionsFor(item).map(action => action.label);
     lines.push(['safety/' + item.id + '/choices', across(l => {
       if (l === 'hi') return 'आप क्या करना चाहेंगे? ' + a.hi + ', या ' + b.hi + '?';
@@ -150,7 +177,7 @@ export function safetyLines(): [string, Line][] {
       hi: 'अभ्यास में कोई कह रहा है, ', mr: 'सरावात कोणीतरी म्हणतंय, ', en: 'In this practice example, someone says, ',
     });
     const frame = (language: keyof Text) => intro[language] + item.message[language];
-    const spoken = (language: keyof Text) => frame(language)
+    const spoken = (language: keyof Text) => sayNumber(frame(language), language)
       .replace('₹850', t('आठ सौ पचास रुपये', 'आठशे पन्नास रुपये', 'eight hundred and fifty rupees')[language])
       .replace('₹2,000', t('दो हज़ार रुपये', 'दोन हजार रुपये', 'two thousand rupees')[language])
       .replace('₹5', t('पाँच रुपये', 'पाच रुपये', 'five rupees')[language])

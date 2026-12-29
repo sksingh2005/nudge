@@ -2,7 +2,7 @@ import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-rou
 import Head from 'expo-router/head';
 import { SymbolView } from 'expo-symbols';
 import { useCallback, useEffect, useReducer, useRef, type ComponentProps, type ComponentRef } from 'react';
-import { AccessibilityInfo, BackHandler, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, BackHandler, Linking, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { replies } from '@/companion/replies';
@@ -83,16 +83,26 @@ function ImmediateHelp() {
   return (
     <>
       <AppText>{labels.private[l]}</AppText>
+      <AppText variant="lead" accessibilityRole="header">{labels.lost[l]}</AppText>
       {[labels.call, labels.bank, labels.report].map((line, index) => (
         <View key={index} style={styles.step}>
           <AppText variant="lead" style={styles.green}>{index + 1}.</AppText>
           <View style={styles.grow}>
             <AppText variant={index === 0 ? 'control' : 'body'}>{line[l]}</AppText>
-            {index === 0 && <AppText selectable variant="display" style={styles.green}>1930</AppText>}
+            {index === 0 && <>
+              <AppText selectable variant="display" style={styles.green}>1930</AppText>
+              {/* Opens the dialler with the number filled in. The person still has to press call. */}
+              <Button testID="safety-dial" label={labels.dial[l]} onPress={() => void Linking.openURL('tel:1930').catch(() => {})} />
+            </>}
             {index === 2 && <AppText selectable variant="control">cybercrime.gov.in</AppText>}
           </View>
         </View>
       ))}
+      <View style={styles.attempt}>
+        <AppText variant="lead" accessibilityRole="header">{labels.attempt[l]}</AppText>
+        <AppText>{labels.chakshu[l]}</AppText>
+        <AppText selectable variant="control">sancharsaathi.gov.in</AppText>
+      </View>
     </>
   );
 }
@@ -142,7 +152,7 @@ export function Safety() {
       <Press testID="safety-back" label={strings.back} onPress={back} style={styles.back}><Icon name="back" /></Press>
       {page.kind !== 'help' && (
         <Press testID="safety-help" label={labels.help[l]} style={styles.help} onPress={() => go('help')}>
-          <AppText variant="control" style={styles.violet}>{labels.help[l]}</AppText>
+          <AppText variant="control" style={[styles.violet, styles.centered]}>{labels.help[l]}</AppText>
         </Press>
       )}
       <Press testID="safety-close" label={strings.close} style={styles.close} onPress={() => router.dismissTo(homeRoute)}>
@@ -153,6 +163,33 @@ export function Safety() {
 
   const playing = voice.status === 'playing';
   const safe = stage === 'safe';
+  const guide = page.kind !== 'group' && (
+    <View style={styles.guide}>
+      <View style={styles.tools}>
+        <AppText variant="control">{labels.guide[l]}</AppText>
+        {stage === 'message' && <Link testID="safety-clue" label={labels.clue[l]} onPress={() => go('hint')} />}
+      </View>
+      {page.kind === 'menu' && <AppText>{prompts.rule[l]}</AppText>}
+      {page.kind === 'help' && <AppText>{replies.realFraud[l]}</AppText>}
+      {scene && stage !== 'message' && <AppText variant="control" style={styles.violet}>{labels.rule[l]}</AppText>}
+      {scene && stage !== 'message' && (
+        <AppText variant="lead" accessibilityLiveRegion="polite">
+          {(safe ? prompts.safe[l] + ' ' : '') + scene.lesson[l]}
+        </AppText>
+      )}
+      {voice.status === 'unavailable' && <AppText variant="small">{labels.textOnly[l]}</AppText>}
+      <View style={styles.audio}>
+        <Link testID="safety-play" icon={playing ? 'pause' : 'play'} onPress={voice.toggle}
+          label={(playing ? labels.pause : voice.status === 'paused' ? labels.resume : labels.listen)[l]} />
+        <Link testID="safety-replay" icon="replay" label={labels.replay[l]} onPress={voice.replay} />
+        <Link testID="safety-quiet" label={(voice.quiet ? labels.unmute : labels.mute)[l]} onPress={voice.toggleQuiet} />
+      </View>
+      {stage === 'message' && <>
+        <Link label={(expanded ? labels.less : labels.read)[l]} accessibilityState={{ expanded }} onPress={() => go('expand')} />
+        {expanded && <AppText>{narration(page).split(',').map(id => lines.get(id)?.[l]).join(' ')}</AppText>}
+      </>}
+    </View>
+  );
   return (
     <SafeAreaView style={styles.screen}>
       <Stack.Screen options={{ title, headerShown: false, gestureEnabled: !previous }} />
@@ -172,6 +209,7 @@ export function Safety() {
           </View>
           <View style={[styles.sections, split && styles.grow]}>
             {page.kind === 'menu' && <>
+              {guide}
               <View style={styles.inline}>
                 <LessonArt picture="safety" compact />
                 <View style={styles.grow}>
@@ -224,31 +262,7 @@ export function Safety() {
                 </View>
               )}
             </>}
-            {(scene || page.kind === 'help') && (
-              <View style={styles.guide}>
-                <View style={styles.tools}>
-                  <AppText variant="control">{labels.guide[l]}</AppText>
-                  {stage === 'message' && <Link testID="safety-clue" label={labels.clue[l]} onPress={() => go('hint')} />}
-                </View>
-                {page.kind === 'help' && <AppText>{replies.realFraud[l]}</AppText>}
-                {scene && stage !== 'message' && (
-                  <AppText variant="lead" accessibilityLiveRegion="polite">
-                    {(safe ? prompts.safe[l] + ' ' : '') + scene.lesson[l]}
-                  </AppText>
-                )}
-                {voice.status === 'unavailable' && <AppText variant="small">{labels.textOnly[l]}</AppText>}
-                <View style={styles.audio}>
-                  <Link testID="safety-play" icon={playing ? 'pause' : 'play'} onPress={voice.toggle}
-                    label={(playing ? labels.pause : voice.status === 'paused' ? labels.resume : labels.listen)[l]} />
-                  <Link testID="safety-replay" icon="replay" label={labels.replay[l]} onPress={voice.replay} />
-                  <Link testID="safety-quiet" label={(voice.quiet ? labels.unmute : labels.mute)[l]} onPress={voice.toggleQuiet} />
-                </View>
-                {stage === 'message' && <>
-                  <Link label={(expanded ? labels.less : labels.read)[l]} accessibilityState={{ expanded }} onPress={() => go('expand')} />
-                  {expanded && <AppText>{narration(page).split(',').map(id => lines.get(id)?.[l]).join(' ')}</AppText>}
-                </>}
-              </View>
-            )}
+            {page.kind !== 'menu' && guide}
             {scene && (safe ? (
               <Button testID="safety-next" label={next ? labels.next[l] + ' · ' + next.title[l] : labels.all[l]} onPress={() => go('next')} />
             ) : stage !== 'message' && <>
@@ -284,7 +298,8 @@ const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   green: { color: colors.voice },
   blue: { color: colors.pay },
-  violet: { color: colors.whatIf, textAlign: 'center' },
+  violet: { color: colors.whatIf },
+  centered: { textAlign: 'center' },
   bar: { ...column, ...inline, ...rule, justifyContent: 'space-between', flexWrap: 'wrap', paddingVertical: spacing.xs, paddingHorizontal: spacing.sm },
   back: center,
   help: { ...center, marginLeft: 'auto', paddingVertical: spacing.xs, paddingHorizontal: spacing.md, backgroundColor: lessonColors.violet[0], borderRadius: radius.control },
@@ -294,6 +309,7 @@ const styles = StyleSheet.create({
   row: { ...inline, ...rule, minHeight: layout.rowTouch, paddingHorizontal: spacing.xs, paddingVertical: spacing.sm },
   selected: { backgroundColor: colors.voiceHint, borderColor: colors.action },
   step: { ...inline, alignItems: 'flex-start' },
+  attempt: { gap: spacing.xs, paddingTop: spacing.lg, borderTopWidth: 1, borderTopColor: colors.actionSoft },
   request: { padding: spacing.lg, gap: spacing.sm, backgroundColor: lessonColors.violet[0], borderRadius: radius.card },
   payment: { backgroundColor: colors.paySoft },
   chat: { backgroundColor: colors.page, borderBottomLeftRadius: 0 },

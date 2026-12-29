@@ -61,7 +61,7 @@ Choose a language on first launch or tap its name on Home. Pick how you would li
 - **UPI** — Check the recipient and amount, spot a fake refund request and practise responding to a caller who asks for a PIN. Mobile recharge and electricity bills use the same practice payment app.
 - **Shopping and food** — Check the item, quantity, address and total before placing a pretend order.
 - **Maps** — Share a location, stop sharing early and compare routes on a fictional map.
-- **Spot a scam** — Work through 28 fictional messages and calls, with real help one tap away.
+- **Spot a scam** — Learn “Stop, Think, Take Action” and work through 30 fictional messages and calls, with real help one tap away.
 
 You can also say what you want to practise. Nudge shows what it heard, then opens the matching lesson after you confirm.
 

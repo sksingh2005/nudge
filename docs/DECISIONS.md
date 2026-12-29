@@ -166,7 +166,7 @@ After a clue or a risky choice, offer the safe action as a practice button. An a
 
 Keep real help separate from practice. A fixed help page is reachable from any example. Recognised reports of actual loss or sharing a secret go straight to help from the voice request. Detection is a fallback and cannot recognise every report. Never delay help behind a quiz.
 
-Reference guidance for this version includes [NPCI on QR and payment fraud](https://www.npci.org.in/fraud-awareness), [I4C on digital arrest](https://cybercrime.gov.in/Webform/theme/resources/advisories/ADVISORYTAU-ADV-003DigitalArrest06.03.2025.pdf), [CERT-In on remote access](https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2020-0003&pageid=PUBVLNOTES02) and [the national reporting portal](https://cybercrime.gov.in/).
+Reference guidance for this version includes [NPCI on QR and payment fraud](https://www.npci.org.in/fraud-awareness), I4C on digital arrest (its advisory PDF no longer opens; see December 29 below), [CERT-In on remote access](https://www.cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2020-0003&pageid=PUBVLNOTES02) and [the national reporting portal](https://cybercrime.gov.in/).
 
 ## December 28 - Companion memory on this device
 
@@ -306,3 +306,14 @@ Show one caption at a time. The top language switch changes the instructions, da
 The user asked for a cleaner Android and iOS Home for first-time users over 40. Show one suggested lesson with one button instead of a repeat invitation and a next suggestion together. Earlier lessons remain in My learning path. Put My learning path and More lessons side by side under the card. The user rejected them below the picture tiles. The web Home stays as it was.
 
 Headings looked thin in the eight languages Mukta does not cover. Bundle three weights for each script, about 5 MB in all, and keep the text sizes unchanged. The user asked for standard sizes. Shorten the returning bus line to one question so the picture tiles stay in view.
+
+## December 29 — Scam practice follows public government advice
+
+The user asked to align Spot a scam with Indian government rules and approved these changes. This is not an endorsement, so never say or suggest that Nudge is government approved.
+
+- Speak and show [Stop, Think, Take Action](https://www.pmindia.gov.in/en/news_updates/pms-address-in-the-115th-episode-of-mann-ki-baat/) when the page opens. Show it again with each explanation. The same address says that no agency questions people or demands money on a video call.
+- Follow [RBI’s BE(A)WARE booklet](https://www.rbi.org.in/commonperson/Upload/english/Content/PDFs/English%20BEAWARE.pdf): never scan a QR code to receive money, never share an OTP even with family, and never lend a bank account (“money mules”).
+- [TRAI](https://trai.gov.in/sites/default/files/2025-11/PR_No.135of2025.pdf) is moving bank service calls to 1600 numbers. Teach it as a good sign, not proof.
+- Split help by need. Lost money or a shared code goes to 1930, the bank and cybercrime.gov.in. An attempt without a loss goes to [Chakshu](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2240592&reg=3&lang=2), which does not handle financial loss.
+- **Call 1930** opens the phone’s dialler with the number filled in. The person still presses call. This replaces the rule that the page never opens another app. It is allowed only on the help page, never inside practice.
+- Leave out RBI’s refund and liability rules. They change in 2027 and are too detailed here.

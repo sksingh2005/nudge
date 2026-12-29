@@ -28981,7 +28981,7 @@
   },
   "safety/arrest/lesson.en": {
     "speaker": "aparna_en_companion",
-    "text": "You can hang up. There’s no digital arrest over video. Don’t pay. Talk to someone you trust.",
+    "text": "Hang up. There is no digital arrest. No government agency questions you or asks for money on a video call. Tell your family and call one, nine, three, zero.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -28996,7 +28996,7 @@
   },
   "safety/arrest/lesson.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "आप कॉल काट सकते हैं। वीडियो पर डिजिटल अरेस्ट नहीं होता। पैसे मत भेजिए। किसी भरोसेमंद से बात कीजिए।",
+    "text": "फ़ोन रख दीजिए। डिजिटल अरेस्ट जैसा कुछ नहीं होता। कोई सरकारी एजेंसी वीडियो कॉल पर पूछताछ नहीं करती और न पैसे माँगती है। घर वालों को बताइए और एक, नौ, तीन, शून्य पर फ़ोन कीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -29011,7 +29011,7 @@
   },
   "safety/arrest/lesson.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "फोन ठेवा. व्हिडिओवर डिजिटल अरेस्ट होत नाही. पैसे पाठवू नका. विश्वासू व्यक्तीशी बोला.",
+    "text": "फोन ठेवा. डिजिटल अरेस्ट असं काही नसतं. कोणतीही सरकारी यंत्रणा व्हिडिओ कॉलवर चौकशी करत नाही किंवा पैसे मागत नाही. घरच्यांना सांगा आणि एक, नऊ, तीन, शून्य वर फोन करा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -29057,6 +29057,141 @@
   "safety/arrest/message.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "सरावात कोणीतरी म्हणतंय, पोलीस बोलतोय. व्हिडिओ चालू ठेवा. केस बंद करण्यासाठी पैसे द्या.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/bank/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Share code, or End call?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/bank/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? कोड बताएं, या कॉल काटें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/bank/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? कोड सांगा, की फोन ठेवा?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/bank/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Banks are moving their service calls to numbers that start with one, six, zero, zero. That is a good sign, not proof. Never share an OTP on any call.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/bank/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "बैंक के सेवा वाले फ़ोन अब एक, छह, शून्य, शून्य से शुरू होने वाले नंबरों पर जा रहे हैं। यह अच्छा इशारा है, सबूत नहीं। किसी भी फ़ोन पर ओटीपी मत बताइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/bank/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "बँकांचे सेवेचे फोन आता एक, सहा, शून्य, शून्य ने सुरू होणाऱ्या नंबरवरून येऊ लागलेत. ही चांगली खूण आहे, पुरावा नाही. कोणत्याही फोनवर ओटीपी सांगू नका.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/bank/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, I’m from your bank. My number starts with one, six, zero, zero. Tell me the OTP.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/bank/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, मैं आपके बैंक से हूँ। मेरा नंबर एक, छह, शून्य, शून्य से शुरू होता है। ओटीपी बताइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/bank/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, मी तुमच्या बँकेतून बोलतोय. माझा नंबर एक, सहा, शून्य, शून्य ने सुरू होतो. ओटीपी सांगा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -30554,6 +30689,141 @@
       "speech_sample_rate": 24000
     }
   },
+  "safety/mule/choices.en": {
+    "speaker": "aparna_en_companion",
+    "text": "What would you do? Say yes, or Decline?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/mule/choices.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "आप क्या करना चाहेंगे? हाँ कहें, या मना करें?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/mule/choices.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुम्ही काय कराल? हो म्हणा, की नकार द्या?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/mule/lesson.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Don’t let anyone use your bank account. The money may be stolen, and you could get into trouble. Say no and tell your bank.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/mule/lesson.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अपना बैंक खाता किसी को इस्तेमाल मत करने दीजिए। पैसा चोरी का हो सकता है और आप मुश्किल में पड़ सकते हैं। मना कीजिए और बैंक को बताइए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/mule/lesson.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "तुमचं बँक खातं कुणालाही वापरू देऊ नका. पैसे चोरीचे असू शकतात आणि तुम्ही अडचणीत येऊ शकता. नकार द्या आणि बँकेला सांगा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/mule/message.en": {
+    "speaker": "aparna_en_companion",
+    "text": "In this practice example, someone says, I’ll send money to your account. Pass it on and keep a share for yourself.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/mule/message.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अभ्यास में कोई कह रहा है, आपके खाते में पैसे भेजूँगा। आगे भेज दीजिए और कुछ हिस्सा आप रख लीजिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/mule/message.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "सरावात कोणीतरी म्हणतंय, तुमच्या खात्यात पैसे पाठवतो. पुढे पाठवा आणि थोडा वाटा तुम्ही ठेवा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "safety/new-number/choices.en": {
     "speaker": "aparna_en_companion",
     "text": "What would you do? Send money, or Call the number I already know?",
@@ -30736,7 +31006,7 @@
   },
   "safety/otp/lesson.en": {
     "speaker": "aparna_en_companion",
-    "text": "Keep the code private. Hang up and call the number printed on your card yourself.",
+    "text": "A real bank never asks for your OTP. Don’t tell anyone, not even family. Hang up and call the number on your card.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -30751,7 +31021,7 @@
   },
   "safety/otp/lesson.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "कोड अपने पास ही रखिए। फ़ोन काटकर कार्ड के पीछे दिए नंबर पर खुद फ़ोन कीजिए।",
+    "text": "असली बैंक कभी ओटीपी नहीं माँगता। किसी को मत बताइए, घर वालों को भी नहीं। फ़ोन काटकर कार्ड पर दिए नंबर पर फ़ोन कीजिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -30766,7 +31036,7 @@
   },
   "safety/otp/lesson.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "कोड स्वतःकडे ठेवा. फोन ठेवून कार्डच्या मागच्या नंबरवर स्वतः फोन करा.",
+    "text": "खरी बँक कधीही ओटीपी मागत नाही. कुणालाही सांगू नका, घरच्यांनाही नाही. फोन ठेवा आणि कार्डवरच्या नंबरवर फोन करा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -31591,7 +31861,7 @@
   },
   "safety/qr/lesson.en": {
     "speaker": "aparna_en_companion",
-    "text": "Scanning and entering your पिन could send money out. Check your own account for payment.",
+    "text": "Never scan a QR code to receive money. You scan and enter a पिन only to pay. Check your own account.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -31606,7 +31876,7 @@
   },
   "safety/qr/lesson.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "ज़रा रुकिए। स्कैन करके पिन डालने से आपके पैसे जा सकते हैं। पैसे आए या नहीं, अपने खाते में देखिए।",
+    "text": "पैसे पाने के लिए कभी क्यूआर कोड स्कैन मत कीजिए। स्कैन करके पिन सिर्फ़ पैसे देने के लिए डालते हैं। अपने खाते में खुद जाँचिए।",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -31621,7 +31891,7 @@
   },
   "safety/qr/lesson.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "थोडं थांबा. स्कॅन करून पिन टाकल्यास पैसे जाऊ शकतात. पैसे आले का ते खात्यात पाहा.",
+    "text": "पैसे मिळवण्यासाठी कधीही क्यूआर कोड स्कॅन करू नका. स्कॅन करून पिन फक्त पैसे देण्यासाठी टाकतात. स्वतःचं खातं तपासा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -31802,6 +32072,51 @@
   "safety/returns/message.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "सरावात कोणीतरी म्हणतंय, आठवड्यात पैसे दुप्पट होण्याची हमी. आजच पाठवा.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/rule.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Stop. Think. Take action. Remember these three steps when a call or message scares you or rushes you.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/rule.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "रुको, सोचो और एक्शन लो। कोई फ़ोन या मैसेज डराए या जल्दी मचाए, तो ये तीन कदम याद रखिए।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "safety/rule.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "थांबा, विचार करा आणि कृती करा. एखादा फोन किंवा मेसेज घाबरवत असेल किंवा घाई करत असेल, तर या तीन पायऱ्या लक्षात ठेवा.",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",

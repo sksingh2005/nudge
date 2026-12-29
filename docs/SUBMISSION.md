@@ -25,7 +25,7 @@ Nudge gives them practice versions of everyday apps where nothing is real. A spo
 
 A first exercise lets the learner tap a bus, switch to a train and hear that they can change their mind. From there, they can choose any of 16 lessons or follow a suggestion based on their last visit. When they feel ready, they can try a new bus trip on their own and ask for help at any point.
 
-Learners can practise bus and train booking, cabs, UPI payments, recharge and bills, shopping, food orders, clinic visits, gas refills and maps. Spot a scam has 28 fictional examples.
+Learners can practise bus and train booking, cabs, UPI payments, recharge and bills, shopping, food orders, clinic visits, gas refills and maps. Spot a scam has 30 fictional examples and teaches the government’s “Stop, Think, Take Action” steps.
 
 **How it uses Sarvam**
 
