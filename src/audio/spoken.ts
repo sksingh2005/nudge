@@ -1,3 +1,5 @@
+import { across, allLanguages } from '@/i18n/localize';
+import { profiles } from '@/i18n/profiles';
 import { address, names, type Name } from '@/companion/address';
 import { hindiWords } from '@/companion/hindi';
 import { safetyLines } from '@/companion/safety';
@@ -9,12 +11,17 @@ import { formsOf } from '@/recipe/attempt';
 import { datePart } from '@/recipe/describe';
 import type { Line, LineId, Point, Recipe, SpokenLanguage } from '@/recipe/types';
 
-/** The voice for each language. Roopa has no Marathi in this model, so Marathi has its own speaker. */
-export const voices: Record<SpokenLanguage, { code: string; speaker: string }> = {
-  hi: { code: 'hi-IN', speaker: 'roopa_hi_companion' },
-  mr: { code: 'mr-IN', speaker: 'ishita_mr_conversational' },
-  en: { code: 'en-IN', speaker: 'aparna_en_companion' },
-};
+/** Which recordings ship with the app. */
+export function bundled({ language, clip }: Recording) {
+  if (language === 'hi' || language === 'mr' || language === 'en') return true;
+  // Start promptly, even on a slow connection. Keep the first correction and safety advice local.
+  return /^(?:bus\/(?:goal|date\/today\/0(?:\.maa|\.papa)?|wrong-date\/first\.[0-6])|upi\/pin-to-receive\/first|companion\/(?:notHeard|stop|realFraud|retry|welcome\/return(?:Bus|Done|Solo|Try)))$/.test(clip);
+}
+export const voices = across(language => ({
+  code: language + '-IN',
+  speaker: language === 'hi' ? 'roopa_hi_companion' : language === 'mr' ? 'ishita_mr_conversational'
+    : language === 'en' ? 'aparna_en_companion' : profiles[language].speaker,
+}));
 
 export function speechSettings(_text: string, language: SpokenLanguage) {
   const { code, speaker } = voices[language];
@@ -110,7 +117,7 @@ const weekdayName = (weekday: number, language: Language) =>
   datePart(new Date(2023, 0, 1 + weekday), language, { weekday: 'long' });
 
 /** Every recording that the app needs. scripts/make-audio.mjs makes them, and a test checks them. */
-export function allRecordings(recipes: Recipe[]): Recording[] {
+export function allRecordings(recipes: Recipe[], languages: readonly Language[] = allLanguages): Recording[] {
   const lines: [clip: string, line: Line][] = [
     ...safetyLines(),
     ...(recipes.some(recipe => recipe.id === 'bus') ?
@@ -152,10 +159,10 @@ export function allRecordings(recipes: Recipe[]): Recording[] {
   ];
   const made = new Map<string, Recording>();
   for (const [clip, line] of lines) {
-    for (const language of Object.keys(voices) as SpokenLanguage[]) {
+    for (const language of languages) {
       // Bulbul sometimes spells out the Latin letters, as "P, I, N".
       const original = line.spoken?.[language] ?? line[language];
-      const text = language === 'hi' ? hindiWords(original) : original.replace(/\bPIN\b/g, 'पिन');
+      const text = language === 'hi' ? hindiWords(original) : language === 'mr' || language === 'en' ? original.replace(/\bPIN\b/g, 'पिन') : original;
       const days = text.includes('{weekday}') ? [0, 1, 2, 3, 4, 5, 6] : [undefined];
       for (const name of [undefined, ...(Object.keys(names) as Name[])]) {
         for (const weekday of days) {

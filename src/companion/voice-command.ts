@@ -10,6 +10,7 @@ function normalizeRequest(transcript: string) {
 export function asksForHelp(transcript: string) {
   const { request } = normalizeRequest(transcript);
   const next = request.replace(/^(?:मुझे समझ नहीं आ रह[ाी]|mujhe samajh nahi aa rah[ai]|मला समजत नाही|i(?:['’]m| am) stuck)(?: |$)/u, '');
+  if (/^(இப்ப என்ன செய்யணும்|உதவி செய்யுங்க|ఇప్పుడు ఏం చేయాలి|సహాయం చేయండి|এখন কী করব|সাহায্য করুন|ಈಗ ಏನು ಮಾಡಬೇಕು|ಸಹಾಯ ಮಾಡಿ|ഇനി എന്ത് ചെയ്യണം|സഹായിക്കൂ|હવે શું કરું|મદદ કરો|ਹੁਣ ਕੀ ਕਰਾਂ|ਮਦਦ ਕਰੋ)$/u.test(next)) return true;
   return (!next && !!request) ||
     /^(?:(?:अब |आगे )?क्या कर(?:ूं|ूँ|ें)|मदद (?:करो|कीजिए))$/u.test(next) ||
     /^(?:(?:ab |aage )?kya kar(?:u|un|oon)|madad karo)$/.test(next) ||
@@ -19,6 +20,13 @@ export function asksForHelp(transcript: string) {
 
 export function voiceCommand(transcript: string) {
   const { words, request } = normalizeRequest(transcript);
+  if (/^(நிறுத்துங்க|நிறுத்துங்கள்|ఆపండి|থামুন|বন্ধ করুন|ನಿಲ್ಲಿಸಿ|നിർത്തൂ|നിർത്തുക|બંધ કરો|રોકો|ਰੁਕੋ|ਬੰਦ ਕਰੋ)$/u.test(request)) return 'stop';
+  if (/^(மறுபடியும் சொல்லுங்க|இன்னொரு முறை சொல்லுங்கள்|మళ్లీ చెప్పండి|మళ్ళీ చెప్పండి|আবার বলুন|আর একবার বলুন|ಮತ್ತೊಮ್ಮೆ ಹೇಳಿ|ಇನ್ನೊಮ್ಮೆ ಹೇಳಿ|വീണ്ടും പറയൂ|ഒന്നുകൂടി പറയൂ|ફરી કહો|ફરીથી કહો|ਦੁਬਾਰਾ ਦੱਸੋ|ਫੇਰ ਦੱਸੋ)$/u.test(request)) return 'repeat';
+  if (/^(மெதுவா பேசுங்க|மெதுவாக பேசுங்கள்|నెమ్మదిగా చెప్పండి|আস্তে বলুন|ধীরে বলুন|ನಿಧಾನವಾಗಿ ಹೇಳಿ|പതുക്കെ പറയൂ|ધીમે બોલો|ਹੌਲੀ ਬੋਲੋ)$/u.test(request)) return 'slow';
+  if (/^(வழக்கம் போல பேசுங்க|మామూలుగా చెప్పండి|স্বাভাবিক গতিতে বলুন|ಮೊದಲಿನಂತೆ ಹೇಳಿ|പഴയ പോലെ പറയൂ|પહેલાની જેમ બોલો|ਪਹਿਲਾਂ ਵਾਂਗ ਬੋਲੋ)$/u.test(request)) return 'normal';
+  if (/^(நானே செய்கிறேன்|நானே பண்றேன்|నేనే చేస్తాను|আমি নিজে করব|ನಾನೇ ಮಾಡುತ್ತೇನೆ|ഞാൻ തന്നെ ചെയ്യാം|હું જાતે કરીશ|ਮੈਂ ਆਪ ਕਰਾਂਗਾ|ਮੈਂ ਆਪ ਕਰਾਂਗੀ)$/u.test(request)) return 'independent';
+  if (!words.includes('?') && /^(நன்றி|ధన్యవాదాలు|ধন্যবাদ|ಧನ್ಯವಾದಗಳು|നന്ദി|આભાર|ਧੰਨਵਾਦ)$/u.test(request)) return 'thanks';
+  if (!words.includes('?') && /^(சரி|புரிஞ்சது|సరే|అర్థమైంది|ঠিক আছে|বুঝেছি|ಸರಿ|ಅರ್ಥ ಆಯಿತು|ശരി|മനസ്സിലായി|ઠીક છે|સમજાયું|ਠੀਕ ਹੈ|ਸਮਝ ਆ ਗਈ)$/u.test(request)) return 'acknowledge';
   if (/^(?:(?:थोड़ा |ज़रा )?(?:स्लो|slow) (?:बोलो|बोलिए)|(?:thoda )?(?:dheere|dhire|slow) (?:bolo|boliye))$/.test(request)) return 'slow';
   if (/^(?:(?:एक बार )?(?:रिपीट|repeat) (?:करो|करिए|कर दीजिए)|(?:ek baar )?(?:phir se bolo|repeat karo))$/.test(request)) return 'repeat';
   if (

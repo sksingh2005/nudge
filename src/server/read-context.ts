@@ -2,7 +2,7 @@ import { isSigned } from '@/server/guard';
 import { allRecordings } from '@/audio/spoken';
 import type { AskContext, Turn } from '@/companion/ask';
 import { isName, type Name } from '@/companion/address';
-import { strings } from '@/i18n/strings';
+import { isLanguage } from '@/i18n/localize';
 import { findRecipe } from '@/recipe';
 import { buildAttempt, findVariation, isChoice, isPossible, monthIndex, type Attempt } from '@/recipe/attempt';
 import type { Value } from '@/recipe/types';
@@ -22,13 +22,13 @@ export function readContext(
   const { recipeId, variationId, language, today, screen, choices } = sent;
   const recipe = typeof recipeId === 'string' ? findRecipe(recipeId) : undefined;
   if (!recipe || typeof variationId !== 'string' || !findVariation(recipe, variationId)) return null;
-  if (typeof language !== 'string' || !Object.hasOwn(strings, language)) return null;
+  if (!isLanguage(language)) return null;
   let lastSaid: string | undefined;
   if (sent.lastSaid !== undefined) {
     const value = sent.lastSaid as Record<string, unknown> | null;
     if (!value || typeof value !== 'object') return null;
     if (typeof value.clip === 'string' && Object.keys(value).length === 1) {
-      lastSaid = allRecordings([recipe]).find(line => line.clip === value.clip && line.language === language)?.text;
+      lastSaid = allRecordings([recipe], [language]).find(line => line.clip === value.clip && line.language === language)?.text;
       if (!lastSaid) return null;
     } else if (Object.keys(value).length === 2 && typeof value.text === 'string' && value.text.length > 0 && value.text.length <= 300 &&
       typeof value.signature === 'string' && isSigned(value.text, language, value.signature)) lastSaid = value.text;
@@ -81,6 +81,6 @@ export function readContext(
     spoken,
     session: { ...startSession(attempt), screen, calendar, choices: fits,
       events: learnerChoices.map(field => ({ type: 'chose' as const, field, value: fits[field] })) },
-    language: language as AskContext['language'],
+    language,
   };
 }

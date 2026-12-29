@@ -28,17 +28,24 @@ export function LanguageList({ onChoose }: { onChoose?: () => void }) {
           label={name}
           selected={code === chosen}
           accessibilityState={{ selected: code === chosen }}
-          accessibilityLanguage={code}
+          accessibilityLanguage={code + '-IN'}
           onPress={() => choose(code)}
           style={[serviceList.row, code === chosen && serviceList.selected]}>
           <View style={serviceList.words}>
             <AppText variant="lead">{name}</AppText>
             <AppText variant="small">{invite}</AppText>
           </View>
-          {code === chosen && (
+          {code === chosen ? (
             <SymbolView
               aria-hidden
               name={{ ios: 'checkmark', android: 'check', web: 'check' }}
+              size={layout.icon}
+              tintColor={colors.action}
+            />
+          ) : (
+            <SymbolView
+              aria-hidden
+              name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }}
               size={layout.icon}
               tintColor={colors.action}
             />

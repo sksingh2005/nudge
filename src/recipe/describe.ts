@@ -1,9 +1,10 @@
+import { across } from '@/i18n/localize';
 import type { Language } from '@/i18n/strings';
 import { addDays, stepFor, type Attempt } from '@/recipe/attempt';
 import { railChoice } from '@/recipe/rail';
 import type { Text, Value } from '@/recipe/types';
 
-const locales: Record<Language, string> = { hi: 'hi-IN', mr: 'mr-IN', en: 'en-IN' };
+const locales = across(l => l + '-IN');
 
 export function datePart(
   date: Date,

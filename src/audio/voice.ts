@@ -1,3 +1,4 @@
+import { keepLesson } from '@/audio/sound-file';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 
 import { setSpeaking } from '@/audio/speaking';
@@ -69,7 +70,19 @@ export function speak(clip: VoiceSource, onEnd?: (played: boolean) => void, rate
   };
   timeout = setTimeout(stalled, 30_000 / rate);
   clearTimeout(startup);
-  if (typeof clip === 'object') startup = setTimeout(stalled, streamStartLimit);
+  if (typeof clip === 'object' && !clip.uri.startsWith('/api/clip?')) startup = setTimeout(stalled, streamStartLimit);
+  // Expo resolves relative API URLs in fetch. The native media player needs a file URI.
+  if (typeof clip === 'object' && clip.uri.startsWith('/api/clip?')) {
+    const uri = clip.uri;
+    const controller = new AbortController();
+    startup = setTimeout(() => { controller.abort(); stalled(); }, streamStartLimit);
+    void fetch(uri, { signal: controller.signal }).then(async response => {
+      if (!response.ok) throw new Error('Lesson audio unavailable');
+      const bytes = await response.arrayBuffer();
+      if (!controller.signal.aborted && id === playbackId) speak(keepLesson(bytes), onEnd, rate);
+    }).catch(() => { if (!controller.signal.aborted && id === playbackId) stalled(); });
+    return;
+  }
   const replay = player && current === clip && !inFlight;
   try {
     const voice = getPlayer(clip);

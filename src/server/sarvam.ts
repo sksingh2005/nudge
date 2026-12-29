@@ -1,3 +1,5 @@
+import { across } from '@/i18n/localize';
+import { profiles } from '@/i18n/profiles';
 import { compatibleLesson, lessonId, tasks } from '@/recipe/lesson';
 import { hindiWords } from '@/companion/hindi';
 import { matchNote } from '@/companion/delivery-note';
@@ -9,8 +11,8 @@ import type { Language } from '@/i18n/strings';
 import { speechSettings } from '@/audio/spoken';
 import type { SpokenLanguage } from '@/recipe/types';
 
-const codes: Record<Language, string> = { hi: 'hi-IN', mr: 'mr-IN', en: 'en-IN' };
-const languageNames: Record<Language, string> = { hi: 'Hindi', mr: 'Marathi', en: 'English' };
+const codes = across(l => l + '-IN');
+const languageNames = across(l => l === 'hi' ? 'Hindi' : l === 'mr' ? 'Marathi' : l === 'en' ? 'English' : profiles[l].name);
 
 async function callResponse(path: string, body: FormData | object, timeoutMs: number, signal?: AbortSignal) {
   const key = process.env.SARVAM_API_KEY;
@@ -145,15 +147,19 @@ ${facts}`,
   return checked(choices[0].message.content, facts, language);
 }
 
-const tone: Record<Language, string> = {
+const tone = across(l => l === 'hi' || l === 'en' || l === 'mr' ? ({
   hi: 'हाँ, अभी बदल सकते हैं। चलिए, साथ में देख लें।',
   mr: 'हो, अजून बदलता येईल. चला, एकत्र बघूया.',
   en: 'Yes, we can still change it. Let’s take a look together.',
-};
+})[l] : profiles[l].tone);
 
 function script(language: Language) {
   if (language === 'en') return 'Use everyday Indian English. Keep the button name exactly as shown. Use natural phrasing like “let’s check once” only where it fits. If they use “achha” themselves, you may mirror it once where it sounds natural. Avoid forced slang or repetitive fillers.';
   if (language === 'hi') return 'Speak respectful everyday Hindi with आप. Use familiar words naturally inside Hindi sentences, like एक बार चेक कर लें or स्क्रीन पर, and write them in Devanagari. Match words the learner uses. Explain an unfamiliar term briefly in Hindi, e.g. स्वाइप यानी उँगली से खिसकाना. अच्छा or चलिए can ease a transition, never as a routine opener. Keep the actual button label. Avoid formal translations and strings of English terms.';
+  if (language !== 'mr') {
+    const { name, polite } = profiles[language];
+    return `Speak natural, respectful everyday ${name} as at home, using ${polite} forms. Use only its native script, including familiar loanwords. Keep numbers in 0-9. Match the learner’s words. Avoid textbook language and customer-service phrases.`;
+  }
   return 'Write only in Devanagari, English words too, such as टिकट and बटन. Say "तुम्ही", with polite verbs.';
 }
 
@@ -166,11 +172,12 @@ const dayAndNumber = /[\p{L}\p{M}]+, \d+/gu;
 export function checked(content: unknown, given: string, language: Language) {
   const whole = typeof content === 'string' ? content.replace(/[*_#`"“”]/g, '').replace(/\s+/g, ' ').trim() : '';
   // The buttons show these in Latin letters, so the model copies them.
-  const native = language === 'en' ? whole : language === 'hi' ? hindiWords(whole) : whole.replace(/\bPIN\b/gi, 'पिन').replace(/\bQR\b/gi, 'क्यूआर').replace(/\bUPI\b/gi, 'यूपीआई');
+  const native = language !== 'hi' && language !== 'mr' ? whole : language === 'hi' ? hindiWords(whole) : whole.replace(/\bPIN\b/gi, 'पिन').replace(/\bQR\b/gi, 'क्यूआर').replace(/\bUPI\b/gi, 'यूपीआई');
   // A full stop inside a time or a price has no space after it.
   const text = native.split(/(?<=[।.?!])\s+/).slice(0, 2).join(' ');
-  const readable = language === 'en' ? /^[^\u0900-\u097F]+$/ : /^[^A-Za-z]*[\u0900-\u097F][^A-Za-z]*$/;
-  if (text.split(/\s+/).length > 40 || text.length > 300 || !readable.test(text)) throw new Error('The answer is too long or in another script');
+  const script = language === 'en' ? /\p{Script=Latin}/u : language === 'hi' || language === 'mr' ? /\p{Script=Devanagari}/u : profiles[language].script;
+  const readable = script.test(text) && [...text].every(c => !/\p{L}/u.test(c) || script.test(c));
+  if (text.split(/\s+/).length > 40 || text.length > 300 || !readable) throw new Error('The answer is too long or in another script');
   const numbers: string[] = given.match(/\d+/g) ?? [];
   const isInvented =
     (text.match(/\d+/g) ?? []).some((number) => !numbers.includes(number)) ||

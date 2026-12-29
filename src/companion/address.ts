@@ -1,9 +1,10 @@
+import { localized } from '@/i18n/localize';
 import type { Text } from '@/recipe/types';
 
 /** What the companion calls the learner. Without one it just says "aap". */
 export const names = {
-  maa: { hi: 'माँ', mr: 'आई', en: 'Maa' },
-  papa: { hi: 'पापा', mr: 'बाबा', en: 'Papa' },
+  maa: localized({ hi: 'माँ', mr: 'आई', en: 'Maa' }),
+  papa: localized({ hi: 'पापा', mr: 'बाबा', en: 'Papa' }),
 } satisfies Record<string, Text>;
 
 export type Name = keyof typeof names;

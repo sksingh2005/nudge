@@ -23,3 +23,11 @@ export function keepAnswer(sound: ArrayBuffer) {
   lastAnswer.write(new Uint8Array(sound));
   return lastAnswer.uri;
 }
+
+let lastLesson: File | undefined;
+export function keepLesson(sound: ArrayBuffer) {
+  if (lastLesson?.exists) lastLesson.delete();
+  lastLesson = new File(Paths.cache, `lesson-${Date.now()}.mp3`);
+  lastLesson.write(new Uint8Array(sound));
+  return lastLesson.uri;
+}

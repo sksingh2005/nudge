@@ -3,7 +3,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop, SvgXml } from 'react-native-svg'
 import { AppText } from '@/components/app-text';
 import { PressLink } from '@/components/press-link';
 import { useLanguage } from '@/i18n/language';
-import { meena, words } from '@/recipe/pay-home';
+import { words } from '@/recipe/pay-home';
 import { payTheme, spacing } from '@/theme';
 
 const art = `<svg viewBox="0 0 160 146" >
@@ -24,7 +24,7 @@ const art = `<svg viewBox="0 0 160 146" >
 export function PayBanner() {
   const lang = useLanguage() ?? 'hi';
   const { fontScale, width } = useWindowDimensions();
-  const task = words('मीना को ₹500 भेजें', 'मीनाला ₹500 पाठवा', 'Send ₹500 to ' + meena.en)[lang];
+  const task = words('मीना को ₹500 भेजें', 'मीनाला ₹500 पाठवा', 'Send {amount} to Meena')[lang].replace('{amount}', '₹500');
   const start = words('अभ्यास शुरू करें', 'सराव सुरू करा', 'Start practice')[lang];
   return (
     <PressLink href="/practice/upi-mobile" label={task + ', ' + start}

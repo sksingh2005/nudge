@@ -276,3 +276,9 @@ Availability filters change only the displayed results. Menu search works across
 ## December 29 — Help on the current screen
 
 Offer a hint without microphone access when a prepared recording fits the current step. After transcription, a general request for help uses the same recordings. Keep specific questions and scam lessons in the existing conversation flow. A hint can point out a correction or name the next button. It never selects an option or advances the practice session.
+
+## December 29 — Seven additional language previews
+
+The collaborator asked for Tamil, Telugu, Bengali, Kannada, Malayalam, Gujarati and Punjabi with the warmth of a family member helping at home. This expands P3. Keep one voice per language, use the learner’s chosen address sparingly and acknowledge the actual choice. The learner can stop, slow down, replay or try independently.
+
+Bundle the screen copy, lesson text and 20 frequently needed recordings per new language. Keep all existing Hindi, Marathi and English recordings. For the other lines the server accepts only known lesson clip IDs and caches Bulbul audio. The choice, correction and caption work without a voice request. Native-speaker review is pending. Keep the demo’s original soundtrack.

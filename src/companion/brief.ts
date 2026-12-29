@@ -1,3 +1,5 @@
+import { profiles } from '@/i18n/profiles';
+import { across, localized } from '@/i18n/localize';
 import { railStrings, strings, type Language } from '@/i18n/strings';
 import { replies } from '@/companion/replies';
 import { monthIndex, type Attempt } from '@/recipe/attempt';
@@ -20,28 +22,32 @@ function travelButton(step: Step | undefined, session: Session, language: Langua
 export function travelAnswer(heard: string, attempt: Attempt, session: Session, language: Language) {
   const question = heard.trim().replace(/[?.!।]+$/, '').toLowerCase();
   const step = attempt.recipe.steps.find(item => item.id === session.screen);
+  if (step?.kind === 'date' && language !== 'hi' && language !== 'mr' && language !== 'en' &&
+      /^(?:தேதியை இன்னும் மா(?:த்த|ற்ற) முடியுமா|ఇంకా తేదీ మార్చుకోవచ్చా|তারিখটা এখনও বদলানো যাবে|ಇನ್ನೂ ದಿನಾಂಕ ಬದಲಿಸಬಹುದಾ|ഇനിയും തീയതി മാറ്റാമോ|હજી તારીખ બદલી શકાય|ਕੀ ਮੈਂ ਅਜੇ ਵੀ ਤਾਰੀਖ ਬਦਲ ਸਕਦ[ਾੀ] ਹਾਂ)$/u.test(question)) {
+    return profiles[language].tone;
+  }
   if (step?.kind === 'date' && /^(?:(?:फिर |अब )?तारीख कहा[ँं] से बदलू[ँं]|(?:मग )?तारीख कुठून बदलू|where (?:do|can) i change (?:it|the date)(?: then)?)$/.test(question)) {
     if (session.calendar === undefined) {
-      return {
+      return localized({
         hi: 'तारीखों के पास बाईं तरफ़ कैलेंडर है। उसी पर दबा दीजिए।',
         mr: 'तारखांच्या डावीकडे कॅलेंडर आहे. त्यावर टॅप करा.',
         en: 'Tap the little calendar just before the dates.',
-      }[language];
+      })[language];
     }
     const target = monthIndex(attempt.today, Number(attempt.wants[step.field]));
     if (target !== session.calendar) {
       const next = target > session.calendar;
-      return {
+      return localized({
         hi: next ? 'महीने के दाईं तरफ़ वाला तीर दबाइए।' : 'महीने के बाईं तरफ़ वाला तीर दबाइए।',
         mr: next ? 'महिन्याच्या उजवीकडचा बाण दाबा.' : 'महिन्याच्या डावीकडचा बाण दाबा.',
         en: next ? 'Tap the arrow to the right of the month.' : 'Tap the arrow to the left of the month.',
-      }[language];
+      })[language];
     }
-    return {
+    return localized({
       hi: 'महीना सही है। अब कैलेंडर में जिस दिन जाना है, उस पर दबाइए।',
       mr: 'महिना बरोबर आहे. ज्या दिवशी जायचंय त्या तारखेवर टॅप करा.',
       en: 'We’re in the right month. Tap the day you want to travel.',
-    }[language];
+    })[language];
   }
   if (!/^(?:(?:अब )?कौन ?सा बटन (?:दबाऊँ|दबाऊं|दबाना है)|(?:आता )?कोणतं बट[णन] दाबू|(?:which|what) button (?:do|should) i (?:tap|press)(?: now)?)$/.test(question)) return;
   const label = travelButton(step, session, language);
@@ -54,10 +60,10 @@ export function travelAnswer(heard: string, attempt: Attempt, session: Session, 
 /** What the brief says while a choice is wrong. */
 const alarm = 'SOMETHING IS WRONG NOW.';
 
-const approves = /ठीक|सही|बरोबर|योग्य|\b(right|correct|fine|okay|good)\b/i;
-const objects = /नहीं|नाही|नको|गलत|ग़लत|चूक|चुकी|बदल|\b(not|wrong|change)\b|n[’']t\b/i;
+const approves = /சரிதான்|సరైనది|ঠিক আছে|ಸರಿಯಾಗಿದೆ|ശരിയാണ്|બરાબર છે|ਠੀਕ ਹੈ|ठीक|सही|बरोबर|योग्य|\b(right|correct|fine|okay|good)\b/i;
+const objects = /இல்லை|மாற்ற|மாத்த|కాదు|మార్చ|না|বদল|ಇಲ್ಲ|ಬದಲ|അല്ല|മാറ്റ|નથી|બદલ|ਨਹੀਂ|ਬਦਲ|नहीं|नाही|नको|गलत|ग़लत|चूक|चुकी|बदल|\b(not|wrong|change)\b|n[’']t\b/i;
 
-const deniesMistake = /कुछ ग़?लत नहीं|कोई गलती नहीं|काहीही चुकलं नाही|nothing wrong/i;
+const deniesMistake = /தப்பு இல்லை|தவறு இல்லை|తప్పు లేదు|ভুল হয়নি|ತಪ್ಪಿಲ್ಲ|തെറ്റില്ല|ભૂલ નથી|ਗਲਤੀ ਨਹੀਂ|कुछ ग़?लत नहीं|कोई गलती नहीं|काहीही चुकलं नाही|nothing wrong/i;
 
 const realRisk = 'A real app WOULD have done this, and the money could have been lost.';
 const deniesRisk = /(असली|खऱ्या|खरे|real) (ऐप|ॲप|अ‍ॅप|app)[^।.?!]*(नहीं|नाही|not|n[’']t|never)/i;
@@ -361,4 +367,4 @@ function steps(attempt: Attempt, session: Session, language: Language) {
     .join(', ');
 }
 
-const sameInAll = (text: string) => ({ hi: text, mr: text, en: text });
+const sameInAll = (text: string) => across(() => text);

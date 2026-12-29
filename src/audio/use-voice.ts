@@ -1,3 +1,4 @@
+import { added } from '@/i18n/localize';
 import { useEffect } from 'react';
 
 import { voiceOwner } from '@/audio/spoken';
@@ -11,7 +12,10 @@ import type { Language } from '@/i18n/strings';
 export type Said = { clip?: string; sound?: string | StreamVoice };
 
 export function sourceOf(said: Said | null, language: Language) {
-  return said?.sound ?? (said?.clip ? clips[`${said.clip}.${language}`] : undefined);
+  if (said?.sound || !said?.clip) return said?.sound;
+  const bundled = clips[said.clip + '.' + language];
+  if (bundled || !added.some(l => l === language)) return bundled;
+  return { uri: '/api/clip?language=' + language + '&clip=' + encodeURIComponent(said.clip), headers: {} };
 }
 
 /** Fetches what the companion is likely to say on these screens. The rest loads when it is needed. */

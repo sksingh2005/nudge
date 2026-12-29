@@ -15,7 +15,7 @@ registerHooks({
 	},
 });
 const { recipes } = await import("../src/recipe/index.ts");
-const { allRecordings, speechSettings } = await import("../src/audio/spoken.ts");
+const { bundled, allRecordings, speechSettings } = await import("../src/audio/spoken.ts");
 
 const key = process.env.SARVAM_API_KEY;
 if (!key) throw new Error("SARVAM_API_KEY is missing from .env.local");
@@ -63,7 +63,7 @@ function audioFor(recording) {
 }
 
 await Promise.all(
-	allRecordings(Object.values(recipes))
+	allRecordings(Object.values(recipes)).filter(bundled)
 		.map(async (recording) => {
 			const { clip, language, speaker, text } = recording;
 			const name = `${clip}.${language}`;

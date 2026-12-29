@@ -1,3 +1,4 @@
+import { across } from '@/i18n/localize';
 import { busLesson } from './bus-lessons';
 import { words } from './pay-home';
 import type { Recipe, Text, Variation } from './types';
@@ -42,8 +43,8 @@ export function busVariation(recipe: Recipe, id: string): Variation | undefined 
   const from = cities[journey.from];
   const to = cities[journey.to];
   const task = 'weekday' in journey;
-  const route: Text = words(from.hi + ' से ' + to.hi, from.mr + ' ते ' + to.mr, from.en + ' → ' + to.en);
-  const short = task ? words(route.hi + ', {date}', route.mr + ', {date}', route.en + ', {date}') : route;
+  const route: Text = across(l => from[l] + (l === 'hi' ? ' से ' : l === 'mr' ? ' ते ' : ' → ') + to[l]);
+  const short = task ? across(l => route[l] + ', {date}') : route;
   const hint = words('तारीख चुनकर बसें खोजिए।', 'तारीख निवडून बस शोधा.', 'Choose a date and search for buses.');
   const offset = keys.indexOf(journey.from) * keys.length + keys.indexOf(journey.to);
   return {

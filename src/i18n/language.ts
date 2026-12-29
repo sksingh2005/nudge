@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 
+import { isLanguage } from '@/i18n/localize';
 import { strings, type Language } from '@/i18n/strings';
 
 const KEY = 'nudge.language';
@@ -19,7 +20,7 @@ export async function loadLanguage() {
   if (current !== undefined) return;
   // If storage fails, ask again rather than block the app.
   const saved = await AsyncStorage.getItem(KEY).catch(() => null);
-  if (current === undefined) update(saved !== null && saved in strings ? (saved as Language) : null);
+  if (current === undefined) update(isLanguage(saved) ? saved : null);
 }
 
 export function setLanguage(language: Language) {

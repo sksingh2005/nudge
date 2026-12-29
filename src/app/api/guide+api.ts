@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   const { attempt, session, language, history, name, lastSaid } = context;
   // Restrict live narration to this screen's guidance. Corrections stay deterministic/prepared.
   if (!input.clip.startsWith(`${attempt.recipe.id}/${session.screen}/`) || visibleMistakes(session, attempt).length) return new Response(null, { status: 204 });
-  const prepared = allRecordings([attempt.recipe]).find(line => line.clip === input.clip && line.language === language);
+  const prepared = allRecordings([attempt.recipe], [language]).find(line => line.clip === input.clip && line.language === language);
   if (!prepared) return new Response(null, { status: 400 });
   if (isTooOften(request, Date.now(), 'guide')) return new Response(null, { status: 429 });
   try {

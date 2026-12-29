@@ -43,7 +43,7 @@ export function Welcome() {
           </>
         ) : (
           <>
-            {/* Nobody has chosen a language yet, so the question is asked in all of them. */}
+            {/* Each row invites the learner in its own script. */}
             <View>
               <AppText variant="display" accessibilityRole="header">
                 अपनी भाषा चुनिए

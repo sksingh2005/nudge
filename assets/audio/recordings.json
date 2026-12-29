@@ -1034,6 +1034,21 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/date/today/0.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "আমরা তো শনিবার লখনউ থেকে রামপুর যাব, তাই না? এখানে আজকের তারিখ দেখাচ্ছে। তারিখগুলো একটু সরিয়ে শনিবার খুঁজে নিই। চাইলে ক্যালেন্ডারও খুলতে পারেন।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/date/today/0.en": {
     "speaker": "aparna_en_companion",
     "text": "We’re going from Lucknow to Rampur on Saturday. See how it’s picked today? Slide along to Saturday, or open the calendar.",
@@ -1041,6 +1056,21 @@
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
       "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "આપણે શનિવારે લખનૌથી રામપુર જવાનું છે ને? અહીં આજની તારીખ દેખાય છે. તારીખો સરકાવીને શનિવાર શોધીએ. ગમે તો કેલેન્ડર પણ ખોલી શકો.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -1064,6 +1094,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/date/today/0.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ನಾವು ಶನಿವಾರ ಲಖನೌದಿಂದ ರಾಂಪುರಕ್ಕೆ ಹೋಗಬೇಕಲ್ಲವಾ? ಇಲ್ಲಿ ಇವತ್ತಿನ ದಿನಾಂಕ ಇದೆ ನೋಡಿ. ದಿನಾಂಕಗಳನ್ನು ಸರಿಸಿ ಶನಿವಾರ ಹುಡುಕೋಣ. ಬೇಕಿದ್ದರೆ ಕ್ಯಾಲೆಂಡರ್ ತೆರೆಯಬಹುದು.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.maa.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "মা, আমরা তো শনিবার লখনউ থেকে রামপুর যাব, তাই না? এখানে আজকের তারিখ দেখাচ্ছে। তারিখগুলো একটু সরিয়ে শনিবার খুঁজে নিই। চাইলে ক্যালেন্ডারও খুলতে পারেন।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/date/today/0.maa.en": {
     "speaker": "aparna_en_companion",
     "text": "Maa, we’re going from Lucknow to Rampur on Saturday. See how it’s picked today? Slide along to Saturday, or open the calendar.",
@@ -1071,6 +1131,21 @@
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
       "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.maa.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "મમ્મી, આપણે શનિવારે લખનૌથી રામપુર જવાનું છે ને? અહીં આજની તારીખ દેખાય છે. તારીખો સરકાવીને શનિવાર શોધીએ. ગમે તો કેલેન્ડર પણ ખોલી શકો.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -1094,6 +1169,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/date/today/0.maa.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಅಮ್ಮ, ನಾವು ಶನಿವಾರ ಲಖನೌದಿಂದ ರಾಂಪುರಕ್ಕೆ ಹೋಗಬೇಕಲ್ಲವಾ? ಇಲ್ಲಿ ಇವತ್ತಿನ ದಿನಾಂಕ ಇದೆ ನೋಡಿ. ದಿನಾಂಕಗಳನ್ನು ಸರಿಸಿ ಶನಿವಾರ ಹುಡುಕೋಣ. ಬೇಕಿದ್ದರೆ ಕ್ಯಾಲೆಂಡರ್ ತೆರೆಯಬಹುದು.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.maa.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "അമ്മേ, നമുക്ക് ശനിയാഴ്ച ലഖ്നൗവിൽ നിന്ന് രാംപൂരിലേക്ക് പോകണമല്ലോ. ഇവിടെ ഇന്നത്തെ തീയതിയാണ് കാണിക്കുന്നത്. തീയതികൾ നീക്കി ശനിയാഴ്ച നോക്കാം. വേണമെങ്കിൽ കലണ്ടറും തുറക്കാം.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/date/today/0.maa.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "आई, आपल्याला शनिवारी लखनऊहून रामपूरला जायचंय ना? इथे आजची तारीख आहे. तारखा सरकवून शनिवार शोधूया. हवं तर कॅलेंडर उघडा.",
@@ -1101,6 +1206,66 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.maa.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਮਾਂ, ਆਪਾਂ ਸ਼ਨੀਵਾਰ ਨੂੰ ਲਖਨਊ ਤੋਂ ਰਾਮਪੁਰ ਜਾਣਾ ਹੈ ਨਾ? ਇੱਥੇ ਅੱਜ ਦੀ ਤਾਰੀਖ ਦਿਸ ਰਹੀ ਹੈ। ਤਾਰੀਖਾਂ ਨੂੰ ਖਿਸਕਾ ਕੇ ਸ਼ਨੀਵਾਰ ਲੱਭੀਏ। ਚਾਹੋ ਤਾਂ ਕੈਲੰਡਰ ਵੀ ਖੋਲ੍ਹ ਸਕਦੇ ਹੋ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.maa.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "அம்மா, நாம சனிக்கிழமை லக்னோல இருந்து ராம்பூருக்குப் போகணுமில்லையா? இங்க இன்னைக்குத் தேதி வந்திருக்கு பாருங்க. தேதிகளை நகர்த்தி சனிக்கிழமையைக் கண்டுபிடிக்கலாம். வேணும்னா காலண்டரையும் திறக்கலாம்.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.maa.te": {
+    "speaker": "sravani_te_companion",
+    "text": "అమ్మా, మనం శనివారం లక్నో నుంచి రాంపూర్ వెళ్లాలి కదా? ఇక్కడ ఈ రోజు తేదీ ఉంది చూడండి. తేదీలను పక్కకు జరిపి శనివారం వెతుకుదాం. కావాలంటే క్యాలెండర్ తెరవచ్చు.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "നമുക്ക് ശനിയാഴ്ച ലഖ്നൗവിൽ നിന്ന് രാംപൂരിലേക്ക് പോകണമല്ലോ. ഇവിടെ ഇന്നത്തെ തീയതിയാണ് കാണിക്കുന്നത്. തീയതികൾ നീക്കി ശനിയാഴ്ച നോക്കാം. വേണമെങ്കിൽ കലണ്ടറും തുറക്കാം.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -1124,6 +1289,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/date/today/0.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਆਪਾਂ ਸ਼ਨੀਵਾਰ ਨੂੰ ਲਖਨਊ ਤੋਂ ਰਾਮਪੁਰ ਜਾਣਾ ਹੈ ਨਾ? ਇੱਥੇ ਅੱਜ ਦੀ ਤਾਰੀਖ ਦਿਸ ਰਹੀ ਹੈ। ਤਾਰੀਖਾਂ ਨੂੰ ਖਿਸਕਾ ਕੇ ਸ਼ਨੀਵਾਰ ਲੱਭੀਏ। ਚਾਹੋ ਤਾਂ ਕੈਲੰਡਰ ਵੀ ਖੋਲ੍ਹ ਸਕਦੇ ਹੋ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.papa.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "বাবা, আমরা তো শনিবার লখনউ থেকে রামপুর যাব, তাই না? এখানে আজকের তারিখ দেখাচ্ছে। তারিখগুলো একটু সরিয়ে শনিবার খুঁজে নিই। চাইলে ক্যালেন্ডারও খুলতে পারেন।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/date/today/0.papa.en": {
     "speaker": "aparna_en_companion",
     "text": "Papa, we’re going from Lucknow to Rampur on Saturday. See how it’s picked today? Slide along to Saturday, or open the calendar.",
@@ -1131,6 +1326,21 @@
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
       "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.papa.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "પપ્પા, આપણે શનિવારે લખનૌથી રામપુર જવાનું છે ને? અહીં આજની તારીખ દેખાય છે. તારીખો સરકાવીને શનિવાર શોધીએ. ગમે તો કેલેન્ડર પણ ખોલી શકો.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -1154,6 +1364,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/date/today/0.papa.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಅಪ್ಪ, ನಾವು ಶನಿವಾರ ಲಖನೌದಿಂದ ರಾಂಪುರಕ್ಕೆ ಹೋಗಬೇಕಲ್ಲವಾ? ಇಲ್ಲಿ ಇವತ್ತಿನ ದಿನಾಂಕ ಇದೆ ನೋಡಿ. ದಿನಾಂಕಗಳನ್ನು ಸರಿಸಿ ಶನಿವಾರ ಹುಡುಕೋಣ. ಬೇಕಿದ್ದರೆ ಕ್ಯಾಲೆಂಡರ್ ತೆರೆಯಬಹುದು.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.papa.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "അച്ഛാ, നമുക്ക് ശനിയാഴ്ച ലഖ്നൗവിൽ നിന്ന് രാംപൂരിലേക്ക് പോകണമല്ലോ. ഇവിടെ ഇന്നത്തെ തീയതിയാണ് കാണിക്കുന്നത്. തീയതികൾ നീക്കി ശനിയാഴ്ച നോക്കാം. വേണമെങ്കിൽ കലണ്ടറും തുറക്കാം.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/date/today/0.papa.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "बाबा, आपल्याला शनिवारी लखनऊहून रामपूरला जायचंय ना? इथे आजची तारीख आहे. तारखा सरकवून शनिवार शोधूया. हवं तर कॅलेंडर उघडा.",
@@ -1161,6 +1401,81 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.papa.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਪਾਪਾ, ਆਪਾਂ ਸ਼ਨੀਵਾਰ ਨੂੰ ਲਖਨਊ ਤੋਂ ਰਾਮਪੁਰ ਜਾਣਾ ਹੈ ਨਾ? ਇੱਥੇ ਅੱਜ ਦੀ ਤਾਰੀਖ ਦਿਸ ਰਹੀ ਹੈ। ਤਾਰੀਖਾਂ ਨੂੰ ਖਿਸਕਾ ਕੇ ਸ਼ਨੀਵਾਰ ਲੱਭੀਏ। ਚਾਹੋ ਤਾਂ ਕੈਲੰਡਰ ਵੀ ਖੋਲ੍ਹ ਸਕਦੇ ਹੋ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.papa.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "அப்பா, நாம சனிக்கிழமை லக்னோல இருந்து ராம்பூருக்குப் போகணுமில்லையா? இங்க இன்னைக்குத் தேதி வந்திருக்கு பாருங்க. தேதிகளை நகர்த்தி சனிக்கிழமையைக் கண்டுபிடிக்கலாம். வேணும்னா காலண்டரையும் திறக்கலாம்.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.papa.te": {
+    "speaker": "sravani_te_companion",
+    "text": "నాన్నా, మనం శనివారం లక్నో నుంచి రాంపూర్ వెళ్లాలి కదా? ఇక్కడ ఈ రోజు తేదీ ఉంది చూడండి. తేదీలను పక్కకు జరిపి శనివారం వెతుకుదాం. కావాలంటే క్యాలెండర్ తెరవచ్చు.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "நாம சனிக்கிழமை லக்னோல இருந்து ராம்பூருக்குப் போகணுமில்லையா? இங்க இன்னைக்குத் தேதி வந்திருக்கு பாருங்க. தேதிகளை நகர்த்தி சனிக்கிழமையைக் கண்டுபிடிக்கலாம். வேணும்னா காலண்டரையும் திறக்கலாம்.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/date/today/0.te": {
+    "speaker": "sravani_te_companion",
+    "text": "మనం శనివారం లక్నో నుంచి రాంపూర్ వెళ్లాలి కదా? ఇక్కడ ఈ రోజు తేదీ ఉంది చూడండి. తేదీలను పక్కకు జరిపి శనివారం వెతుకుదాం. కావాలంటే క్యాలెండర్ తెరవచ్చు.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -1259,6 +1574,21 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/goal.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "আমাদের শনিবার লখনউ থেকে রামপুর যেতে হবে। প্রথমে, তারিখটা বেছে নিন।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/goal.en": {
     "speaker": "aparna_en_companion",
     "text": "We need to go from Lucknow to Rampur on Saturday. First, choose the date.",
@@ -1266,6 +1596,21 @@
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
       "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/goal.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "આપણે શનિવારે લખનૌથી રામપુર જવું છે. પહેલાં, તારીખ પસંદ કરો.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -1289,6 +1634,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/goal.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ನಾವು ಶನಿವಾರ ಲಕ್ನೋದಿಂದ ರಾಂಪುರ್‌ಗೆ ಹೋಗಬೇಕು. ಮೊದಲು, ದಿನಾಂಕ ಆರಿಸಿಕೊಳ್ಳಿ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/goal.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "നമുക്ക് ശനിയാഴ്ച ലക്നൗവിൽ നിന്ന് രാംപൂരിലേക്ക് പോകണം. ആദ്യം തീയതി തിരഞ്ഞെടുക്കൂ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/goal.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "आपल्याला शनिवारी लखनऊहून रामपूरला जायचं आहे. आधी तारीख निवडा.",
@@ -1296,6 +1671,51 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/goal.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਸਾਨੂੰ ਸ਼ਨੀਵਾਰ ਨੂੰ ਲਖਨਊ ਤੋਂ ਰਾਮਪੁਰ ਜਾਣਾ ਹੈ। ਪਹਿਲਾਂ, ਤਾਰੀਖ ਚੁਣੋ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/goal.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "நாம லக்னோல இருந்து ராம்பூருக்கு சனிக்கிழமை போகணும். முதல்ல, தேதியை தேர்ந்தெடுங்க.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/goal.te": {
+    "speaker": "sravani_te_companion",
+    "text": "మనం శనివారం లక్నో నుంచి రాంపూర్ వెళ్లాలి. ముందుగా తేదీని ఎంచుకోండి.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -3014,6 +3434,21 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/wrong-date/first.0.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "এই দেখুন, এখানে রবিবার লেখা আছে। এই টিকিটে তো শনিবার যাওয়া যাবে না। এখনও বদলে নেওয়া যাবে। হলুদ গোল দাগের মধ্যে শনিবারে চাপ দিন।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/wrong-date/first.0.en": {
     "speaker": "aparna_en_companion",
     "text": "It says Sunday here. That ticket wouldn’t work on Saturday. We can still change it. Tap Saturday in the yellow ring.",
@@ -3021,6 +3456,21 @@
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
       "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.0.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "અહીં જુઓ, રવિવાર લખ્યું છે. આ ટિકિટથી શનિવારે નહીં જઈ શકાય. હજી બદલી શકીએ છીએ. પીળા ગોળમાં શનિવાર છે ને, ત્યાં દબાવો.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -3044,6 +3494,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/wrong-date/first.0.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಇಲ್ಲಿ ನೋಡಿ, ಭಾನುವಾರ ಅಂತಿದೆ. ಈ ಟಿಕೆಟ್‌ನಲ್ಲಿ ಶನಿವಾರ ಹೋಗೋಕೆ ಆಗಲ್ಲ. ಇನ್ನೂ ಬದಲಿಸಬಹುದು. ಹಳದಿ ವೃತ್ತದೊಳಗೆ ಶನಿವಾರ ಇದೆಯಲ್ಲ, ಅಲ್ಲಿ ಒತ್ತಿ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.0.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "ഇവിടെ നോക്കൂ, ഞായറാഴ്‌ച എന്നാണല്ലോ. ഈ ടിക്കറ്റെടുത്താൽ ശനിയാഴ്ച പോകാൻ പറ്റില്ല. ഇനിയും മാറ്റാം. മഞ്ഞ വട്ടത്തിനുള്ളിൽ ശനിയാഴ്ചയുണ്ടല്ലോ, അവിടെ ഒന്ന് തൊടൂ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/wrong-date/first.0.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "इथे रविवार दिसतोय. त्या दिवसाचं तिकीट शनिवारी चालणार नाही. अजून बदलता येईल. पिवळ्या चौकटीतला शनिवार निवडा.",
@@ -3051,6 +3531,66 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.0.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਇੱਥੇ ਵੇਖੋ, ਐਤਵਾਰ ਲਿਖਿਆ ਹੈ। ਇਸ ਟਿਕਟ ਨਾਲ ਆਪਾਂ ਸ਼ਨੀਵਾਰ ਨੂੰ ਨਹੀਂ ਜਾ ਸਕਾਂਗੇ। ਅਜੇ ਵੀ ਬਦਲ ਸਕਦੇ ਹਾਂ। ਪੀਲੇ ਘੇਰੇ ਵਿੱਚ ਸ਼ਨੀਵਾਰ ਲਿਖਿਆ ਹੈ, ਉੱਥੇ ਦਬਾਓ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.0.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "இங்க பாருங்க, ஞாயிறுன்னு இருக்கு. இந்த டிக்கெட்டை வச்சு சனிக்கிழமை போக முடியாது. இன்னும் மாத்தலாம். மஞ்சள் வட்டத்துக்குள்ள சனிக்கிழமை இருக்கே, அதைத் தொடுங்க.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.0.te": {
+    "speaker": "sravani_te_companion",
+    "text": "ఇక్కడ చూడండి, ఆదివారం అని ఉంది. ఈ టికెట్‌తో శనివారం వెళ్లలేం కదా. ఇంకా మార్చుకోవచ్చు. పసుపు రంగు వృత్తంలో శనివారం కనిపిస్తోందిగా, అక్కడ నొక్కండి.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.1.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "এই দেখুন, এখানে সোমবার লেখা আছে। এই টিকিটে তো শনিবার যাওয়া যাবে না। এখনও বদলে নেওয়া যাবে। হলুদ গোল দাগের মধ্যে শনিবারে চাপ দিন।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -3074,6 +3614,21 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/wrong-date/first.1.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "અહીં જુઓ, સોમવાર લખ્યું છે. આ ટિકિટથી શનિવારે નહીં જઈ શકાય. હજી બદલી શકીએ છીએ. પીળા ગોળમાં શનિવાર છે ને, ત્યાં દબાવો.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/wrong-date/first.1.hi": {
     "speaker": "roopa_hi_companion",
     "text": "अभी सोमवार दिख रहा है। उस दिन का टिकट शनिवार को नहीं चलेगा। अभी बदल सकते हैं, पीले घेरे में शनिवार पर दबा दीजिए।",
@@ -3081,6 +3636,36 @@
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
       "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.1.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಇಲ್ಲಿ ನೋಡಿ, ಸೋಮವಾರ ಅಂತಿದೆ. ಈ ಟಿಕೆಟ್‌ನಲ್ಲಿ ಶನಿವಾರ ಹೋಗೋಕೆ ಆಗಲ್ಲ. ಇನ್ನೂ ಬದಲಿಸಬಹುದು. ಹಳದಿ ವೃತ್ತದೊಳಗೆ ಶನಿವಾರ ಇದೆಯಲ್ಲ, ಅಲ್ಲಿ ಒತ್ತಿ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.1.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "ഇവിടെ നോക്കൂ, തിങ്കളാഴ്‌ച എന്നാണല്ലോ. ഈ ടിക്കറ്റെടുത്താൽ ശനിയാഴ്ച പോകാൻ പറ്റില്ല. ഇനിയും മാറ്റാം. മഞ്ഞ വട്ടത്തിനുള്ളിൽ ശനിയാഴ്ചയുണ്ടല്ലോ, അവിടെ ഒന്ന് തൊടൂ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -3104,6 +3689,66 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/wrong-date/first.1.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਇੱਥੇ ਵੇਖੋ, ਸੋਮਵਾਰ ਲਿਖਿਆ ਹੈ। ਇਸ ਟਿਕਟ ਨਾਲ ਆਪਾਂ ਸ਼ਨੀਵਾਰ ਨੂੰ ਨਹੀਂ ਜਾ ਸਕਾਂਗੇ। ਅਜੇ ਵੀ ਬਦਲ ਸਕਦੇ ਹਾਂ। ਪੀਲੇ ਘੇਰੇ ਵਿੱਚ ਸ਼ਨੀਵਾਰ ਲਿਖਿਆ ਹੈ, ਉੱਥੇ ਦਬਾਓ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.1.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "இங்க பாருங்க, திங்கள்ன்னு இருக்கு. இந்த டிக்கெட்டை வச்சு சனிக்கிழமை போக முடியாது. இன்னும் மாத்தலாம். மஞ்சள் வட்டத்துக்குள்ள சனிக்கிழமை இருக்கே, அதைத் தொடுங்க.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.1.te": {
+    "speaker": "sravani_te_companion",
+    "text": "ఇక్కడ చూడండి, సోమవారం అని ఉంది. ఈ టికెట్‌తో శనివారం వెళ్లలేం కదా. ఇంకా మార్చుకోవచ్చు. పసుపు రంగు వృత్తంలో శనివారం కనిపిస్తోందిగా, అక్కడ నొక్కండి.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.2.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "এই দেখুন, এখানে মঙ্গলবার লেখা আছে। এই টিকিটে তো শনিবার যাওয়া যাবে না। এখনও বদলে নেওয়া যাবে। হলুদ গোল দাগের মধ্যে শনিবারে চাপ দিন।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/wrong-date/first.2.en": {
     "speaker": "aparna_en_companion",
     "text": "It says Tuesday here. That ticket wouldn’t work on Saturday. We can still change it. Tap Saturday in the yellow ring.",
@@ -3111,6 +3756,21 @@
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
       "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.2.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "અહીં જુઓ, મંગળવાર લખ્યું છે. આ ટિકિટથી શનિવારે નહીં જઈ શકાય. હજી બદલી શકીએ છીએ. પીળા ગોળમાં શનિવાર છે ને, ત્યાં દબાવો.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -3134,6 +3794,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/wrong-date/first.2.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಇಲ್ಲಿ ನೋಡಿ, ಮಂಗಳವಾರ ಅಂತಿದೆ. ಈ ಟಿಕೆಟ್‌ನಲ್ಲಿ ಶನಿವಾರ ಹೋಗೋಕೆ ಆಗಲ್ಲ. ಇನ್ನೂ ಬದಲಿಸಬಹುದು. ಹಳದಿ ವೃತ್ತದೊಳಗೆ ಶನಿವಾರ ಇದೆಯಲ್ಲ, ಅಲ್ಲಿ ಒತ್ತಿ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.2.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "ഇവിടെ നോക്കൂ, ചൊവ്വാഴ്‌ച എന്നാണല്ലോ. ഈ ടിക്കറ്റെടുത്താൽ ശനിയാഴ്ച പോകാൻ പറ്റില്ല. ഇനിയും മാറ്റാം. മഞ്ഞ വട്ടത്തിനുള്ളിൽ ശനിയാഴ്ചയുണ്ടല്ലോ, അവിടെ ഒന്ന് തൊടൂ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/wrong-date/first.2.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "इथे मंगळवार दिसतोय. त्या दिवसाचं तिकीट शनिवारी चालणार नाही. अजून बदलता येईल. पिवळ्या चौकटीतला शनिवार निवडा.",
@@ -3141,6 +3831,66 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.2.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਇੱਥੇ ਵੇਖੋ, ਮੰਗਲਵਾਰ ਲਿਖਿਆ ਹੈ। ਇਸ ਟਿਕਟ ਨਾਲ ਆਪਾਂ ਸ਼ਨੀਵਾਰ ਨੂੰ ਨਹੀਂ ਜਾ ਸਕਾਂਗੇ। ਅਜੇ ਵੀ ਬਦਲ ਸਕਦੇ ਹਾਂ। ਪੀਲੇ ਘੇਰੇ ਵਿੱਚ ਸ਼ਨੀਵਾਰ ਲਿਖਿਆ ਹੈ, ਉੱਥੇ ਦਬਾਓ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.2.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "இங்க பாருங்க, செவ்வாய்ன்னு இருக்கு. இந்த டிக்கெட்டை வச்சு சனிக்கிழமை போக முடியாது. இன்னும் மாத்தலாம். மஞ்சள் வட்டத்துக்குள்ள சனிக்கிழமை இருக்கே, அதைத் தொடுங்க.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.2.te": {
+    "speaker": "sravani_te_companion",
+    "text": "ఇక్కడ చూడండి, మంగళవారం అని ఉంది. ఈ టికెట్‌తో శనివారం వెళ్లలేం కదా. ఇంకా మార్చుకోవచ్చు. పసుపు రంగు వృత్తంలో శనివారం కనిపిస్తోందిగా, అక్కడ నొక్కండి.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.3.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "এই দেখুন, এখানে বুধবার লেখা আছে। এই টিকিটে তো শনিবার যাওয়া যাবে না। এখনও বদলে নেওয়া যাবে। হলুদ গোল দাগের মধ্যে শনিবারে চাপ দিন।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -3164,6 +3914,21 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/wrong-date/first.3.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "અહીં જુઓ, બુધવાર લખ્યું છે. આ ટિકિટથી શનિવારે નહીં જઈ શકાય. હજી બદલી શકીએ છીએ. પીળા ગોળમાં શનિવાર છે ને, ત્યાં દબાવો.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/wrong-date/first.3.hi": {
     "speaker": "roopa_hi_companion",
     "text": "अभी बुधवार दिख रहा है। उस दिन का टिकट शनिवार को नहीं चलेगा। अभी बदल सकते हैं, पीले घेरे में शनिवार पर दबा दीजिए।",
@@ -3171,6 +3936,36 @@
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
       "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.3.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಇಲ್ಲಿ ನೋಡಿ, ಬುಧವಾರ ಅಂತಿದೆ. ಈ ಟಿಕೆಟ್‌ನಲ್ಲಿ ಶನಿವಾರ ಹೋಗೋಕೆ ಆಗಲ್ಲ. ಇನ್ನೂ ಬದಲಿಸಬಹುದು. ಹಳದಿ ವೃತ್ತದೊಳಗೆ ಶನಿವಾರ ಇದೆಯಲ್ಲ, ಅಲ್ಲಿ ಒತ್ತಿ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.3.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "ഇവിടെ നോക്കൂ, ബുധനാഴ്‌ച എന്നാണല്ലോ. ഈ ടിക്കറ്റെടുത്താൽ ശനിയാഴ്ച പോകാൻ പറ്റില്ല. ഇനിയും മാറ്റാം. മഞ്ഞ വട്ടത്തിനുള്ളിൽ ശനിയാഴ്ചയുണ്ടല്ലോ, അവിടെ ഒന്ന് തൊടൂ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -3194,6 +3989,66 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/wrong-date/first.3.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਇੱਥੇ ਵੇਖੋ, ਬੁੱਧਵਾਰ ਲਿਖਿਆ ਹੈ। ਇਸ ਟਿਕਟ ਨਾਲ ਆਪਾਂ ਸ਼ਨੀਵਾਰ ਨੂੰ ਨਹੀਂ ਜਾ ਸਕਾਂਗੇ। ਅਜੇ ਵੀ ਬਦਲ ਸਕਦੇ ਹਾਂ। ਪੀਲੇ ਘੇਰੇ ਵਿੱਚ ਸ਼ਨੀਵਾਰ ਲਿਖਿਆ ਹੈ, ਉੱਥੇ ਦਬਾਓ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.3.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "இங்க பாருங்க, புதன்ன்னு இருக்கு. இந்த டிக்கெட்டை வச்சு சனிக்கிழமை போக முடியாது. இன்னும் மாத்தலாம். மஞ்சள் வட்டத்துக்குள்ள சனிக்கிழமை இருக்கே, அதைத் தொடுங்க.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.3.te": {
+    "speaker": "sravani_te_companion",
+    "text": "ఇక్కడ చూడండి, బుధవారం అని ఉంది. ఈ టికెట్‌తో శనివారం వెళ్లలేం కదా. ఇంకా మార్చుకోవచ్చు. పసుపు రంగు వృత్తంలో శనివారం కనిపిస్తోందిగా, అక్కడ నొక్కండి.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.4.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "এই দেখুন, এখানে বৃহস্পতিবার লেখা আছে। এই টিকিটে তো শনিবার যাওয়া যাবে না। এখনও বদলে নেওয়া যাবে। হলুদ গোল দাগের মধ্যে শনিবারে চাপ দিন।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/wrong-date/first.4.en": {
     "speaker": "aparna_en_companion",
     "text": "It says Thursday here. That ticket wouldn’t work on Saturday. We can still change it. Tap Saturday in the yellow ring.",
@@ -3201,6 +4056,21 @@
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
       "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.4.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "અહીં જુઓ, ગુરુવાર લખ્યું છે. આ ટિકિટથી શનિવારે નહીં જઈ શકાય. હજી બદલી શકીએ છીએ. પીળા ગોળમાં શનિવાર છે ને, ત્યાં દબાવો.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -3224,6 +4094,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/wrong-date/first.4.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಇಲ್ಲಿ ನೋಡಿ, ಗುರುವಾರ ಅಂತಿದೆ. ಈ ಟಿಕೆಟ್‌ನಲ್ಲಿ ಶನಿವಾರ ಹೋಗೋಕೆ ಆಗಲ್ಲ. ಇನ್ನೂ ಬದಲಿಸಬಹುದು. ಹಳದಿ ವೃತ್ತದೊಳಗೆ ಶನಿವಾರ ಇದೆಯಲ್ಲ, ಅಲ್ಲಿ ಒತ್ತಿ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.4.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "ഇവിടെ നോക്കൂ, വ്യാഴാഴ്‌ച എന്നാണല്ലോ. ഈ ടിക്കറ്റെടുത്താൽ ശനിയാഴ്ച പോകാൻ പറ്റില്ല. ഇനിയും മാറ്റാം. മഞ്ഞ വട്ടത്തിനുള്ളിൽ ശനിയാഴ്ചയുണ്ടല്ലോ, അവിടെ ഒന്ന് തൊടൂ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/wrong-date/first.4.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "इथे गुरुवार दिसतोय. त्या दिवसाचं तिकीट शनिवारी चालणार नाही. अजून बदलता येईल. पिवळ्या चौकटीतला शनिवार निवडा.",
@@ -3231,6 +4131,66 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.4.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਇੱਥੇ ਵੇਖੋ, ਵੀਰਵਾਰ ਲਿਖਿਆ ਹੈ। ਇਸ ਟਿਕਟ ਨਾਲ ਆਪਾਂ ਸ਼ਨੀਵਾਰ ਨੂੰ ਨਹੀਂ ਜਾ ਸਕਾਂਗੇ। ਅਜੇ ਵੀ ਬਦਲ ਸਕਦੇ ਹਾਂ। ਪੀਲੇ ਘੇਰੇ ਵਿੱਚ ਸ਼ਨੀਵਾਰ ਲਿਖਿਆ ਹੈ, ਉੱਥੇ ਦਬਾਓ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.4.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "இங்க பாருங்க, வியாழன்ன்னு இருக்கு. இந்த டிக்கெட்டை வச்சு சனிக்கிழமை போக முடியாது. இன்னும் மாத்தலாம். மஞ்சள் வட்டத்துக்குள்ள சனிக்கிழமை இருக்கே, அதைத் தொடுங்க.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.4.te": {
+    "speaker": "sravani_te_companion",
+    "text": "ఇక్కడ చూడండి, గురువారం అని ఉంది. ఈ టికెట్‌తో శనివారం వెళ్లలేం కదా. ఇంకా మార్చుకోవచ్చు. పసుపు రంగు వృత్తంలో శనివారం కనిపిస్తోందిగా, అక్కడ నొక్కండి.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.5.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "এই দেখুন, এখানে শুক্রবার লেখা আছে। এই টিকিটে তো শনিবার যাওয়া যাবে না। এখনও বদলে নেওয়া যাবে। হলুদ গোল দাগের মধ্যে শনিবারে চাপ দিন।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -3254,6 +4214,21 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/wrong-date/first.5.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "અહીં જુઓ, શુક્રવાર લખ્યું છે. આ ટિકિટથી શનિવારે નહીં જઈ શકાય. હજી બદલી શકીએ છીએ. પીળા ગોળમાં શનિવાર છે ને, ત્યાં દબાવો.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/wrong-date/first.5.hi": {
     "speaker": "roopa_hi_companion",
     "text": "अभी शुक्रवार दिख रहा है। उस दिन का टिकट शनिवार को नहीं चलेगा। अभी बदल सकते हैं, पीले घेरे में शनिवार पर दबा दीजिए।",
@@ -3261,6 +4236,36 @@
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
       "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.5.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಇಲ್ಲಿ ನೋಡಿ, ಶುಕ್ರವಾರ ಅಂತಿದೆ. ಈ ಟಿಕೆಟ್‌ನಲ್ಲಿ ಶನಿವಾರ ಹೋಗೋಕೆ ಆಗಲ್ಲ. ಇನ್ನೂ ಬದಲಿಸಬಹುದು. ಹಳದಿ ವೃತ್ತದೊಳಗೆ ಶನಿವಾರ ಇದೆಯಲ್ಲ, ಅಲ್ಲಿ ಒತ್ತಿ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.5.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "ഇവിടെ നോക്കൂ, വെള്ളിയാഴ്‌ച എന്നാണല്ലോ. ഈ ടിക്കറ്റെടുത്താൽ ശനിയാഴ്ച പോകാൻ പറ്റില്ല. ഇനിയും മാറ്റാം. മഞ്ഞ വട്ടത്തിനുള്ളിൽ ശനിയാഴ്ചയുണ്ടല്ലോ, അവിടെ ഒന്ന് തൊടൂ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -3284,6 +4289,66 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/wrong-date/first.5.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਇੱਥੇ ਵੇਖੋ, ਸ਼ੁੱਕਰਵਾਰ ਲਿਖਿਆ ਹੈ। ਇਸ ਟਿਕਟ ਨਾਲ ਆਪਾਂ ਸ਼ਨੀਵਾਰ ਨੂੰ ਨਹੀਂ ਜਾ ਸਕਾਂਗੇ। ਅਜੇ ਵੀ ਬਦਲ ਸਕਦੇ ਹਾਂ। ਪੀਲੇ ਘੇਰੇ ਵਿੱਚ ਸ਼ਨੀਵਾਰ ਲਿਖਿਆ ਹੈ, ਉੱਥੇ ਦਬਾਓ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.5.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "இங்க பாருங்க, வெள்ளின்னு இருக்கு. இந்த டிக்கெட்டை வச்சு சனிக்கிழமை போக முடியாது. இன்னும் மாத்தலாம். மஞ்சள் வட்டத்துக்குள்ள சனிக்கிழமை இருக்கே, அதைத் தொடுங்க.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.5.te": {
+    "speaker": "sravani_te_companion",
+    "text": "ఇక్కడ చూడండి, శుక్రవారం అని ఉంది. ఈ టికెట్‌తో శనివారం వెళ్లలేం కదా. ఇంకా మార్చుకోవచ్చు. పసుపు రంగు వృత్తంలో శనివారం కనిపిస్తోందిగా, అక్కడ నొక్కండి.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.6.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "এই দেখুন, এখানে শনিবার লেখা আছে। এই টিকিটে তো শনিবার যাওয়া যাবে না। এখনও বদলে নেওয়া যাবে। হলুদ গোল দাগের মধ্যে শনিবারে চাপ দিন।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/wrong-date/first.6.en": {
     "speaker": "aparna_en_companion",
     "text": "It says Saturday here. That ticket wouldn’t work on Saturday. We can still change it. Tap Saturday in the yellow ring.",
@@ -3291,6 +4356,21 @@
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
       "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.6.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "અહીં જુઓ, શનિવાર લખ્યું છે. આ ટિકિટથી શનિવારે નહીં જઈ શકાય. હજી બદલી શકીએ છીએ. પીળા ગોળમાં શનિવાર છે ને, ત્યાં દબાવો.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -3314,6 +4394,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "bus/wrong-date/first.6.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಇಲ್ಲಿ ನೋಡಿ, ಶನಿವಾರ ಅಂತಿದೆ. ಈ ಟಿಕೆಟ್‌ನಲ್ಲಿ ಶನಿವಾರ ಹೋಗೋಕೆ ಆಗಲ್ಲ. ಇನ್ನೂ ಬದಲಿಸಬಹುದು. ಹಳದಿ ವೃತ್ತದೊಳಗೆ ಶನಿವಾರ ಇದೆಯಲ್ಲ, ಅಲ್ಲಿ ಒತ್ತಿ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.6.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "ഇവിടെ നോക്കൂ, ശനിയാഴ്‌ച എന്നാണല്ലോ. ഈ ടിക്കറ്റെടുത്താൽ ശനിയാഴ്ച പോകാൻ പറ്റില്ല. ഇനിയും മാറ്റാം. മഞ്ഞ വട്ടത്തിനുള്ളിൽ ശനിയാഴ്ചയുണ്ടല്ലോ, അവിടെ ഒന്ന് തൊടൂ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "bus/wrong-date/first.6.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "इथे शनिवार दिसतोय. त्या दिवसाचं तिकीट शनिवारी चालणार नाही. अजून बदलता येईल. पिवळ्या चौकटीतला शनिवार निवडा.",
@@ -3321,6 +4431,51 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.6.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਇੱਥੇ ਵੇਖੋ, ਸ਼ਨੀਵਾਰ ਲਿਖਿਆ ਹੈ। ਇਸ ਟਿਕਟ ਨਾਲ ਆਪਾਂ ਸ਼ਨੀਵਾਰ ਨੂੰ ਨਹੀਂ ਜਾ ਸਕਾਂਗੇ। ਅਜੇ ਵੀ ਬਦਲ ਸਕਦੇ ਹਾਂ। ਪੀਲੇ ਘੇਰੇ ਵਿੱਚ ਸ਼ਨੀਵਾਰ ਲਿਖਿਆ ਹੈ, ਉੱਥੇ ਦਬਾਓ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.6.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "இங்க பாருங்க, சனின்னு இருக்கு. இந்த டிக்கெட்டை வச்சு சனிக்கிழமை போக முடியாது. இன்னும் மாத்தலாம். மஞ்சள் வட்டத்துக்குள்ள சனிக்கிழமை இருக்கே, அதைத் தொடுங்க.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "bus/wrong-date/first.6.te": {
+    "speaker": "sravani_te_companion",
+    "text": "ఇక్కడ చూడండి, శనివారం అని ఉంది. ఈ టికెట్‌తో శనివారం వెళ్లలేం కదా. ఇంకా మార్చుకోవచ్చు. పసుపు రంగు వృత్తంలో శనివారం కనిపిస్తోందిగా, అక్కడ నొక్కండి.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -6524,6 +7679,21 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/notHeard.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "ঠিক শুনতে পেলাম না। আর একবার বলবেন?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/notHeard.en": {
     "speaker": "aparna_en_companion",
     "text": "I missed that. Could you say it again?",
@@ -6531,6 +7701,21 @@
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
       "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/notHeard.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "બરાબર સંભળાયું નહીં. ફરી એક વાર કહેશો?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -6554,6 +7739,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/notHeard.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಸರಿಯಾಗಿ ಕೇಳಿಸಲಿಲ್ಲ. ಇನ್ನೊಮ್ಮೆ ಹೇಳ್ತೀರಾ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/notHeard.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "ശരിക്ക് കേട്ടില്ല. ഒന്നുകൂടി പറയാമോ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/notHeard.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "नीट ऐकू आलं नाही. पुन्हा एकदा सांगाल का?",
@@ -6561,6 +7776,51 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/notHeard.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਮੈਨੂੰ ਠੀਕ ਸੁਣਿਆ ਨਹੀਂ। ਇੱਕ ਵਾਰ ਫੇਰ ਕਹੋਗੇ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/notHeard.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "சரியா கேக்கலையே. இன்னொரு தடவை சொல்றீங்களா?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/notHeard.te": {
+    "speaker": "sravani_te_companion",
+    "text": "సరిగ్గా వినిపించలేదు. ఇంకోసారి చెప్తారా?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -6659,6 +7919,21 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/realFraud.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "চলো, প্র্যাকটিস করা থামাই। এখনই সরকারি সাইবার ফ্রড হেল্পলাইন ১, ৯, ৩, ০-তে কল করো। তারপর তোমার ব্যাঙ্ককেও জানাও।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/realFraud.en": {
     "speaker": "aparna_en_companion",
     "text": "Let us stop practising. Call one, nine, three, zero now, the government helpline for cyber fraud. Then tell your bank too.",
@@ -6666,6 +7941,21 @@
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
       "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/realFraud.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "ચાલો પ્રેક્ટિસ અટકાવીએ. સાયબર ફ્રોડ માટે સરકારી હેલ્પલાઇન પર અત્યારે એક, નવ, ત્રણ, શૂન્ય પર કોલ કરો. પછી તમારા બેંકને પણ જણાવો.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -6689,6 +7979,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/realFraud.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಪ್ರಾಕ್ಟೀಸ್ ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸೋಣ. ಈಗ ಒಂದು, ಒಂಬತ್ತು, ಮೂರು, ಸೊನ್ನೆ ಗೆ ಕಾಲ್ ಮಾಡಿ, ಇದು ಸೈಬರ್ ಫ್ರಾಡ್‌ಗೆ ಸರ್ಕಾರಿ ಹೆಲ್ಪ್‌ಲೈನ್. ಆಮೇಲೆ ನಿಮ್ಮ ಬ್ಯಾಂಕ್‌ಗೂ ತಿಳಿಸಿ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/realFraud.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "നമുക്ക് പ്രാക്ടീസ് ചെയ്യുന്നത് നിർത്താം. സൈബർ തട്ടിപ്പിനുള്ള സർക്കാർ ഹെൽപ്പ് ലൈൻ നമ്പറായ ഒന്ന്, ഒൻപത്, മൂന്ന്, പൂജ്യം എന്ന നമ്പറിൽ ഇപ്പോൾ വിളിക്കുക. എന്നിട്ട് നിങ്ങളുടെ ബാങ്കിനോടും പറയുക.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/realFraud.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "सराव इथेच थांबवूया. आत्ताच एक, नऊ, तीन, शून्य वर फोन करा. हा सायबर मदतीचा सरकारी नंबर आहे. मग तुमच्या बँकेलाही सांगा.",
@@ -6696,6 +8016,66 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/realFraud.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਆਓ ਹੁਣ ਪ੍ਰੈਕਟਿਸ ਛੱਡ ਦਿੰਦੇ ਹਾਂ। ਸਾਈਬਰ ਫਰਾਡ ਲਈ ਸਰਕਾਰੀ ਹੈਲਪਲਾਈਨ ਇੱਕ, ਨੌਂ, ਤਿੰਨ, ਸਿਫ਼ਰ 'ਤੇ ਹੁਣੇ ਕਾਲ ਕਰੋ ਅਤੇ ਆਪਣੇ ਬੈਂਕ ਨੂੰ ਵੀ ਦੱਸੋ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/realFraud.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "நாம பிராக்டிஸ் பண்றதை நிறுத்தலாம். சைபர் மோசடிக்கான கவர்ன்மென்ட் ஹெல்ப்லைன் ஒன், ஒன்பது, மூன்று, பூஜ்யம்-க்கு இப்போ கால் பண்ணுங்க. அப்புறம் உங்க பேங்க்கும் சொல்லுங்க.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/realFraud.te": {
+    "speaker": "sravani_te_companion",
+    "text": "ప్రాక్టీస్ ఆపేద్దాం. సైబర్ ఫ్రాడ్ ప్రభుత్వ హెల్ప్‌లైన్ వన్, తొమ్మిది, మూడు, సున్నాకు ఇప్పుడే కాల్ చేయండి. ఆ తర్వాత మీ బ్యాంకుకు కూడా చెప్పండి.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/retry.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "আমি তখন উত্তর দিতে পারিনি। আপনি যখন প্রস্তুত হবেন তখন আবার জিজ্ঞেস করবেন।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -6719,6 +8099,21 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/retry.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "હું ત્યારે તરત જવાબ આપી શકી ન હતી. જ્યારે તમે તૈયાર હોવ ત્યારે મને ફરીથી પૂછો.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/retry.hi": {
     "speaker": "roopa_hi_companion",
     "text": "अभी बात नहीं हो पाई। जब मन हो, फिर पूछ लीजिए।",
@@ -6734,6 +8129,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/retry.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ನನಗೆ ಆಗಲೇ ಉತ್ತರಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನೀವು ಸಿದ್ಧರಾದಾಗ ಮತ್ತೆ ಕೇಳಿ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/retry.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "അപ്പൊൾ എനിക്കതിന് മറുപടി പറയാൻ പറ്റിയില്ല. നിങ്ങൾ തയ്യാറാകുമ്പോൾ വീണ്ടും ചോദിച്ചോളൂ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/retry.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "आत्ता बोलता आलं नाही. हवं तेव्हा पुन्हा विचारा.",
@@ -6741,6 +8166,51 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/retry.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਮੈਂ ਉਸ ਵੇਲੇ ਜਵਾਬ ਨਹੀਂ ਦੇ ਸਕਿਆ। ਜਦੋਂ ਵੀ ਤੁਸੀਂ ਤਿਆਰ ਹੋਵੋ, ਮੈਨੂੰ ਦੁਬਾਰਾ ਪੁੱਛੋ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/retry.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "அப்போ என்னால பதில் சொல்ல முடியல. நீங்க ரெடியா இருக்கும்போதெல்லாம் மறுபடியும் கேளுங்க.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/retry.te": {
+    "speaker": "sravani_te_companion",
+    "text": "నేను అప్పుడు సమాధానం చెప్పలేకపోయాను. మీరు సిద్ధంగా ఉన్నప్పుడు మళ్లీ అడగండి.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -6839,6 +8309,21 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/stop.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "অবশ্যই। আজকের জন্য আমরা এটা এখানেই রেখে দিতে পারি।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/stop.en": {
     "speaker": "aparna_en_companion",
     "text": "Of course. We can leave it here for today.",
@@ -6846,6 +8331,21 @@
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
       "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/stop.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "ચોક્કસ. આપણે તેને આજ માટે અહીં જ છોડી શકીએ છીએ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -6869,6 +8369,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/stop.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಖಂಡಿತ. ನಾವು ಇದನ್ನು ಇಂದಿಗೆ ಇಲ್ಲಿಗೇ ಬಿಡಬಹುದು.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/stop.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "തീർച്ചയായും. ഇന്നത്തേക്ക് നമുക്കിത് ഇവിടെ വെക്കാം.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/stop.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "ठीक आहे, इथेच थांबूया. बाकी पुन्हा कधीतरी.",
@@ -6876,6 +8406,51 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/stop.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਬਿਲਕੁਲ। ਅਸੀਂ ਇਸਨੂੰ ਅੱਜ ਲਈ ਇੱਥੇ ਹੀ ਛੱਡ ਸਕਦੇ ਹਾਂ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/stop.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "கண்டிப்பா. இன்னைக்கு இங்கேயே வெச்சிடலாம்.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/stop.te": {
+    "speaker": "sravani_te_companion",
+    "text": "తప్పకుండా. దీన్ని ఈ రోజుకి ఇక్కడితో వదిలేద్దాం.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -6974,6 +8549,21 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/welcome/returnBus.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "গতবার আপনি বাসের টিকিট বুক করেছিলেন। আজ কি আবার চেষ্টা করব নাকি নতুন কিছু শিখব?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/welcome/returnBus.en": {
     "speaker": "aparna_en_companion",
     "text": "Last time you booked a bus ticket. Shall we try again or learn something new?",
@@ -6981,6 +8571,21 @@
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
       "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnBus.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "છેલ્લી વખતે તમે બસની ટિકિટ બુક કરી હતી. શું આપણે ફરીથી પ્રયત્ન કરીએ કે કંઈક નવું શીખીએ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -7004,6 +8609,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/welcome/returnBus.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಕಳೆದ ಬಾರಿ ನೀವು ಬಸ್ ಟಿಕೆಟ್ ಬುಕ್ ಮಾಡಿದ್ದೀರಿ. ನಾವು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಬೇಕೆ ಅಥವಾ ಹೊಸತನ್ನು ಕಲಿಯಬೇಕೆ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnBus.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "കഴിഞ്ഞ തവണ നിങ്ങൾ ഒരു ബസ് ടിക്കറ്റ് ബുക്ക് ചെയ്തിരുന്നു. നമുക്ക് വീണ്ടും ശ്രമിക്കണോ അതോ പുതിയതായി എന്തെങ്കിലും പഠിക്കണോ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/welcome/returnBus.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "मागच्या वेळी तुम्ही बसचं तिकीट काढलं होतं. आज पुन्हा करूया की काही नवीन शिकूया?",
@@ -7011,6 +8646,66 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnBus.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਪਿਛਲੀ ਵਾਰ ਤੁਸੀਂ ਬੱਸ ਟਿਕਟ ਬੁੱਕ ਕੀਤੀ ਸੀ। ਕੀ ਅਸੀਂ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੀਏ ਜਾਂ ਕੁਝ ਨਵਾਂ ਸਿੱਖੀਏ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnBus.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "போன தடவை பஸ் டிக்கெட் புக் பண்ணியிருந்தீங்க. திரும்ப ட்ரை பண்ணலாமா, இல்ல புதுசா ஏதாவது கத்துக்கலாமா?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnBus.te": {
+    "speaker": "sravani_te_companion",
+    "text": "గతసారి మీరు బస్సు టికెట్ బుక్ చేశారు. మళ్లీ ప్రయత్నిద్దామా లేక కొత్తగా ఏదైనా నేర్చుకుందామా?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnDone.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "তুমি গতবার এটা শেষ করেছিলে। আবার প্র্যাকটিস করবে?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -7034,6 +8729,21 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/welcome/returnDone.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "છેલ્લી વખતે તમે આ પૂરું કર્યું હતું. ફરીથી પ્રેક્ટિસ કરવી છે?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/welcome/returnDone.hi": {
     "speaker": "roopa_hi_companion",
     "text": "पिछली बार आपने यह पूरा किया था। फिर से अभ्यास करें?",
@@ -7041,6 +8751,36 @@
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
       "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnDone.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಕಳೆದ ಬಾರಿ ನೀವು ಇದನ್ನು ಮುಗಿಸಿದ್ದೀರಿ. ಮತ್ತೆ ಅಭ್ಯಾಸ ಮಾಡಬೇಕೆ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnDone.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "കഴിഞ്ഞ തവണ നിങ്ങൾ ഇത് പൂർത്തിയാക്കി. വീണ്ടും പരിശീലിക്കണോ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -7064,6 +8804,66 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/welcome/returnDone.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਤੁਸੀਂ ਪਿਛਲੀ ਵਾਰ ਇਹ ਪੂਰਾ ਕਰ ਲਿਆ ਸੀ। ਦੁਬਾਰਾ ਅਭਿਆਸ ਕਰੀਏ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnDone.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "போன தடவை இத முடிச்சிட்டீங்க. திரும்ப பிராக்டிஸ் பண்ணலாமா?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnDone.te": {
+    "speaker": "sravani_te_companion",
+    "text": "గతసారి మీరు దీన్ని పూర్తి చేశారు. మళ్లీ ప్రాక్టీస్ చేద్దామా?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnSolo.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "গতবার আপনি নিজেই এটা করেছিলেন। আবার চেষ্টা করবেন?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/welcome/returnSolo.en": {
     "speaker": "aparna_en_companion",
     "text": "You did this on your own last time. Try again?",
@@ -7071,6 +8871,21 @@
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
       "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnSolo.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "છેલ્લી વાર તમે આ જાતે કર્યું હતું. ફરીથી ટ્રાય કરવું છે?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -7094,6 +8909,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/welcome/returnSolo.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಕಳೆದ ಸಲ ಇದನ್ನು ನೀವೇ ಮಾಡಿದ್ದಿರಿ. ಮತ್ತೆ ಟ್ರೈ ಮಾಡೋಣವಾ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnSolo.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "കഴിഞ്ഞ തവണ നിങ്ങൾ ഇത് സ്വന്തമായി ചെയ്തതാണ്. വീണ്ടും ശ്രമിക്കണോ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/welcome/returnSolo.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "मागच्या वेळी तुम्ही स्वतः केलं होतं. पुन्हा करून पाहूया?",
@@ -7101,6 +8946,66 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnSolo.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਤੁਸੀਂ ਪਿਛਲੀ ਵਾਰ ਇਹ ਖੁਦ ਕੀਤਾ ਸੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੀਏ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnSolo.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "போன தடவை நீங்களே இத செஞ்சீங்க. திரும்ப ட்ரை பண்ணலாமா?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnSolo.te": {
+    "speaker": "sravani_te_companion",
+    "text": "గతసారి మీరే స్వయంగా చేశారు. మళ్లీ ప్రయత్నించాలా?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnTry.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "আর একবার একসঙ্গে করে দেখব?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -7124,6 +9029,21 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/welcome/returnTry.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "ફરી એક વાર સાથે કરી જોઈએ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/welcome/returnTry.hi": {
     "speaker": "roopa_hi_companion",
     "text": "एक बार फिर साथ में करें?",
@@ -7139,6 +9059,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/welcome/returnTry.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಮತ್ತೊಮ್ಮೆ ಒಟ್ಟಿಗೆ ಮಾಡಿ ನೋಡೋಣವೇ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnTry.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "ഒന്നുകൂടി ഒരുമിച്ച് ചെയ്തു നോക്കിയാലോ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/welcome/returnTry.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "पुन्हा एकदा सोबत करूया?",
@@ -7146,6 +9096,51 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnTry.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਇੱਕ ਵਾਰ ਫੇਰ ਇਕੱਠੇ ਕਰ ਕੇ ਵੇਖੀਏ?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnTry.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "இன்னொரு தடவை சேர்ந்து செஞ்சு பார்க்கலாமா?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/returnTry.te": {
+    "speaker": "sravani_te_companion",
+    "text": "మళ్లీ ఇద్దరం కలిసి చేసి చూద్దామా?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -57734,6 +59729,21 @@
       "speech_sample_rate": 24000
     }
   },
+  "upi/pin-to-receive/first.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "চলো একটু এখানেই থামি। এটা সবার জানা উচিত। টাকা পেতে কখনও পিন দিতে হয় না। এখানে পিন দিলে আপনার অ্যাকাউন্ট থেকে টাকা চলে যাবে। হলুদ গোল দাগের মধ্যে না বলুন লেখা আছে। ওখানে চাপ দিন।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "upi/pin-to-receive/first.en": {
     "speaker": "aparna_en_companion",
     "text": "Let us stop here for a moment. This is something everyone should know. You never enter a पिन to receive money. Here it would send money out of your account. Look in the yellow ring. It says Decline. Tap that.",
@@ -57741,6 +59751,21 @@
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
       "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "upi/pin-to-receive/first.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "ચાલો થોડી વાર અહીં રોકાઈએ. આ એવી બાબત છે જે દરેકને ખબર હોવી જોઈએ. પૈસા મેળવવા ક્યારેય પિન નાખવો પડતો નથી. અહીં નાખશો તો તમારા ખાતામાંથી પૈસા જશે. પીળા ગોળમાં નકારો લખ્યું છે. ત્યાં દબાવો.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,
@@ -57764,6 +59789,36 @@
       "speech_sample_rate": 24000
     }
   },
+  "upi/pin-to-receive/first.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಸ್ವಲ್ಪ ಹೊತ್ತು ಇಲ್ಲಿಗೇ ನಿಲ್ಲೋಣ. ಇದು ಎಲ್ಲರಿಗೂ ಗೊತ್ತಿರಬೇಕಾದ ವಿಷಯ. ಹಣ ಬರಲು ಯಾವತ್ತೂ ಪಿನ್ ಹಾಕಬೇಕಿಲ್ಲ. ಇಲ್ಲಿ ಹಾಕಿದರೆ ನಿಮ್ಮ ಖಾತೆಯಿಂದ ಹಣ ಹೋಗುತ್ತೆ. ಹಳದಿ ವೃತ್ತದಲ್ಲಿ ನಿರಾಕರಿಸಿ ಅಂತಿದೆ. ಅಲ್ಲಿ ಒತ್ತಿ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "upi/pin-to-receive/first.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "നമുക്ക് ഇവിടെ ഒരു നിമിഷം നിർത്താം. എല്ലാവർക്കും അറിയേണ്ട ഒരു കാര്യമാണിത്. പണം കിട്ടാൻ ഒരിക്കലും പിൻ നൽകേണ്ടതില്ല. ഇവിടെ നൽകിയാൽ നിങ്ങളുടെ അക്കൗണ്ടിൽ നിന്ന് പണം പോകും. മഞ്ഞ വട്ടത്തിൽ നിരസിക്കുക എന്നുണ്ട്. അവിടെ തൊടൂ.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "upi/pin-to-receive/first.mr": {
     "speaker": "ishita_mr_conversational",
     "text": "इथे थोडं थांबूया. ही गोष्ट सगळ्यांच्या कामाची आहे. पैसे मिळवण्यासाठी पिन कधीच टाकावा लागत नाही. या विनंतीत पिन टाकला तर पैसे आपल्या खात्यातून जातील. पिवळ्या चौकटीत बघा, नकार द्या लिहिलं आहे. तेच दाबा.",
@@ -57771,6 +59826,51 @@
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
       "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "upi/pin-to-receive/first.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਆਓ ਇੱਕ ਪਲ ਲਈ ਇੱਥੇ ਰੁਕੀਏ। ਇਹ ਇੱਕ ਅਜਿਹੀ ਚੀਜ਼ ਹੈ ਜੋ ਹਰ ਕਿਸੇ ਨੂੰ ਪਤਾ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ। ਪੈਸੇ ਲੈਣ ਲਈ ਕਦੇ ਵੀ ਪਿੰਨ ਨਹੀਂ ਪਾਉਣਾ ਪੈਂਦਾ। ਇੱਥੇ ਪਾਓਗੇ ਤਾਂ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚੋਂ ਪੈਸੇ ਚਲੇ ਜਾਣਗੇ। ਪੀਲੇ ਘੇਰੇ ਵਿੱਚ ਨਾਂਹ ਕਰੋ ਲਿਖਿਆ ਹੈ। ਉੱਥੇ ਦਬਾਓ।",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "upi/pin-to-receive/first.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "கொஞ்ச நேரம் இங்கயே நிப்போம். இது எல்லாருக்கும் தெரிஞ்சிருக்க வேண்டிய விஷயம். பணம் வர பின் போடவே தேவையில்லை. இங்க போட்டா உங்க கணக்கிலிருந்து பணம் போயிடும். மஞ்சள் வட்டத்துக்குள்ள வேண்டாம் இருக்கே, அதைத் தொடுங்க.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "upi/pin-to-receive/first.te": {
+    "speaker": "sravani_te_companion",
+    "text": "కాసేపు ఇక్కడే ఆగుదాం. ఇది అందరికీ తెలిసి ఉండాల్సిన విషయం. డబ్బు రావడానికి ఎప్పుడూ పిన్ అవసరం లేదు. ఇక్కడ పిన్ ఇస్తే మీ ఖాతా నుంచి డబ్బు వెళ్లిపోతుంది. పసుపు రంగు వృత్తంలో తిరస్కరించండి అని ఉంది. అక్కడ నొక్కండి.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
       "pace": 1,
       "pitch": 0,
       "loudness": 1,

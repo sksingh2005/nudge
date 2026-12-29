@@ -1,3 +1,4 @@
+import { localized } from '@/i18n/localize';
 import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -23,7 +24,7 @@ export function PracticeStrip({ besideLesson }: { besideLesson: boolean }) {
   const reducedMotion = useReducedMotion();
   const t = useStrings();
   const { attempt, language, session, support, paying, phase, mode, partial, line, longest, dictating, sayAgain, askHint, toggle, interrupt, finish, activity } = usePractice();
-  const hintLabel = { hi: 'अब क्या?', mr: 'पुढे काय?', en: 'Hint' }[language];
+  const hintLabel = localized({ hi: 'अब क्या?', mr: 'पुढे काय?', en: 'Hint' })[language];
   const listening = phase === 'listening';
   const micLabel = mode === 'independent' ? t.resumeHelp : mode === 'on' ? t.stopMic : t.unmute;
   const canInterrupt = phase === 'speaking' || phase === 'preparing' || phase === 'thinking';

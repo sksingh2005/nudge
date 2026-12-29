@@ -1,3 +1,4 @@
+import { across, localized } from '@/i18n/localize';
 import { words as t } from '@/recipe/pay-home';
 import type { Line, Text } from '@/recipe/types';
 
@@ -132,27 +133,31 @@ export const prompts = {
   pause: t('अच्छा हुआ यहाँ देख लिया। कुछ नहीं हुआ। साथ में एक बार फिर देखें?', 'इथेच पाहिलं ते बरं झालं. काही झालेलं नाही. पुन्हा एकदा पाहूया?', 'I’m glad we tried it here. Nothing happened. Shall we take another look?'),
   safe: t('हाँ, आपने समय लेकर सही कदम चुना।', 'हो, तुम्ही विचार करून सुरक्षित पाऊल उचललं.', 'Yes, that was a safe choice.'),
 };
+const choices = { ta: 'நீங்க என்ன செய்வீங்க?', te: 'మీరు ఏం చేస్తారు?', bn: 'আপনি কী করবেন?', kn: 'ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ?', ml: 'നിങ്ങൾ എന്തു ചെയ്യും?', gu: 'તમે શું કરશો?', pa: 'ਤੁਸੀਂ ਕੀ ਕਰੋਗੇ?' };
+
 export function safetyLines(): [string, Line][] {
   const lines: [string, Line][] = Object.entries(prompts).map(([key, value]) => ['safety/' + key, value]);
   for (const item of scenes) {
     lines.push(['safety/' + item.id + '/lesson', item.lesson]);
     const [a, b] = actionsFor(item).map(action => action.label);
-    lines.push(['safety/' + item.id + '/choices', t(
-      'आप क्या करना चाहेंगे? ' + a.hi + ', या ' + b.hi + '?',
-      'तुम्ही काय कराल? ' + a.mr + ', की ' + b.mr + '?',
-      'What would you do? ' + a.en + ', or ' + b.en + '?',
-    )]);
-    const frame = (language: keyof Text) => ({
+    lines.push(['safety/' + item.id + '/choices', across(l => {
+      if (l === 'hi') return 'आप क्या करना चाहेंगे? ' + a.hi + ', या ' + b.hi + '?';
+      if (l === 'mr') return 'तुम्ही काय कराल? ' + a.mr + ', की ' + b.mr + '?';
+      if (l === 'en') return 'What would you do? ' + a.en + ', or ' + b.en + '?';
+      return choices[l] + ' ' + a[l] + ' ' + b[l] + '?';
+    })]);
+    const intro = localized({
       hi: 'अभ्यास में कोई कह रहा है, ', mr: 'सरावात कोणीतरी म्हणतंय, ', en: 'In this practice example, someone says, ',
-    })[language] + item.message[language];
+    });
+    const frame = (language: keyof Text) => intro[language] + item.message[language];
     const spoken = (language: keyof Text) => frame(language)
       .replace('₹850', t('आठ सौ पचास रुपये', 'आठशे पन्नास रुपये', 'eight hundred and fifty rupees')[language])
       .replace('₹2,000', t('दो हज़ार रुपये', 'दोन हजार रुपये', 'two thousand rupees')[language])
       .replace('₹5', t('पाँच रुपये', 'पाच रुपये', 'five rupees')[language])
       .replace('this eight hundred and fifty rupees request', 'this request for eight hundred and fifty rupees');
     lines.push(['safety/' + item.id + '/message', {
-      ...t(frame('hi'), frame('mr'), frame('en')),
-      spoken: t(spoken('hi'), spoken('mr'), spoken('en')),
+      ...across(frame),
+      spoken: across(spoken),
     }]);
   }
   return lines;

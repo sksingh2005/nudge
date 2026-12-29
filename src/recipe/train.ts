@@ -1,7 +1,8 @@
+import { localized } from '@/i18n/localize';
 import { ticketPayment } from '@/recipe/ticket-payment';
 import type { Recipe, Text } from '@/recipe/types';
 
-const text = (en: string, hi: string, mr: string): Text => ({ en, hi, mr });
+const text = (en: string, hi: string, mr: string): Text => localized({ en, hi, mr });
 const from = text('Lucknow', 'लखनऊ', 'लखनऊ');
 const to = text('Rampur', 'रामपुर', 'रामपूर');
 const sleeper = text('Sleeper', 'स्लीपर', 'स्लीपर');

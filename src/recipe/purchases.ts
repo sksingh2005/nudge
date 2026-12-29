@@ -1,3 +1,4 @@
+import { across, localized } from '@/i18n/localize';
 import { at, payName, words as t } from '@/recipe/pay-home';
 import type { ChoiceOption, ChooseStep, Line, Point, Recipe, Rule, Step, Text } from '@/recipe/types';
 import { bill, labels } from '@/recipe/sample-bill';
@@ -25,7 +26,7 @@ export const option = (id: string, label: Text, detail?: Text, priceInr?: number
 
 export function tour(...parts: [Point, Text][]): Line {
   const join = (language: keyof Text) => parts.map(([, words]) => words[language]).join(' | ');
-  return at(t(join('hi'), join('mr'), join('en')), ...parts.map(([point]) => point));
+  return at(across(join), ...parts.map(([point]) => point));
 }
 
 export function choice(id: string, title: Text, label: Text, options: ChoiceOption[], welcome: Line, button = actions[id] ?? next, confirmation?: Text, sample?: ChooseStep['sample']): ChooseStep {
@@ -88,20 +89,20 @@ export const recharge = lesson('recharge', rechargeName, sim, { total: 249, pric
     ['plan', 'month', t('ये सात दिन का है। अट्ठाईस दिन वाला देखिए।', 'हा सात दिवसांचा आहे. अठ्ठावीस दिवसांचा पाहा.', 'This one only lasts seven days. Look for twenty-eight days.')],
   ], t('रिचार्ज का अभ्यास पूरा हुआ। असली रिचार्ज में दोबारा पैसे देने से पहले संदेश देखिए।', 'रिचार्जचा सराव झाला. पुन्हा पैसे देण्याआधी संदेश पाहा.', 'Practice recharge complete. On a real recharge check for confirmation before trying to pay again.'));
 
-function printedBill(l: 'hi' | 'mr' | 'en') {
+function printedBill(l: keyof Text) {
   const provider = t('किरण बिजली', 'किरण वीज', bill.provider)[l];
   const due = t('31 दिसंबर', '31 डिसेंबर', bill.due_date)[l];
   return [
     provider + ' · ' + home[l],
-    labels['Consumer number'][l] + ' ' + bill.consumer_number,
-    labels['Amount due'][l] + ' ₹' + bill.amount_due,
-    labels['Due date'][l] + ' ' + due,
+    localized(labels['Consumer number'])[l] + ' ' + bill.consumer_number,
+    localized(labels['Amount due'])[l] + ' ₹' + bill.amount_due,
+    localized(labels['Due date'])[l] + ' ' + due,
   ].join('\n');
 }
 
 const sampleBill = {
   label: t('अभ्यास का बिल', 'सरावाचं बिल', 'Sample bill'),
-  value: t(printedBill('hi'), printedBill('mr'), printedBill('en')),
+  value: across(printedBill),
 };
 
 export const electricity = lesson('electricity', powerName, power, { total: bill.amount_due, priceField: 'period', payeeField: 'provider' },

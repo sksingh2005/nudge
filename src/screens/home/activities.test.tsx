@@ -1,3 +1,4 @@
+import { allLanguages } from '@/i18n/localize';
 import { Activities } from './activities';
 import { findRecipe } from '@/recipe';
 import { strings } from '@/i18n/strings';
@@ -11,7 +12,7 @@ jest.mock('@/components/task-row', () => ({
 }));
 jest.mock('./return-visit', () => ({ ProgressSettings: () => null, SavedCab: () => null }));
 
-it.each(['hi', 'mr', 'en'] as const)('keeps Home short and every activity accessible in %s', language => {
+it.each(allLanguages)('keeps Home short and every activity accessible in %s', language => {
   function links(all: boolean) {
     const html: string = renderToStaticMarkup(<Activities all={all} language={language} />);
     return new Map(Array.from(html.matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g), match => [match[1], match[2]]));

@@ -2,7 +2,7 @@
 
 Design for someone using a smartphone service for the first time. Assume no knowledge of app icons, payment terms or gestures. Explain consequences before they matter.
 
-Use this guide for every learner screen on native and web. [Theme](../src/theme.ts) owns colour, type, spacing and layout. Keep text in all three languages and update this guide when a shared pattern changes.
+Use this guide for every learner screen on native and web. [Theme](../src/theme.ts) owns colour, type, spacing and layout. Keep text in all ten languages and update this guide when a shared pattern changes.
 
 ## Shared interaction principles
 
@@ -152,7 +152,7 @@ the text and screen cannot fit together, show the complete story in reading orde
 
 ### First launch
 
-First ask for the language: Hindi, Marathi or English, each written in its own script. This is the only screen that shows more than one language. The choice is saved on the device. Later, ask what the companion should call the learner, with a default. No sign-in.
+First show all ten languages in one scrolling list. Each row has a native name and a short invitation in the same script. A checkmark shows the current choice. This is the only screen that shows more than one language. The choice is saved on the device. Later, ask what the companion should call the learner, with a default. No sign-in.
 
 ### Goal
 
@@ -242,14 +242,14 @@ Practice apps move the way Indian bus, train, UPI, and food apps move, so that t
 - Announce companion captions to screen readers with a polite live region.
 - Stop companion audio when the learner taps the microphone.
 
-Before shipping, review Hindi, Marathi and English, short and tall phones, text enlargement, voice refusal, return navigation and the offline path. Check that pinned controls leave the last item reachable.
+Before shipping, review all ten languages, short and tall phones, text enlargement, voice refusal, return navigation and the offline path. Check that pinned controls leave the last item reachable.
 
 When reviewing a new screen, check the phone layout and wider web layout. On supported native targets, check the close and back actions, touch feedback, and an accessibility text size around 200%. In practice, follow a correct choice and one correction. Confirm that the goal can still be read, the highlighted control can be reached, and the companion controls are available.
 
 ## On-screen words
 
 - Practice app controls also use the learner's language, such as आगे बढ़िए. The companion mentions the English word that real apps may show. See [Companion](COMPANION.md).
-- Companion text and our own buttons use the learner's language, and only that language. Write common words such as ticket and train in the script of that language. All text lives in `src/i18n/strings.ts`.
+- Companion text and our own buttons use the learner's language, and only that language. Write common words such as ticket and train in the script of that language. Screen strings and translation catalogs live in `src/i18n/`. Recipe text uses the same catalogs.
 - A button names what it does. Do not use **OK** or **Submit**.
 - On-screen Hindi uses Devanagari. This doc shows it romanised.
 

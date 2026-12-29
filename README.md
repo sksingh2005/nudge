@@ -17,7 +17,28 @@ With Nudge, she keeps the phone. She can pick the wrong day, hear why it matters
 3. The goal is Saturday. Pick a different day on purpose. If prompted, tap **Search buses**.
 4. Listen for the explanation, then choose the Saturday in the yellow ring.
 
-With microphone access, ask “Why does the date matter?” You can ask about the screen in Hindi, Marathi or English.
+With microphone access, ask “Why does the date matter?” Then ask “Can I still change it?” The companion uses the current screen and recent conversation to answer.
+
+## Try another language
+
+Choose a language on first launch or tap its name on Home. Pick how you would like to be addressed. In the bus lesson, choose Sunday for a Saturday trip. Listen for the day you picked and the chance to change it. You can also ask these questions aloud.
+
+| Language | Try asking whether you can change the date |
+| --- | --- |
+| हिन्दी · Hindi | क्या मैं अभी तारीख बदल सकती हूँ? |
+| मराठी · Marathi | अजून तारीख बदलता येईल का? |
+| English · India | Can I still change the date? |
+| தமிழ் · Tamil | தேதியை இன்னும் மாத்த முடியுமா? |
+| తెలుగు · Telugu | ఇంకా తేదీ మార్చుకోవచ్చా? |
+| বাংলা · Bengali | তারিখটা এখনও বদলানো যাবে? |
+| ಕನ್ನಡ · Kannada | ಇನ್ನೂ ದಿನಾಂಕ ಬದಲಿಸಬಹುದಾ? |
+| മലയാളം · Malayalam | ഇനിയും തീയതി മാറ്റാമോ? |
+| ગુજરાતી · Gujarati | હજી તારીખ બદલી શકાય? |
+| ਪੰਜਾਬੀ · Punjabi | ਕੀ ਮੈਂ ਅਜੇ ਵੀ ਤਾਰੀਖ ਬਦਲ ਸਕਦੀ ਹਾਂ? |
+
+**Coverage in this build.** All ten choices include local screen text, hints and mistake explanations. Hindi, Marathi and English have complete prepared audio. The seven new languages are in preview. Each includes 20 local recordings for the bus introduction, first wrong-day correction, UPI warning and common replies. Other lines use Bulbul on demand. Captions and practice controls keep working if voice is unavailable. The separate demo remains in Hindi with English subtitles.
+
+**Checks on December 29.** A synthetic spoken date question in each new language went through Saaras, the bus screen’s answer logic and Bulbul. These checks verify the audio path. Native-speaker listening reviews, phone microphone checks and parent trials remain open.
 
 ## What you can practise
 
@@ -33,7 +54,7 @@ With microphone access, ask “Why does the date matter?” You can ask about th
 
 Code compares each choice with the task. When a date is wrong, the app already knows which day the learner chose and which day they need. The companion can explain that specific mistake.
 
-- **Document AI** extracts the provider, consumer number, month, amount and due date from a [fictional bill](scripts/sample-bill.png). **Sarvam Translate** prepares Hindi and Marathi bill labels. The [preparation script](scripts/prepare-bill.mjs) checks the extracted facts against the recorded lesson before updating the offline bill. Open Seekho Pay → Electricity bill to compare the bill with the saved connections.
+- **Document AI** extracts the provider, consumer number, month, amount and due date from a [fictional bill](scripts/sample-bill.png). **Sarvam Translate** prepares Hindi and Marathi bill labels and supplied draft screen translations for the [language catalogs](src/i18n). Sarvam 105B helped adapt prepared guidance to conversational speech. The [preparation script](scripts/prepare-bill.mjs) checks the extracted facts against the recorded lesson before updating the offline bill. Open Seekho Pay → Electricity bill to compare the bill with the saved connections.
 - **Dictate** lets learners practise leaving a delivery note. In Order food → Delivery address, tap **Say a note**, speak either example, then check the result before adding it. Both lines also work by touch.
 - **Saaras v4** transcribes spoken questions.
 - **Sarvam Prism** identifies the learner’s intent, including whether they might be reporting real fraud.
@@ -63,6 +84,6 @@ All bookings, accounts and payments are simulated. Use only the practice details
 
 ## Limits and what's next
 
-Live questions need a connection. No parent has tested Nudge yet, and no Hindi speaker has approved every line. Next up are listening reviews in all three languages and a chance for parents to try the app unaided. Food ordering includes six practice attempts, from checking a veg thali to catching a preselected tip. Voice-generated practice apps are still planned.
+Live questions need a connection. No parent has tested Nudge yet, and no Hindi speaker has approved every line. Next up are listening reviews in all ten languages and a chance for parents to try the app unaided. Food ordering includes six practice attempts, from checking a veg thali to catching a preselected tip. Voice-generated practice apps are still planned.
 
 [MIT licence](LICENSE) · Mukta is licensed under the SIL Open Font License.

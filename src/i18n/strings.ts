@@ -1,3 +1,6 @@
+import { screens, type Language } from './localize';
+export type { Language } from './localize';
+
 /** Each language is complete by itself. Never mix two languages in one line. */
 const hi = {
   homeTitle: 'आज क्या सीखें?',
@@ -358,15 +361,22 @@ const en: Strings = {
   newMessage: 'New message',
 };
 
-export const strings = { hi, mr, en };
+export const strings = { hi, mr, en, ...screens(en) };
 
-export type Language = keyof typeof strings;
+
 
 /** Each name is written in its own language, so people can find theirs. */
 export const languages: { code: Language; name: string; invite: string }[] = [
   { code: 'hi', name: 'हिन्दी', invite: 'हिन्दी में सीखिए' },
   { code: 'mr', name: 'मराठी', invite: 'मराठीत शिका' },
   { code: 'en', name: 'English', invite: 'Learn in English' },
+  { code: 'ta', name: 'தமிழ்', invite: 'சேர்ந்து பழகிப் பார்க்கலாமா?' },
+  { code: 'te', name: 'తెలుగు', invite: 'కలిసి నేర్చుకుందామా?' },
+  { code: 'bn', name: 'বাংলা', invite: 'একসঙ্গে শিখে দেখব?' },
+  { code: 'kn', name: 'ಕನ್ನಡ', invite: 'ಒಟ್ಟಿಗೆ ಕಲಿಯೋಣವೇ?' },
+  { code: 'ml', name: 'മലയാളം', invite: 'നമുക്കൊന്ന് ഒരുമിച്ച് ചെയ്തു നോക്കാം?' },
+  { code: 'gu', name: 'ગુજરાતી', invite: 'ચાલો, સાથે શીખીએ.' },
+  { code: 'pa', name: 'ਪੰਜਾਬੀ', invite: 'ਆਓ, ਇਕੱਠੇ ਸਿੱਖੀਏ।' },
 ];
 
 const railEn = {
@@ -380,6 +390,7 @@ const railEn = {
 };
 
 export const railStrings: Record<Language, typeof railEn> = {
+  ...screens(railEn),
   en: railEn,
   hi: {
     finding: 'ट्रेनें ढूँढ रहे हैं', available: '{count} उपलब्ध', waitlisted: 'वेटिंग लिस्ट', confirmed: 'पक्की',

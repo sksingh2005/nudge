@@ -205,3 +205,9 @@ After the collaborator reported persistent robotic delivery and changing tone on
 Run `node --env-file=.env.local scripts/prepare-bill.mjs` to regenerate the local practice bill. Document AI Extract read Kiran Power, consumer 81, December, ₹640 and 31 December from the synthetic PNG. Sarvam Translate supplied the three printed field labels in Hindi and Marathi. Review generated changes before publishing. Neither service is needed while practising the bill.
 
 The food address screen routes an explicit recording to `/v2/dictate` through the existing guarded ask route. Only the matched practice choice comes back. No raw note enters conversation history. On December 27, Bulbul recordings of both offered lines matched through Dictate in all three languages. This was a synthetic check, not a microphone or learner test.
+
+## December 29 language previews
+
+Sarvam Translate and Sarvam 105B prepared the seven new catalogs. Keep the optional address and the separators for highlighted controls outside translated text. Check placeholders, digits and currency against the source. Review ambiguous words in context, especially train and coach.
+
+Each new language has a Bulbul persona in [profiles](../src/i18n/profiles.ts). Run pnpm make-audio for the bundled subset. The clip route renders the other known lesson lines on demand. On December 29 a synthetic question asking whether a bus date could still be changed returned a spoken answer through the ask and speak handlers for each new language. Earlier free-form probes included a rejected Punjabi reply and an unverified Malayalam date. Keep script and date validation enabled. Check natural delivery and open-ended follow-ups with speakers before claiming full coverage.

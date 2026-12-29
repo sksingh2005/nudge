@@ -1,3 +1,4 @@
+import { isLanguage } from '@/i18n/localize';
 import { safetyTitle } from '@/companion/safety';
 import { safetyRequest } from '@/companion/fraud';
 import { isTooOften } from '@/server/guard';
@@ -11,7 +12,7 @@ export async function POST(request: Request) {
   if (isTooOften(request)) return response({}, 429);
   const form = await request.formData().catch(() => null) as { get(name: string): unknown } | null;
   const language = form?.get('language');
-  if (language !== 'hi' && language !== 'mr' && language !== 'en') return response({}, 400);
+  if (!isLanguage(language)) return response({}, 400);
   const file = form?.get('audio');
   const confirmed = form?.get('confirmed');
   try {
@@ -36,5 +37,5 @@ function safeRequest(text: string) {
   // Saaras writes spoken times such as half past ten as 10:30.
   const checked = text.replace(/(?<!\p{N})(?:[01]?\d|2[0-3]):[0-5]\d(?!\p{N})/gu, ' time ');
   return text.trim().length > 1 && text.length <= 180 &&
-    !/[@:/]|(?:\p{N}[\s-]*){4}|\b(?:pin|otp|password)\b|पिन|ओटीपी|पासवर्ड/iu.test(checked);
+    !/[@:/]|(?:\p{N}[\s-]*){4}|\b(?:pin|otp|password)\b|पिन|ओटीपी|पासवर्ड|பின் எண்|ஓடிபி|கடவுச்சொல்|పిన్|ఓటీపీ|పాస్‌వర్డ్|পিন|ওটিপি|পাসওয়ার্ড|ಪಿನ್|ಒಟಿಪಿ|ಪಾಸ್‌ವರ್ಡ್|പിൻ നമ്പർ|ഒടിപി|പാസ്‌വേഡ്|પિન|ઓટીપી|પાસવર્ડ|ਪਿੰਨ|ਓਟੀਪੀ|ਪਾਸਵਰਡ/iu.test(checked);
 }

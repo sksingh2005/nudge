@@ -1,3 +1,4 @@
+import { across } from '@/i18n/localize';
 import { words } from './pay-home';
 import type { ChooseStep, Recipe, Rule, Step, Variation } from './types';
 
@@ -57,7 +58,7 @@ export function busLesson(recipe: Recipe, id: string): Variation | undefined {
   };
   const detail = destination ? city.options[1].detail! : insurance.options[1].label;
   const goal = recipe.goal.short;
-  const short = words(goal.hi + ' · ' + detail.hi, goal.mr + ' · ' + detail.mr, goal.en + ' · ' + detail.en);
+  const short = across(l => goal[l] + ' · ' + detail[l]);
   return {
     id, initial: destination ? initial : { ...initial, insurance: 'yes' },
     route: destination ? { ...recipe.route, destinationField: 'city' } : recipe.route,

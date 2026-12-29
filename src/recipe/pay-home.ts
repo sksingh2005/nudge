@@ -1,12 +1,13 @@
+import { across, localized } from '@/i18n/localize';
 import type { Line, PayHomeStep, PayOption, Point, Text } from '@/recipe/types';
 
-export const words = (hi: string, mr: string, en: string): Text => ({ hi, mr, en });
+export const words = (hi: string, mr: string, en: string): Text => localized({ hi, mr, en });
 /** Names the part of the page that each beat is about. */
 export const at = (line: Line, ...points: Point[]): Line => ({ ...line, points });
 /** The same line, said to the learner by name. */
-export const named = ({ hi, mr, en, ...rest }: Line): Line => ({
-  ...words('{name}, ' + hi, '{name}, ' + mr, '{name}, ' + en[0].toLowerCase() + en.slice(1)),
-  ...rest,
+export const named = (line: Line): Line => ({
+  ...line,
+  ...across(l => '{name}, ' + (l === 'en' ? line.en[0].toLowerCase() + line.en.slice(1) : line[l])),
 });
 /** Counts the visits to the payment home, so that its full tour is given once. */
 export const homeTour = 'home/welcome';
