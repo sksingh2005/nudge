@@ -9,7 +9,7 @@ Only the final entry is considered in the judges' review. The FAQ asks for the t
 - **Project:** Nudge
 - **Track:** Learn a New Skill
 - **Team:** Prompters
-- **Teammates:** Shashank Singh and Sushant Tiwari. Enter each registered email in the form only, because this repo is public
+- **Teammates:** Shashank Singh (Discord: crshloopbackoff) and Sushant Tiwari
 - **Live link:** https://nudge-helper.vercel.app
 - **One-minute demo:** https://nudge-helper.vercel.app/demo
 - **Video:** https://nudge-helper.vercel.app/demo.mp4
@@ -41,13 +41,22 @@ No parent has tested Nudge yet, and native speakers have not reviewed every line
 
 ## Progress update
 
-Nudge gives parents a place to practise decisions that could cost money. Pick the wrong travel day and the companion explains what that would mean for the ticket. Try UPI and you can spot a fake refund or respond to a caller asking for a PIN.
+Nudge gives parents a place to practise decisions that could cost money. Pick the wrong travel day and the companion explains what that would mean for the ticket. Nothing real is booked or paid.
 
-Practice now covers tickets, UPI, shopping, food, maps, clinic visits, gas refills and spotting scams. Nudge works in Hindi, Marathi and English, with previews in Tamil, Telugu, Bengali, Kannada, Malayalam, Gujarati, Punjabi and Odia. You can ask a question aloud about the screen. Saaras transcribes it, Prism identifies the intent, Sarvam 105B Conversations answers and Bulbul speaks the reply.
+New today:
+
+- A learning path suggests what to practise next. Every lesson stays open.
+- People new to touchscreens can first practise tapping and changing a choice.
+- Learners can choose slower speech and larger text.
+- Tamil, Telugu, Bengali, Kannada, Malayalam, Gujarati, Punjabi and Odia are in preview, alongside Hindi, Marathi and English.
+
+Lessons cover tickets, cabs, UPI, bills, shopping, food, maps, clinic visits, gas refills and spotting scams.
+
+Ask a question aloud about the screen. Saaras transcribes it, Prism identifies the intent, Sarvam 105B Conversations answers and Bulbul speaks the reply. Sarvam 105B also matches a spoken request to a lesson, and Dictate takes a delivery note. We used Document AI and Sarvam Translate to prepare lesson content.
 
 No parent has tested Nudge yet. Our next step is to watch a parent try a booking without anyone taking the phone.
 
-[Try Nudge](https://nudge-helper.vercel.app)
+[Try Nudge](https://nudge-helper.vercel.app) · [Code](https://github.com/sksingh2005/nudge)
 
 ## Social post
 
