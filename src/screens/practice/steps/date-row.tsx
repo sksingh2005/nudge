@@ -10,7 +10,7 @@ import { addDays, monthIndex } from '@/recipe/attempt';
 import { datePart, formatDate } from '@/recipe/describe';
 import { usePractice } from '@/screens/practice/provider';
 import { Highlight } from '@/screens/practice/step-screen';
-import { colors, layout, radius, spacing } from '@/theme';
+import { colors, layout, radius, spacing, type as typography } from '@/theme';
 
 type Props = {
   trigger: Ref<ComponentRef<typeof View>>;
@@ -26,7 +26,11 @@ export function DateRow({ trigger, days, chosen, target, choose, open }: Props) 
   const t = useStrings();
   const reduced = useReducedMotion();
   const { fontScale } = useWindowDimensions();
-  const width = Math.max(layout.touch, Math.ceil(40 * fontScale));
+  // The browser and A+ can enlarge text independently of the system font scale.
+  const [yearHeight, setYearHeight] = useState(0);
+  const scale = Math.max(fontScale, yearHeight / typography.small.lineHeight);
+  const stacked = scale >= layout.listScale;
+  const width = Math.ceil(layout.touch * scale);
   const stride = width + spacing.sm;
   const row = useRef<ComponentRef<typeof ScrollView>>(null);
   const [viewport, setViewport] = useState(0);
@@ -37,35 +41,37 @@ export function DateRow({ trigger, days, chosen, target, choose, open }: Props) 
   const date = addDays(today, anchor);
   const month = datePart(date, language, { month: 'long' });
 
-  // Resizing the row or clearing a hint must not undo a manual swipe.
-  const last = useRef<{ chosen: number; target?: number } | null>(null);
+  // Recenter when the date cells change size, but preserve swipes when a hint clears.
+  const last = useRef<{ chosen: number; target?: number; stride: number } | null>(null);
   useEffect(() => {
     if (!viewport) return;
     const previous = last.current;
-    last.current = { chosen, target };
-    if (previous?.chosen === chosen && (target === undefined || previous.target === target)) return;
+    last.current = { chosen, target, stride };
+    if (previous?.stride === stride && previous.chosen === chosen && (target === undefined || previous.target === target)) return;
     const x = (target ?? chosen) * stride - (viewport - stride) / 2;
     row.current?.scrollTo({ x: Math.max(0, Math.min(days * stride - viewport, x)), animated: !reduced });
   }, [chosen, target, viewport, stride, reduced, days]);
 
   return (
-    <View style={styles.row}>
+    <View style={[styles.row, stacked && styles.stacked]}>
       <Press
         ref={trigger}
         label={`${t.calendar}, ${month} ${date.getFullYear()}`}
         onPress={() => open(monthIndex(today, anchor))}
-        style={styles.month}>
+        style={[styles.month, stacked && styles.wideMonth]}>
         <SymbolView name={{ ios: 'calendar', android: 'calendar_month', web: 'calendar_month' }}
           size={24} tintColor={colors.action} />
         <AppText variant="small" style={styles.monthName}>{month}</AppText>
-        <AppText variant="small">{date.getFullYear()}</AppText>
+        <AppText variant="small" onLayout={event => setYearHeight(event.nativeEvent.layout.height)}>
+          {date.getFullYear()}
+        </AppText>
       </Press>
       <ScrollView
         ref={row}
         horizontal
         directionalLockEnabled
         bounces={false}
-        style={styles.scroll}
+        style={!stacked && styles.scroll}
         contentContainerStyle={styles.dates}
         onLayout={event => setViewport(event.nativeEvent.layout.width)}
         onScroll={event => {
@@ -104,12 +110,14 @@ export function DateRow({ trigger, days, chosen, target, choose, open }: Props) 
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'stretch', gap: spacing.xs },
+  stacked: { flexDirection: 'column' },
   month: {
-    width: '29%', minWidth: layout.touch, minHeight: layout.touch,
+    minWidth: '29%', minHeight: layout.touch,
     paddingHorizontal: spacing.xs, marginVertical: spacing.xs,
     alignItems: 'center', justifyContent: 'center',
     borderWidth: 1, borderColor: colors.line, borderRadius: radius.control, borderCurve: 'continuous',
   },
+  wideMonth: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   monthName: { color: colors.action, textAlign: 'center' },
   scroll: { flex: 1 },
   dates: { padding: spacing.xs, gap: spacing.sm },

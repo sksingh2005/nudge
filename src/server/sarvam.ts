@@ -222,6 +222,8 @@ export async function planLesson(request: string, signal: AbortSignal) {
         { role: 'assistant', content: '{"task":"doctor","fares":[]}' },
         { role: 'user', content: 'Book a visit tomorrow morning with Doctor Tara.' },
         { role: 'assistant', content: '{"task":"doctor","fares":[]}' },
+        { role: 'user', content: 'Can I practise booking a bus ticket for Saturday?' },
+        { role: 'assistant', content: '{"task":"bus","fares":[]}' },
         { role: 'user', content: request },
       ],
       response_format: { type: 'json_schema', json_schema: { name: 'practice', strict: true, schema: {

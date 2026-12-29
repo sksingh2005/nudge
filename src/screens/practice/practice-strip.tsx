@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.ink,
     paddingHorizontal: spacing.sm,
-    maxWidth: '42%',
+    maxWidth: '50%',
   },
-  micLabel: { textAlign: 'center' },
+  micLabel: { maxWidth: '100%', textAlign: 'center' },
 });

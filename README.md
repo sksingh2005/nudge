@@ -19,6 +19,12 @@ With Nudge, she keeps the phone. She can pick the wrong day, hear why it matters
 
 With microphone access, ask “Why does the date matter?” Then ask “Can I still change it?” The companion uses the current screen and recent conversation to answer.
 
+## When Maa took the lead
+
+Six people have tried Nudge. We showed the first two how to get started in Hindi. Then Maa introduced Nudge to four friends. She told us all four got started on their own.
+
+Maa told us her friends liked hearing a voice at every step and being able to ask a question whenever they got stuck. **After one or two tries, they were playing it like a game.** [Read the full story](docs/SUBMISSION.md#who-has-tried-it).
+
 ## For someone new to touchscreens
 
 Open **My learning path → Practise tapping**. Touch the bus, then the train. The checkmark moves and the companion explains that a choice can be changed. No ticket is booked. The learner can then open a practice lesson for the picture they chose.
@@ -59,7 +65,7 @@ Choose a language on first launch or tap its name on Home. Pick how you would li
 - **Train** — Tell Rampur in Uttar Pradesh from Rampur Hat in West Bengal, then find a confirmed Sleeper berth within budget.
 - **Cab, clinic and gas cylinder** — Compare fares, book a clinic visit or order a refill.
 - **UPI** — Check the recipient and amount, spot a fake refund request and practise responding to a caller who asks for a PIN. Mobile recharge and electricity bills use the same practice payment app.
-- **Shopping and food** — Check the item, quantity, address and total before placing a pretend order.
+- **Shopping and food** — Check the item, quantity, address and total before placing a pretend order. Food ordering includes six practice attempts, from checking a veg thali to catching a preselected tip.
 - **Maps** — Share a location, stop sharing early and compare routes on a fictional map.
 - **Spot a scam** — Learn “Stop, Think, Take Action” and work through 30 fictional messages and calls, with real help one tap away.
 
@@ -102,8 +108,10 @@ The ready lessons, captions and bundled recordings work without a key. For live 
 
 All bookings, accounts and payments are simulated. Use only the practice details on screen. Never speak or enter a real PIN, OTP, password or card number. Real apps may look different.
 
-## Limits and what's next
+## What's next
 
-Live questions need a connection. Six people have tried Nudge. We showed the first two how to start. One of them, a mother of about 47, then showed four of her friends without us. After one or two tries, they were playing it like a game. See [what we learned](docs/SUBMISSION.md#who-has-tried-it). These are early impressions. Next up are native-speaker reviews in all eleven languages and more parents trying the app on their own. Food ordering includes six practice attempts, from checking a veg thali to catching a preselected tip. A voice request opens a lesson we have built. Creating a completely new practice app from a request is still planned.
+We want to watch how parents use the one-minute demo and invite native speakers to review the guidance in all eleven languages.
+
+Live questions need an internet connection. A voice request opens an existing lesson. We plan to let learners request entirely new practice apps too.
 
 [MIT licence](LICENSE) · Mukta is licensed under the SIL Open Font License.

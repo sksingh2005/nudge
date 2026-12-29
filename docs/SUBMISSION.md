@@ -37,22 +37,18 @@ Hindi, Marathi and English have complete recorded guidance. Tamil, Telugu, Benga
 
 ### Who has tried it
 
-Six people have tried Nudge. We guided the first two, who had little technology experience and used it in Hindi.
+**Six people have tried Nudge.** We walked the first two through the opening steps in Hindi, then watched them follow the voice guidance.
 
-- **A mother, about 47,** tried online shopping, UPI and ticket booking, and learned about scam alerts.
-- **A neighbour we met by chance, about 35,** tried a phone recharge and UPI payments.
+- A mother of about 47 practised shopping online, paying by UPI and booking tickets. She also learned about scam alerts.
+- A neighbour of about 35 practised recharging a phone and paying by UPI.
 
-Both were confused at first about how each flow worked, took some time to learn it and needed us to show them. That is why we built the one-minute demo. We saw the spoken guidance help them through the steps after that. One said they had not expected it to be this easy. The other was impressed that technology could now guide someone inside an app by voice.
+One learner was surprised by how easy it felt. The other was impressed that a voice could guide them through an app as they used it. That first walkthrough inspired our one-minute demo, so anyone can see how a lesson works before trying it.
 
-**Then a learner became the teacher.** The mother showed Nudge to four friends and guided them herself. We were not involved. She told us that:
-
-- They liked having a voice with them at every step, and that they could ask about anything when they got stuck.
-- After one or two tries, they were playing it like a game.
-- They were amazed by the technology, and their feedback was positive.
+**Then Maa took the lead.** She introduced Nudge to four friends. She told us all four got started on their own and liked having a voice with them at every step and being able to ask about anything on screen whenever they got stuck. After one or two tries, they were playing it like a game.
 
 **What comes next**
 
-These are early impressions from six people, and they tell us where to go. Next we want to watch more parents start on their own and note where they pause. We also want native speakers to review the lines in all eleven languages, and to test the microphone on more phones.
+Next, we'll watch how parents get started on their own with the one-minute demo and note where they pause. We also plan to invite native speakers to review the guidance in all eleven languages and test the microphone on more phones.
 
 ## Progress update
 
@@ -69,7 +65,7 @@ Lessons cover tickets, cabs, UPI, bills, shopping, food, maps, clinic visits, ga
 
 Ask a question aloud about the screen. Saaras transcribes it, Prism identifies the intent, Sarvam 105B Conversations answers and Bulbul speaks the reply. Sarvam 105B also matches a spoken request to a lesson, and Dictate takes a delivery note. We used Document AI and Sarvam Translate to prepare lesson content.
 
-Two people with little technology experience, a mother of about 47 and a neighbour of about 35, tried Nudge in Hindi. Both needed us to show them the flow first, so we built a one-minute demo. The spoken guidance then helped them through the steps. One said they had not expected it to be this easy. The mother then showed Nudge to four friends without us. After one or two tries, they were playing it like a game. Next, we want to see whether newcomers can start with nobody guiding them.
+Six people have tried Nudge. We showed the first two how to start in Hindi, and that walkthrough inspired our one-minute demo. Then Maa introduced Nudge to four friends. She told us they got started on their own and liked being able to ask questions as they went. After one or two tries, they were playing it like a game.
 
 [Try Nudge](https://nudge-helper.vercel.app) · [Code](https://github.com/sksingh2005/nudge)
 

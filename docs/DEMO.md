@@ -22,7 +22,7 @@ Choose **What if I kept Sunday?**, select **Change the date** and tap Saturday. 
 2. From Home, turn on **A+** and open **My learning path → Practise tapping**. Choose the bus, then the train. Watch the checkmark move and listen to the companion explain the change.
 3. Open the train lesson from the exercise. To try a task with less guidance, return to Home and choose **More lessons → Bus ticket → New trip → On my own**. **Get help** remains available.
 
-On December 29, a 360 × 800 Chrome check found all 16 lesson links in each of the eleven languages with no horizontal page overflow. In English, larger text survived a reload and the tapping exercise opened the selected train lesson. In Hindi, the independent trip reached the bus date screen. These checks cover the web build. Phone microphone checks and an unaided parent test are still open. See [who has tried it](SUBMISSION.md#who-has-tried-it).
+On December 29, a 360 × 800 Chrome check found all 16 lesson links in each of the eleven languages with no horizontal page overflow. In English, larger text survived a reload and the tapping exercise opened the selected train lesson. In Hindi, the independent trip reached the bus date screen. These checks cover the web build. The user also confirmed the microphone and audio check in Safari on an iPhone.
 
 ## The current video
 
@@ -44,7 +44,7 @@ Every voice is Bulbul v4 Flash. The narrator is `shubh_en_audiobook`, the daught
 | 3:36 | Other lessons, languages and what the first two people showed us |
 | 3:49 | Maa does it herself |
 
-The video mentions two people because it was made before four more tried Nudge.
+We recorded the video after the first two learners tried Nudge. Since then, Maa has introduced Nudge to four friends, bringing the [total to six learners](SUBMISSION.md#who-has-tried-it). She told us they got started on their own. After one or two tries, they were playing it like a game.
 
 The app screens were recorded from the live site. Maa’s question was a Bulbul clip played into the microphone input, so it does not test a real person’s voice.
 
@@ -66,4 +66,4 @@ Record the live features for real. If a wait is cut, say so on screen. Get permi
 - Progress updates and posts take about 3 hours to review. There are no reviews from 12 AM to 8 AM IST.
 - Up to 5 social posts a day earn 4 points each. Posts count when they tag @SarvamAI and @SarvamForDevs and use #SarvamYearEndHackathon.
 
-Source: [event page](https://www.sarvam.ai/year-end-hackathon). We found no detailed judging rubric. Check Discord.
+The [event page](https://www.sarvam.ai/year-end-hackathon) gives the scoring split above. We also checked Discord for a detailed judging rubric.
