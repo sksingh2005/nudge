@@ -125,5 +125,5 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 ## Every day
 
 - [x] Committed and pushed the [voice checks](https://github.com/sksingh2005/nudge/commit/a3370fcf187f1cb7d0f539980589a679e274797f) to `main` on December 30.
-- [ ] Send a progress update with the registered email.
-- [ ] Post one short clip with the event tags.
+- [x] Submitted a progress update using the registered email.
+- [x] Posted a short clip with the event tags.
