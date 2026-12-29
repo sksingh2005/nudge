@@ -35,9 +35,18 @@ Code decides whether a choice is a mistake. Sarvam handles the conversation. Saa
 
 Hindi, Marathi and English have complete recorded guidance. Tamil, Telugu, Bengali, Kannada, Malayalam, Gujarati, Punjabi and Odia are in preview, with local captions, hints, mistake explanations and 23 bundled recordings each. The server speaks other lesson lines on demand.
 
+### Who has tried it
+
+Two people with little technology experience tried Nudge in Hindi.
+
+- **A mother, about 47,** tried online shopping, UPI and ticket booking, and learned about scam alerts.
+- **A neighbour we met by chance, about 35,** tried a phone recharge and UPI payments.
+
+Both were confused at first about how each flow worked, took some time to learn it and needed us to show them. That is why we built the one-minute demo. We saw the spoken guidance help them through the steps after that. One said they had not expected it to be this easy. The other was impressed that technology could now guide someone inside an app by voice.
+
 **What we have not proved**
 
-No parent has tested Nudge yet, and native speakers have not reviewed every line. Synthetic speech checks passed in every preview language. Phone microphone checks are still open.
+Two people are not a study. We did not time them or measure results, and we have not yet seen a newcomer start without help. Native speakers have not reviewed every line. Synthetic speech checks passed in every preview language. Phone microphone checks are still open.
 
 ## Progress update
 
@@ -54,7 +63,7 @@ Lessons cover tickets, cabs, UPI, bills, shopping, food, maps, clinic visits, ga
 
 Ask a question aloud about the screen. Saaras transcribes it, Prism identifies the intent, Sarvam 105B Conversations answers and Bulbul speaks the reply. Sarvam 105B also matches a spoken request to a lesson, and Dictate takes a delivery note. We used Document AI and Sarvam Translate to prepare lesson content.
 
-No parent has tested Nudge yet. Our next step is to watch a parent try a booking without anyone taking the phone.
+Two people with little technology experience, a mother of about 47 and a neighbour of about 35, tried Nudge in Hindi. Both needed us to show them the flow first, so we built a one-minute demo. The spoken guidance then helped them through the steps. One said they had not expected it to be this easy. Next, we want to see whether newcomers can start without our help.
 
 [Try Nudge](https://nudge-helper.vercel.app) · [Code](https://github.com/sksingh2005/nudge)
 

@@ -65,7 +65,7 @@ Baseline: 314 tests passed in four suites before implementation. The local key i
 - iOS smoke passed on `/practice/bus/date`, with an answering runtime and no reported errors in its five-second window. The screenshot showed the practice screen with the first-launch microphone explanation still open; it does not establish real microphone operation.
 - Web production export passed. Unit tests cover stream forwarding, signature rejection, old POST compatibility, conversational message context, native cancellation, stale playback events, cached replay and stalled-player recovery, alongside the existing practice and recording checks.
 
-Still open: listening review of the new wording/English voice, physical-device microphone and background/noise tests, browser progressive-playback testing, realtime transcription and spoken interruption. No parent study or claim of human-level naturalness has been made.
+Still open: listening review of the new wording/English voice, physical-device microphone and background/noise tests, browser progressive-playback testing, realtime transcription and spoken interruption. Two people with little technology experience had tried Nudge in Hindi by December 29. This was not a formal study. No claim of human-level naturalness has been made.
 
 Continuous-delivery validation: 311 tests passed across six suites (fewer asset cases because 327 separate clips became 210 whole utterances); typecheck and iOS smoke passed. No behavioural tests were removed. The new profile is shared by all languages. The collaborator chose A, Roopa, in the listening comparison. The revised app still needs a physical-phone naturalness review.
 

@@ -80,7 +80,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 ## Phase 7: real people (December 28 to 29)
 
-- [ ] 7.1 Watch two or three parents use the app without helping them. Done when notes say where each person stopped and what they said.
+- [ ] 7.1 Watch two or three parents use the app without helping them. Done when notes say where each person stopped and what they said. Two people have tried it with help at the start, as described in [Submission](SUBMISSION.md#who-has-tried-it). An unaided try is still open.
 - [ ] 7.2 Fix the three biggest problems. Done when each has been retried.
 - [ ] 7.2a Test the microphone and audio on an iPhone in Safari. Done when one spoken question is answered, or the limit is written in the README.
 - [ ] 7.3 Check text at 200%, reduced motion, captions, and contrast. Done when every rule under Accessibility in [Design](DESIGN.md) passes.
