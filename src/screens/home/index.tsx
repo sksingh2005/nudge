@@ -97,11 +97,10 @@ function HomeScreen({ section }: { section?: Section }) {
     </View>
   );
 
-  const pathLink = (
-    <Press label={journey.path[language]} onPress={() => open('path')} style={styles.path}>
-      <ForwardLabel>{journey.path[language]}</ForwardLabel>
-    </Press>
-  );
+  const shortcuts = [
+    { label: journey.path[language], section: 'path', icon: { ios: 'map', android: 'route', web: 'route' } },
+    { label: t.moreLessons, section: 'all', icon: { ios: 'square.grid.2x2', android: 'grid_view', web: 'grid_view' } },
+  ] as const;
 
   return (
     <View style={[styles.page, { paddingTop: section ? 0 : insets.top, paddingBottom: insets.bottom },
@@ -127,8 +126,22 @@ function HomeScreen({ section }: { section?: Section }) {
           </AppText>
           <CompanionSun size={isWeb ? layout.sun : layout.compactArt} />
         </View>
-        {isWeb ? <ReturnVisit language={language} /> : <NextLesson language={language} />}
-        {isWeb && pathLink}
+        {isWeb ? <>
+          <ReturnVisit language={language} />
+          <Press label={journey.path[language]} onPress={() => open('path')} style={styles.path}>
+            <ForwardLabel>{journey.path[language]}</ForwardLabel>
+          </Press>
+        </> : <>
+          <NextLesson language={language} />
+          <View style={list ? styles.stack : styles.row}>
+            {shortcuts.map(({ label, section, icon }) => (
+              <Press key={section} label={label} onPress={() => open(section)} style={[styles.shortcut, list ? styles.wide : styles.half]}>
+                <SymbolView aria-hidden name={icon} size={layout.icon} tintColor={colors.action} />
+                <AppText variant="control" style={list ? styles.listText : styles.label}>{label}</AppText>
+              </Press>
+            ))}
+          </View>
+        </>}
         {Array.from({ length: Math.ceil(lessons.length / columns) }, (_, row) => (
           <View key={row} style={styles.row}>
             {lessons.slice(row * columns, (row + 1) * columns).map(([picture, title, href, tone]) => {
@@ -145,10 +158,9 @@ function HomeScreen({ section }: { section?: Section }) {
             })}
           </View>
         ))}
-        {!isWeb && pathLink}
-        <Press label={t.moreLessons} onPress={browse} style={isWeb ? styles.more : styles.path}>
+        {isWeb && <Press label={t.moreLessons} onPress={browse} style={styles.more}>
           <ForwardLabel>{t.moreLessons}</ForwardLabel>
-        </Press>
+        </Press>}
         </>}
       </ScrollView>
       {page !== 'basics' && <VoiceLesson onBrowse={browse} language={language} large={large} compact={fontScale >= layout.listScale} />}
@@ -173,9 +185,18 @@ const styles = StyleSheet.create({
   heading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   fill: { flex: 1 },
   row: { flexDirection: 'row', gap: spacing.md },
+  stack: { gap: spacing.sm },
+  shortcut: {
+    alignItems: 'center', justifyContent: 'center', gap: spacing.xs, minHeight: layout.touch,
+    padding: spacing.sm, borderRadius: radius.lesson, borderWidth: 1, borderColor: colors.actionSoft, backgroundColor: colors.card,
+  },
+  half: { flex: 1 },
+  wide: { flexDirection: 'row', gap: spacing.md, paddingHorizontal: spacing.lg },
   tile: {
     flexGrow: 1, flexBasis: 0, alignItems: 'center', justifyContent: 'center',
-    padding: spacing.sm, borderRadius: radius.lesson, borderBottomWidth: layout.lessonEdge,
+    padding: spacing.sm, borderRadius: radius.lesson,
+    // Android cuts a single edge flat across the rounded corners.
+    borderBottomWidth: isWeb ? layout.lessonEdge : 0,
   },
   list: { flexDirection: 'row', gap: spacing.md, justifyContent: 'flex-start' },
   listText: { flex: 1 },
