@@ -8939,9 +8939,174 @@
       "speech_sample_rate": 24000
     }
   },
+  "companion/welcome/next.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "এবার এটা করে দেখি",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/next.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Try next",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/next.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "હવે આ કરી જોઈએ",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/next.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "अब ये करके देखें",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/next.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಮುಂದೆ ಇದನ್ನು ಪ್ರಯತ್ನಿಸೋಣ",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/next.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "ഇനി ഇത് നോക്കാം",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/next.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "आता हे करून पाहूया",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/next.or": {
+    "speaker": "rashmita_or_companion",
+    "text": "ଏବେ ଏହା କରି ଦେଖିବା",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "od-IN",
+      "speaker": "rashmita_or_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/next.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਹੁਣ ਇਹ ਕਰ ਕੇ ਵੇਖੀਏ",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/next.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "அடுத்து இதைச் செய்யலாம்",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/next.te": {
+    "speaker": "sravani_te_companion",
+    "text": "ఇప్పుడు ఇది ప్రయత్నిద్దాం",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
   "companion/welcome/returnBus.bn": {
     "speaker": "roopa_bn_conversational",
-    "text": "গতবার আপনি বাসের টিকিট বুক করেছিলেন। আজ কি আবার চেষ্টা করব নাকি নতুন কিছু শিখব?",
+    "text": "গতবার আপনি বাসের টিকিট বুক করেছিলেন। আবার করব?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "bn-IN",
@@ -8956,7 +9121,7 @@
   },
   "companion/welcome/returnBus.en": {
     "speaker": "aparna_en_companion",
-    "text": "Last time you booked a bus ticket. Shall we try again or learn something new?",
+    "text": "Last time you booked a bus ticket. Shall we do it again?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "en-IN",
@@ -8971,7 +9136,7 @@
   },
   "companion/welcome/returnBus.gu": {
     "speaker": "pooja_gu_conversational",
-    "text": "છેલ્લી વખતે તમે બસની ટિકિટ બુક કરી હતી. શું આપણે ફરીથી પ્રયત્ન કરીએ કે કંઈક નવું શીખીએ?",
+    "text": "છેલ્લી વખતે તમે બસની ટિકિટ બુક કરી હતી. ફરી કરીએ?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "gu-IN",
@@ -8986,7 +9151,7 @@
   },
   "companion/welcome/returnBus.hi": {
     "speaker": "roopa_hi_companion",
-    "text": "पिछली बार आपने बस का टिकट बुक किया था। आज फिर से करें या कुछ नया सीखें?",
+    "text": "पिछली बार आपने बस का टिकट बुक किया था। फिर से करें?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "hi-IN",
@@ -9001,7 +9166,7 @@
   },
   "companion/welcome/returnBus.kn": {
     "speaker": "chaitra_kn_conversation",
-    "text": "ಕಳೆದ ಬಾರಿ ನೀವು ಬಸ್ ಟಿಕೆಟ್ ಬುಕ್ ಮಾಡಿದ್ದೀರಿ. ನಾವು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಬೇಕೆ ಅಥವಾ ಹೊಸತನ್ನು ಕಲಿಯಬೇಕೆ?",
+    "text": "ಕಳೆದ ಬಾರಿ ನೀವು ಬಸ್ ಟಿಕೆಟ್ ಬುಕ್ ಮಾಡಿದ್ರಿ. ಮತ್ತೆ ಮಾಡೋಣವೇ?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "kn-IN",
@@ -9016,7 +9181,7 @@
   },
   "companion/welcome/returnBus.ml": {
     "speaker": "nimisha_ml_companion",
-    "text": "കഴിഞ്ഞ തവണ നിങ്ങൾ ഒരു ബസ് ടിക്കറ്റ് ബുക്ക് ചെയ്തിരുന്നു. നമുക്ക് വീണ്ടും ശ്രമിക്കണോ അതോ പുതിയതായി എന്തെങ്കിലും പഠിക്കണോ?",
+    "text": "കഴിഞ്ഞ തവണ ബസ് ടിക്കറ്റ് ബുക്ക് ചെയ്തു. ഒന്നുകൂടി ചെയ്താലോ?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "ml-IN",
@@ -9031,7 +9196,7 @@
   },
   "companion/welcome/returnBus.mr": {
     "speaker": "ishita_mr_conversational",
-    "text": "मागच्या वेळी तुम्ही बसचं तिकीट काढलं होतं. आज पुन्हा करूया की काही नवीन शिकूया?",
+    "text": "मागच्या वेळी तुम्ही बसचं तिकीट काढलं होतं. पुन्हा करूया?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "mr-IN",
@@ -9046,7 +9211,7 @@
   },
   "companion/welcome/returnBus.or": {
     "speaker": "rashmita_or_companion",
-    "text": "ଗତଥର ଆପଣ ବସ୍ ଟିକେଟ୍ ବୁକ୍ କରିଥିଲେ। ଆମେ ପୁଣି ଚେଷ୍ଟା କରିବା ନା କିଛି ନୂଆ ଶିଖିବା?",
+    "text": "ଗତଥର ଆପଣ ବସ୍ ଟିକେଟ୍ ବୁକ୍ କରିଥିଲେ। ପୁଣି କରିବା?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "od-IN",
@@ -9061,7 +9226,7 @@
   },
   "companion/welcome/returnBus.pa": {
     "speaker": "anand_pa_conversation",
-    "text": "ਪਿਛਲੀ ਵਾਰ ਤੁਸੀਂ ਬੱਸ ਟਿਕਟ ਬੁੱਕ ਕੀਤੀ ਸੀ। ਕੀ ਅਸੀਂ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੀਏ ਜਾਂ ਕੁਝ ਨਵਾਂ ਸਿੱਖੀਏ?",
+    "text": "ਪਿਛਲੀ ਵਾਰ ਤੁਸੀਂ ਬੱਸ ਟਿਕਟ ਬੁੱਕ ਕੀਤੀ ਸੀ। ਦੁਬਾਰਾ ਕਰੀਏ?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "pa-IN",
@@ -9076,7 +9241,7 @@
   },
   "companion/welcome/returnBus.ta": {
     "speaker": "nila_ta_customer",
-    "text": "போன தடவை பஸ் டிக்கெட் புக் பண்ணியிருந்தீங்க. திரும்ப ட்ரை பண்ணலாமா, இல்ல புதுசா ஏதாவது கத்துக்கலாமா?",
+    "text": "போன தடவை பஸ் டிக்கெட் புக் பண்ணீங்க. திரும்ப பண்ணலாமா?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "ta-IN",
@@ -9091,7 +9256,7 @@
   },
   "companion/welcome/returnBus.te": {
     "speaker": "sravani_te_companion",
-    "text": "గతసారి మీరు బస్సు టికెట్ బుక్ చేశారు. మళ్లీ ప్రయత్నిద్దామా లేక కొత్తగా ఏదైనా నేర్చుకుందామా?",
+    "text": "గతసారి మీరు బస్సు టికెట్ బుక్ చేశారు. మళ్లీ చేద్దామా?",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "te-IN",
@@ -9917,6 +10082,171 @@
   "companion/welcome/tap.te": {
     "speaker": "sravani_te_companion",
     "text": "బస్సు లేదా రైలును తాకండి. టికెట్ బుక్ కాదు.",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "te-IN",
+      "speaker": "sravani_te_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/together.bn": {
+    "speaker": "roopa_bn_conversational",
+    "text": "চলুন, একসঙ্গে শুরু করি",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "bn-IN",
+      "speaker": "roopa_bn_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/together.en": {
+    "speaker": "aparna_en_companion",
+    "text": "Let’s start together",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "en-IN",
+      "speaker": "aparna_en_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/together.gu": {
+    "speaker": "pooja_gu_conversational",
+    "text": "ચાલો, સાથે શરૂ કરીએ",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "gu-IN",
+      "speaker": "pooja_gu_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/together.hi": {
+    "speaker": "roopa_hi_companion",
+    "text": "चलिए, साथ में शुरू करें",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "hi-IN",
+      "speaker": "roopa_hi_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/together.kn": {
+    "speaker": "chaitra_kn_conversation",
+    "text": "ಒಟ್ಟಿಗೆ ಶುರು ಮಾಡೋಣ",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "kn-IN",
+      "speaker": "chaitra_kn_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/together.ml": {
+    "speaker": "nimisha_ml_companion",
+    "text": "നമുക്ക് ഒരുമിച്ച് തുടങ്ങാം",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ml-IN",
+      "speaker": "nimisha_ml_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/together.mr": {
+    "speaker": "ishita_mr_conversational",
+    "text": "चला, सोबत सुरुवात करूया",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "mr-IN",
+      "speaker": "ishita_mr_conversational",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/together.or": {
+    "speaker": "rashmita_or_companion",
+    "text": "ଆସନ୍ତୁ, ଏକାଠି ଆରମ୍ଭ କରିବା",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "od-IN",
+      "speaker": "rashmita_or_companion",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/together.pa": {
+    "speaker": "anand_pa_conversation",
+    "text": "ਆਓ, ਇਕੱਠੇ ਸ਼ੁਰੂ ਕਰੀਏ",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "pa-IN",
+      "speaker": "anand_pa_conversation",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/together.ta": {
+    "speaker": "nila_ta_customer",
+    "text": "சேர்ந்து தொடங்கலாமா?",
+    "settings": {
+      "model": "bulbul:v4-flash",
+      "language_code": "ta-IN",
+      "speaker": "nila_ta_customer",
+      "pace": 1,
+      "pitch": 0,
+      "loudness": 1,
+      "enable_preprocessing": true,
+      "output_audio_codec": "mp3",
+      "speech_sample_rate": 24000
+    }
+  },
+  "companion/welcome/together.te": {
+    "speaker": "sravani_te_companion",
+    "text": "కలిసి మొదలుపెడదాం",
     "settings": {
       "model": "bulbul:v4-flash",
       "language_code": "te-IN",

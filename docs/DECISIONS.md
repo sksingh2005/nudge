@@ -300,3 +300,9 @@ Use the native stack for All lessons, My learning path and Practise tapping so t
 ## December 29 — A quieter bus demo
 
 Show one caption at a time. The top language switch changes the instructions, dates and captions together while the prepared Hindi voice continues. Keep the main action within reach on phones and let it scroll on short screens or with large system text. The demo still uses a separate practice session.
+
+## December 29 — A calmer phone Home
+
+The user asked for a cleaner Android and iOS Home for first-time users over 40. Show one suggested lesson with one button instead of a repeat invitation and a next suggestion together. Earlier lessons remain in My learning path. Move the two list links below the picture tiles. The web Home stays as it was.
+
+Headings looked thin in the eight languages Mukta does not cover. Bundle three weights for each script, about 5 MB in all, and keep the text sizes unchanged. The user asked for standard sizes. Shorten the returning bus line to one question so the picture tiles stay in view.

@@ -88,11 +88,11 @@ There is one light theme. Dark mode is out of scope, so set `userInterfaceStyle`
 
 ## Type
 
-Use **Mukta** for Latin and Devanagari. Use **Mukta Malar** if Tamil is added. Bundle the font files with `expo-font`.
+Use **Mukta** for Latin and Devanagari. [Script fonts](../src/script-fonts.ts) gives the other eight languages a matching regular, semibold and bold: Mukta Malar (Tamil), Mukta Mahee (Punjabi), and Anek for Telugu, Bengali, Kannada, Malayalam, Gujarati and Odia. Do not use Mukta Vaani: it splits Gujarati joined letters when the text is tagged as Gujarati. Only the chosen language's files load. Keep the sizes below for every script. Use weight and spacing for emphasis, and leave extra size to **A+** and the phone's own setting.
 
 | Use | Size and line height | Weight |
 |---|---|---|
-| Home heading | 31/37 px, 34/44 px with larger text | 700 |
+| Home heading | 31/37 px on the web, 34/44 px with larger text. Phones use the screen title size | 700 |
 | Screen title | 26/34 px | 700 |
 | Row titles and bar titles | 21/30 px | 600 |
 | Companion caption | 21/31 px | 500 |
@@ -145,7 +145,7 @@ the text and screen cannot fit together, show the complete story in reading orde
 
 - On Android and iOS, keep the Home toolbar above the scrolling lessons. At large text sizes or narrow widths, keep the mark and hide the wordmark. All lessons, My learning path and Practise tapping each use one native navigation bar with a localized title and the platform Back control. Do not repeat the Home toolbar or title below it. Keep the existing web controls in the page.
 - Place the Nudge mark, text size and language controls above one short question and the companion sun. Omit the money reassurance from Home in every language. Keep payment safeguards at the relevant steps.
-- Above the tiles, suggest a lesson and offer My learning path. On the path, show recent practice history in words. Practise tapping uses a checkmark, a spoken line and a caption to explain selection and changing one’s mind.
+- On Android and iOS, put one suggested lesson above the tiles in a white card: its picture, one spoken and captioned line, its name, and one solid button. The picture, words and button form one touch target, with the labelled replay button below them. Put My learning path and **More lessons** below the tiles as two matching rows. The web keeps its invitation, suggestion and path link above the tiles. On the path, show recent practice history in words. Practise tapping uses a checkmark, a spoken line and a caption to explain selection and changing one’s mind.
 - Show tickets, UPI, scam recognition, shopping, food and cabs in that order. Each tile has a 96 px wide illustration and a short, wrapping label. Use 12 px gaps. Keep the sun decorative. The first tile opens the existing Bus or Train choice.
 - Use two columns on phones and three starting at 680 px. Below 340 px, at a system font scale of 1.3 or higher, or with **A+**, switch to one column with 68 px pictures. Save **A+** across visits and enlarge shared text in lessons. **A−** restores normal sizing without overriding system preferences.
 - **More lessons** opens the grouped All lessons catalogue with direct bus and train choices, Maps, the saved cab shortcut under Travel, and progress settings with confirmation before clearing. Use Back to return to Home. Keep the one-minute demo available there. Keep the demo on the welcome screen too.

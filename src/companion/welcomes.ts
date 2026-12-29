@@ -7,10 +7,12 @@ export const welcomes = {
   tap: journey.tap,
   switch: journey.switch,
   changed: journey.changed,
+  together: journey.together,
+  next: journey.next,
   returnBus: localized({
-    hi: 'पिछली बार आपने बस का टिकट बुक किया था। आज फिर से करें या कुछ नया सीखें?',
-    mr: 'मागच्या वेळी तुम्ही बसचं तिकीट काढलं होतं. आज पुन्हा करूया की काही नवीन शिकूया?',
-    en: 'Last time you booked a bus ticket. Shall we try again or learn something new?',
+    hi: 'पिछली बार आपने बस का टिकट बुक किया था। फिर से करें?',
+    mr: 'मागच्या वेळी तुम्ही बसचं तिकीट काढलं होतं. पुन्हा करूया?',
+    en: 'Last time you booked a bus ticket. Shall we do it again?',
   }),
   returnSolo: localized({
     hi: 'पिछली बार आपने खुद किया था। एक बार फिर करें?',

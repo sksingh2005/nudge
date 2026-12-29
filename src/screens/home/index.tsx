@@ -27,7 +27,7 @@ import { Redirect, Stack, useRouter } from 'expo-router';
 import { cabTitle } from '@/recipe/cab';
 import { Welcome } from '@/screens/welcome';
 import { colors, layout, lessonColors, radius, spacing } from '@/theme';
-import { ReturnVisit } from './return-visit';
+import { NextLesson, ReturnVisit } from './return-visit';
 import { VoiceLesson } from './voice-lesson';
 
 const routes = { all: '/lessons', path: '/learning-path', basics: '/tap-practice' } as const;
@@ -97,6 +97,12 @@ function HomeScreen({ section }: { section?: Section }) {
     </View>
   );
 
+  const pathLink = (
+    <Press label={journey.path[language]} onPress={() => open('path')} style={styles.path}>
+      <ForwardLabel>{journey.path[language]}</ForwardLabel>
+    </Press>
+  );
+
   return (
     <View style={[styles.page, { paddingTop: section ? 0 : insets.top, paddingBottom: insets.bottom },
       !isWeb && { paddingHorizontal: spacing.lg + Math.max(insets.left, insets.right) }]}>
@@ -116,15 +122,13 @@ function HomeScreen({ section }: { section?: Section }) {
           <Activities language={language} all />
         </> : <>
         <View style={styles.heading}>
-          <AppText variant="homeTitle" accessibilityRole="header" style={styles.fill}>
+          <AppText variant={isWeb ? 'homeTitle' : 'title'} accessibilityRole="header" style={styles.fill}>
             {name === 'none' ? t.homeTitle : names[name][language] + ', ' + (language === 'en' ? t.homeTitle.toLowerCase() : t.homeTitle)}
           </AppText>
-          <CompanionSun />
+          <CompanionSun size={isWeb ? layout.sun : layout.compactArt} />
         </View>
-        <ReturnVisit language={language} />
-        <Press label={journey.path[language]} onPress={() => open('path')} style={styles.path}>
-          <ForwardLabel>{journey.path[language]}</ForwardLabel>
-        </Press>
+        {isWeb ? <ReturnVisit language={language} /> : <NextLesson language={language} />}
+        {isWeb && pathLink}
         {Array.from({ length: Math.ceil(lessons.length / columns) }, (_, row) => (
           <View key={row} style={styles.row}>
             {lessons.slice(row * columns, (row + 1) * columns).map(([picture, title, href, tone]) => {
@@ -141,7 +145,8 @@ function HomeScreen({ section }: { section?: Section }) {
             })}
           </View>
         ))}
-        <Press label={t.moreLessons} onPress={browse} style={styles.more}>
+        {!isWeb && pathLink}
+        <Press label={t.moreLessons} onPress={browse} style={isWeb ? styles.more : styles.path}>
           <ForwardLabel>{t.moreLessons}</ForwardLabel>
         </Press>
         </>}

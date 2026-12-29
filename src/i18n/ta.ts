@@ -515,7 +515,7 @@ export const ta: Record<string, string> = {
   "KYC update": "கேஒய்சி அப்டேட்",
   "Large · ₹310": "பெரியது · ₹310",
   "Larger text": "பெரிய உரை",
-  "Last time you booked a bus ticket. Shall we try again or learn something new?": "போன தடவை பஸ் டிக்கெட் புக் பண்ணியிருந்தீங்க. திரும்ப ட்ரை பண்ணலாமா, இல்ல புதுசா ஏதாவது கத்துக்கலாமா?",
+  "Last time you booked a bus ticket. Shall we do it again?": "போன தடவை பஸ் டிக்கெட் புக் பண்ணீங்க. திரும்ப பண்ணலாமா?",
   "Leave the attachment alone. Check the fine independently on the official traffic department website.": "அந்த அட்டாச்மென்ட்டை விட்டுடுங்க. அதிகாரப்பூர்வ டிராஃபிக் டிபார்ட்மென்ட் வெப்சைட்ல ஃபைனை தனித்தனியா செக் பண்ணுங்க.",
   "Let me explore": "நான் ஆராயட்டும்",
   "Let me speak": "நான் பேசட்டும்",

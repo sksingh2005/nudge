@@ -517,7 +517,7 @@ export const kn: Record<string, string> = {
   "KYC update": "ಕೆವೈಸಿ ಅಪ್‌ಡೇಟ್",
   "Large · ₹310": "ದೊಡ್ಡದು · ₹310",
   "Larger text": "ದೊಡ್ಡ ಪಠ್ಯ",
-  "Last time you booked a bus ticket. Shall we try again or learn something new?": "ಕಳೆದ ಬಾರಿ ನೀವು ಬಸ್ ಟಿಕೆಟ್ ಬುಕ್ ಮಾಡಿದ್ದೀರಿ. ನಾವು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಬೇಕೆ ಅಥವಾ ಹೊಸತನ್ನು ಕಲಿಯಬೇಕೆ?",
+  "Last time you booked a bus ticket. Shall we do it again?": "ಕಳೆದ ಬಾರಿ ನೀವು ಬಸ್ ಟಿಕೆಟ್ ಬುಕ್ ಮಾಡಿದ್ರಿ. ಮತ್ತೆ ಮಾಡೋಣವೇ?",
   "Leave the attachment alone. Check the fine independently on the official traffic department website.": "ಅಟ್ಯಾಚ್‌ಮೆಂಟ್ ಅನ್ನು ಹಾಗೆಯೇ ಬಿಡಿ. ಅಧಿಕೃತ ಟ್ರಾಫಿಕ್ ಇಲಾಖೆಯ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ದಂಡವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಚೆಕ್ ಮಾಡಿ.",
   "Let me explore": "ನಾನು ಅನ್ವೇಷಿಸಲು ಬಿಡಿ",
   "Let me speak": "ನಾನು ಮಾತನಾಡಲು ಬಿಡಿ",

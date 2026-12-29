@@ -1,3 +1,4 @@
+import { useScriptFont } from '@/script-fonts';
 import { useLargeText } from '@/text-size';
 import { Text, type TextProps } from 'react-native';
 
@@ -10,6 +11,7 @@ export function AppText({
 }: TextProps & { variant?: keyof typeof type }) {
   const large = useLargeText();
   const base = type[variant];
+  const fontFamily = useScriptFont(base.fontFamily);
   const enlarged = large && { fontSize: Math.round(base.fontSize * layout.readingScale), lineHeight: Math.round(base.lineHeight * layout.readingScale) };
-  return <Text style={[base, enlarged, style]} {...props} />;
+  return <Text style={[base, { fontFamily }, enlarged, style]} {...props} />;
 }

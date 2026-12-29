@@ -15,7 +15,7 @@ import type { Line, LineId, Point, Recipe, SpokenLanguage } from '@/recipe/types
 export function bundled({ language, clip }: Recording) {
   if (language === 'hi' || language === 'mr' || language === 'en') return true;
   // Start promptly, even on a slow connection. Keep the first correction and safety advice local.
-  return /^(?:bus\/(?:goal|date\/today\/0(?:\.maa|\.papa)?|wrong-date\/first\.[0-6])|upi\/pin-to-receive\/first|companion\/(?:notHeard|stop|realFraud|retry|welcome\/(?:tap|switch|changed|return(?:Bus|Done|Solo|Try))))$/.test(clip);
+  return /^(?:bus\/(?:goal|date\/today\/0(?:\.maa|\.papa)?|wrong-date\/first\.[0-6])|upi\/pin-to-receive\/first|companion\/(?:notHeard|stop|realFraud|retry|welcome\/(?:tap|switch|changed|together|next|return(?:Bus|Done|Solo|Try))))$/.test(clip);
 }
 export const voices = across(language => ({
   code: sarvamCode(language),

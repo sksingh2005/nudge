@@ -18,6 +18,7 @@ import { generatedCab } from '@/recipe/lesson';
 import { words as t } from '@/recipe/pay-home';
 import { Press } from '@/components/press';
 import { tapHaptic } from '@/haptics';
+import { isWeb } from '@/home-route';
 import { useStrings } from '@/i18n/language';
 import { colors, layout, radius, spacing } from '@/theme';
 
@@ -154,7 +155,7 @@ export function VoiceLesson({ language: l, large, compact, onBrowse }: {
           {!large && !compact && <AppText variant="small" style={styles.hint}
             maxFontSizeMultiplier={layout.pinnedTextScale}>{strings.voiceExample}</AppText>}
         </View>
-        {!large && !compact && <SymbolView aria-hidden name={{ ios: 'waveform', android: 'graphic_eq', web: 'graphic_eq' }}
+        {isWeb && !large && !compact && <SymbolView aria-hidden name={{ ios: 'waveform', android: 'graphic_eq', web: 'graphic_eq' }}
           size={layout.pictogram} tintColor={colors.voiceHint} />}
       </Press>
       <Modal visible={visible} transparent onRequestClose={reset}>

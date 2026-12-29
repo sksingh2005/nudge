@@ -18,6 +18,7 @@ import { strings } from '@/i18n/strings';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { loadLanguage, useLanguage } from '@/i18n/language';
 import { loadName } from '@/learner';
+import { useLoadScriptFont, useScriptFont } from '@/script-fonts';
 import { colors, fonts, radius, type } from '@/theme';
 
 const isWeb = process.env.EXPO_OS === 'web';
@@ -34,6 +35,8 @@ export default function RootLayout() {
     Mukta_600SemiBold,
     Mukta_700Bold,
   });
+  const scriptLoaded = useLoadScriptFont();
+  const headerFont = useScriptFont(fonts.semiBold);
   const reducedMotion = useReducedMotion();
   const language = useLanguage();
   const inDemo = usePathname() === '/demo';
@@ -46,9 +49,10 @@ export default function RootLayout() {
     loadTextSize();
   }, []);
 
+  // Only the splash waits for the learner's script. A later language change must not blank the app.
   useEffect(() => {
-    if (ready) SplashScreen.hideAsync();
-  }, [ready]);
+    if (ready && scriptLoaded) SplashScreen.hideAsync();
+  }, [ready, scriptLoaded]);
 
   useEffect(() => {
     if (!ready || isWeb || !language || inDemo) return;
@@ -73,7 +77,7 @@ export default function RootLayout() {
           headerStyle: { backgroundColor: colors.card },
           headerShadowVisible: false,
           headerTintColor: colors.ink,
-          headerTitleStyle: { fontFamily: fonts.semiBold, fontSize: type.lead.fontSize },
+          headerTitleStyle: { fontFamily: headerFont, fontSize: type.lead.fontSize },
           headerBackButtonDisplayMode: 'minimal',
           // Android slides sideways and back again. iOS reads this as its own push.
           animation: reducedMotion ? 'fade' : 'ios_from_right',

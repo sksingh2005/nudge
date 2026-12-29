@@ -517,7 +517,7 @@ export const bn: Record<string, string> = {
   "KYC update": "কেওয়াইসি আপডেট",
   "Large · ₹310": "লার্জ · ₹310",
   "Larger text": "বড় টেক্সট",
-  "Last time you booked a bus ticket. Shall we try again or learn something new?": "গতবার আপনি বাসের টিকিট বুক করেছিলেন। আজ কি আবার চেষ্টা করব নাকি নতুন কিছু শিখব?",
+  "Last time you booked a bus ticket. Shall we do it again?": "গতবার আপনি বাসের টিকিট বুক করেছিলেন। আবার করব?",
   "Leave the attachment alone. Check the fine independently on the official traffic department website.": "অ্যাটাচমেন্টটা বাদ দিন। জরিমানা কত তা সরাসরি অফিশিয়াল ট্রাফিক ডিপার্টমেন্টের ওয়েবসাইটে দেখে নিন।",
   "Let me explore": "আমাকে ঘুরে দেখতে দিন",
   "Let me speak": "আমাকে কথা বলতে দিন",

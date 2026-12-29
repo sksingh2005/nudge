@@ -1,6 +1,6 @@
 import { ForwardLabel } from '@/components/forward-label';
 import { journey } from '@/i18n/journey';
-import { suggestion } from '@/session/journey';
+import { suggestion, type Lesson } from '@/session/journey';
 import { lessonTitles } from './journey';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from 'expo-router';
@@ -11,10 +11,11 @@ import { returnGreeting, type WelcomeId } from '@/companion/welcomes';
 import { SayAgain } from '@/screens/practice/say-again';
 import { forgetProgress, useMemory } from '@/companion/memory';
 import { AppText } from '@/components/app-text';
+import { Art } from '@/components/art';
 import { Button } from '@/components/button';
 import { Press } from '@/components/press';
 import { PressLink } from '@/components/press-link';
-import type { Language } from '@/i18n/strings';
+import { strings, type Language } from '@/i18n/strings';
 import { recipes } from '@/recipe';
 import { generatedCab } from '@/recipe/lesson';
 import { TaskRow } from '@/components/task-row';
@@ -103,7 +104,54 @@ function Invitation({ id, language, welcome, slow }: {
   );
 }
 
+/** The phone Home shows one lesson with one button. The spoken line and the caption are always the same. */
+export function NextLesson({ language }: { language: Language }) {
+  const memory = useMemory();
+  if (!memory) return null;
+  const id = suggestion(memory);
+  const visit = memory.last === id ? memory.progress[id]?.recent.at(-1) : undefined;
+  const welcome = visit ? returnGreeting(id, visit) : memory.last ? 'next' : 'together';
+  return <LessonCard key={id + welcome} id={id} language={language} welcome={welcome} again={!!visit} slow={memory.slow} />;
+}
+
+function LessonCard({ id, language, welcome, again, slow }: {
+  id: Lesson; language: Language; welcome: WelcomeId; again: boolean; slow?: boolean;
+}) {
+  const { beat, sayAgain, canHear } = useWelcome(welcome, language, undefined, slow ? 0.8 : 1);
+  const title = lessonTitles(language)[id];
+  const action = again ? words('फिर से करें', 'पुन्हा करा', 'Practise again')[language] : strings[language].start;
+  return (
+    <View style={styles.next}>
+      <PressLink haptic href={`/practice/${id}`} label={[beat.text, title, action].join('. ')} style={styles.lesson}>
+        <View style={styles.lessonTop}>
+          <Art picture={recipes[id].picture} size={layout.compactArt} />
+          <View style={styles.lessonWords}>
+            <AppText variant="body">{beat.text}</AppText>
+            <AppText variant="lead">{title}</AppText>
+          </View>
+        </View>
+        <View style={styles.start}>
+          <AppText variant="lead" style={styles.startText}>{action}</AppText>
+        </View>
+      </PressLink>
+      {canHear && <SayAgain onPress={sayAgain} />}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  next: {
+    backgroundColor: colors.card, borderRadius: radius.lesson, borderWidth: 1, borderColor: colors.actionSoft,
+    padding: spacing.md, gap: spacing.xs,
+  },
+  lesson: { gap: spacing.md, borderRadius: radius.control },
+  lessonTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  lessonWords: { flex: 1 },
+  start: {
+    minHeight: layout.touch, alignItems: 'center', justifyContent: 'center', padding: spacing.sm,
+    borderRadius: radius.control, backgroundColor: colors.action,
+  },
+  startText: { color: colors.onAction, textAlign: 'center' },
   card: { backgroundColor: colors.actionSoft, borderRadius: radius.card, padding: spacing.md, gap: spacing.xs },
   link: { gap: spacing.xs, minHeight: layout.touch },
   forget: { minHeight: layout.touch, justifyContent: 'center' },

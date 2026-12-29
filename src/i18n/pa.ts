@@ -516,7 +516,7 @@ export const pa: Record<string, string> = {
   "KYC update": "ਕੇਵਾਈਸੀ ਅੱਪਡੇਟ",
   "Large · ₹310": "ਵੱਡਾ · ₹310",
   "Larger text": "ਵੱਡਾ ਟੈਕਸਟ",
-  "Last time you booked a bus ticket. Shall we try again or learn something new?": "ਪਿਛਲੀ ਵਾਰ ਤੁਸੀਂ ਬੱਸ ਟਿਕਟ ਬੁੱਕ ਕੀਤੀ ਸੀ। ਕੀ ਅਸੀਂ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੀਏ ਜਾਂ ਕੁਝ ਨਵਾਂ ਸਿੱਖੀਏ?",
+  "Last time you booked a bus ticket. Shall we do it again?": "ਪਿਛਲੀ ਵਾਰ ਤੁਸੀਂ ਬੱਸ ਟਿਕਟ ਬੁੱਕ ਕੀਤੀ ਸੀ। ਦੁਬਾਰਾ ਕਰੀਏ?",
   "Leave the attachment alone. Check the fine independently on the official traffic department website.": "ਅਟੈਚਮੈਂਟ ਨੂੰ ਨਾ ਛੇੜੋ। ਜੁਰਮਾਨੇ ਬਾਰੇ ਅਧਿਕਾਰਤ ਟ੍ਰੈਫਿਕ ਵਿਭਾਗ ਦੀ ਵੈੱਬਸਾਈਟ 'ਤੇ ਖੁਦ ਚੈੱਕ ਕਰੋ।",
   "Let me explore": "ਮੈਨੂੰ ਖੋਜ ਕਰਨ ਦਿਓ",
   "Let me speak": "ਮੈਨੂੰ ਬੋਲਣ ਦਿਓ",

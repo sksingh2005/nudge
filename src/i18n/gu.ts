@@ -515,7 +515,7 @@ export const gu: Record<string, string> = {
   "KYC update": "કેવાયસી અપડેટ",
   "Large · ₹310": "લાર્જ · ₹310",
   "Larger text": "મોટો ટેક્સ્ટ",
-  "Last time you booked a bus ticket. Shall we try again or learn something new?": "છેલ્લી વખતે તમે બસની ટિકિટ બુક કરી હતી. શું આપણે ફરીથી પ્રયત્ન કરીએ કે કંઈક નવું શીખીએ?",
+  "Last time you booked a bus ticket. Shall we do it again?": "છેલ્લી વખતે તમે બસની ટિકિટ બુક કરી હતી. ફરી કરીએ?",
   "Leave the attachment alone. Check the fine independently on the official traffic department website.": "એટેચમેન્ટને અડશો નહીં. સત્તાવાર ટ્રાફિક વિભાગની વેબસાઇટ પર અલગથી દંડ તપાસો.",
   "Let me explore": "મને શોધખોળ કરવા દો",
   "Let me speak": "મને બોલવા દો",

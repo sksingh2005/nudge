@@ -515,7 +515,7 @@ export const te: Record<string, string> = {
   "KYC update": "కేవైసీ అప్‌డేట్",
   "Large · ₹310": "పెద్దది · ₹310",
   "Larger text": "పెద్ద టెక్స్ట్",
-  "Last time you booked a bus ticket. Shall we try again or learn something new?": "గతసారి మీరు బస్సు టికెట్ బుక్ చేశారు. మళ్లీ ప్రయత్నిద్దామా లేక కొత్తగా ఏదైనా నేర్చుకుందామా?",
+  "Last time you booked a bus ticket. Shall we do it again?": "గతసారి మీరు బస్సు టికెట్ బుక్ చేశారు. మళ్లీ చేద్దామా?",
   "Leave the attachment alone. Check the fine independently on the official traffic department website.": "అటాచ్‌మెంట్‌ను వదిలేయండి. జరిమానా గురించి అధికారిక ట్రాఫిక్ శాఖ వెబ్‌సైట్‌లో విడిగా చెక్ చేసుకోండి.",
   "Let me explore": "నన్ను అన్వేషించనివ్వండి",
   "Let me speak": "నన్ను మాట్లాడనివ్వండి",

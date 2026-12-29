@@ -511,7 +511,7 @@ export const ml: Record<string, string> = {
   "KYC update": "കെവൈസി അപ്ഡേറ്റ്",
   "Large · ₹310": "വലുത് · ₹310",
   "Larger text": "വലിയ ടെക്സ്റ്റ്",
-  "Last time you booked a bus ticket. Shall we try again or learn something new?": "കഴിഞ്ഞ തവണ നിങ്ങൾ ഒരു ബസ് ടിക്കറ്റ് ബുക്ക് ചെയ്തിരുന്നു. നമുക്ക് വീണ്ടും ശ്രമിക്കണോ അതോ പുതിയതായി എന്തെങ്കിലും പഠിക്കണോ?",
+  "Last time you booked a bus ticket. Shall we do it again?": "കഴിഞ്ഞ തവണ ബസ് ടിക്കറ്റ് ബുക്ക് ചെയ്തു. ഒന്നുകൂടി ചെയ്താലോ?",
   "Leave the attachment alone. Check the fine independently on the official traffic department website.": "അറ്റാച്ച്മെന്റ് വിടുക. പിഴ ഔദ്യോഗിക ട്രാഫിക് ഡിപ്പാർട്ട്മെന്റ് വെബ്സൈറ്റിൽ സ്വതന്ത്രമായി പരിശോധിക്കുക.",
   "Let me explore": "എന്നെ പര്യവേക്ഷണം ചെയ്യാൻ അനുവദിക്കൂ",
   "Let me speak": "എന്നെ സംസാരിക്കാൻ അനുവദിക്കൂ",
