@@ -95,6 +95,22 @@ The settings below are for full generated recipes, which are planned and not bui
 
 For answers and explanations, use `sarvam-105b-conversations`. It has no reasoning step and a 32K context. Its speed was close to `sarvam-105b` with reasoning off, so choose by the quality of the Hindi.
 
+## Recorded Hindi checks, December 30
+
+Run `node --env-file=.env.local scripts/check-prism.mjs` to repeat the [20 synthetic cases](../scripts/check-prism.mjs). This uses live credits. Bulbul recorded the Hindi sentences, Saaras transcribed the audio and Prism classified each transcript directly, before any local command or fraud checks. The recordings stay in the ignored `.sarvam-test/prism` folder.
+
+| Expected intent | Matched |
+| --- | --- |
+| Screen question | 5/5 |
+| Repeat | 3/3 |
+| Stop | 3/3 |
+| New task | 3/3 |
+| Report of real fraud | 6/6 |
+
+All 20 matched on this run. The six fraud reports were fictional. This check covers these examples only.
+
+In desktop Chrome, the first five recordings also went through the deployed `/api/ask` route with the Hindi bus date screen set to Wednesday, 30 December. The replies covered the Saturday, 2 January goal, changing the date, searching for buses, the Rampur destination and simulated money. All five fit the screen and used one or two sentences. Repeat and stop returned the expected commands in Hindi and Marathi. These were audio uploads from Chrome, separate from microphone and playback checks.
+
 ## Prism: what the learner means
 
 `POST https://api.sarvam.ai/v2/systemone`, JSON.

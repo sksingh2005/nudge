@@ -1,5 +1,14 @@
 # Natural companion voice
 
+## Chrome recovery check, December 30
+
+On the English bus date screen in desktop Chrome, the test used a silent simulated microphone and forced the live guidance route to return HTTP 503. The prepared introduction played. Headless Chrome kept the page visible when another tab opened, so the test simulated the hidden and visible page events directly.
+
+- Hiding the page paused the recording and ended all microphone tracks. Returning opened one track and restored listening. **Hear it again** played the same introduction with only one player active.
+- In a second run, **Mute** stopped playback and closed the microphone. After the same visibility cycle, **Unmute** was still available and no microphone tracks were live.
+
+Physical phone backgrounding, real Hindi and Marathi conversations and approval of the revised delivery remain under [checklist item 3.7b](CHECKLIST.md).
+
 ## Current behaviour, December 26
 
 The earlier turn-recovery notes below describe previous builds. Android, the web app and custom iOS builds can send live audio to Saaras. Expo Go lacks the iOS module and keeps **Let me speak** on iPhone. Apple autolinking finds the module on Windows. Compilation, speaker routing, echo rejection and actual interruption still need a physical iPhone and an iOS build.

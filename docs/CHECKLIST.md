@@ -52,14 +52,16 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 - [ ] 3.5 Measure speech on a phone. It must start within 1.5 seconds of the wrong tap, including the one-second delay.
   - [x] The spoken date correction started after 1.1 seconds in Chrome.
 - [ ] 3.6 Check on a phone that stuck hints never overlap other audio.
-  - [x] Both date hints played in headless Chrome with the simulated microphone closed. Silence sent zero questions.
-- [ ] 3.7 Ask five Hindi questions on Android and desktop Chrome. Check that each answer fits the current screen and uses at most two sentences. Verify phone permissions and background recovery.
+  - [x] In Chrome on December 30 with a silent simulated microphone, the introduction ended at 16.0 seconds. The two date hints played at 36.4–44.1 and 65.4–70.5 seconds. No overlap or question upload occurred.
+- [ ] 3.7 Repeat the five Hindi questions on Android. Check screen accuracy, the two-sentence limit, microphone permissions and background recovery.
+  - [x] In desktop Chrome, [all five recorded questions](SARVAM.md#recorded-hindi-checks-december-30) received answers that fit the bus date screen in one or two sentences.
   - [x] Built `/api/ask` and `/api/speak`. Synthetic Hindi and Marathi speech passed route checks. Headless Chrome completed the flow. See 7.2a for iPhone Safari.
-- [ ] 3.7a Test 20 recorded Hindi sentences, record the results and verify that Prism catches every fraud case.
-  - [x] Prism runs in `/api/ask`. All six recorded examples passed, including three fraud cases.
+- [x] 3.7a Prism correctly classified [20 of 20 synthetic Hindi recordings](SARVAM.md#recorded-hindi-checks-december-30), including all six fraud reports, independently of local safeguards.
 - [ ] 3.7b Check real Hindi and Marathi conversations, repeat, stop, background recovery and failed-network fallback on a phone. Get listening approval for the revised wording.
   - [x] After the iPhone Hindi review, the team added shorter lines, conversation history across taps, replay, streamed speech and English recordings. See the [voice plan](VOICE_PLAN.md).
-- [ ] 3.8 Confirm the prepared correction plays during a failed live call.
+  - [x] Synthetic Hindi and Marathi recordings triggered repeat and stop through the deployed question route on December 30.
+  - [x] [Chrome recovery check](VOICE_PLAN.md#chrome-recovery-check-december-30) passed with simulated page visibility and a silent microphone. Replay worked after returning, and a muted session stayed muted.
+- [x] 3.8 Forced `/api/guide` to return HTTP 503 in Chrome. Selecting Sunday played the prepared correction. Selecting Monday next played the alternate correction through to the end.
   - [x] Repeated date mistakes use a different local recording. [Tests](../src/session/practice.test.ts) verify the second explanation with no live request.
 - [x] 3.9 Add learner memory, level changes, and next-variation choice. A missed date brings `bus-date` next, including after a reload. Covered in `src/session/memory.test.ts`.
 - [x] 3.10 Added rate limits, input checks and fallbacks. [Rate-limit tests](../src/server/allowance-route.test.ts) cover rejected requests. On December 30, 4,645 tests passed with the Sarvam key empty and dotenv disabled, including [ready bus journeys](../src/session/ticket-journeys.test.ts). See 3.8 for the separate playback check.

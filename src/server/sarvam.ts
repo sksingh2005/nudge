@@ -70,24 +70,29 @@ export async function understand(heard: string, followUp = false, signal?: Abort
   if (followUp && /^(और )?(उसके बाद|फिर|आगे क्या|मग पुढे|त्यानंतर|and then|what next)[?.।! ]*$/i.test(heard)) return 'question';
   if (voiceCommand(heard) === 'stop') return 'stop';
   try {
-    const { answers } = await call(
-      '/v2/systemone',
-      {
-        model: 'sarvam-prism',
-        state: `An older learner is using a pretend app for practice, such as booking a travel ticket or a UPI payment.${scamLesson ? ' The screen shows a pretend scam message, so asking whether it is fraud is a question.' : ''} They said: ${heard}`,
-        questions: {
-          intent: { type: 'choice', instructions: 'What does the learner mean?', criteria: meanings },
-        },
-      },
-      2_500,
-      signal,
-    );
-    const { choice, probabilities } = answers.intent;
-    if (!(choice in meanings)) return 'question';
-    return probabilities[choice] >= 0.6 ? choice : 'unclear';
+    return await prismIntent(heard, scamLesson, signal);
   } catch {
     return 'question';
   }
+}
+
+/** Run Prism alone so live checks can distinguish model results from local safeguards. */
+export async function prismIntent(heard: string, scamLesson: boolean, signal?: AbortSignal): Promise<Meaning> {
+  const { answers } = await call(
+    '/v2/systemone',
+    {
+      model: 'sarvam-prism',
+      state: `An older learner is using a pretend app for practice, such as booking a travel ticket or a UPI payment.${scamLesson ? ' The screen shows a pretend scam message, so asking whether it is fraud is a question.' : ''} They said: ${heard}`,
+      questions: {
+        intent: { type: 'choice', instructions: 'What does the learner mean?', criteria: meanings },
+      },
+    },
+    2_500,
+    signal,
+  );
+  const { choice, probabilities } = answers.intent;
+  if (!Object.hasOwn(meanings, choice)) throw new Error('Unexpected Prism intent');
+  return probabilities[choice] >= 0.6 ? choice : 'unclear';
 }
 
 /** Sarvam-105B: answers from the facts in the brief. Throws if the answer is not fit to give. */

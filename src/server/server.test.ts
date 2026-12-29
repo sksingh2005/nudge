@@ -2,7 +2,7 @@ import { brief, travelAnswer, isFalseComfort } from '@/companion/brief';
 import { mentionsFraud } from '@/companion/fraud';
 import { isSigned, isTooOften, sign } from '@/server/guard';
 import { readContext } from '@/server/read-context';
-import { answer, checked, understand } from '@/server/sarvam';
+import { answer, checked, prismIntent, understand } from '@/server/sarvam';
 
 const context = {
   recipeId: 'bus',
@@ -197,6 +197,23 @@ it('describes the prefilled date and only the controls currently shown', () => {
   expect(briefFor({ ...start, calendar: 1 })).toContain('goal month is visible');
   expect(read({ ...start, calendar: 2 })).toBeNull();
   expect(read({ screen: 'review', calendar: 0 })).toBeNull();
+});
+
+it('reports invalid Prism results in live checks while preserving the learner fallback', async () => {
+  const previousKey = process.env.SARVAM_API_KEY;
+  process.env.SARVAM_API_KEY = 'test-only';
+  const mock = jest.spyOn(globalThis, 'fetch').mockImplementation(async () =>
+    Response.json({ answers: { intent: { choice: 'unknown', probabilities: {} } } }));
+  try {
+    await expect(prismIntent('Which day?', false)).rejects.toThrow('Unexpected Prism intent');
+    await expect(understand('Which day?')).resolves.toBe('question');
+    await expect(understand('मेरे साथ धोखा हुआ है')).resolves.toBe('realFraud');
+    expect(mock).toHaveBeenCalledTimes(2);
+  } finally {
+    mock.mockRestore();
+    if (previousKey === undefined) delete process.env.SARVAM_API_KEY;
+    else process.env.SARVAM_API_KEY = previousKey;
+  }
 });
 
 it('keeps the actual conversation for follow-ups while supplying current facts as the authority', async () => {
