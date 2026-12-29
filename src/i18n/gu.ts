@@ -1376,5 +1376,16 @@ export const gu: Record<string, string> = {
   "Zoom out": "ઝૂમ આઉટ કરો",
   "Lucknow → Rampur (UP) · {date} · Sunita Devi · Confirmed Sleeper · Up to ₹400": "લખનૌ → રામપુર (ઉત્તર પ્રદેશ) · {date} · સુનીતા દેવી · પાકી સ્લીપર સીટ · ₹400 સુધી",
   "Choose Rampur in Uttar Pradesh, code R M U.": "ઉત્તર પ્રદેશનું રામપુર પસંદ કરો. કોડ આર એમ યુ.",
-  "Delivery is free in three days. COD means you can pay cash when it arrives. Check whether this option is available for your address.": "ત્રણ દિવસમાં મફત ડિલિવરી છે. સીઓડી એટલે વસ્તુ મળે ત્યારે રોકડા આપી શકો. તમારા સરનામે આ વિકલ્પ છે કે નહીં તે જોઈ લો."
+  "Delivery is free in three days. COD means you can pay cash when it arrives. Check whether this option is available for your address.": "ત્રણ દિવસમાં મફત ડિલિવરી છે. સીઓડી એટલે વસ્તુ મળે ત્યારે રોકડા આપી શકો. તમારા સરનામે આ વિકલ્પ છે કે નહીં તે જોઈ લો.",
+  "My learning path": "મારો શીખવાનો માર્ગ",
+  "Let’s start together": "ચાલો, સાથે શરૂ કરીએ",
+  "Try next": "હવે આ કરી જોઈએ",
+  "You did this on your own": "તમે જાતે કર્યું",
+  "Practised": "અભ્યાસ કર્યો",
+  "Start anywhere. You can come back and practise again.": "ગમે ત્યાંથી શરૂ કરો. ગમે ત્યારે ફરી કરી શકો છો.",
+  "Speak slowly": "ધીમે બોલો",
+  "Practise tapping": "સ્પર્શ કરીને પસંદ કરતાં શીખો",
+  "Tap the bus or the train. Nothing will be booked.": "બસ કે ટ્રેનને સ્પર્શ કરો. ટિકિટ બુક નહીં થાય.",
+  "See the tick? Tap the other picture to change your choice.": "નિશાન દેખાયું? બીજા ચિત્રને સ્પર્શ કરી બદલો.",
+  "You changed your choice. You can do that before paying, too.": "તમે બદલી લીધું. પૈસા આપતાં પહેલાં પણ આમ બદલી શકો છો."
 };

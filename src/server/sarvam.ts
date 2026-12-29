@@ -1,4 +1,4 @@
-import { across } from '@/i18n/localize';
+import { across, sarvamCode } from '@/i18n/localize';
 import { profiles } from '@/i18n/profiles';
 import { compatibleLesson, lessonId, tasks } from '@/recipe/lesson';
 import { hindiWords } from '@/companion/hindi';
@@ -11,7 +11,7 @@ import type { Language } from '@/i18n/strings';
 import { speechSettings } from '@/audio/spoken';
 import type { SpokenLanguage } from '@/recipe/types';
 
-const codes = across(l => l + '-IN');
+const codes = across(sarvamCode);
 const languageNames = across(l => l === 'hi' ? 'Hindi' : l === 'mr' ? 'Marathi' : l === 'en' ? 'English' : profiles[l].name);
 
 async function callResponse(path: string, body: FormData | object, timeoutMs: number, signal?: AbortSignal) {

@@ -1,3 +1,4 @@
+import { loadTextSize } from '@/text-size';
 import { Mukta_400Regular } from '@expo-google-fonts/mukta/400Regular';
 import { Mukta_500Medium } from '@expo-google-fonts/mukta/500Medium';
 import { Mukta_600SemiBold } from '@expo-google-fonts/mukta/600SemiBold';
@@ -42,6 +43,7 @@ export default function RootLayout() {
   useEffect(() => {
     loadLanguage();
     loadName();
+    loadTextSize();
   }, []);
 
   useEffect(() => {

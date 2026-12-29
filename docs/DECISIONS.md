@@ -33,8 +33,8 @@ These are written into the docs as the working plan. The user has not confirmed 
 | ID | Proposal | Alternative |
 |---|---|---|
 | P1 | The companion explains at once at first, then steps back over three levels | Always explain at once |
-| P2 | Learners can ask for a new practice app by voice | Only the ready apps |
-| P3 | The learner picks Hindi, Marathi or English at first launch, and each screen uses only that language. The user asked for this on December 25, because mixed text looked untidy | Tamil next |
+| P2 | Learners can ask for a new practice app by voice. Today a request opens a ready lesson, and only cab fares are generated | Only the ready apps |
+| P3 | The learner picks a language at first launch, and each screen uses only that language. The user asked for this on December 25, because mixed text looked untidy. Hindi, Marathi and English are complete. Eight more were added as previews on December 29 | Only the three complete languages |
 | P4 | A family member's own recorded warnings are left out of this version | Add recording after the core works |
 | P5 | Judges use the web link, and we also test on an Android phone | Give judges an Android APK as well |
 | P6 | The companion has a voice but no face | An illustrated character |
@@ -43,8 +43,8 @@ These are written into the docs as the working plan. The user has not confirmed 
 
 | ID | Question | Needed by |
 |---|---|---|
-| Q3 | Is this a solo entry or a team, and who does what? | Before building |
-| Q4 | Which two or three parents can test on December 28? | December 27 |
+| Q3 | Which teammates should the final entry name? | Before the final entry |
+| Q4 | Which parents can test? None had by December 29 | Before the final entry |
 
 ## Technical decisions
 
@@ -282,3 +282,13 @@ Offer a hint without microphone access when a prepared recording fits the curren
 The collaborator asked for Tamil, Telugu, Bengali, Kannada, Malayalam, Gujarati and Punjabi with the warmth of a family member helping at home. This expands P3. Keep one voice per language, use the learner’s chosen address sparingly and acknowledge the actual choice. The learner can stop, slow down, replay or try independently.
 
 Bundle the screen copy, lesson text and 20 frequently needed recordings per new language. Keep all existing Hindi, Marathi and English recordings. For the other lines the server accepts only known lesson clip IDs and caches Bulbul audio. The choice, correction and caption work without a voice request. Native-speaker review is pending. Keep the demo’s original soundtrack.
+
+## December 29 — Describe voice requests accurately
+
+The docs disagreed about generated practice apps. The code matches a confirmed voice request to a ready lesson and generates only cab fares. Say this in the README, video and submission. Full recipe generation remains planned.
+
+## December 29 — First taps and a learning path
+
+Home starts with one suggested bus lesson. Learners can open any topic or first practise changing a selection with two pictures. Use the existing five recent attempts per recipe to suggest another try after a mistake or the next unpractised activity after a clean finish. Display independent completion only when the saved visit supports it. Free exploration still does not count.
+
+Keep larger text on this device separately from progress. Reuse the existing speech speed preference for the new slow speech control. Add Odia as a preview with the same local and on-demand coverage as the other preview languages. Every language now includes the three short recordings for tapping practice.

@@ -30,7 +30,7 @@ export function Welcome() {
           <Mark size={layout.pictogram} />
           <AppText variant="title">Nudge</AppText>
         </View>
-        <DemoLink />
+
         {language ? (
           <>
             <View>
@@ -54,6 +54,7 @@ export function Welcome() {
             <LanguageList />
           </>
         )}
+        <DemoLink />
       </View>
     </ScrollView>
   );

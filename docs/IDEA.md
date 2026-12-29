@@ -25,7 +25,7 @@ The app gives her a safe place to practise, and company while she does it.
 7. The next attempt changes the situation, so memorised taps are not enough.
 8. As she improves, the companion speaks less.
 
-If the task she wants is missing, she says it aloud and the app builds a practice version.
+She can also say what she wants to practise. The app confirms the words and opens the matching lesson. Building a new practice app for a missing task is planned.
 
 ## The promise
 
@@ -43,7 +43,7 @@ Practice UPI screens for older people already exist, for example [DigiSathi](htt
 - The companion responds to the learner's own mistake at the time it happens. It does not read out a fixed lesson.
 - It remembers what the learner found hard and brings it back in a new situation.
 - It is designed to become unnecessary.
-- The learner can ask for a practice app that nobody built in advance.
+- The learner can ask for a lesson aloud, in their own words.
 
 ## What it is not
 

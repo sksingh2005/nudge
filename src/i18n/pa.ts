@@ -1376,5 +1376,16 @@ export const pa: Record<string, string> = {
   "Zoom in": "ਜ਼ੂਮ ਇਨ ਕਰੋ",
   "Zoom out": "ਜ਼ੂਮ ਆਊਟ",
   "Lucknow → Rampur (UP) · {date} · Sunita Devi · Confirmed Sleeper · Up to ₹400": "ਲਖਨਊ → ਰਾਮਪੁਰ (ਉੱਤਰ ਪ੍ਰਦੇਸ਼) · {date} · ਸੁਨੀਤਾ ਦੇਵੀ · ਪੱਕੀ ਸਲੀਪਰ ਸੀਟ · ₹400 ਤੱਕ",
-  "Choose Rampur in Uttar Pradesh, code R M U.": "ਉੱਤਰ ਪ੍ਰਦੇਸ਼ ਵਾਲਾ ਰਾਮਪੁਰ ਚੁਣੋ। ਕੋਡ ਆਰ ਐੱਮ ਯੂ।"
+  "Choose Rampur in Uttar Pradesh, code R M U.": "ਉੱਤਰ ਪ੍ਰਦੇਸ਼ ਵਾਲਾ ਰਾਮਪੁਰ ਚੁਣੋ। ਕੋਡ ਆਰ ਐੱਮ ਯੂ।",
+  "My learning path": "ਮੇਰਾ ਸਿੱਖਣ ਦਾ ਰਾਹ",
+  "Let’s start together": "ਆਓ, ਇਕੱਠੇ ਸ਼ੁਰੂ ਕਰੀਏ",
+  "Try next": "ਹੁਣ ਇਹ ਕਰ ਕੇ ਵੇਖੀਏ",
+  "You did this on your own": "ਤੁਸੀਂ ਆਪ ਕੀਤਾ",
+  "Practised": "ਅਭਿਆਸ ਕੀਤਾ",
+  "Start anywhere. You can come back and practise again.": "ਕਿਤੋਂ ਵੀ ਸ਼ੁਰੂ ਕਰੋ। ਜਦੋਂ ਚਾਹੋ ਫੇਰ ਕਰ ਸਕਦੇ ਹੋ।",
+  "Speak slowly": "ਹੌਲੀ ਬੋਲੋ",
+  "Practise tapping": "ਛੂਹ ਕੇ ਚੁਣਨਾ ਸਿੱਖੋ",
+  "Tap the bus or the train. Nothing will be booked.": "ਬੱਸ ਜਾਂ ਰੇਲ ਨੂੰ ਛੂਹੋ। ਟਿਕਟ ਬੁੱਕ ਨਹੀਂ ਹੋਵੇਗੀ।",
+  "See the tick? Tap the other picture to change your choice.": "ਨਿਸ਼ਾਨ ਦਿੱਸਿਆ? ਦੂਜੀ ਤਸਵੀਰ ਛੂਹ ਕੇ ਬਦਲੋ।",
+  "You changed your choice. You can do that before paying, too.": "ਤੁਸੀਂ ਬਦਲ ਲਿਆ। ਪੈਸੇ ਦੇਣ ਤੋਂ ਪਹਿਲਾਂ ਵੀ ਇੰਝ ਬਦਲ ਸਕਦੇ ਹੋ।"
 };

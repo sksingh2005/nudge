@@ -72,6 +72,7 @@ export const layout = {
   gridMinWidth: 340,
   lessonEdge: 3,
   listScale: 1.3,
+  readingScale: 1.2,
   icon: 24,
   pictogram: 32,
   shopThumbnail: 84,

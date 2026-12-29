@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { strings } from '@/i18n/strings';
 import { busLessons } from '@/recipe/bus-lessons';
 import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/app-text';
@@ -41,12 +42,13 @@ const modes = [
 ] as const;
 
 export function BusModes() {
-  const { attempt, language, dispatch, checkout } = usePractice();
+  const { attempt, language, dispatch, checkout, support, changeSupport } = usePractice();
   const progress = useMemory()?.progress.bus;
   const [showLessons, setShowLessons] = useState(false);
   const optional = Object.hasOwn(busLessons, attempt.variationId);
   const journey = busJourney(attempt.variationId);
   const level = !journey ? 1 : 'weekday' in journey ? 2 : 3;
+  const alone = words('खुद करूँ', 'स्वतः', 'On my own')[language];
   const more = optional
     ? words('सामान्य यात्रा', 'नेहमीचा प्रवास', 'Standard journey')[language]
     : words('और अभ्यास', 'आणखी सराव', 'More practice')[language];
@@ -97,8 +99,14 @@ export function BusModes() {
         })}
       </View>
       <AppText variant="small" accessibilityLiveRegion="polite">
-        {modes[level - 1].detail[language]}
+        {level === 2 && support === 3 ? strings[language].tryAlone : modes[level - 1].detail[language]}
       </AppText>
+      {level === 2 && (
+        <Press label={alone} accessibilityRole="checkbox" aria-checked={support === 3}
+          style={[styles.more, support === 3 && styles.selected]} onPress={() => changeSupport(support === 3 ? 2 : 3)}>
+          <AppText variant="control">{support === 3 ? '☑' : '☐'} {alone}</AppText>
+        </Press>
+      )}
       {level === 1 && (
         <>
           <Press

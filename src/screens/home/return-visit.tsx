@@ -1,3 +1,6 @@
+import { journey } from '@/i18n/journey';
+import { suggestion } from '@/session/journey';
+import { lessonTitles } from './journey';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
@@ -38,10 +41,17 @@ export function ReturnVisit({ language }: { language: Language }) {
   const id = memory?.last;
   const visit = id && memory.progress[id]?.recent.at(-1);
   const invitation = id && visit && returnGreeting(id, visit);
-  if (!id || !invitation) return null;
+  if (!memory) return null;
+  const next = suggestion(memory);
+  const title = lessonTitles(language)[next];
+  const prompt = id ? journey.next[language] : journey.together[language];
   return (
     <View style={styles.card}>
-      <Invitation id={id} language={language} welcome={invitation} slow={memory?.slow} />
+      {id && invitation && <Invitation id={id} language={language} welcome={invitation} slow={memory.slow} />}
+      {id !== next && <PressLink haptic href={`/practice/${next}`} label={prompt + '. ' + title} style={styles.link}>
+        <AppText variant="body">{prompt}</AppText>
+        <AppText variant="lead" style={styles.action}>{title} →</AppText>
+      </PressLink>}
     </View>
   );
 }
@@ -78,7 +88,8 @@ function Invitation({ id, language, welcome, slow }: {
   id: string; language: Language; welcome: WelcomeId; slow?: boolean;
 }) {
   const { beat, sayAgain, canHear } = useWelcome(welcome, language, undefined, slow ? 0.8 : 1);
-  const title = recipes[id].appName[language];
+  const titles = lessonTitles(language);
+  const title = Object.hasOwn(titles, id) ? titles[id as keyof typeof titles] : recipes[id].appName[language];
   return (
     <>
       <PressLink href={`/practice/${id}`} label={title + '. ' + beat.text} style={styles.link}>

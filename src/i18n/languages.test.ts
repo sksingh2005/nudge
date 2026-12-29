@@ -25,12 +25,13 @@ it.each(added)('keeps %s captions, names and speech in sync', language => {
   const lines = recordings.filter(r => r.language === language);
   expect(lines.map(r => r.clip).sort()).toEqual(recordings.filter(r => r.language === 'en').map(r => r.clip).sort());
   expect(lines.filter(r => r.speaker !== speaker || !r.text.trim() || /[{}|]/.test(r.text) || wrongScript(r.text))).toEqual([]);
-  expect(speechSettings('', language)).toMatchObject({ speaker, language_code: language + '-IN' });
+  expect(speechSettings('', language)).toMatchObject({ speaker, language_code: language === 'or' ? 'od-IN' : language + '-IN' });
   expect(() => checked('This is English.', '', language)).toThrow();
   expect(() => checked('999 ' + profiles[language].tone, '', language)).toThrow();
 });
 
 it.each([
+  ['or', 'ମୁଁ ଏବେ ବି ତାରିଖ ବଦଳାଇ ପାରିବି କି?', 'ପୁଣି କୁହନ୍ତୁ', 'ରୁହନ୍ତୁ'],
   ['ta', 'தேதியை இன்னும் மாற்ற முடியுமா?', 'மறுபடியும் சொல்லுங்க', 'நிறுத்துங்க'],
   ['te', 'ఇంకా తేదీ మార్చుకోవచ్చా?', 'మళ్లీ చెప్పండి', 'ఆపండి'],
   ['bn', 'তারিখটা এখনও বদলানো যাবে?', 'আবার বলুন', 'থামুন'],

@@ -1376,5 +1376,16 @@ export const ta: Record<string, string> = {
   "WL means waiting list. A berth is not confirmed yet.": "டபிள்யூ எல் என்றால் காத்திருப்புப் பட்டியல். இன்னும் படுக்கை உறுதியாகலை.",
   "Meena’s ID is above. The sign in the middle is called at.": "மேலே மீனாவோட ஐடி இருக்கு. நடுவில இருக்கிற குறியை அட்னு சொல்வாங்க.",
   "You never need a PIN to receive money. Tap Decline below.": "பணம் வர பின் தேவையில்லை. கீழே “வேண்டாம்” தொடுங்க.",
-  "See your real position once. Loading streets tells OpenStreetMap which area you’re viewing. Your position stays out of the lessons, contacts and voice companion.": "உங்க இருப்பிடத்தை ஒருமுறை பாருங்க. தெருக்களைக் காட்டும்போது எந்தப் பகுதியைப் பார்க்கிறீங்கன்னு ஓபன்ஸ்ட்ரீட்மேப்புக்குத் தெரியும். பாடங்கள், தொடர்புகள், குரல் துணைக்கு உங்க இருப்பிடம் பகிரப்படாது."
+  "See your real position once. Loading streets tells OpenStreetMap which area you’re viewing. Your position stays out of the lessons, contacts and voice companion.": "உங்க இருப்பிடத்தை ஒருமுறை பாருங்க. தெருக்களைக் காட்டும்போது எந்தப் பகுதியைப் பார்க்கிறீங்கன்னு ஓபன்ஸ்ட்ரீட்மேப்புக்குத் தெரியும். பாடங்கள், தொடர்புகள், குரல் துணைக்கு உங்க இருப்பிடம் பகிரப்படாது.",
+  "My learning path": "என் பயிற்சிப் பாதை",
+  "Let’s start together": "சேர்ந்து தொடங்கலாமா?",
+  "Try next": "அடுத்து இதைச் செய்யலாம்",
+  "You did this on your own": "நீங்களே செய்தீங்க",
+  "Practised": "பழகிப் பார்த்தீங்க",
+  "Start anywhere. You can come back and practise again.": "எங்கிருந்து வேணாலும் தொடங்கலாம். எப்ப வேணாலும் திரும்பச் செய்யலாம்.",
+  "Speak slowly": "மெதுவாகப் பேசுங்க",
+  "Practise tapping": "தொட்டுத் தேர்வு செய்யப் பழகலாம்",
+  "Tap the bus or the train. Nothing will be booked.": "பஸ் அல்லது ரயிலைத் தொடுங்க. டிக்கெட் பதிவாகாது.",
+  "See the tick? Tap the other picture to change your choice.": "டிக் தெரிகிறதா? இன்னொரு படத்தைத் தொட்டு மாற்றுங்க.",
+  "You changed your choice. You can do that before paying, too.": "மாத்திட்டீங்க. பணம் கொடுக்கிற முன்னாடியும் இப்படி மாத்தலாம்."
 };

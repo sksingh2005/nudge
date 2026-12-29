@@ -1,3 +1,5 @@
+import { savePace, useMemory } from '@/companion/memory';
+import { journey } from '@/i18n/journey';
 import { SymbolView } from 'expo-symbols';
 import { View } from 'react-native';
 
@@ -15,12 +17,19 @@ export function NameList() {
   const t = useStrings();
   const language = useLanguage() ?? 'hi';
   const saved = useSavedName();
+  const memory = useMemory();
   const choices: [Name | 'none', string][] = [
     ...(Object.keys(names) as Name[]).map((name): [Name, string] => [name, names[name][language]]),
     ['none', t.noName],
   ];
   return (
     <View style={serviceList.group}>
+      {memory && <Press label={journey.slow[language]} accessibilityRole="checkbox"
+        aria-checked={Boolean(memory.slow)} onPress={() => savePace(!memory.slow)}
+        style={[serviceList.row, memory.slow && serviceList.selected]}>
+        <AppText variant="lead" style={serviceList.words}>{journey.slow[language]}</AppText>
+        <AppText variant="title" style={{ color: colors.action }}>{memory.slow ? '☑' : '☐'}</AppText>
+      </Press>}
       {choices.map(([name, label]) => (
         <Press
           key={name}

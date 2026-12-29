@@ -162,9 +162,15 @@ Choose a one-time location pin, live sharing, or distance and directions. The bl
 
 Drag and zoom the local street map or recenter on the blue dot. Hold an empty spot to drop a pin. The ruler measures straight-line distance from that pin or, by default, from the park to the crosshair. Directions show the distance along the selected route. Live sharing opens through Profile, Location sharing and New share. To stop, reopen Location sharing and choose the person. Navigation moves in two simulated legs and supports pause, resume and exit. Generated practice apps still cannot request maps, device location, contacts or external sharing.
 
-## Something else: generated recipes
+## Voice requests on Home
 
-The learner taps **Kuch aur seekhna hai?** and says a task, such as "Mujhe gas cylinder book karna seekhna hai."
+This is what is built. The learner says a task on Home. Saaras turns it into text, the learner confirms the words, and Sarvam 105B matches it to a ready lesson. Code checks the match and allows one repair. An unsupported request leaves the ready lessons available. For a cab, the model also proposes three fictional fares. Code checks their range and order, then builds the lesson.
+
+## Planned: generated recipes
+
+Nothing in this section is built. Do not describe it as working in the README, video or submission.
+
+The learner asks for a task that has no ready lesson. This example shows the flow: "Mujhe gas cylinder book karna seekhna hai."
 
 1. Saaras turns the speech into text.
 2. The app shows what it heard and asks the learner to confirm.
@@ -178,7 +184,7 @@ The learner taps **Kuch aur seekhna hai?** and says a task, such as "Mujhe gas c
 
 Every generated app carries this line: "Yeh sirf practice ke liye hai. Asli app thoda alag dikhega."
 
-## Mistakes a validator must catch
+## Mistakes a generated-recipe validator must catch
 
 - A step whose correct answer is not among its options.
 - A goal that does not contain a fact needed by a step.

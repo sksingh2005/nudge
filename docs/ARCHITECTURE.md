@@ -8,10 +8,10 @@ One Expo SDK 58 project, installed with pnpm, runs on Android, iOS, and the web.
 |---|---|---|
 | Screens and API routes | `expo-router` | Yes |
 | Playing and recording audio | `expo-audio` | Playback and hands-free recording |
-| Learner memory | `@react-native-async-storage/async-storage` | Task 3.9 |
-| Fonts | `expo-font` with Mukta files | Task 1.3 |
-| Data validation | `zod` | Task 1.4 |
-| Tests | `jest-expo` | Task 1.4 |
+| Learner memory | `@react-native-async-storage/async-storage` | Yes |
+| Fonts | `expo-font` with Mukta files | Yes |
+| Data validation | Plain TypeScript checks | Yes. `zod` is not installed. Consider it only for generated recipes |
+| Tests | `jest-expo` | Yes |
 
 API routes need a server, so keep `web.output` set to `server` in `app.json`. The host is Vercel. `vercel.json` builds the site, and `api/index.js` passes page and API requests to Expo's server. Do not add other files to the root `api/` folder. Our own API routes go in `src/app/api/`. Native builds must call the deployed address, so set the `origin` option of the `expo-router` plugin.
 
@@ -26,12 +26,13 @@ flowchart LR
   session --> check[Mistake checker]
   check --> policy[Companion policy]
   policy -->|prewritten line| player[Audio player]
-  policy -->|repeated mistake| explain[/api/explain/]
+  policy -->|ordinary tap| guide[/api/guide/]
   mic[Learner speaks] --> ask[/api/ask/]
   ask -->|repeat, stop, fraud, unclear| player
-  ask -->|new task| newapp[/api/recipe/]
-  explain --> speak[/api/speak/]
+  request[Voice request on Home] --> newapp[/api/recipe/]
+  guide --> speak[/api/speak/]
   ask -->|answer| speak
+  player -->|line without a recording| clip[/api/clip/]
   speak --> player
 ```
 
@@ -50,7 +51,9 @@ The reducer, checker, and policy are pure functions. They do not call the networ
 
 Do not store a calculated value, such as `hasMistake`, in the session.
 
-## Planned files
+## Files
+
+This is an outline. The code is the source of truth.
 
 ```text
 src/
@@ -62,21 +65,21 @@ src/
 		language.tsx          change language
 		practice/[recipeId]/    goal, then one route for every step
 		api/ask+api.ts        learner's question in, answer out
-		api/explain+api.ts    new explanation for a repeated mistake
-		api/recipe+api.ts     generated practice app
+		api/guide+api.ts      short live reaction to an ordinary tap
+		api/clip+api.ts       speech for a known line with no bundled recording
+		api/recipe+api.ts     matches a voice request to a lesson
 		api/speak+api.ts      text to speech
 	screens/                  landing, home, ticket, goal, practice, what-if, finish
 	components/               companion strip, practice bar, one per step kind
 	i18n/                     text in each language, and the saved choice
-	recipe/                   types, schema, validator, bus, train, upi, food
-	session/                  reducer, mistake checker, totals, next variation
+	recipe/                   types and one file for each practice app
+	session/                  reducer, mistake checker, totals, next variation, learner memory
 	companion/                policy, prewritten lines
 	audio/                    player, recorder
-	memory/                   device storage reader and writer
 	server/                   Sarvam client and prompts, used only by api/
 	theme.ts                  design tokens
 scripts/
-	make-audio.ts             prepares audio for ready recipes
+	make-audio.mjs            prepares audio for ready recipes
 assets/audio/                 prepared audio files
 ```
 
@@ -105,6 +108,14 @@ Differences from the plan below:
 - Support levels 1, 2 and 3 control when help arrives. In Bus, the learner picks a mode that sets the starting level. Changing help during a journey keeps the same route and goal.
 - The bus journey ID identifies a guided variation, a rotating task or a pair of cities for exploration. The app and server rebuild the same route, fares and seats from that ID. Explore has no date rule and does not change lesson progress.
 
+### Home and learning progress
+
+[My learning path](../src/screens/home/journey.tsx) is a view within Home. It groups 16 lessons under Travel, Money and bills, and Everyday needs. Spot a scam stays separate. Practise tapping lets the learner switch between a bus and a train and open the chosen lesson. This exercise leaves lesson progress unchanged.
+
+[Lesson suggestions](../src/session/journey.ts) start with Bus. After a correction or an unfinished saved visit, Home suggests the same lesson again. Otherwise it looks for a lesson without a recent completion, starting with the rest of the same group. If every lesson has a completion, it suggests the last one. These suggestions never lock a lesson or restore a half-filled screen.
+
+Progress labels use the recent visits saved for each lesson. A completed independent attempt with no mistakes earns the independent label. Other completions count as practice. [Text size](../src/text-size.ts) is saved separately, so clearing progress keeps the preferred text size.
+
 ### Hands-free practice
 
 Optional step guidance holds ordered welcome, right, stuck and show lines. The practice reducer rotates them and counts hints per visit. The provider times the one-second explanation and checks activity before each hint. The reducer tracks repeated interactions locally. Only the first hint can move from 20 to 10 quiet seconds. `welcome` is the tour of a screen, `kept` is for coming back to a choice, and `unavailable` answers a tap on something taken. `says` on a trip or seat step answers each choice. `beatsOf` in `src/audio/spoken.ts` resolves the name and weekday and joins the entire short explanation into one recording, for both the captions and `make-audio`. `src/learner.ts` keeps the name on the device.
@@ -122,7 +133,7 @@ These are the starting contract. Change them here first if the bus app proves th
 ```ts
 type Value = string | number | boolean;
 type LineId = string;
-type Line = { hi: string; mr?: string; en?: string }; // one text for each language the learner can choose
+type Line = Record<Language, string> & { spoken?: Record<Language, string>; points?: Point[] };
 
 type Recipe = {
 	version: 1;
@@ -283,7 +294,8 @@ function nextVariation(memory: Memory, recipe: Recipe): string;
 | Route | Input | Output |
 |---|---|---|
 | `POST /api/ask` | Audio file, up to 25 seconds, and the recipe id, variation, date, screen, choices, language and up to six recent exchanges | `AskResult` in `src/companion/ask.ts` |
-| `POST /api/explain` | Rule, current value, earlier explanations | `{ text }` |
+| `POST /api/guide` | The same screen context and the known line for that moment | A signed answer, or the prepared line is used |
+| `GET /api/clip` | Language and the ID of a known line | Speech for that line |
 | `POST /api/recipe` | Spoken request, then confirmed task text | `{ heard }` then `{ id }`. A null ID leaves the ready lessons available. Only validated cab fares can vary in the generated ID. |
 | `POST /api/speak` | An answer from `/api/ask`, its language and its signature | MP3 audio |
 | `GET /api/speak` | URL-encoded JSON in `x-nudge-speech` containing the signed answer and language | Streaming MP3; no text or key in its URL |
@@ -297,7 +309,7 @@ The routes validate input, call Sarvam, validate output, and return. They never 
 | Failure | What the learner gets |
 |---|---|
 | No speech audio | The caption, with no error |
-| `/api/explain` takes over 2.5 seconds or fails | The prewritten line |
+| `/api/guide` takes over 900 ms or fails | The prewritten line |
 | Prism fails | The intent is `question`, unless the fraud keyword check matches |
 | Sarvam-105B fails or its answer is refused | A retry caption and listening; do not restart the completed instruction |
 | `/api/ask` fails or hears nothing | No speech or unclear speech gets silence. After a failed request the companion shows a retry caption and keeps listening. Network failures do not mute the learner. |

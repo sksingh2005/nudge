@@ -1,8 +1,12 @@
+import { journey } from '@/i18n/journey';
 import { localized } from '@/i18n/localize';
 import type { Line } from '@/recipe/types';
 
 /** Said on a page that is outside any lesson. */
 export const welcomes = {
+  tap: journey.tap,
+  switch: journey.switch,
+  changed: journey.changed,
   returnBus: localized({
     hi: 'पिछली बार आपने बस का टिकट बुक किया था। आज फिर से करें या कुछ नया सीखें?',
     mr: 'मागच्या वेळी तुम्ही बसचं तिकीट काढलं होतं. आज पुन्हा करूया की काही नवीन शिकूया?',

@@ -1376,5 +1376,16 @@ export const bn: Record<string, string> = {
   "Your ticket is ready": "আপনার টিকিট প্রস্তুত।",
   "Your ticket is ready. You can practise once more from the button below.": "আপনার টিকিট তৈরি। নিচে থাকা বোতাম থেকে আরও একবার প্র্যাকটিস করতে পারেন।",
   "Zoom in": "জুম ইন করুন",
-  "Zoom out": "জুম আউট করো"
+  "Zoom out": "জুম আউট করো",
+  "My learning path": "আমার শেখার পথ",
+  "Let’s start together": "চলুন, একসঙ্গে শুরু করি",
+  "Try next": "এবার এটা করে দেখি",
+  "You did this on your own": "আপনি নিজেই করেছেন",
+  "Practised": "অভ্যাস করেছেন",
+  "Start anywhere. You can come back and practise again.": "যেখান থেকে ইচ্ছে শুরু করুন। যখন খুশি আবার করতে পারেন।",
+  "Speak slowly": "ধীরে বলুন",
+  "Practise tapping": "ছুঁয়ে বাছাই শিখুন",
+  "Tap the bus or the train. Nothing will be booked.": "বাস বা ট্রেনে চাপ দিন। টিকিট কাটা হবে না।",
+  "See the tick? Tap the other picture to change your choice.": "টিক চিহ্ন দেখছেন? অন্য ছবিতে চাপ দিয়ে বদলান।",
+  "You changed your choice. You can do that before paying, too.": "আপনি বদলে নিলেন। টাকা দেওয়ার আগেও এভাবে বদলাতে পারেন।"
 };

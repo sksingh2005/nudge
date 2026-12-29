@@ -2,7 +2,7 @@
 
 Design for someone using a smartphone service for the first time. Assume no knowledge of app icons, payment terms or gestures. Explain consequences before they matter.
 
-Use this guide for every learner screen on native and web. [Theme](../src/theme.ts) owns colour, type, spacing and layout. Keep text in all ten languages and update this guide when a shared pattern changes.
+Use this guide for every learner screen on native and web. [Theme](../src/theme.ts) owns colour, type, spacing and layout. Keep text in all eleven languages and update this guide when a shared pattern changes.
 
 ## Shared interaction principles
 
@@ -144,15 +144,16 @@ the text and screen cannot fit together, show the complete story in reading orde
 ### Home and Practice
 
 - Place the Nudge mark, text size and language controls above one short question and the companion sun. Omit the money reassurance from Home in every language. Keep payment safeguards at the relevant steps.
+- Above the tiles, suggest a lesson and offer My learning path. On the path, show recent practice history in words. Practise tapping uses a checkmark, a spoken line and a caption to explain selection and changing one’s mind.
 - Show tickets, UPI, scam recognition, shopping, food and cabs in that order. Each tile has a 96 px wide illustration and a short, wrapping label. Use 12 px gaps. Keep the sun decorative. The first tile opens the existing Bus or Train choice.
-- Use two columns on phones and three starting at 680 px. Below 340 px, at a system font scale of 1.3 or higher, or with **A+**, switch to one column with 68 px pictures. **A−** restores normal sizing without overriding system preferences.
+- Use two columns on phones and three starting at 680 px. Below 340 px, at a system font scale of 1.3 or higher, or with **A+**, switch to one column with 68 px pictures. Save **A+** across visits and enlarge shared text in lessons. **A−** restores normal sizing without overriding system preferences.
 - **More lessons** opens the grouped All lessons catalogue with direct bus and train choices, Maps, the saved cab shortcut under Travel, and progress settings with confirmation before clearing. Use Back to return to Home. Keep the one-minute demo available there. Keep the demo on the welcome screen too.
 - Keep the green **Choose by voice** button below the scroll area. A tap opens a closable panel with an example and a privacy notice. Only **Start speaking** requests the microphone. Retain confirmation, cancellation, retry and the option to browse if speech fails. Do not add another microphone to Home.
 - Offer returning learners a captioned invitation based on saved practice. Confirm before clearing local progress. Avoid scores, streaks and locks.
 
 ### First launch
 
-First show all ten languages in one scrolling list. Each row has a native name and a short invitation in the same script. A checkmark shows the current choice. This is the only screen that shows more than one language. The choice is saved on the device. Later, ask what the companion should call the learner, with a default. No sign-in.
+First show all eleven languages in one scrolling list. Each row has a native name and a short invitation in the same script. A checkmark shows the current choice. This is the only screen that shows more than one language. The choice is saved on the device. Later, ask what the companion should call the learner, with a default. No sign-in.
 
 ### Goal
 
@@ -242,7 +243,7 @@ Practice apps move the way Indian bus, train, UPI, and food apps move, so that t
 - Announce companion captions to screen readers with a polite live region.
 - Stop companion audio when the learner taps the microphone.
 
-Before shipping, review all ten languages, short and tall phones, text enlargement, voice refusal, return navigation and the offline path. Check that pinned controls leave the last item reachable.
+Before shipping, review all eleven languages, short and tall phones, text enlargement, voice refusal, return navigation and the offline path. Check that pinned controls leave the last item reachable.
 
 When reviewing a new screen, check the phone layout and wider web layout. On supported native targets, check the close and back actions, touch feedback, and an accessibility text size around 200%. In practice, follow a correct choice and one correction. Confirm that the goal can still be read, the highlighted control can be reached, and the companion controls are available.
 

@@ -8,7 +8,7 @@ export const tasks = ['maps', 'doctor', 'gas', 'cab', 'bus', 'train', 'shopping'
 export function compatibleLesson(request: string, id: string) {
   if (/\b(?:hotel|flight)\b|होटल|हॉटेल|फ्लाइट/iu.test(request)) return false;
   if (/\b(?:leak|leakage|emergency|repair|medicine|prescription)\b|लीक|गळती|दवाई|दवा\s|औषध/iu.test(request)) return false;
-  if (id === 'maps') return /\b(?:maps?|directions|distance|location|rasta|raasta)\b|नक्शा|नकाशा|लोकेशन|मैप|मॅप|दूरी|अंतर|रास्ता|मार्ग|வரைபட|வழி|మ్యాప్|దారి|মানচিত্র|ম্যাপ|রাস্তা|ನಕ್ಷೆ|ದಾರಿ|മാപ്പ്|വഴി|નકશો|રસ્તો|ਨਕਸ਼ਾ|ਰਸਤਾ/iu.test(request);
+  if (id === 'maps') return /\b(?:maps?|directions|distance|location|rasta|raasta)\b|नक्शा|नकाशा|लोकेशन|मैप|मॅप|दूरी|अंतर|रास्ता|मार्ग|வரைபட|வழி|మ్యాప్|దారి|মানচিত্র|ম্যাপ|রাস্তা|ನಕ್ಷೆ|ದಾರಿ|മാപ്പ്|വഴി|નકશો|રસ્તો|ਨਕਸ਼ਾ|ਰਸਤਾ|ରାସ୍ତା|ମ୍ୟାପ୍|ନକ୍ସା|ଦୂରତା/iu.test(request);
   if (/\b(?:gas|lpg|cylinder)\b|गैस|गॅस|सिलिंडर|सिलेंडर|एलपीजी/iu.test(request)) return id === 'gas';
   if (/\b(?:doctor|clinic|checkup|hospital)\b|डॉक्टर|क्लिनिक|दवाखान/iu.test(request)) return id === 'doctor';
   const cabRequest = /\b(?:cab|taxi)\b|कैब|कॅब|टैक्सी|टॅक्सी/iu.test(request);

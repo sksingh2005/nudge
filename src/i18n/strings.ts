@@ -376,6 +376,7 @@ export const languages: { code: Language; name: string; invite: string }[] = [
   { code: 'kn', name: 'ಕನ್ನಡ', invite: 'ಒಟ್ಟಿಗೆ ಕಲಿಯೋಣವೇ?' },
   { code: 'ml', name: 'മലയാളം', invite: 'നമുക്കൊന്ന് ഒരുമിച്ച് ചെയ്തു നോക്കാം?' },
   { code: 'gu', name: 'ગુજરાતી', invite: 'ચાલો, સાથે શીખીએ.' },
+  { code: 'or', name: 'ଓଡ଼ିଆ', invite: 'ଆସନ୍ତୁ, ଏକାଠି ଶିଖିବା।' },
   { code: 'pa', name: 'ਪੰਜਾਬੀ', invite: 'ਆਓ, ਇਕੱਠੇ ਸਿੱਖੀਏ।' },
 ];
 

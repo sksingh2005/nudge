@@ -1376,5 +1376,16 @@ export const kn: Record<string, string> = {
   "Zoom in": "ಜೂಮ್ ಇನ್ ಮಾಡಿ",
   "Zoom out": "ಝೂಮ್ ಔಟ್",
   "Lucknow → Rampur (UP) · {date} · Sunita Devi · Confirmed Sleeper · Up to ₹400": "ಲಖನೌ → ರಾಂಪುರ (ಉತ್ತರ ಪ್ರದೇಶ) · {date} · ಸುನೀತಾ ದೇವಿ · ಖಚಿತ ಸ್ಲೀಪರ್ · ₹400 ವರೆಗೆ",
-  "WL means waiting list. A berth is not confirmed yet.": "ಡಬ್ಲ್ಯೂ ಎಲ್ ಅಂದರೆ ಕಾಯುವ ಪಟ್ಟಿ. ಮಲಗುವ ಸೀಟು ಇನ್ನೂ ಖಚಿತವಾಗಿಲ್ಲ."
+  "WL means waiting list. A berth is not confirmed yet.": "ಡಬ್ಲ್ಯೂ ಎಲ್ ಅಂದರೆ ಕಾಯುವ ಪಟ್ಟಿ. ಮಲಗುವ ಸೀಟು ಇನ್ನೂ ಖಚಿತವಾಗಿಲ್ಲ.",
+  "My learning path": "ನನ್ನ ಕಲಿಕೆಯ ಹಾದಿ",
+  "Let’s start together": "ಒಟ್ಟಿಗೆ ಶುರು ಮಾಡೋಣ",
+  "Try next": "ಮುಂದೆ ಇದನ್ನು ಪ್ರಯತ್ನಿಸೋಣ",
+  "You did this on your own": "ನೀವೇ ಮಾಡಿದಿರಿ",
+  "Practised": "ಅಭ್ಯಾಸ ಮಾಡಿದ್ದೀರಿ",
+  "Start anywhere. You can come back and practise again.": "ಎಲ್ಲಿಂದ ಬೇಕಾದರೂ ಶುರು ಮಾಡಿ. ಯಾವಾಗ ಬೇಕಾದರೂ ಮತ್ತೆ ಮಾಡಬಹುದು.",
+  "Speak slowly": "ನಿಧಾನವಾಗಿ ಹೇಳಿ",
+  "Practise tapping": "ಮುಟ್ಟಿ ಆಯ್ಕೆ ಮಾಡಲು ಕಲಿಯಿರಿ",
+  "Tap the bus or the train. Nothing will be booked.": "ಬಸ್ ಅಥವಾ ರೈಲು ಮುಟ್ಟಿ. ಟಿಕೆಟ್ ಬುಕ್ ಆಗುವುದಿಲ್ಲ.",
+  "See the tick? Tap the other picture to change your choice.": "ಗುರುತು ಕಾಣುತ್ತಿದೆಯೇ? ಇನ್ನೊಂದು ಚಿತ್ರ ಮುಟ್ಟಿ ಬದಲಿಸಿ.",
+  "You changed your choice. You can do that before paying, too.": "ನೀವು ಬದಲಿಸಿದಿರಿ. ಹಣ ಕೊಡುವ ಮೊದಲೂ ಹೀಗೆ ಬದಲಿಸಬಹುದು."
 };

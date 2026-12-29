@@ -1,3 +1,4 @@
+import { useLargeText } from '@/text-size';
 import { localized } from '@/i18n/localize';
 import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
@@ -20,7 +21,8 @@ import { colors, layout, radius, spacing, type as typography } from '@/theme';
 export function PracticeStrip({ besideLesson }: { besideLesson: boolean }) {
   const insets = useSafeAreaInsets();
   const { height, fontScale } = useWindowDimensions();
-  const largeText = fontScale >= 1.5;
+  const enlarged = useLargeText();
+  const largeText = enlarged || fontScale >= 1.5;
   const reducedMotion = useReducedMotion();
   const t = useStrings();
   const { attempt, language, session, support, paying, phase, mode, partial, line, longest, dictating, sayAgain, askHint, toggle, interrupt, finish, activity } = usePractice();
@@ -58,7 +60,7 @@ export function PracticeStrip({ besideLesson }: { besideLesson: boolean }) {
   const [expandedText, setExpandedText] = useState<string>();
   const [contentHeight, setContentHeight] = useState(0);
   const compact = Boolean(line && !paying && step?.kind !== 'pin' && session.screen !== 'goal');
-  const preview = Math.ceil(2 * typography.body.lineHeight * Math.min(fontScale, layout.pinnedTextScale));
+  const preview = Math.ceil(2 * (enlarged ? Math.round(typography.body.lineHeight * layout.readingScale) : typography.body.lineHeight) * Math.min(fontScale, layout.pinnedTextScale));
   const expandable = compact && contentHeight > preview + 1;
   const expanded = expandable && expandedText === text;
   const captionHeight = compact

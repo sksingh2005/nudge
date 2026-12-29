@@ -1,6 +1,6 @@
 const words = [
   // A question about a scam is distinct from reporting an actual loss.
-  /மோசடி|ஏமாற்ற|మోస|প্রতারণা|কেলেঙ্কারি|ವಂಚನೆ|ಮೋಸ|തട്ടിപ്പ്|വഞ്ചന|છેતરપિંડી|ઠગાઈ|ਘਪਲੇ|ਘਪਲਾ|ਧੋਖਾ|ठगी|धोखा|ठग(ी| लिया| गया)|जालसाज|फ्रॉड|फसवणूक|फसवल|\bfraud\b|\bscam(med)?\b/i,
+  /ଠକେଇ|ଠକି|மோசடி|ஏமாற்ற|మోస|প্রতারণা|কেলেঙ্কারি|ವಂಚನೆ|ಮೋಸ|തട്ടിപ്പ്|വഞ്ചന|છેતરપિંડી|ઠગાઈ|ਘਪਲੇ|ਘਪਲਾ|ਧੋਖਾ|ठगी|धोखा|ठग(ी| लिया| गया)|जालसाज|फ्रॉड|फसवणूक|फसवल|\bfraud\b|\bscam(med)?\b/i,
   /பணத்தைத் திருடி|பணத்தை எடுத்துவிட்ட|డబ్బు దొంగిలించ|টাকা চুরি|ಹಣ ಕದ್ದ|പണം മോഷ്ടി|પૈસા ચોર|ਪੈਸੇ ਚੋਰੀ/,
   // Someone took money. "पैसे कट गए" is left out, because learners ask that about practice.
   /(पैसे|रुपये|रुपए|हज़ार|हजार|लाख|रक्कम).*(निकाल लिए|निकाल लिये|चुरा|चोरी|उड़ा लिए|काढून घेतले|काढले|चोरले)/,
@@ -15,7 +15,7 @@ export function mentionsFraud(heard: string, scamLesson = false) {
   return named.test(heard) && (!scamLesson || happened.test(heard));
 }
 
-const happened = /ஏமாந்தேன்|நடந்தது|மோசடி நடந்த|మోసపోయా|జరిగింది|আমার সঙ্গে|হয়েছে|হয়েছে|ಆಯಿತು|ಆಗಿದೆ|പറ്റി|സംഭവിച്ചു|થઈ છે|થયો|ਹੋਇਆ|ਹੋ ਗਈ|हुआ|हुई|हो गय|झाल|ठग लिया|फसवल|मेरे साथ|माझी|माझ्या|\b(scammed|happened|was|lost)\b/i;
+const happened = /ହୋଇଛି|ହେଲା|ଠକିଦେଲେ|ஏமாந்தேன்|நடந்தது|மோசடி நடந்த|మోసపోయా|జరిగింది|আমার সঙ্গে|হয়েছে|হয়েছে|ಆಯಿತು|ಆಗಿದೆ|പറ്റി|സംഭവിച്ചു|થઈ છે|થયો|ਹੋਇਆ|ਹੋ ਗਈ|हुआ|हुई|हो गय|झाल|ठग लिया|फसवल|मेरे साथ|माझी|माझ्या|\b(scammed|happened|was|lost)\b/i;
 
 /** A real loss takes precedence over choosing a practice lesson. */
 export function safetyRequest(text: string) {

@@ -8,4 +8,5 @@ export const profiles = {
   ml: { name: 'Malayalam', speaker: 'nimisha_ml_companion', script: /\p{Script=Malayalam}/u, polite: 'നിങ്ങൾ', tone: 'അതെ, ഇനിയും മാറ്റാം. നമുക്കൊന്ന് ഒരുമിച്ച് നോക്കിയാലോ?' },
   gu: { name: 'Gujarati', speaker: 'pooja_gu_conversational', script: /\p{Script=Gujarati}/u, polite: 'તમે', tone: 'હા, હજી બદલી શકાય છે. ચાલો, આપણે સાથે એક વાર જોઈ લઈએ.' },
   pa: { name: 'Punjabi (Gurmukhi)', speaker: 'anand_pa_conversation', script: /\p{Script=Gurmukhi}/u, polite: 'ਤੁਸੀਂ', tone: 'ਹਾਂ ਜੀ, ਅਜੇ ਵੀ ਬਦਲ ਸਕਦੇ ਹਾਂ। ਆਓ, ਆਪਾਂ ਇਕੱਠੇ ਵੇਖ ਲਈਏ।' },
+  or: { name: 'Odia', speaker: 'rashmita_or_companion', script: /\p{Script=Oriya}/u, polite: 'ଆପଣ', tone: 'ହଁ, ଏବେ ବି ବଦଳାଇ ପାରିବା। ଆସନ୍ତୁ, ଏକାଠି ଦେଖିବା।' },
 } satisfies Record<Additional, { name: string; speaker: string; script: RegExp; polite: string; tone: string }>;

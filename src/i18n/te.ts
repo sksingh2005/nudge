@@ -1376,5 +1376,16 @@ export const te: Record<string, string> = {
   "Zoom out": "జూమ్ అవుట్",
   "Lucknow → Rampur (UP) · {date} · Sunita Devi · Confirmed Sleeper · Up to ₹400": "లక్నో → రాంపూర్ (ఉత్తర ప్రదేశ్) · {date} · సునీతా దేవి · ఖరారైన స్లీపర్ · ₹400 వరకు",
   "Choose Rampur in Uttar Pradesh, code R M U.": "ఉత్తర ప్రదేశ్‌లోని రాంపూర్ ఎంచుకోండి. కోడ్ ఆర్ ఎం యూ.",
-  "Delivery is free in three days. COD means you can pay cash when it arrives. Check whether this option is available for your address.": "మూడు రోజుల్లో ఉచితంగా వస్తుంది. సీఓడీ అంటే వస్తువు అందాక నగదు ఇవ్వచ్చు. మీ చిరునామాకు ఆ సదుపాయం ఉందో చూడండి."
+  "Delivery is free in three days. COD means you can pay cash when it arrives. Check whether this option is available for your address.": "మూడు రోజుల్లో ఉచితంగా వస్తుంది. సీఓడీ అంటే వస్తువు అందాక నగదు ఇవ్వచ్చు. మీ చిరునామాకు ఆ సదుపాయం ఉందో చూడండి.",
+  "My learning path": "నా అభ్యాస పథం",
+  "Let’s start together": "కలిసి మొదలుపెడదాం",
+  "Try next": "ఇప్పుడు ఇది ప్రయత్నిద్దాం",
+  "You did this on your own": "మీరే చేశారు",
+  "Practised": "సాధన చేశారు",
+  "Start anywhere. You can come back and practise again.": "ఎక్కడైనా మొదలుపెట్టండి. ఎప్పుడైనా మళ్లీ చేయవచ్చు.",
+  "Speak slowly": "నెమ్మదిగా చెప్పండి",
+  "Practise tapping": "తాకి ఎంచుకోవడం నేర్చుకోండి",
+  "Tap the bus or the train. Nothing will be booked.": "బస్సు లేదా రైలును తాకండి. టికెట్ బుక్ కాదు.",
+  "See the tick? Tap the other picture to change your choice.": "టిక్ కనిపించిందా? మరో బొమ్మను తాకి మార్చండి.",
+  "You changed your choice. You can do that before paying, too.": "మీరు మార్చారు. చెల్లించే ముందు కూడా ఇలా మార్చవచ్చు."
 };

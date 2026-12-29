@@ -1376,5 +1376,16 @@ export const ml: Record<string, string> = {
   "Delivery is free in three days. COD means you can pay cash when it arrives. Check whether this option is available for your address.": "മൂന്നു ദിവസത്തിനകം സൗജന്യമായി എത്തും. സിഒഡി എന്നാൽ സാധനം കിട്ടുമ്പോൾ പണമായി കൊടുക്കാം. നിങ്ങളുടെ വിലാസത്തിൽ ഈ സൗകര്യമുണ്ടോ എന്നു നോക്കൂ.",
   "WL means waiting list. A berth is not confirmed yet.": "ഡബ്ല്യു എൽ എന്നാൽ കാത്തിരിപ്പു പട്ടിക. ബർത്ത് ഇതുവരെ ഉറപ്പായിട്ടില്ല.",
   "Just remember this: money coming in never needs a PIN. Tap Decline.": "പണം കിട്ടാൻ പിൻ വേണ്ട. താഴെ “നിരസിക്കുക” തൊടൂ.",
-  "See your real position once. Loading streets tells OpenStreetMap which area you’re viewing. Your position stays out of the lessons, contacts and voice companion.": "നിങ്ങളുടെ സ്ഥാനം ഒരിക്കൽ കാണാം. തെരുവുകൾ കാണിക്കുമ്പോൾ ഏത് പ്രദേശമാണ് നോക്കുന്നതെന്ന് ഓപ്പൺസ്ട്രീറ്റ്മാപ്പ് അറിയും. പാഠങ്ങൾക്കും കോൺടാക്ടുകൾക്കും ശബ്ദസഹായിക്കും സ്ഥാനം കൈമാറില്ല."
+  "See your real position once. Loading streets tells OpenStreetMap which area you’re viewing. Your position stays out of the lessons, contacts and voice companion.": "നിങ്ങളുടെ സ്ഥാനം ഒരിക്കൽ കാണാം. തെരുവുകൾ കാണിക്കുമ്പോൾ ഏത് പ്രദേശമാണ് നോക്കുന്നതെന്ന് ഓപ്പൺസ്ട്രീറ്റ്മാപ്പ് അറിയും. പാഠങ്ങൾക്കും കോൺടാക്ടുകൾക്കും ശബ്ദസഹായിക്കും സ്ഥാനം കൈമാറില്ല.",
+  "My learning path": "എന്റെ പഠനവഴി",
+  "Let’s start together": "നമുക്ക് ഒരുമിച്ച് തുടങ്ങാം",
+  "Try next": "ഇനി ഇത് നോക്കാം",
+  "You did this on your own": "സ്വയം ചെയ്തു",
+  "Practised": "പരിശീലിച്ചു",
+  "Start anywhere. You can come back and practise again.": "എവിടെ നിന്നും തുടങ്ങാം. എപ്പോൾ വേണമെങ്കിലും വീണ്ടും ചെയ്യാം.",
+  "Speak slowly": "പതുക്കെ പറയൂ",
+  "Practise tapping": "തൊട്ടു തിരഞ്ഞെടുക്കാൻ പഠിക്കാം",
+  "Tap the bus or the train. Nothing will be booked.": "ബസിലോ ട്രെയിനിലോ തൊടൂ. ടിക്കറ്റ് ബുക്ക് ആകില്ല.",
+  "See the tick? Tap the other picture to change your choice.": "അടയാളം കണ്ടോ? മറ്റേ ചിത്രത്തിൽ തൊട്ട് മാറ്റൂ.",
+  "You changed your choice. You can do that before paying, too.": "മാറ്റിയല്ലോ. പണം നൽകുന്നതിന് മുമ്പും ഇങ്ങനെ മാറ്റാം."
 };

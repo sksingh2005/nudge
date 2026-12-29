@@ -1,4 +1,4 @@
-import { across, allLanguages } from '@/i18n/localize';
+import { across, allLanguages, sarvamCode } from '@/i18n/localize';
 import { profiles } from '@/i18n/profiles';
 import { address, names, type Name } from '@/companion/address';
 import { hindiWords } from '@/companion/hindi';
@@ -15,10 +15,10 @@ import type { Line, LineId, Point, Recipe, SpokenLanguage } from '@/recipe/types
 export function bundled({ language, clip }: Recording) {
   if (language === 'hi' || language === 'mr' || language === 'en') return true;
   // Start promptly, even on a slow connection. Keep the first correction and safety advice local.
-  return /^(?:bus\/(?:goal|date\/today\/0(?:\.maa|\.papa)?|wrong-date\/first\.[0-6])|upi\/pin-to-receive\/first|companion\/(?:notHeard|stop|realFraud|retry|welcome\/return(?:Bus|Done|Solo|Try)))$/.test(clip);
+  return /^(?:bus\/(?:goal|date\/today\/0(?:\.maa|\.papa)?|wrong-date\/first\.[0-6])|upi\/pin-to-receive\/first|companion\/(?:notHeard|stop|realFraud|retry|welcome\/(?:tap|switch|changed|return(?:Bus|Done|Solo|Try))))$/.test(clip);
 }
 export const voices = across(language => ({
-  code: language + '-IN',
+  code: sarvamCode(language),
   speaker: language === 'hi' ? 'roopa_hi_companion' : language === 'mr' ? 'ishita_mr_conversational'
     : language === 'en' ? 'aparna_en_companion' : profiles[language].speaker,
 }));

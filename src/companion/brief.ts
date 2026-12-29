@@ -23,7 +23,7 @@ export function travelAnswer(heard: string, attempt: Attempt, session: Session, 
   const question = heard.trim().replace(/[?.!।]+$/, '').toLowerCase();
   const step = attempt.recipe.steps.find(item => item.id === session.screen);
   if (step?.kind === 'date' && language !== 'hi' && language !== 'mr' && language !== 'en' &&
-      /^(?:தேதியை இன்னும் மா(?:த்த|ற்ற) முடியுமா|ఇంకా తేదీ మార్చుకోవచ్చా|তারিখটা এখনও বদলানো যাবে|ಇನ್ನೂ ದಿನಾಂಕ ಬದಲಿಸಬಹುದಾ|ഇനിയും തീയതി മാറ്റാമോ|હજી તારીખ બદલી શકાય|ਕੀ ਮੈਂ ਅਜੇ ਵੀ ਤਾਰੀਖ ਬਦਲ ਸਕਦ[ਾੀ] ਹਾਂ)$/u.test(question)) {
+      /^(?:ମୁଁ ଏବେ ବି ତାରିଖ ବଦଳାଇ ପାରିବି କି|தேதியை இன்னும் மா(?:த்த|ற்ற) முடியுமா|ఇంకా తేదీ మార్చుకోవచ్చా|তারিখটা এখনও বদলানো যাবে|ಇನ್ನೂ ದಿನಾಂಕ ಬದಲಿಸಬಹುದಾ|ഇനിയും തീയതി മാറ്റാമോ|હજી તારીખ બદલી શકાય|ਕੀ ਮੈਂ ਅਜੇ ਵੀ ਤਾਰੀਖ ਬਦਲ ਸਕਦ[ਾੀ] ਹਾਂ)$/u.test(question)) {
     return profiles[language].tone;
   }
   if (step?.kind === 'date' && /^(?:(?:फिर |अब )?तारीख कहा[ँं] से बदलू[ँं]|(?:मग )?तारीख कुठून बदलू|where (?:do|can) i change (?:it|the date)(?: then)?)$/.test(question)) {

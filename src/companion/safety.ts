@@ -133,7 +133,7 @@ export const prompts = {
   pause: t('अच्छा हुआ यहाँ देख लिया। कुछ नहीं हुआ। साथ में एक बार फिर देखें?', 'इथेच पाहिलं ते बरं झालं. काही झालेलं नाही. पुन्हा एकदा पाहूया?', 'I’m glad we tried it here. Nothing happened. Shall we take another look?'),
   safe: t('हाँ, आपने समय लेकर सही कदम चुना।', 'हो, तुम्ही विचार करून सुरक्षित पाऊल उचललं.', 'Yes, that was a safe choice.'),
 };
-const choices = { ta: 'நீங்க என்ன செய்வீங்க?', te: 'మీరు ఏం చేస్తారు?', bn: 'আপনি কী করবেন?', kn: 'ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ?', ml: 'നിങ്ങൾ എന്തു ചെയ്യും?', gu: 'તમે શું કરશો?', pa: 'ਤੁਸੀਂ ਕੀ ਕਰੋਗੇ?' };
+const choices = { or: 'ଆପଣ କ’ଣ କରିବେ?', ta: 'நீங்க என்ன செய்வீங்க?', te: 'మీరు ఏం చేస్తారు?', bn: 'আপনি কী করবেন?', kn: 'ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ?', ml: 'നിങ്ങൾ എന്തു ചെയ്യും?', gu: 'તમે શું કરશો?', pa: 'ਤੁਸੀਂ ਕੀ ਕਰੋਗੇ?' };
 
 export function safetyLines(): [string, Line][] {
   const lines: [string, Line][] = Object.entries(prompts).map(([key, value]) => ['safety/' + key, value]);

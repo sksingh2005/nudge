@@ -1,3 +1,4 @@
+import { useLargeText } from '@/text-size';
 import Head from 'expo-router/head';
 import { SymbolView } from 'expo-symbols';
 import type { PropsWithChildren, ReactNode } from 'react';
@@ -65,7 +66,7 @@ export function StepScreen({
     || (upi && attempt.recipe.id === 'shopping')) ? accent : undefined;
   const { back } = usePracticeNav();
   const { height, fontScale } = useWindowDimensions();
-  const largeText = fontScale >= 1.5;
+  const largeText = useLargeText() || fontScale >= 1.5;
   const reducedMotion = useReducedMotion();
   const { scroll, content, onLayout, onScroll, reveal } = useReveal();
   // Only the page in view is being talked about, and one below it may have the same parts.

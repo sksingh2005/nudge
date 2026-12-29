@@ -19,6 +19,18 @@ With Nudge, she keeps the phone. She can pick the wrong day, hear why it matters
 
 With microphone access, ask “Why does the date matter?” Then ask “Can I still change it?” The companion uses the current screen and recent conversation to answer.
 
+## For someone new to touchscreens
+
+Open **My learning path → Practise tapping**. Touch the bus, then the train. The checkmark moves and the companion explains that a choice can be changed. No ticket is booked. The learner can then open a practice lesson for the picture they chose.
+
+Home suggests one lesson at a time. The path groups travel, money and everyday tasks. After a correction, Nudge offers another try. After a clean finish, it suggests an untried lesson in the same group when possible. Every lesson stays open. A recent session only gets the label **You did this on your own** if the learner started independently, finished and needed neither corrections nor help.
+
+Choose **Speak slowly** before choosing a name, or change it in language settings. **A+** enlarges shared app text and remembers the choice on this device.
+
+| Choose a lesson | Change a choice with larger text |
+| --- | --- |
+| ![Hindi learning path with open travel lessons](docs/images/learning-path.png) | ![A checkmark moves from bus to train](docs/images/tap-practice.png) |
+
 ## Try another language
 
 Choose a language on first launch or tap its name on Home. Pick how you would like to be addressed. In the bus lesson, choose Sunday for a Saturday trip. Listen for the day you picked and the chance to change it. You can also ask these questions aloud.
@@ -34,17 +46,24 @@ Choose a language on first launch or tap its name on Home. Pick how you would li
 | ಕನ್ನಡ · Kannada | ಇನ್ನೂ ದಿನಾಂಕ ಬದಲಿಸಬಹುದಾ? |
 | മലയാളം · Malayalam | ഇനിയും തീയതി മാറ്റാമോ? |
 | ગુજરાતી · Gujarati | હજી તારીખ બદલી શકાય? |
+| ଓଡ଼ିଆ · Odia | ମୁଁ ଏବେ ବି ତାରିଖ ବଦଳାଇ ପାରିବି କି? |
 | ਪੰਜਾਬੀ · Punjabi | ਕੀ ਮੈਂ ਅਜੇ ਵੀ ਤਾਰੀਖ ਬਦਲ ਸਕਦੀ ਹਾਂ? |
 
-**Coverage in this build.** All ten choices include local screen text, hints and mistake explanations. Hindi, Marathi and English have complete prepared audio. The seven new languages are in preview. Each includes 20 local recordings for the bus introduction, first wrong-day correction, UPI warning and common replies. Other lines use Bulbul on demand. Captions and practice controls keep working if voice is unavailable. The separate demo remains in Hindi with English subtitles.
+**Coverage in this build.** All eleven choices include local screen text, hints and mistake explanations. Hindi, Marathi and English have complete prepared audio. The eight added languages are in preview. Each includes 23 local recordings for tapping practice, the bus introduction, first wrong-day correction, UPI warning and common replies. Other lines use Bulbul on demand. Captions and practice controls keep working if voice is unavailable. The separate demo remains in Hindi with English subtitles.
 
-**Checks on December 29.** A synthetic spoken date question in each new language went through Saaras, the bus screen’s answer logic and Bulbul. These checks verify the audio path. Native-speaker listening reviews, phone microphone checks and parent trials remain open.
+**Checks on December 29.** A synthetic spoken date question in each preview language went through Saaras, the bus screen’s answer logic and Bulbul. These checks verify the audio path. Native-speaker listening reviews, phone microphone checks and parent trials remain open.
 
 ## What you can practise
 
 - **Bus** — Pick a date, choose a bus and seat, then check the ticket before paying.
 - **Train** — Tell Rampur in Uttar Pradesh from Rampur Hat in West Bengal, then find a confirmed Sleeper berth within budget.
-- **UPI** — Check the recipient and amount, spot a fake refund request and practise responding to a caller who asks for a PIN.
+- **Cab, clinic and gas cylinder** — Compare fares, book a clinic visit or order a refill.
+- **UPI** — Check the recipient and amount, spot a fake refund request and practise responding to a caller who asks for a PIN. Mobile recharge and electricity bills use the same practice payment app.
+- **Shopping and food** — Check the item, quantity, address and total before placing a pretend order.
+- **Maps** — Share a location, stop sharing early and compare routes on a fictional map.
+- **Spot a scam** — Work through 28 fictional messages and calls, with real help one tap away.
+
+You can also say what you want to practise. Nudge shows what it heard, then opens the matching lesson after you confirm.
 
 | Choose a practice | Fix a bus date | Spot a UPI scam |
 | --- | --- | --- |
@@ -59,6 +78,7 @@ Code compares each choice with the task. When a date is wrong, the app already k
 - **Saaras v4** transcribes spoken questions.
 - **Sarvam Prism** identifies the learner’s intent, including whether they might be reporting real fraud.
 - **Sarvam 105B Conversations** on **Token Factory** uses screen facts rebuilt on the server and recent conversation to answer questions and give guidance. The server checks replies before sending them for speech.
+- **Sarvam 105B** matches a spoken request on Home to one of the ready lessons. For a cab it also proposes fictional fares, which code checks before building the screens.
 - **Bulbul v4 Flash** speaks the reply. The server streams live speech, and prepared recordings keep practice usable when the service is slow or unavailable.
 
 See the [API routes](src/app/api), [Sarvam calls](src/server/sarvam.ts) and [voice settings](src/audio/spoken.ts).
@@ -76,7 +96,7 @@ pnpm web
 
 Open [localhost:8081](http://localhost:8081). For Expo Go, run `pnpm start` and scan the QR code.
 
-The practice screens and prepared speech work without a key. For live answers, add `SARVAM_API_KEY=your_key_here` to `.env.local` in the project root and restart the server. Keep the key on the server. Never commit it or give it an `EXPO_PUBLIC_` prefix.
+The ready lessons, captions and bundled recordings work without a key. For live answers and on-demand speech in the eight preview languages, add `SARVAM_API_KEY=your_key_here` to `.env.local` in the project root and restart the server. Keep the key on the server. Never commit it or give it an `EXPO_PUBLIC_` prefix.
 
 ## Safety
 
@@ -84,6 +104,6 @@ All bookings, accounts and payments are simulated. Use only the practice details
 
 ## Limits and what's next
 
-Live questions need a connection. No parent has tested Nudge yet, and no Hindi speaker has approved every line. Next up are listening reviews in all ten languages and a chance for parents to try the app unaided. Food ordering includes six practice attempts, from checking a veg thali to catching a preselected tip. Voice-generated practice apps are still planned.
+Live questions need a connection. No parent has tested Nudge yet, and no Hindi speaker has approved every line. Next up are listening reviews in all eleven languages and a chance for parents to try the app unaided. Food ordering includes six practice attempts, from checking a veg thali to catching a preselected tip. A voice request opens a lesson we have built. Creating a completely new practice app from a request is still planned.
 
 [MIT licence](LICENSE) · Mukta is licensed under the SIL Open Font License.

@@ -36,11 +36,13 @@ A December 26 check used eleven synthetic questions across four Hindi and Marath
 | Product | Model | Job |
 |---|---|---|
 | Saaras | `saaras:v4` | Hears the learner's questions and task requests |
-| Sarvam-105B | `sarvam-105b` | Writes generated recipes |
-| Sarvam-105B Conversations | `sarvam-105b-conversations` | Answers questions and rewords explanations |
+| Sarvam-105B | `sarvam-105b` | Matches a voice request to a lesson and proposes fictional cab fares |
+| Sarvam-105B Conversations | `sarvam-105b-conversations` | Answers questions and gives short reactions to ordinary taps |
 | Bulbul | `bulbul:v4-flash` | Speaks every companion line |
 | Sarvam Prism | `sarvam-prism` | Decides what the learner means when they speak |
-| Sarvam Translate | `sarvam-translate:v1` | Turns companion lines from Hindi into the second language |
+| Sarvam Translate | `sarvam-translate:v1` | Drafts translations while we build. The app does not call it |
+| Dictate | `/v2/dictate` | Hears the optional food delivery note |
+| Document AI | Extract | Read the fictional electricity bill while we built the lesson |
 
 The three chat and decision models run on Sarvam Token Factory.
 
@@ -69,7 +71,9 @@ The response has `transcript` and `language_code`. The limit is 30 seconds for e
 
 `POST https://api.sarvam.ai/v2/chat/completions`, JSON.
 
-For recipes:
+`/api/recipe` sends a small strict schema with a task name and fares, `reasoning_effort: "none"` and `max_tokens: 140`. See `planLesson` in [sarvam.ts](../src/server/sarvam.ts).
+
+The settings below are for full generated recipes, which are planned and not built:
 
 ```json
 {
@@ -211,3 +215,7 @@ The food address screen routes an explicit recording to `/v2/dictate` through th
 Sarvam Translate and Sarvam 105B prepared the seven new catalogs. Keep the optional address and the separators for highlighted controls outside translated text. Check placeholders, digits and currency against the source. Review ambiguous words in context, especially train and coach.
 
 Each new language has a Bulbul persona in [profiles](../src/i18n/profiles.ts). Run pnpm make-audio for the bundled subset. The clip route renders the other known lesson lines on demand. On December 29 a synthetic question asking whether a bus date could still be changed returned a spoken answer through the ask and speak handlers for each new language. Earlier free-form probes included a rejected Punjabi reply and an unverified Malayalam date. Keep script and date validation enabled. Check natural delivery and open-ended follow-ups with speakers before claiming full coverage.
+
+## Odia
+
+Use or-IN for the interface and dates, and od-IN for Bulbul and Saaras. Two synthetic questions went through the local ask and speak handlers with live Sarvam calls. One asked if the date could still change. The other asked which day to travel. The reply identified the Saturday goal and the selected Sunday. Native-speaker review is pending.

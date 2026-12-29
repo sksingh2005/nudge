@@ -67,7 +67,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 ## Phase 5: "Kuch aur seekhna hai?" (December 28)
 
-- [ ] 5.1 Build `/api/recipe` with validation and one repair. Needs 1.2 and 1.4. Done when an invalid recipe is repaired once, then declined.
+- [ ] 5.1 Build `/api/recipe` with validation and one repair. Needs 1.2 and 1.4. Done when an invalid recipe is repaired once, then declined. Built for matching a request to a ready lesson and for cab fares. Full recipe generation is not built.
 - [ ] 5.2 Build the voice request, confirmation, and waiting screens. Needs 3.7. Done when a spoken task opens a practice app on a phone. Home now offers a voice request, transcription confirmation and generation. The phone check remains.
 - [x] 5.3 Try gas booking, recharge, electricity bill, cab, and doctor appointment. Done when at least four of five can be finished, and the result is written down. On December 28, [automated booking tests](../src/session/bookings.test.ts) reached the receipt for all five through the practice reducer and checked simulated payment amounts. Separate tests cover the cash refill. Recorded Hindi, Marathi and English requests for the two new tasks each returned the intended lesson through the live API. Phone testing remains under 5.2.
 - [ ] 5.4 Try an unsupported and a harmful request. Done when both are declined politely.
@@ -76,6 +76,7 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 
 - [ ] 6.1 Translate the bus and UPI lines into Marathi with Sarvam Translate. Needs 3.3 and 4.4. Done when a Marathi speaker approves them.
 - [ ] 6.2 Prepare Marathi audio, and make live answers use the chosen language. Needs 6.1. Done when a full bus session works in Marathi.
+- [ ] 6.3 Finish the eight preview languages added on December 29: Tamil, Telugu, Bengali, Kannada, Malayalam, Gujarati, Punjabi and Odia. Done when a native speaker approves each one. Each has local screen text and 23 recordings, and a synthetic spoken question passed. No native speaker has reviewed them.
 
 ## Phase 7: real people (December 28 to 29)
 
@@ -84,14 +85,14 @@ Work from top to bottom. A task is done only when its "Done when" is true. Dates
 - [ ] 7.2a Test the microphone and audio on an iPhone in Safari. Done when one spoken question is answered, or the limit is written in the README.
 - [ ] 7.3 Check text at 200%, reduced motion, captions, and contrast. Done when every rule under Accessibility in [Design](DESIGN.md) passes.
 
-## Phase 8: submit (December 29 to 30)
+## Phase 8: submit (December 29)
 
 - [x] 8.1 Choose the name: Nudge.
 - [ ] 8.2 Add the 1-minute demo path and English captions. Built at `/demo`. Done when a new person reaches the first correction within 60 seconds. A timed first-time user test is still pending.
-- [ ] 8.3 Finish the README. A first version exists. It needs setup, Sarvam use, limits, and honest test results. Done when a new person can run the project from it.
-- [ ] 8.4 Record the video from [Demo](DEMO.md). Done when it is uploaded and opens without sign-in.
+- [ ] 8.3 Finish the README. A first version exists. It needs setup, Sarvam use, limits, and honest test results. Done when a new person can run the project from it. On December 29 the lesson list, voice request and Sarvam use were matched to the code. Nobody new has tried the setup steps.
+- [ ] 8.4 Record the video from [Demo](DEMO.md). Done when it is uploaded and opens without sign-in. A 2:33 video from December 26 is live and opens without sign-in. It predates most lessons and languages. Decide whether to record the newer plan.
 - [ ] 8.5 Test the live link on Android, iPhone, and laptop, and check remaining Sarvam credits. Done when the demo path works on all three.
-- [ ] 8.6 Submit early on December 30, using the instructions on Discord. Done when a confirmation is received.
+- [ ] 8.6 Submit before 12 AM IST on December 30, when the [FAQ](https://www.sarvam.ai/year-end-hackathon/faq) says the hackathon ends. Use the instructions on Discord and the draft in [Submission](SUBMISSION.md), and add the teammates. Done when a confirmation is received.
 
 ## Every day
 

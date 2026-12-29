@@ -23,10 +23,10 @@ server.on('connection', (client, req) => {
   const language = req.url.slice(1);
   const now = Date.now();
   while (recent.length && recent[0] < now - 60000) recent.shift();
-  if (!['hi','mr','en','ta','te','bn','kn','ml','gu','pa'].includes(language) || recent.length >= 24 || server.clients.size > 6 ||
+  if (!['hi','mr','en','ta','te','bn','kn','ml','gu','pa','or'].includes(language) || recent.length >= 24 || server.clients.size > 6 ||
       (req.headers.origin && !origins.has(req.headers.origin))) return client.close(1008);
   recent.push(now);
-  const params = new URLSearchParams({ model:'saaras:v4', language_code:language+'-IN',
+  const params = new URLSearchParams({ model:'saaras:v4', language_code:language==='or'?'od-IN':language+'-IN',
     stream_type:'fast', endpointing:'manual', encoding:'linear16', sample_rate:'16000' });
   const upstream = new WebSocket('wss://api.sarvam.ai/speech-to-text-realtime/ws?' + params, {
     headers: {'api-subscription-key':key}, handshakeTimeout:4000, maxPayload:65536,
