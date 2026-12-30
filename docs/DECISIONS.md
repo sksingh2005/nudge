@@ -330,4 +330,4 @@ The user asked for an Android app people can download from the website, and appr
 - `pnpm make-audio` also writes `src/audio/clips.android.ts`. Each web address contains the recording's hash, so an older app shows the caption for a line that has since been recorded again.
 - Block the storage and draw-over-other-apps permissions. Nudge does not need them.
 - Publish the file as `nudge-android.apk` on GitHub Releases. The website links to the latest release, so keep that file name.
-- Suggest that a family member helps with the installation. Never tell a learner to ignore phone warnings.
+- Show only the download button on the website. The user removed the size and installation note under it. Never tell a learner to ignore phone warnings.

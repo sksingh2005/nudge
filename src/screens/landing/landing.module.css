@@ -68,9 +68,8 @@
   font-family: var(--semibold);
   text-decoration: none;
 }
-.download { display: flex; flex-direction: column; align-items: flex-start; margin-top: 1rem; }
-.download a { display: inline-flex; align-items: center; min-height: 52px; margin-bottom: .5rem; padding: .5rem 1.25rem; border: 1px solid var(--card); border-radius: 10px; text-decoration: none; color: var(--card); font-family: var(--semibold); }
-.download small { font-size: 1rem; max-width: 26ch; }
+.download { margin-top: 1rem; }
+.download a { display: inline-flex; align-items: center; min-height: 52px; padding: .5rem 1.25rem; border: 1px solid var(--card); border-radius: 10px; text-decoration: none; color: var(--card); font-family: var(--semibold); }
 .page .download a:focus-visible { outline-color: var(--card); }
 .button svg,.trip svg { flex: none; }
 .button:hover { background: var(--ink); }

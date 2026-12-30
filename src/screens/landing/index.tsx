@@ -52,10 +52,7 @@ const apk = 'https://github.com/sksingh2005/nudge/releases/latest/download/nudge
 
 function DownloadApp() {
   return (
-    <div className={styles.download}>
-      <a href={apk}>Download for Android</a>
-      <small>92 MB. Ask a family member to help you install this.</small>
-    </div>
+    <div className={styles.download}><a href={apk}>Download for Android</a></div>
   );
 }
 
