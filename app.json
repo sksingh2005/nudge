@@ -2,6 +2,7 @@
   "expo": {
     "name": "Nudge",
     "slug": "nudge",
+    "owner": "crashloopbackoff",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -9,6 +10,13 @@
     "userInterfaceStyle": "light",
     "ios": {},
     "android": {
+      "package": "com.prompters.nudge",
+      "versionCode": 2,
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
       "adaptiveIcon": {
         "backgroundColor": "#F1F5F3",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -51,6 +59,7 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "backgroundColor": "#F1F5F3"
+    "backgroundColor": "#F1F5F3",
+    "extra": { "eas": { "projectId": "531e07e9-d3ca-4363-87b2-045af38cc81f" } }
   }
 }

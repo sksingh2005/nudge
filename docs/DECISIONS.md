@@ -321,3 +321,13 @@ The user asked to align Spot a scam with Indian government rules and approved th
 - Split help by need. Lost money or a shared code goes to 1930, the bank and cybercrime.gov.in. An attempt without a loss goes to [Chakshu](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2240592&reg=3&lang=2), which does not handle financial loss.
 - **Call 1930** opens the phone’s dialler with the number filled in. The person still presses call. This replaces the rule that the page never opens another app. It is allowed only on the help page, never inside practice.
 - Leave out RBI’s refund and liability rules. They change in 2027 and are too detailed here.
+
+## December 30 — An Android app to download
+
+The user asked for an Android app people can download from the website, and approved the smaller version. The website stays the main link.
+
+- Put the Hindi recordings inside the app so its lessons keep their voice without internet. Load Marathi, English and the preview languages from the website the first time each line plays, then keep them on the phone. If a line cannot load within four seconds, show its caption. This brings the app from 167 MB to 92 MB.
+- `pnpm make-audio` also writes `src/audio/clips.android.ts`. Each web address contains the recording's hash, so an older app shows the caption for a line that has since been recorded again.
+- Block the storage and draw-over-other-apps permissions. Nudge does not need them.
+- Publish the file as `nudge-android.apk` on GitHub Releases. The website links to the latest release, so keep that file name.
+- Suggest that a family member helps with the installation. Never tell a learner to ignore phone warnings.

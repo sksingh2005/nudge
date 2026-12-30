@@ -1,5 +1,5 @@
 // Made by scripts/make-audio.mjs. Do not edit.
-export const clips: Record<string, number | undefined> = {
+export const clips: Record<string, number | string | undefined> = {
   'bus/bus-extra/consequence.en': require('@/assets/audio/bus/bus-extra/consequence.en.mp3'),
   'bus/bus-extra/consequence.hi': require('@/assets/audio/bus/bus-extra/consequence.hi.mp3'),
   'bus/bus-extra/consequence.mr': require('@/assets/audio/bus/bus-extra/consequence.mr.mp3'),

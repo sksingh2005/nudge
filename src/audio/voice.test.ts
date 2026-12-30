@@ -1,6 +1,9 @@
 import { createAudioPlayer } from 'expo-audio';
 
+import { saveClip, savedClip } from '@/audio/sound-file';
+
 jest.mock('expo-audio', () => ({ createAudioPlayer: jest.fn(), setAudioModeAsync: jest.fn().mockResolvedValue(undefined) }));
+jest.mock('@/audio/sound-file', () => ({ keepLesson: jest.fn(), savedClip: jest.fn(), saveClip: jest.fn() }));
 jest.mock('@/audio/speaking', () => ({ setSpeaking: jest.fn() }));
 
 // The Node preset otherwise resolves voice.web.ts; exercise the native adapter explicitly.
@@ -135,4 +138,46 @@ it('holds a prepared line through a long pause and never resumes another lesson'
   speak('new lesson');
   pauseRecording(done, false);
   expect(players[1].play).toHaveBeenCalledTimes(1);
+});
+
+const remote = 'https://nudge.test/assets/audio/bus/welcome.mr.mp3';
+
+it('plays a website recording from the phone once it is saved', () => {
+  jest.mocked(savedClip).mockReturnValueOnce('file:///voices/welcome.mp3');
+  speak(remote);
+  expect(saveClip).not.toHaveBeenCalled();
+  expect(createAudioPlayer).toHaveBeenCalledWith('file:///voices/welcome.mp3', expect.anything());
+});
+
+it('downloads a website recording the first time and then plays it', async () => {
+  jest.mocked(saveClip).mockResolvedValueOnce('file:///voices/welcome.mp3');
+  speak(remote);
+  await jest.advanceTimersByTimeAsync(0);
+  expect(createAudioPlayer).toHaveBeenCalledWith('file:///voices/welcome.mp3', expect.anything());
+});
+
+it('returns to the caption when a download is late or fails, and never speaks afterwards', async () => {
+  let arrive = (_uri: string) => {};
+  jest.mocked(saveClip).mockReturnValueOnce(new Promise(resolve => { arrive = resolve; }));
+  const late = jest.fn();
+  speak(remote, late);
+  await jest.advanceTimersByTimeAsync(4_000);
+  expect(late).toHaveBeenCalledWith(false);
+  arrive('file:///voices/welcome.mp3');
+  await jest.advanceTimersByTimeAsync(0);
+  expect(createAudioPlayer).not.toHaveBeenCalled();
+
+  jest.mocked(saveClip).mockRejectedValueOnce(new Error('offline'));
+  const failed = jest.fn();
+  speak(remote, failed);
+  await jest.advanceTimersByTimeAsync(0);
+  expect(failed).toHaveBeenCalledWith(false);
+});
+
+it('drops a download the learner has already moved past', async () => {
+  jest.mocked(saveClip).mockResolvedValueOnce('file:///voices/welcome.mp3');
+  speak(remote);
+  stopSpeaking();
+  await jest.advanceTimersByTimeAsync(0);
+  expect(createAudioPlayer).not.toHaveBeenCalled();
 });

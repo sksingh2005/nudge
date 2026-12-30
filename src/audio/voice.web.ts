@@ -192,8 +192,9 @@ export function stopSpeaking() {
 }
 
 /** Fetches the recordings early, and lets the learner's next tap unlock the sound. */
-export function prepareVoice(clips: number[]) {
+export function prepareVoice(clips: (number | string)[]) {
   for (const clip of clips) {
+    if (typeof clip === 'string') continue;
     const { uri } = Asset.fromModule(clip);
     if (fetched.has(uri)) continue;
     fetched.add(uri);

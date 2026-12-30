@@ -47,6 +47,18 @@ function OpenApp({ label = 'Try Nudge', href = '/home' }: { label?: string; href
   );
 }
 
+/** The newest GitHub release. Keep the file name the same in every release. */
+const apk = 'https://github.com/sksingh2005/nudge/releases/latest/download/nudge-android.apk';
+
+function DownloadApp() {
+  return (
+    <div className={styles.download}>
+      <a href={apk}>Download for Android</a>
+      <small>92 MB. Ask a family member to help you install this.</small>
+    </div>
+  );
+}
+
 export function Landing() {
   const page = useStory();
   return (
@@ -73,6 +85,7 @@ export function Landing() {
               <p className={styles.translation}>“You do it for me. What if I get it wrong?”</p>
               <p>A safe place to practise everyday apps, with a voice companion in Hindi, Marathi or English.</p>
               <OpenApp href="/demo" label="Try the 1-minute demo" />
+              <DownloadApp />
             </div>
             <img
               src={require('./mum-1402.webp').uri}

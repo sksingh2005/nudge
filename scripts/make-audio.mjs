@@ -1,6 +1,7 @@
 // Records the companion's lines with Bulbul, straight from the words in src/recipe/ and src/companion/replies.ts.
 // It skips a line whose words and voice have not changed, so that a rerun costs nothing.
 // Run: pnpm make-audio
+import { writeAndroidClips } from "./android-clips.mjs";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { dirname } from "node:path";
@@ -93,11 +94,12 @@ writeFileSync(LIST, `${JSON.stringify(Object.fromEntries(names.map((name) => [na
 writeFileSync(
 	"src/audio/clips.ts",
 	`// Made by scripts/make-audio.mjs. Do not edit.
-export const clips: Record<string, number | undefined> = {
+export const clips: Record<string, number | string | undefined> = {
 ${names.map((name) => `  '${name}': require('@/assets/audio/${name}.mp3'),`).join("\n")}
 };
 `,
 );
+writeAndroidClips();
 
 console.log(`${names.length} recordings. ${characters} characters sent to Bulbul.`);
 if (failures.length) {

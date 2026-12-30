@@ -17,7 +17,7 @@ const beatsOfWelcome = (id: WelcomeId, language: Language, name?: Name) =>
 export function usePrepareWelcome(id: WelcomeId, language: Language, name?: Name) {
   useEffect(() => {
     const sources = beatsOfWelcome(id, language, name).map((beat) => sourceOf(beat, language));
-    prepareVoice(sources.filter((source) => typeof source === 'number'));
+    prepareVoice(sources.filter((source) => typeof source === 'number' || typeof source === 'string'));
   }, [id, language, name]);
 }
 

@@ -1,4 +1,4 @@
-import { keepLesson } from '@/audio/sound-file';
+import { keepLesson, saveClip, savedClip } from '@/audio/sound-file';
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
 
 import { setSpeaking } from '@/audio/speaking';
@@ -83,6 +83,16 @@ export function speak(clip: VoiceSource, onEnd?: (played: boolean) => void, rate
     }).catch(() => { if (!controller.signal.aborted && id === playbackId) stalled(); });
     return;
   }
+  // Android keeps only Hindi in the app. Other recordings are fetched once, then played from the phone.
+  if (typeof clip === 'string' && clip.startsWith('https://')) {
+    const saved = savedClip(clip);
+    if (saved) return speak(saved, onEnd, rate);
+    let late = false;
+    startup = setTimeout(() => { late = true; stalled(); }, streamStartLimit);
+    saveClip(clip).then(uri => { if (!late && id === playbackId) speak(uri, onEnd, rate); })
+      .catch(() => { if (!late && id === playbackId) stalled(); });
+    return;
+  }
   const replay = player && current === clip && !inFlight;
   try {
     const voice = getPlayer(clip);
@@ -137,5 +147,9 @@ export function stopSpeaking() {
   setSpeaking(false);
 }
 
-/** A phone reads recordings from the app itself, so there is nothing to fetch or unlock. */
-export function prepareVoice(_clips: number[]) {}
+/** Recordings inside the app are ready. Fetch the others early, so that the first play does not wait. */
+export function prepareVoice(clips: (number | string)[]) {
+  for (const clip of clips) {
+    if (typeof clip === 'string' && clip.startsWith('https://') && !savedClip(clip)) saveClip(clip).catch(() => {});
+  }
+}

@@ -80,6 +80,7 @@ src/
 	theme.ts                  design tokens
 scripts/
 	make-audio.mjs            prepares audio for ready recipes
+	android-clips.mjs         writes the Android clip list, run by make-audio
 assets/audio/                 prepared audio files
 ```
 
@@ -96,6 +97,7 @@ The bus app runs on a smaller version of the types below. The code is the contra
 | A new kind of screen | Add a step type, a screen in `src/screens/practice/steps/`, and one case in its `index.tsx` |
 | When the companion speaks | `src/companion/decide.ts` |
 | What the companion says aloud | The words in the recipe, then `pnpm make-audio`. A test fails if you forget |
+| The Android app | `eas.json`, profile `apk`. Raise `versionCode` in `app.json` for each release |
 | The voices | `voices` in `src/audio/spoken.ts`, then `pnpm make-audio` |
 | What counts as a mistake | `src/session/session.ts` |
 | Speed of movements and waits | `src/motion.ts`, and `slide.css` for the web |

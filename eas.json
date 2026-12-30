@@ -1,0 +1,19 @@
+{
+  "cli": {
+    "version": ">= 16.0.1",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "apk": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk",
+        "gradleCommand": ":app:assembleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a"
+      },
+      "env": {
+        "EXPO_PUBLIC_VOICE_RELAY": "wss://codinzhub.com/nudge-voice",
+        "EAS_SKIP_AUTO_FINGERPRINT": "1"
+      }
+    }
+  }
+}
