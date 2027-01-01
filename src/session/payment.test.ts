@@ -1,7 +1,7 @@
 import { buildAttempt } from '@/recipe/attempt';
 import { cab } from '@/recipe/cab';
 import { food, foodUpi } from '@/recipe/food';
-import { compatibleLesson, generatedCab, lessonId } from '@/recipe/lesson';
+import { compatibleLesson, generatedCab, isPaperwork, lessonId } from '@/recipe/lesson';
 import { findRecipe } from '@/recipe';
 import { advancePayment, canRetry, matches, outcomes, restorePayment, startPayment } from './payment';
 import { canOpen, findMistakes, foodOrderResult, startSession, totalInr } from './session';
@@ -38,6 +38,22 @@ test('voice lessons accept only supported tasks and plausible, ordered fictional
   expect(compatibleLesson('गैस सिलेंडर बुक करें', 'recharge')).toBe(false);
   expect(compatibleLesson('कैब बुक करें', 'food-upi')).toBe(false);
   expect(compatibleLesson('Book a cab to the station', 'cab-150-240-310')).toBe(true);
+});
+
+test.each([
+  'सीनियर सिटीज़न वाला बस पास बनवाने का फॉर्म भरना है।', 'बैंक में पैसे जमा करने की पर्ची भरना सीखना है।',
+  'बेटे को पार्सल भेजने का फॉर्म भरना सिखाइए।', 'बस का पास बनवाना है', 'बुढ़ापा पेंशन के लिए अर्ज़ी देनी है।',
+  'पेन्शनसाठी अर्ज भरायचा आहे', 'Fill in a bank deposit slip', 'Apply for a bus pass', 'பாஸ்போர்ட் படிவத்தை நிரப்ப வேண்டும்',
+])('a request for paperwork opens no lesson: %s', request => {
+  expect(isPaperwork(request)).toBe(true);
+});
+
+test.each([
+  'मुझे बस का टिकट बुक करना सीखना है।', 'बस टिकट का फॉर्म भरना है', 'प्लेटफॉर्म नंबर देखकर ट्रेन पकड़नी है',
+  'बस स्टैंड के पास कैब बुलानी है', 'मेरे पास की दुकान पर पैसे देने हैं', 'डॉक्टर की पर्ची बनवानी है',
+  'अर्जुन के घर कैब से जाना है', 'बिजली का बिल भरना सीखना है।', 'Book a cab from platform 2', 'मोबाइल रिचार्ज करना सिखाइए।',
+])('an everyday request is not mistaken for paperwork: %s', request => {
+  expect(isPaperwork(request)).toBe(false);
 });
 
 test('generated fares carry through the booking, with two affordable cars and one quick affordable car', () => {

@@ -331,3 +331,7 @@ The user asked for an Android app people can download from the website, and appr
 - Block the storage and draw-over-other-apps permissions. Nudge does not need them.
 - Publish the file as `nudge-android.apk` on GitHub Releases. The website links to the latest release, so keep that file name.
 - Show only the download button on the website. The user removed the size and installation note under it. Never tell a learner to ignore phone warnings.
+
+## January 1 — Voice requests for forms and shop QR
+
+"Senior citizen bus pass form" opened bus tickets and "bank deposit slip" opened a bank transfer. Nudge has no lesson for forms, slips or passes, so code now returns no lesson before asking Sarvam 105B. The prompt covers wording that the code misses. Requests to pay a shop by QR opened the mobile number lesson, so the prompt now separates paying a shop from sending money to a person.

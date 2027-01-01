@@ -4,6 +4,15 @@ import type { Recipe } from '@/recipe/types';
 
 export const tasks = ['maps', 'doctor', 'gas', 'cab', 'bus', 'train', 'shopping', 'food', 'food-upi', 'upi', 'upi-mobile', 'upi-address', 'upi-bank', 'upi-balance', 'recharge', 'electricity', 'unsupported'] as const;
 
+// A word starts after a space or a mark. "प्लेटफॉर्म" is a platform, not a form.
+const paperwork = /(?:^|[^\p{L}\p{M}])(?:forms?(?!\p{L})|application(?!\p{L})|फॉर्म|फ़ॉर्म|फार्म|अर्ज़ी|अर्जी|अर्ज(?![\p{L}\p{M}])|आवेदन|ফর্ম|ફોર્મ|ਫਾਰਮ|ଫର୍ମ|ಫಾರ್ಮ್|ಅರ್ಜಿ|ഫോം|படிவ|ఫారం|ఫారమ్)|(?:पर्ची|स्लिप).*भर|\bslip\b|\bbus pass\b|बस (?:का )?पास(?![\p{L}\p{M}])|पास बनव/iu;
+const lessonWords = /\b(?:tickets?|recharge|bill|cylinder|doctor|appointment)\b|टिकट|टिकिट|तिकीट|तिकिट|रिचार्ज|रीचार्ज|बिल|सिलेंडर|सिलिंडर|डॉक्टर|अपॉइंटमेंट/iu;
+
+/** A form, a bank slip or a pass has no lesson yet. A bus pass form must not open bus tickets. */
+export function isPaperwork(request: string) {
+  return paperwork.test(request) && !lessonWords.test(request);
+}
+
 // Guard obvious mismatches before launching a lesson. A destination isn't a ticket request.
 export function compatibleLesson(request: string, id: string) {
   if (/\b(?:hotel|flight)\b|होटल|हॉटेल|फ्लाइट/iu.test(request)) return false;
